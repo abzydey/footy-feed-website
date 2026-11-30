@@ -1,0 +1,13 @@
+const fs=require("fs");const {accent,page}=require("../common.cjs");
+const D=JSON.parse(fs.readFileSync(require("path").join(__dirname, "../data/draw-2027-calc.json")));
+const ord=n=>n+(["th","st","nd","rd"][(n%100-20)%10]||["th","st","nd","rd"][n%100]||"th");
+const score=v=>{const t8=v.og.filter(x=>x.pos&&x.pos<=8).length;const ranked=v.og.filter(x=>x.pos);const avg=ranked.length?ranked.reduce((a,x)=>a+x.pos,0)/ranked.length:99;return [t8,v.og.length,avg]};
+const rows=Object.entries(D).sort((a,b)=>{const A=score(a[1]),B=score(b[1]);return B[0]-A[0]||B[1]-A[1]||A[2]-B[2]});
+let rank=0,prevKey=null;
+const body=rows.map(([t,v],i)=>{const s=score(v);const key=s.join("|");if(key!==prevKey){rank=i+1;prevKey=key}
+ const chips=[12,15,18].map(r=>{const g=v.og.find(x=>x.r===r);if(!g)return `<span class="chip bye">Bye</span>`;const top=g.pos&&g.pos<=8;return `<span class="chip${top?" t8":""}"><i style="background:${accent(g.o)}"></i>${g.o} <em>${g.pos?ord(g.pos):"new"}</em></span>`}).join("");
+ return `<div class="row${i<3?" top":""}"><span class="rank">${rank}</span><span class="bar" style="background:${accent(t)}"></span><span class="name">${t}</span><span class="chips">${chips}</span><span class="num">${s[0]}</span></div>`}).join("");
+const head=`<div class="head"><span style="flex:1"></span><span class="rh">ROUND 12</span><span class="rh">ROUND 15</span><span class="rh">ROUND 18</span><span style="width:90px">VS TOP 8</span></div>`;
+const css=`.head{align-items:flex-end}.rh{width:206px;text-align:left!important;padding-left:4px}.chips{display:flex;gap:8px;flex:1;justify-content:flex-end}.chip{width:198px;height:30px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;gap:8px;padding:0 10px;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden}.chip i{width:4px;height:16px;border-radius:2px;flex:none}.chip em{font-style:normal;margin-left:auto;font-weight:800;color:rgba(255,255,255,.5);font-size:15px}.chip.t8{background:rgba(168,85,247,.32)}.chip.t8 em{color:#fff}.chip.bye{color:rgba(255,255,255,.3);justify-content:center;font-weight:600}.num{width:90px}.row.top{background:rgba(168,85,247,.12);border-radius:10px;margin:0 -12px;padding:0 12px}.row.top .rank{color:#A855F7}.name{width:150px}`;
+fs.writeFileSync(require("path").join(__dirname, "../out/origin-rounds.html"),page("ORIGIN ROUNDS","2027 NRL DRAW","Cronulla face <b>three 2026 finalists</b> in the rounds before each Origin game",head,body,
+"The NRL rounds right before Origin I (26 May), II (16 June) and III (7 July). Opponents shown with their<br>2026 ladder finish; purple = 2026 top eight. Bears are new in 2027. Source: NRL.com 2027 draw, 2026 ladder.",css));

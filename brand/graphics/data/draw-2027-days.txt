@@ -1,0 +1,22 @@
+days used: Sun,Thu,Fri,Sat,Mon
+Dragons     24 Thu:1 Fri:3 Sat:7 Sun:13 Mon:0
+Bears       24 Thu:2 Fri:1 Sat:8 Sun:12 Mon:1
+Sea Eagles  24 Thu:1 Fri:6 Sat:6 Sun:11 Mon:0
+Storm       24 Thu:5 Fri:4 Sat:5 Sun:10 Mon:0
+Titans      24 Thu:1 Fri:3 Sat:10 Sun:10 Mon:0
+Warriors    24 Thu:0 Fri:7 Sat:7 Sun:10 Mon:0
+Tigers      24 Thu:1 Fri:5 Sat:8 Sun:9 Mon:1
+Eels        24 Thu:4 Fri:6 Sat:3 Sun:9 Mon:2
+Knights     24 Thu:4 Fri:5 Sat:7 Sun:8 Mon:0
+Dolphins    24 Thu:2 Fri:8 Sat:7 Sun:7 Mon:0
+Sharks      24 Thu:1 Fri:2 Sat:14 Sun:7 Mon:0
+Cowboys     24 Thu:0 Fri:6 Sat:12 Sun:6 Mon:0
+Broncos     24 Thu:4 Fri:6 Sat:9 Sun:5 Mon:0
+Panthers    24 Thu:4 Fri:6 Sat:9 Sun:5 Mon:0
+Raiders     24 Thu:2 Fri:6 Sat:11 Sun:5 Mon:0
+Roosters    24 Thu:4 Fri:7 Sat:9 Sun:4 Mon:0
+Rabbitohs   24 Thu:4 Fri:9 Sat:8 Sun:3 Mon:0
+Bulldogs    24 Thu:4 Fri:8 Sat:8 Sun:2 Mon:2
+Broncos first Sunday: Round 12
+Dragons Sundays before round 12 : 7
+Most Sundays before Rd 12 : Warriors 7, Dragons 7, Bears 7, Storm 6

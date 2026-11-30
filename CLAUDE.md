@@ -230,6 +230,12 @@ the pages stay under More as a record. The notes below are for reference.
   `node brand/post-maker/build.cjs <out.html>`, republish to its URL.
 - When making a post for the owner, send only the Instagram post size
   (1080×1350); they don't need the story or X versions (owner, 21 Nov 2026).
+- Social graphics live in `brand/graphics/` (see its README): data graphics
+  in `templates/` on the shared `common.cjs` page, `shot.cjs` to render,
+  `post.cjs` for Post Maker photo posts, `tweetcard.cjs` for tweets.
+- Weekly market wrap every Sunday (owner, 30 Nov 2026): that week's signings
+  tracker moves, confirmed vs reported, with the seasons each deal covers
+  (`brand/graphics/templates/market-wrap.cjs`).
 
 ## Web app conventions
 

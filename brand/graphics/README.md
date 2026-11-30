@@ -1,0 +1,56 @@
+# Full Set social graphics
+
+Instagram post graphics (1080×1350, saved at 2x = 2160×2700) in the Full Set
+look: navy background, purple glow, Saira/Archivo, the real logo lockup from
+`brand/fullset-header-lockup.svg`, and club colours from
+`brand/post-maker/clubs.json`. The owner only uses the Instagram post size.
+
+Everything renders with the preinstalled Playwright/Chromium. Output goes to
+`brand/graphics/out/` (gitignored); copy a finished PNG to
+`apps/web/public/news/` if it should go on a story.
+
+## Data graphics (lists, charts, tables)
+
+1. Edit the data at the top of a file in `templates/` (each one is a
+   self-contained example of a graphic that went out).
+2. `node brand/graphics/templates/<name>.cjs` → `out/<name>.html`
+3. `node brand/graphics/shot.cjs <name>` → `out/<name>.png` (it warns if the
+   content runs off the page).
+
+`common.cjs` holds the shared page (background, header, footnote, footer):
+`page(title, kicker, sub, headHtml, body, note, extraCss)`, plus
+`accent(clubShortName)` for a club colour that reads on navy. New graphics
+should use it.
+
+| Template | What it is |
+| --- | --- |
+| `market-wrap.cjs` | Weekly signings tracker wrap (every Sunday): confirmed vs reported, seasons each deal covers |
+| `chiefs-payroll.cjs` | PNG Chiefs reported salaries with totals strip |
+| `train-and-trial-all-clubs.cjs` | Every club's list in one image (3-column grid) |
+| `train-and-trial-names.cjs` | Cards + pills layout for a handful of names |
+| `signed-for-2028.cjs` | Players signed for a season, by club |
+| `origin-rounds.cjs`, `frequent-flyers.cjs`, `toughest-roads.cjs`, `who-they-play-twice.cjs`, `game-days.cjs` | 2027 draw graphics (data in `data/`) |
+| `news-cards.cjs` | Text-only news cards |
+
+For the market wrap, pull the week's moves from
+`https://footy-feedapi-production.up.railway.app/api/transfers?limit=1000`
+(`announcedAt` within Mon–Sun) and mark `reported` deals with an asterisk.
+
+## Photo posts (Post Maker)
+
+```
+node brand/graphics/post.cjs <photo> <breaking|team|signing> "<headline>" "<summary>" <name> "<source>" [fromClub toClub]
+```
+
+Builds `brand/post-maker` and saves `out/<name>.png`. Use "team" (purple
+"Team news" kicker) for talking points that aren't breaking. Keep the source
+short ("Read & Meyn, CODE") or it runs into the logo. Use a non-breaking
+space to keep "$6 million" together.
+
+## Tweet on a Full Set background
+
+```
+node brand/graphics/tweetcard.cjs <src.png> <x> <y> <w> <h> <out.png>
+```
+
+Crop is in the screenshot's own pixels. Convert JPEGs to PNG first.

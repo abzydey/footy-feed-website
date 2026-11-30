@@ -1,0 +1,35 @@
+// Makes an Instagram post (1080×1350) with the Post Maker, the same tool as
+// claude.ai/artifact/Jny48jAg7azC8JxrGq1ncX. Only the Instagram post size is
+// saved: that's the only one the owner uses.
+//
+// node brand/graphics/post.cjs <photo> <breaking|team|signing> "<headline>" "<summary>" <name> "<source>" [fromClub toClub]
+//   → brand/graphics/out/<name>.png
+// For a signing, fromClub/toClub are Team slugs (the signing card has no summary).
+// Keep "$6 million" on one line with a non-breaking space: printf '$6 million'.
+const fs = require("fs");
+const path = require("path");
+const { execFileSync } = require("child_process");
+const { chromium } = require("playwright");
+const [photo, type, headline, summary, name, source, fromClub, toClub] = process.argv.slice(2);
+const out = path.join(__dirname, "out");
+const maker = path.join(out, "postmaker.html");
+execFileSync("node", [path.join(__dirname, "../post-maker/build.cjs"), maker]);
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1400, height: 1000 } });
+  await p.goto("file://" + maker, { waitUntil: "networkidle" });
+  await p.click(`[data-type="${type}"]`);
+  await p.setInputFiles("#photo", path.resolve(photo));
+  if (type === "signing") { await p.selectOption("#fromClub", fromClub); await p.selectOption("#toClub", toClub); }
+  await p.fill("#headline", headline);
+  if (type !== "signing") await p.fill("#summary", summary || "");
+  await p.fill("#source", source || "");
+  await p.waitForTimeout(2500);
+  const src = await p.getAttribute('[data-format="igPost"] img', "src");
+  const buf = src.startsWith("data:")
+    ? Buffer.from(src.split(",")[1], "base64")
+    : Buffer.from(await p.evaluate(async (u) => Array.from(new Uint8Array(await (await fetch(u)).arrayBuffer())), src));
+  fs.writeFileSync(path.join(out, name + ".png"), buf);
+  console.log(path.join(out, name + ".png"));
+  await b.close();
+})();

@@ -1,0 +1,304 @@
+{
+ "Broncos": {
+  "km": 24652,
+  "flights": 9,
+  "short": 7,
+  "shortFly": 3,
+  "og": [
+   {
+    "r": 12,
+    "o": "Warriors",
+    "pos": 2
+   }
+  ]
+ },
+ "Dolphins": {
+  "km": 31363,
+  "flights": 10,
+  "short": 9,
+  "shortFly": 8,
+  "og": [
+   {
+    "r": 15,
+    "o": "Sea Eagles",
+    "pos": 9
+   }
+  ]
+ },
+ "Titans": {
+  "km": 43844,
+  "flights": 10,
+  "short": 9,
+  "shortFly": 7,
+  "og": []
+ },
+ "Cowboys": {
+  "km": 40198,
+  "flights": 12,
+  "short": 8,
+  "shortFly": 8,
+  "og": [
+   {
+    "r": 18,
+    "o": "Dragons",
+    "pos": 17
+   }
+  ]
+ },
+ "Storm": {
+  "km": 54414,
+  "flights": 13,
+  "short": 7,
+  "shortFly": 6,
+  "og": []
+ },
+ "Raiders": {
+  "km": 19546,
+  "flights": 6,
+  "short": 7,
+  "shortFly": 5,
+  "og": [
+   {
+    "r": 12,
+    "o": "Eels",
+    "pos": 13
+   }
+  ]
+ },
+ "Knights": {
+  "km": 14323,
+  "flights": 6,
+  "short": 6,
+  "shortFly": 4,
+  "og": [
+   {
+    "r": 15,
+    "o": "Sharks",
+    "pos": 5
+   },
+   {
+    "r": 18,
+    "o": "Rabbitohs",
+    "pos": 6
+   }
+  ]
+ },
+ "Warriors": {
+  "km": 55887,
+  "flights": 13,
+  "short": 7,
+  "shortFly": 5,
+  "og": [
+   {
+    "r": 12,
+    "o": "Broncos",
+    "pos": 14
+   },
+   {
+    "r": 15,
+    "o": "Dragons",
+    "pos": 17
+   },
+   {
+    "r": 18,
+    "o": "Eels",
+    "pos": 13
+   }
+  ]
+ },
+ "Bears": {
+  "km": 91093,
+  "flights": 13,
+  "short": 6,
+  "shortFly": 4,
+  "og": [
+   {
+    "r": 12,
+    "o": "Tigers",
+    "pos": 15
+   },
+   {
+    "r": 15,
+    "o": "Rabbitohs",
+    "pos": 6
+   }
+  ]
+ },
+ "Panthers": {
+  "km": 13507,
+  "flights": 5,
+  "short": 8,
+  "shortFly": 3,
+  "og": [
+   {
+    "r": 15,
+    "o": "Tigers",
+    "pos": 15
+   }
+  ]
+ },
+ "Eels": {
+  "km": 35979,
+  "flights": 5,
+  "short": 9,
+  "shortFly": 5,
+  "og": [
+   {
+    "r": 12,
+    "o": "Raiders",
+    "pos": 11
+   },
+   {
+    "r": 15,
+    "o": "Bulldogs",
+    "pos": 12
+   },
+   {
+    "r": 18,
+    "o": "Warriors",
+    "pos": 2
+   }
+  ]
+ },
+ "Dragons": {
+  "km": 18626,
+  "flights": 5,
+  "short": 5,
+  "shortFly": 1,
+  "og": [
+   {
+    "r": 15,
+    "o": "Warriors",
+    "pos": 2
+   },
+   {
+    "r": 18,
+    "o": "Cowboys",
+    "pos": 8
+   }
+  ]
+ },
+ "Rabbitohs": {
+  "km": 17564,
+  "flights": 6,
+  "short": 7,
+  "shortFly": 1,
+  "og": [
+   {
+    "r": 12,
+    "o": "Sharks",
+    "pos": 5
+   },
+   {
+    "r": 15,
+    "o": "Bears",
+    "pos": null
+   },
+   {
+    "r": 18,
+    "o": "Knights",
+    "pos": 7
+   }
+  ]
+ },
+ "Roosters": {
+  "km": 15634,
+  "flights": 7,
+  "short": 9,
+  "shortFly": 6,
+  "og": [
+   {
+    "r": 18,
+    "o": "Sharks",
+    "pos": 5
+   }
+  ]
+ },
+ "Sea Eagles": {
+  "km": 20905,
+  "flights": 6,
+  "short": 8,
+  "shortFly": 2,
+  "og": [
+   {
+    "r": 12,
+    "o": "Bulldogs",
+    "pos": 12
+   },
+   {
+    "r": 15,
+    "o": "Dolphins",
+    "pos": 3
+   }
+  ]
+ },
+ "Sharks": {
+  "km": 15084,
+  "flights": 6,
+  "short": 6,
+  "shortFly": 3,
+  "og": [
+   {
+    "r": 12,
+    "o": "Rabbitohs",
+    "pos": 6
+   },
+   {
+    "r": 15,
+    "o": "Knights",
+    "pos": 7
+   },
+   {
+    "r": 18,
+    "o": "Roosters",
+    "pos": 4
+   }
+  ]
+ },
+ "Bulldogs": {
+  "km": 21786,
+  "flights": 6,
+  "short": 10,
+  "shortFly": 5,
+  "og": [
+   {
+    "r": 12,
+    "o": "Sea Eagles",
+    "pos": 9
+   },
+   {
+    "r": 15,
+    "o": "Eels",
+    "pos": 13
+   },
+   {
+    "r": 18,
+    "o": "Tigers",
+    "pos": 15
+   }
+  ]
+ },
+ "Tigers": {
+  "km": 43387,
+  "flights": 6,
+  "short": 6,
+  "shortFly": 3,
+  "og": [
+   {
+    "r": 12,
+    "o": "Bears",
+    "pos": null
+   },
+   {
+    "r": 15,
+    "o": "Panthers",
+    "pos": 1
+   },
+   {
+    "r": 18,
+    "o": "Bulldogs",
+    "pos": 12
+   }
+  ]
+ }
+}

@@ -33,6 +33,13 @@ export default function TeamListsCard() {
     (g) => hasAnyStage(g.homeTeamLineup) || hasAnyStage(g.awayTeamLineup)
   ).length;
 
+  // Off-season and the weeks before Round 1 would otherwise show "0 of 9
+  // games updated" for months. Team lists come out on the Tuesday of game
+  // week, so the card waits until the round's first game is a week away
+  // (or a list has already landed).
+  const firstKickoff = Math.min(...data.games.map((g) => new Date(g.game.kickoffAt).getTime()));
+  if (updatedCount === 0 && firstKickoff - Date.now() > 7 * 24 * 60 * 60 * 1000) return null;
+
   return (
     <Link
       to="/team-lists"
