@@ -44,8 +44,8 @@ node brand/graphics/post.cjs <photo> <breaking|team|signing> "<headline>" "<summ
 ```
 
 Builds `brand/post-maker` and saves `out/<name>.png`. Use "team" (purple
-"Team news" kicker) for talking points that aren't breaking. Keep the source
-short ("Read & Meyn, CODE") or it runs into the logo. Use a non-breaking
+"Team news" kicker) for talking points that aren't breaking. A long source line
+fits itself (drops "· fullset.au", then shrinks), so full bylines are fine. Use a non-breaking
 space to keep "$6 million" together.
 
 ## Tweet on a Full Set background

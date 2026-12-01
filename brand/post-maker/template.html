@@ -381,7 +381,18 @@
     if ($("logoStyle").value !== "corner") {
       const h = markH * 1.5, w = h * LOCKUP_RATIO;
       ctx.drawImage(lockupImg, W - pad - w, baseline - h * 0.82, w, h);
-      ctx.fillText(left ? `${left}  ·  fullset.au` : "fullset.au", pad, baseline);
+      // A long source (several bylines) must not run into the logo: drop
+      // the "· fullset.au" first (the logo already says it), then shrink.
+      const room = W - pad - w - pad - metaSize;
+      let text = left ? `${left}  ·  fullset.au` : "fullset.au";
+      if (left && ctx.measureText(text).width > room) text = left;
+      let size = metaSize;
+      while (size > metaSize * 0.7 && ctx.measureText(text).width > room) {
+        size -= 1;
+        ctx.font = SANS(500, size);
+      }
+      ctx.fillText(text, pad, baseline);
+      ctx.font = SANS(500, metaSize);
       return;
     }
     if (left) ctx.fillText(left, pad, baseline);
