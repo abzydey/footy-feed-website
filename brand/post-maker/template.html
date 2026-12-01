@@ -411,6 +411,11 @@
     ctx.drawImage(lockupImg, bx + p, y + p, w, h);
   }
   function hairline(ctx, x1, x2, y) { ctx.fillStyle = HAIR; ctx.fillRect(x1, y, x2 - x1, 2); }
+  // The footer divider stops short of the logo so it doesn't cut across it.
+  function footRuleEnd(W, pad, markH) {
+    const logoW = $("logoStyle").value !== "corner" ? markH * 1.5 * LOCKUP_RATIO : markH * (913 / 655);
+    return W - pad - logoW - 28;
+  }
   function lines(ctx, ls, x, firstBaseline, lh) { ls.forEach((l, i) => ctx.fillText(l, x, firstBaseline + i * lh)); }
 
   // ---- Shared inputs ---------------------------------------------------------
@@ -483,7 +488,7 @@
       ctx.font = SANS(400, o.sumSize); ctx.fillStyle = BODY;
       lines(ctx, sumLines, pad, subTop + o.sumSize * 0.6, o.sumSize * 1.4);
     }
-    hairline(ctx, pad, W - pad, divY);
+    hairline(ctx, pad, footRuleEnd(W, pad, o.markH), divY);
     footer(ctx, W, footBase, pad, footLeft(d), o.markH, o.metaSize);
     return head.over;
   }
@@ -569,7 +574,7 @@
     }
     ctx.font = HEAD(head.size); ctx.fillStyle = WHITE;
     lines(ctx, head.lines, pad, headFirst, lh);
-    hairline(ctx, pad, W - pad, divY);
+    hairline(ctx, pad, footRuleEnd(W, pad, 48), divY);
     footer(ctx, W, footBase, pad, footLeft(d), story ? 48 : 48, story ? 28 : 28);
     return head.over;
   }
@@ -594,7 +599,7 @@
     const head = fit(ctx, d.headline, W - pad * 2 - 20, 76, 48, 1, HEAD);
     ctx.font = HEAD(head.size); ctx.fillStyle = WHITE;
     ctx.fillText(head.lines[0], pad, H - 150);
-    hairline(ctx, pad, W - pad, H - 112);
+    hairline(ctx, pad, footRuleEnd(W, pad, 44), H - 112);
     footer(ctx, W, H - 60, pad, footLeft(d), 44, 24);
     return head.over;
   }
