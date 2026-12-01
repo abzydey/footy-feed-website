@@ -16,14 +16,28 @@ import { EventItem } from "./api";
 // wrap-up article (e.g. Code Sports' "Sport Confidential" column) can carry
 // several genuinely separate stories under one shared URL, and keying on
 // sourceUrl alone would wrongly collapse those into one.
+//
+// The card keeps the newest copy's place in the list but takes its club
+// from the oldest copy: copies are published in the order the clubs are
+// tagged, and the first tag is the story's main club. Keeping the newest
+// copy's club labelled multi-club stories with whichever club happened to
+// be tagged last (a 14-club roundup showing as "North Queensland Cowboys").
 export function dedupeStories(items: EventItem[]): EventItem[] {
-  const seen = new Set<string>();
-  return items.filter((item) => {
+  const index = new Map<string, number>();
+  const out: EventItem[] = [];
+  for (const item of items) {
     const key = `${item.sourceUrl ?? ""}::${item.headline}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+    const at = index.get(key);
+    if (at === undefined) {
+      index.set(key, out.length);
+      out.push(item);
+    } else if (item.team) {
+      // Items are newest first, so each later copy is older: the last one
+      // seen is the first published.
+      out[at] = { ...out[at], team: item.team };
+    }
+  }
+  return out;
 }
 
 // The last full feed (GET /feed) this device loaded, so Home and News can

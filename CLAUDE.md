@@ -137,8 +137,10 @@ and look for the headline + team slug. Retry only the missing copies.
 Editing a published story: update the existing rows (all club copies,
 `prisma.event.updateMany({ where: { headline } })`) — don't republish; that
 would duplicate it and notify followers again. Adding a club later: copy the
-first row with the new `teamId` and the original `createdAt` (keeps its place
-in the feed, no notification).
+first row with the new `teamId` and the original `createdAt` plus one second
+(keeps its place in the feed, no notification). Not the exact same time: lists
+label a multi-club story with its first-published copy's club, and a tie makes
+that pick random.
 
 ## News workflow (the most common request)
 
