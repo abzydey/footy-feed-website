@@ -177,9 +177,13 @@ export default function TeamPage() {
   // in a new one (e.g. the 2026 Round 27 list still showing in December
   // once the 2027 draw is loaded). Treated like "no next fixture": the team
   // list section hides and the club's moves lead instead.
+  // A club with no list at all yet (the Bears before their first season)
+  // counts too until its first game is a fortnight away, rather than
+  // showing an empty "No team list logged yet".
   const isOffSeason =
-    isStaleTeamList &&
-    (!nextFixture || new Date(nextFixture.kickoffAt).getFullYear() !== new Date(currentGame!.kickoffAt).getFullYear());
+    (isStaleTeamList &&
+      (!nextFixture || new Date(nextFixture.kickoffAt).getFullYear() !== new Date(currentGame!.kickoffAt).getFullYear())) ||
+    (!currentGame && (!nextFixture || new Date(nextFixture.kickoffAt).getTime() - Date.now() > 14 * 24 * 60 * 60 * 1000));
   const nextOpponent = nextFixture && (nextFixture.homeTeam.id === team.id ? nextFixture.awayTeam : nextFixture.homeTeam);
 
   const teamGames = (allGames ?? []).filter((g) => g.homeTeam.id === team.id || g.awayTeam.id === team.id);
