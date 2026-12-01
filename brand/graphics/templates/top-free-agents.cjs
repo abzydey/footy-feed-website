@@ -43,4 +43,4 @@ const css = `
 `;
 fs.writeFileSync(path.join(__dirname, "../out/top-free-agents.html"),
   page("TOP 10 FREE AGENTS", "2028 FREE AGENCY · STILL AVAILABLE", "<b>The best players yet to sign</b> for 2028", head, body,
-    `Ranked by Full Set. Off contract at the end of 2027 with no confirmed deal for 2028. Other clubs linked: rivals reported to be chasing each player, not counting his current club. Not included: reported re-signings the clubs haven't announced yet — ${EXCLUDED}. Grant has a player option for 2028.`, css));
+    `Ranked by Full Set. Off contract at the end of 2027 with no confirmed deal for 2028. Other clubs linked: rivals reported to be chasing each player, not counting his current club. Not included: reported re-signings the clubs haven't announced yet — ${EXCLUDED}.`, css));
