@@ -38,6 +38,7 @@ should use it.
 | `signed-for-2028.cjs` | Players signed for a season, by club |
 | `origin-rounds.cjs`, `frequent-flyers.cjs`, `toughest-roads.cjs`, `who-they-play-twice.cjs`, `game-days.cjs` | 2027 draw graphics (data in `data/`) |
 | `news-cards.cjs` | Text-only news cards |
+| `top-free-agents.cjs` | Top 10 free agents still available, with clubs linked in our stories (reported deals left out and named) |
 | `where-will-he-land.cjs` | Instagram Story poll slides (1080×1920; render with `shot-story.cjs`), lower third left clear for the poll sticker |
 
 For the market wrap, pull the week's moves from
