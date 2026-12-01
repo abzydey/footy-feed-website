@@ -173,6 +173,13 @@ export default function TeamPage() {
   // backwards, since "no next fixture" is the strongest case for "this
   // definitely isn't current" of the two.
   const isStaleTeamList = currentGame?.status === "FULL_TIME";
+  // Off-season: the last list is from a finished season and the next game is
+  // in a new one (e.g. the 2026 Round 27 list still showing in December
+  // once the 2027 draw is loaded). Treated like "no next fixture": the team
+  // list section hides and the club's moves lead instead.
+  const isOffSeason =
+    isStaleTeamList &&
+    (!nextFixture || new Date(nextFixture.kickoffAt).getFullYear() !== new Date(currentGame!.kickoffAt).getFullYear());
   const nextOpponent = nextFixture && (nextFixture.homeTeam.id === team.id ? nextFixture.awayTeam : nextFixture.homeTeam);
 
   const teamGames = (allGames ?? []).filter((g) => g.homeTeam.id === team.id || g.awayTeam.id === team.id);
@@ -384,7 +391,7 @@ export default function TeamPage() {
           <>
             {/* No games left this season: lead with the club's off-season
                 moves instead (the team list section below hides itself). */}
-            {!nextFixture && <TeamMovesCard teamId={team.id} teamSlug={team.slug} teamName={team.shortName} />}
+            {(!nextFixture || isOffSeason) && <TeamMovesCard teamId={team.id} teamSlug={team.slug} teamName={team.shortName} />}
             {/* A team with no next fixture at all is eliminated — season
                 over for them. Per direct request, that case drops the team
                 list section entirely (no banner, no heading, no stale
@@ -393,7 +400,7 @@ export default function TeamPage() {
                 A team still alive (nextFixture exists, list just not
                 released yet for the next round) keeps the normal
                 stale-list banner + card below, unchanged. */}
-            {isStaleTeamList && !nextFixture ? null : (
+            {isOffSeason ? null : (
               <>
                 {isStaleTeamList && nextFixture && nextOpponent && (
                   <div className="rounded-lg border border-dashed border-white/15 px-3.5 py-3 mb-3">
