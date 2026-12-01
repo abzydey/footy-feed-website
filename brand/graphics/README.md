@@ -9,6 +9,13 @@ Everything renders with the preinstalled Playwright/Chromium. Output goes to
 `brand/graphics/out/` (gitignored); copy a finished PNG to
 `apps/web/public/news/` if it should go on a story.
 
+## Before sending any graphic
+
+Look at the footer: nothing may cross or touch the logo, and the source line
+must sit clear of it. The Post Maker's divider stops short of the logo and long
+source lines fit themselves; data graphics keep their divider above the footer.
+Keep it that way in any new template.
+
 ## Data graphics (lists, charts, tables)
 
 1. Edit the data at the top of a file in `templates/` (each one is a

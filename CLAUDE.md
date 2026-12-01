@@ -235,6 +235,11 @@ the pages stay under More as a record. The notes below are for reference.
 - Social graphics live in `brand/graphics/` (see its README): data graphics
   in `templates/` on the shared `common.cjs` page, `shot.cjs` to render,
   `post.cjs` for Post Maker photo posts, `tweetcard.cjs` for tweets.
+- Every graphic, before sending (owner, 1 Dec 2026): nothing may cross or
+  touch the logo (the Post Maker's footer divider stops short of it; data
+  graphics keep their divider above the footer), and the source line must fit
+  beside the logo (the Post Maker drops "· fullset.au", then shrinks). Look at
+  the footer of each render before sending it. Credit full bylines.
 - Weekly market wrap every Sunday (owner, 30 Nov 2026): that week's signings
   tracker moves, confirmed vs reported, with the seasons each deal covers
   (`brand/graphics/templates/market-wrap.cjs`).
