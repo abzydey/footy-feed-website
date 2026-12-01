@@ -22,11 +22,22 @@ import { EventItem } from "./api";
 // tagged, and the first tag is the story's main club. Keeping the newest
 // copy's club labelled multi-club stories with whichever club happened to
 // be tagged last (a 14-club roundup showing as "North Queensland Cowboys").
+//
+// A roundup tagged to four or more clubs isn't about any one of them, so
+// it reads as NRL News here (owner, 1 Dec 2026). It still shows on each
+// tagged club's own page, which reads the per-club copies directly.
+const ROUNDUP_CLUBS = 4;
+
 export function dedupeStories(items: EventItem[]): EventItem[] {
   const index = new Map<string, number>();
+  const clubs = new Map<string, Set<string>>();
   const out: EventItem[] = [];
   for (const item of items) {
     const key = `${item.sourceUrl ?? ""}::${item.headline}`;
+    if (item.team) {
+      if (!clubs.has(key)) clubs.set(key, new Set());
+      clubs.get(key)!.add(item.team.slug);
+    }
     const at = index.get(key);
     if (at === undefined) {
       index.set(key, out.length);
@@ -36,6 +47,9 @@ export function dedupeStories(items: EventItem[]): EventItem[] {
       // seen is the first published.
       out[at] = { ...out[at], team: item.team };
     }
+  }
+  for (const [key, at] of index) {
+    if ((clubs.get(key)?.size ?? 0) >= ROUNDUP_CLUBS) out[at] = { ...out[at], team: null };
   }
   return out;
 }
