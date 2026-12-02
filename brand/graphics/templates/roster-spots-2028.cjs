@@ -1,6 +1,5 @@
 // 2028 roster spots: top-30 players signed per club (from the 2028 roster
-// article, updated since), spots still open, and development deals already
-// signed for 2028. node brand/graphics/templates/roster-spots-2028.cjs
+// article, updated since) and spots still open. node brand/graphics/templates/roster-spots-2028.cjs
 const fs = require("fs");
 const path = require("path");
 const { accent, page } = require("../common.cjs");
@@ -14,16 +13,16 @@ const D = [
 const name = (c) => (c === "Tigers" ? "Wests Tigers" : c);
 const body = D.map(([c, n, dev]) => {
   const open = 30 - n;
-  return `<div class="row${open >= 16 ? " hot" : ""}"><span class="bar" style="background:${accent(c)}"></span><span class="name">${name(c)}</span><span class="track"><span class="fill" style="width:${(n / 30) * 100}%"></span></span><span class="num signed">${n}</span><span class="num open">${open || "Full"}</span><span class="num dev">${dev == null ? "–" : dev}</span></div>`;
+  return `<div class="row${open >= 16 ? " hot" : ""}"><span class="bar" style="background:${accent(c)}"></span><span class="name">${name(c)}</span><span class="track"><span class="fill" style="width:${(n / 30) * 100}%"></span></span><span class="num signed">${n}</span><span class="num open">${open || "Full"}</span></div>`;
 }).join("");
-const head = `<div class="head"><span style="flex:1"></span><span style="width:96px">SIGNED</span><span style="width:96px">OPEN</span><span style="width:96px">DEV</span></div>`;
+const head = `<div class="head"><span style="flex:1"></span><span style="width:110px">SIGNED</span><span style="width:110px">OPEN</span></div>`;
 const css = `
 .head{margin-top:18px}
 .row{height:41px}
 .name{width:190px;font-size:23px}
 .track{flex:1;height:14px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden;margin-right:10px}
 .fill{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#7C3AED,#A855F7)}
-.num{width:96px;font-variant-numeric:tabular-nums}
+.num{width:110px;font-variant-numeric:tabular-nums}
 .signed{color:rgba(255,255,255,.62);font-size:24px}
 .open{font-family:Saira,sans-serif;font-style:italic;font-weight:900;font-size:30px}
 .dev{color:rgba(255,255,255,.62);font-size:24px}
@@ -31,4 +30,4 @@ const css = `
 `;
 fs.writeFileSync(path.join(__dirname, "../out/roster-spots-2028.html"),
   page("2028 ROSTER SPOTS", "EVERY CLUB · AS OF 2 DEC 2026", "<b>Top-30 spots still to fill</b> for 2028, most open first", head, body,
-    "Signed: top-30 players contracted for 2028; open: spots left of 30; dev: development deals already signed for 2028 (– = not known). Reported deals not counted. Sources: Scott Pryde, Zero Tackle; club announcements.", css));
+    "Signed: top-30 players contracted for 2028. Open: spots left of 30. Reported deals not counted. Sources: Scott Pryde, Zero Tackle; club announcements.", css));
