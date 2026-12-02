@@ -30,4 +30,4 @@ const css = `
 `;
 fs.writeFileSync(path.join(__dirname, "../out/roster-spots-2028.html"),
   page("2028 ROSTER SPOTS", "EVERY CLUB · AS OF 2 DEC 2026", "<b>Top-30 spots still to fill</b> for 2028, most open first", head, body,
-    "Signed: top-30 players contracted for 2028. Open: spots left of 30. Reported deals not counted. Sources: Scott Pryde, Zero Tackle; club announcements.", css));
+    "Signed: top-30 players contracted for 2028. Open: spots left of 30. Reported deals not counted. Source: Full Set research and club announcements, with squad lists from Zero Tackle.", css));
