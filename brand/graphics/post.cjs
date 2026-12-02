@@ -4,7 +4,8 @@
 //
 // node brand/graphics/post.cjs <photo> <breaking|team|signing> "<headline>" "<summary>" <name> "<source>" [fromClub toClub]
 //   → brand/graphics/out/<name>.png
-// For a signing, fromClub/toClub are Team slugs (the signing card has no summary).
+// For a signing, fromClub/toClub are Team slugs; the same club both sides makes
+// a re-signing card ("Re-signed", with the summary instead of a club → club line).
 // Keep "$6 million" on one line with a non-breaking space: printf '$6 million'.
 const fs = require("fs");
 const path = require("path");
@@ -22,7 +23,7 @@ execFileSync("node", [path.join(__dirname, "../post-maker/build.cjs"), maker]);
   await p.setInputFiles("#photo", path.resolve(photo));
   if (type === "signing") { await p.selectOption("#fromClub", fromClub); await p.selectOption("#toClub", toClub); }
   await p.fill("#headline", headline);
-  if (type !== "signing") await p.fill("#summary", summary || "");
+  await p.fill("#summary", summary || "");
   await p.fill("#source", source || "");
   await p.waitForTimeout(2500);
   const src = await p.getAttribute('[data-format="igPost"] img', "src");
