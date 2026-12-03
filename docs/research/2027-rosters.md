@@ -109,3 +109,5 @@ Owner confirmed (4 Dec, later): Ethan Sanders and Josiah Pahulu (Raiders) are to
 Still unknown (in the @NRLCentral tweet): Petrus, Talagi (Eels); Malachi Smith, Mark
 Tuialii (Raiders); Ashton and Onitoni Large (Sea Eagles); Cooper Watters, Jope Rauqe
 (Bears); Cameron Bukowski (Broncos).
+
+Addo-Carr (4 Dec): released by the Eels, signed with the Wests Tigers to 2028. Wests Tigers 28 for 2027.
