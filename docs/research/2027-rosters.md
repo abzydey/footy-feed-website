@@ -2,8 +2,9 @@
 
 Source data: Zero Tackle's 2027 contracts (17 clubs, no Bears), sent by the owner
 as `nrl_2027_contracts.pdf` on 1 Dec 2026 (JSON inside a PDF: club, player, list
-Top 30/Development, years 2027–2031, contractedUntil, notes). Uploads don't
-survive a container reset: ask the owner to resend the PDF if it's gone.
+Top 30/Development, years 2027–2031, contractedUntil, notes). Extracted copy kept
+in `docs/research/2027-contracts-zerotackle.json` (uploads don't survive a
+container reset).
 
 ## Owner's rulings (3 Dec 2026) — these override the PDF
 
