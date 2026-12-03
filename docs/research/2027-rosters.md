@@ -97,3 +97,10 @@ Sharks 27, Sea Eagles 27, Storm 27, Panthers 27, Dragons 27, Bulldogs 28,
 Dolphins 28, Knights 28, Titans 29, Rabbitohs 29, Warriors 29, Bears 29, Eels 30.
 Already matching our stories: Clune and Baker (Knights development), Hart (Manly
 development), Dufty and Vai (train-and-trial, not in the data).
+
+Owner confirmed (4 Dec): top 30 — Jed Stuart (Raiders), Taine Tuaupiki and Tanner
+Stowers-Smith (Warriors), Tevita Naufahu (Dolphins), Tallis Duncan (Rabbitohs).
+Development — Sam Verrills (Roosters). Club websites aren't up to date and don't
+show top 30 vs development. Still unknown, asked of followers on @NRLCentral:
+Christopher Petrus and Ryda Talagi (Eels), Malachi Smith, Mark Tuialii and Ethan
+Sanders (Raiders), Ashton and Onitoni Large (Sea Eagles), Cooper Watters (Bears).
