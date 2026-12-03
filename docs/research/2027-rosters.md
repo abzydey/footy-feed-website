@@ -77,3 +77,9 @@ Dolphins 28, Knights 28, Titans 29, Rabbitohs 29, Warriors 29, Bears 30
 
 Not confirmed top 30 vs development (graphic notes them): Eels' Christopher
 Petrus and Ryda Talagi. Add other clubs' cases here as the owner finds them.
+
+Train-and-trial check (4 Dec): all 166 players on CODE's 2027 train-and-trial list
+(brand/graphics/templates/train-and-trial-all-clubs.cjs) were checked against the
+2027 top-30 counts, including the Bears' 30. None is counted in a top 30. Only
+overlap: Tyreece Tait (Dolphins), listed as development by Zero Tackle, so not in
+the count either way. Laffranchi, Timmins and the Sharks juniors were already out.
