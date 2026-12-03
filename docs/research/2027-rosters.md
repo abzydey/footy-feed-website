@@ -54,3 +54,16 @@ James McDonnell (2nd row), Iszac Fa'asuamaleaui (prop), Corey Horsburgh (prop).
 
 Not in 2027 (in the 2028 squad of 30): Matt Burton (Bulldogs in 2027), Emarly
 Bitungane (London Broncos in 2027), Jope Rauqe.
+
+## 2027 top-30 counts used in the roster spots graphic (3 Dec 2026)
+
+From the Zero Tackle data with the rulings above: Addo-Carr off the Eels,
+Laffranchi and Timmins out (train-and-trial), Hart moved to development, Tony
+Sukkar added to the Wests Tigers. Bears from their squad page.
+
+Roosters 25, Cowboys 25, Wests Tigers 27, Broncos 27, Raiders 27, Sharks 27,
+Sea Eagles 27, Storm 27, Panthers 27, Dragons 27, Bears 27, Bulldogs 28,
+Dolphins 28, Knights 28, Titans 29, Rabbitohs 29, Warriors 29, Eels 30.
+
+Not confirmed top 30 vs development (graphic notes them): Eels' Christopher
+Petrus and Ryda Talagi. Add other clubs' cases here as the owner finds them.
