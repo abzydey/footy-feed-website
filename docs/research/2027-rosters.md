@@ -25,8 +25,7 @@ survive a container reset: ask the owner to resend the PDF if it's gone.
   development lists — leave out of 2027 roster counts.
 - Toby Rudolf (Sharks): off contract end of 2027 (Full Set).
 - Spellings: use Full Set's (Clint Gutherson, Will Kennedy, Sam Hughes, Dom Young).
-- Broncos development player "Penisini": first name Richard (owner wrote "Richard
-  Penisin" — confirm the surname spelling).
+- Broncos development player "Penisini": Richard Penisini (owner, 3 Dec).
 - Cameron Bukowski (Broncos): contracted for 2027.
 - Itula Seve (Roosters): signed to the end of 2028.
 - Fynn Laffranchi (Titans): train-and-trial for 2027 — not on the 2027 lists.
