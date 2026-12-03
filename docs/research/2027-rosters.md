@@ -83,3 +83,17 @@ Train-and-trial check (4 Dec): all 166 players on CODE's 2027 train-and-trial li
 2027 top-30 counts, including the Bears' 30. None is counted in a top 30. Only
 overlap: Tyreece Tait (Dolphins), listed as development by Zero Tackle, so not in
 the count either way. Laffranchi, Timmins and the Sharks juniors were already out.
+
+Owner's rule (4 Dec): anything in Full Set's own stories and data (from articles)
+is correct and overrides the Zero Tackle data. Applied from our stories:
+- Sam Verrills (Roosters): one-year development deal for 2027 (20 Oct story) —
+  out of the top 30. Roosters 24.
+- Heath Mason (Bears): one-year development list deal for 2027 (10 Nov story) —
+  out of the top 30. Bears 29 (27 on their page + Rauqe + Watters). Mason isn't in
+  the 2028 squad, which settles half of the 2028 question above; Watters (two-year
+  deal) still isn't in the 2028 list of 30.
+Updated counts: Roosters 24, Cowboys 25, Wests Tigers 27, Broncos 27, Raiders 27,
+Sharks 27, Sea Eagles 27, Storm 27, Panthers 27, Dragons 27, Bulldogs 28,
+Dolphins 28, Knights 28, Titans 29, Rabbitohs 29, Warriors 29, Bears 29, Eels 30.
+Already matching our stories: Clune and Baker (Knights development), Hart (Manly
+development), Dufty and Vai (train-and-trial, not in the data).
