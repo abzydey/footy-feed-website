@@ -52,8 +52,17 @@ row), Morgan Smithies (lock), Mikolaj Oledzki (prop), Mavrik Geyer (2nd row),
 Luke Smith (2nd row), Liam Henry (prop), Kit Laulilii (lock), Josh Curran (lock),
 James McDonnell (2nd row), Iszac Fa'asuamaleaui (prop), Corey Horsburgh (prop).
 
-Not in 2027 (in the 2028 squad of 30): Matt Burton (Bulldogs in 2027), Emarly
-Bitungane (London Broncos in 2027), Jope Rauqe.
+Also signed for 2027 but not yet on the club's page (owner's screenshots of the
+signing reports, 4 Dec): Jope Rauqe (19, winger, ex-Bulldogs), Cooper Watters
+(20, rugby union, two-year deal = 2027–28), Heath Mason (utility, ex-Wests
+Tigers). With them the Bears have 30 for 2027 (full).
+
+Not in 2027 (in the 2028 squad): Matt Burton (Bulldogs in 2027), Emarly
+Bitungane (London Broncos in 2027).
+
+Open question: the 2028 roster article lists 30 Bears for 2028 without Watters
+or Mason. Watters' two-year deal runs to 2028, so the 2028 list is over 30 or
+someone in it isn't actually signed for 2028. Mason's length is unknown.
 
 ## 2027 top-30 counts used in the roster spots graphic (3 Dec 2026)
 
@@ -62,8 +71,9 @@ Laffranchi and Timmins out (train-and-trial), Hart moved to development, Tony
 Sukkar added to the Wests Tigers. Bears from their squad page.
 
 Roosters 25, Cowboys 25, Wests Tigers 27, Broncos 27, Raiders 27, Sharks 27,
-Sea Eagles 27, Storm 27, Panthers 27, Dragons 27, Bears 27, Bulldogs 28,
-Dolphins 28, Knights 28, Titans 29, Rabbitohs 29, Warriors 29, Eels 30.
+Sea Eagles 27, Storm 27, Panthers 27, Dragons 27, Bulldogs 28,
+Dolphins 28, Knights 28, Titans 29, Rabbitohs 29, Warriors 29, Bears 30
+(27 on their page + Rauqe, Watters, Mason), Eels 30.
 
 Not confirmed top 30 vs development (graphic notes them): Eels' Christopher
 Petrus and Ryda Talagi. Add other clubs' cases here as the owner finds them.

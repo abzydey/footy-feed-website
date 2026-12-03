@@ -8,9 +8,9 @@ const { accent, page } = require("../common.cjs");
 // [club short, top-30 signed for 2027, note mark]
 const D = [
   ["Roosters", 25], ["Cowboys", 25], ["Tigers", 27], ["Broncos", 27], ["Raiders", 27], ["Sharks", 27],
-  ["Sea Eagles", 27], ["Storm", 27], ["Panthers", 27], ["Dragons", 27], ["Bears", 27],
+  ["Sea Eagles", 27], ["Storm", 27], ["Panthers", 27], ["Dragons", 27],
   ["Bulldogs", 28], ["Dolphins", 28], ["Knights", 28], ["Titans", 29], ["Rabbitohs", 29], ["Warriors", 29],
-  ["Eels", 30, "*"],
+  ["Bears", 30], ["Eels", 30, "*"],
 ];
 const name = (c) => (c === "Tigers" ? "Wests Tigers" : c);
 const body = D.map(([c, n, m]) => {
