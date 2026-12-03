@@ -104,3 +104,8 @@ Development — Sam Verrills (Roosters). Club websites aren't up to date and don
 show top 30 vs development. Still unknown, asked of followers on @NRLCentral:
 Christopher Petrus and Ryda Talagi (Eels), Malachi Smith, Mark Tuialii and Ethan
 Sanders (Raiders), Ashton and Onitoni Large (Sea Eagles), Cooper Watters (Bears).
+
+Owner confirmed (4 Dec, later): Ethan Sanders and Josiah Pahulu (Raiders) are top 30.
+Still unknown (in the @NRLCentral tweet): Petrus, Talagi (Eels); Malachi Smith, Mark
+Tuialii (Raiders); Ashton and Onitoni Large (Sea Eagles); Cooper Watters, Jope Rauqe
+(Bears); Cameron Bukowski (Broncos).
