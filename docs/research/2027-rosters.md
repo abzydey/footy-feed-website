@@ -1,0 +1,53 @@
+# 2027 rosters — working notes
+
+Source data: Zero Tackle's 2027 contracts (17 clubs, no Bears), sent by the owner
+as `nrl_2027_contracts.pdf` on 1 Dec 2026 (JSON inside a PDF: club, player, list
+Top 30/Development, years 2027–2031, contractedUntil, notes). Uploads don't
+survive a container reset: ask the owner to resend the PDF if it's gone.
+
+## Owner's rulings (3 Dec 2026) — these override the PDF
+
+- Harry Grant: off contract end of 2027 (player option expired).
+- Jordan Riki: off contract end of 2027 (not signed for 2028).
+- Joseph Tapine, Matthew Timoko: off contract end of 2027 until news they've
+  taken their player options.
+- Sebastian Su'a: to the end of 2028 (Dolphins: 2027 and 2028).
+- Cooper Clarke, Hayden Watson: to 2032 (Full Set), not 2031.
+- Cody Walker: to 2027, with a club option for 2028; likely to retire.
+- Salesi Foketi: re-signed to 2029 (2 Dec).
+- Hugo Hart: development contract for 2027, top 30 from 2028 (Manly).
+- Leeroy Weatherall: joined the Cowboys' 2027 development list (from the Dragons).
+  Cowboys 2027 development list: Xavier Kerrisk, Matt Watts, Archie Mesritz,
+  Fanafou Seve, Jake Elliott, Leeroy Weatherall. Train and Replacement contracts:
+  Taj Lateo, Tyson Walker, Taylan To'a.
+- Tony Sukkar (Wests Tigers): on the NRL list, re-signed to 2028.
+- Sharks' Liam Challenor, Jamie Curran, Chris Matagi: junior deals, not top 30 or
+  development lists — leave out of 2027 roster counts.
+- Toby Rudolf (Sharks): off contract end of 2027 (Full Set).
+- Spellings: use Full Set's (Clint Gutherson, Will Kennedy, Sam Hughes, Dom Young).
+- Broncos development player "Penisini": first name Richard (owner wrote "Richard
+  Penisin" — confirm the surname spelling).
+- Cameron Bukowski (Broncos): contracted for 2027.
+- Itula Seve (Roosters): signed to the end of 2028.
+- Fynn Laffranchi (Titans): train-and-trial for 2027 — not on the 2027 lists.
+- Zane Timmins (Dragons): train-and-trial for 2027 and 2028, development list from
+  2029 — not on the 2027 lists.
+- Eels: the PDF shows 31 top-30 players for 2027. Remove Josh Addo-Carr (not
+  playing for the Eels in 2027; still technically contracted, Eels won't offer
+  2028). Owner wants the full Eels list to check.
+
+## Perth Bears 2027 squad (perthbears.com.au, 3 Dec 2026) — 27 players
+
+Backs: Tyran Wishart (halfback), Toby Sexton (five-eighth), Sean Russell (centre),
+Niwhai Puru (halfback), Nick Meaney (fullback), Mason Barber (fullback), Luke
+Laulilii (winger), Jonathan Sua (winger), Jack Cole (five-eighth), Harry Newman
+(centre), Gehamat Shibasaki (winger), Chris Vea'ila (centre), Blake Wilson
+(winger), Apa Twidle (halfback).
+
+Forwards: Tyson Smoothy (hooker), Siosifa Talakai (2nd row), Scott Sorensen (2nd
+row), Morgan Smithies (lock), Mikolaj Oledzki (prop), Mavrik Geyer (2nd row),
+Luke Smith (2nd row), Liam Henry (prop), Kit Laulilii (lock), Josh Curran (lock),
+James McDonnell (2nd row), Iszac Fa'asuamaleaui (prop), Corey Horsburgh (prop).
+
+Not in 2027 (in the 2028 squad of 30): Matt Burton (Bulldogs in 2027), Emarly
+Bitungane (London Broncos in 2027), Jope Rauqe.
