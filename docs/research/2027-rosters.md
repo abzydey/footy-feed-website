@@ -34,7 +34,10 @@ container reset).
   2029 — not on the 2027 lists.
 - Eels: the PDF shows 31 top-30 players for 2027. Remove Josh Addo-Carr (not
   playing for the Eels in 2027; still technically contracted, Eels won't offer
-  2028). Owner wants the full Eels list to check.
+  2028). That leaves exactly 30. Owner checked the list (3 Dec): Saxon Pryke is top 30;
+  owner suspects Christopher Petrus (to 2028) and maybe Ryda Talagi (to 2029) are on
+  development deals for 2027 but can't confirm. The Eels' re-signing article (28 Aug)
+  gives lengths only, not the contract type. Left in the top 30 until confirmed.
 
 ## Perth Bears 2027 squad (perthbears.com.au, 3 Dec 2026) — 27 players
 
