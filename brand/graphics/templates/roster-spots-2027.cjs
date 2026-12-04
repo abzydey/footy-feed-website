@@ -31,5 +31,5 @@ const css = `
 .row.hot .open{color:#A855F7}
 `;
 fs.writeFileSync(path.join(__dirname, "../out/roster-spots-2027.html"),
-  page("2027 ROSTER SPOTS", "EVERY CLUB · AS OF 5 DEC 2026", "<b>Top-30 spots still open</b> for next season, most open first", head, body,
+  page("2027 ROSTER SPOTS", "EVERY CLUB · AS OF 4 DEC 2026", "<b>Top-30 spots still open</b> for next season, most open first", head, body,
     "Signed: top-30 players contracted for 2027. Open: spots left of 30. Development and train-and-trial players not counted. Some clubs haven't said whether younger players are top 30 or development, so counts may shift. Source: Full Set research and club announcements, with contract lists from Zero Tackle.", css));
