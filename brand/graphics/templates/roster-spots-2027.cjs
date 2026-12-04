@@ -8,9 +8,9 @@ const { accent, page } = require("../common.cjs");
 // [club short, top-30 signed for 2027, note mark]
 const D = [
   ["Roosters", 24], ["Cowboys", 25], ["Broncos", 27], ["Raiders", 27], ["Sharks", 27],
-  ["Sea Eagles", 27], ["Storm", 27], ["Panthers", 27], ["Dragons", 27],
-  ["Tigers", 28], ["Bulldogs", 28], ["Dolphins", 28], ["Knights", 28], ["Titans", 29], ["Rabbitohs", 29], ["Warriors", 29],
-  ["Bears", 29], ["Eels", 30, "*"],
+  ["Sea Eagles", 27], ["Storm", 27], ["Panthers", 27], ["Dragons", 27], ["Bears", 27],
+  ["Tigers", 28], ["Bulldogs", 28], ["Dolphins", 28], ["Knights", 28], ["Eels", 28],
+  ["Titans", 29], ["Rabbitohs", 29], ["Warriors", 29],
 ];
 const name = (c) => (c === "Tigers" ? "Wests Tigers" : c);
 const body = D.map(([c, n, m]) => {
@@ -31,5 +31,5 @@ const css = `
 .row.hot .open{color:#A855F7}
 `;
 fs.writeFileSync(path.join(__dirname, "../out/roster-spots-2027.html"),
-  page("2027 ROSTER SPOTS", "EVERY CLUB · AS OF 4 DEC 2026", "<b>Top-30 spots still open</b> for next season, most open first", head, body,
-    "Signed: top-30 players contracted for 2027. Open: spots left of 30. Development and train-and-trial players not counted. Some clubs haven't said whether younger players are top 30 or development, so counts may shift. * Eels: Christopher Petrus and Ryda Talagi counted as top 30, not confirmed. Source: Full Set research and club announcements, with contract lists from Zero Tackle.", css));
+  page("2027 ROSTER SPOTS", "EVERY CLUB · AS OF 5 DEC 2026", "<b>Top-30 spots still open</b> for next season, most open first", head, body,
+    "Signed: top-30 players contracted for 2027. Open: spots left of 30. Development and train-and-trial players not counted. Some clubs haven't said whether younger players are top 30 or development, so counts may shift. Source: Full Set research and club announcements, with contract lists from Zero Tackle.", css));

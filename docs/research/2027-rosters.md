@@ -111,3 +111,15 @@ Tuialii (Raiders); Ashton and Onitoni Large (Sea Eagles); Cooper Watters, Jope R
 (Bears); Cameron Bukowski (Broncos).
 
 Addo-Carr (4 Dec): released by the Eels, signed with the Wests Tigers to 2028. Wests Tigers 28 for 2027.
+
+Follower replies to the @NRLCentral question (4 Dec, sent by the owner, applied):
+- Development: Christopher Petrus and Ryda Talagi (Eels) → Eels 28; Cooper Watters
+  and Jope Rauqe (Bears) → Bears 27. (Watters on development also explains why he
+  isn't in the Bears' 2028 top 30.)
+- Top 30: Ashton and Onitoni Large (Manly); Malachi Smith and Mark Tuialii (Raiders).
+- A reply also said Stephen Nunn and Jackson Koina (Eels) are development for 2027;
+  CODE's list had them train-and-trial. Not counted either way.
+- Still unanswered: Cameron Bukowski (Broncos), counted as top 30.
+Counts now: Roosters 24, Cowboys 25, Broncos/Raiders/Sharks/Sea Eagles/Storm/
+Panthers/Dragons/Bears 27, Wests Tigers/Bulldogs/Dolphins/Knights/Eels 28,
+Titans/Rabbitohs/Warriors 29.
