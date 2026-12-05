@@ -241,6 +241,9 @@ the pages stay under More as a record. The notes below are for reference.
   `node brand/post-maker/build.cjs <out.html>`, republish to its URL.
 - When making a post for the owner, send only the Instagram post size
   (1080×1350); they don't need the story or X versions (owner, 21 Nov 2026).
+- Team news posts carry the colour stripe of the club the story is about —
+  for a move, the destination club (owner, 5 Dec 2026): pass its slug as
+  post.cjs's last argument.
 - Social graphics live in `brand/graphics/` (see its README): data graphics
   in `templates/` on the shared `common.cjs` page, `shot.cjs` to render,
   `post.cjs` for Post Maker photo posts, `tweetcard.cjs` for tweets.
