@@ -81,6 +81,15 @@ put("Josh Addo-Carr", 2028, "wests-tigers", "TOP_30")
 # Heath Mason, Bears development 2027 (our story)
 put("Heath Mason", 2027, "perth-bears", "DEVELOPMENT", note="One-year development deal")
 
+# B2. Options from the updated Zero Tackle file (docs/research/2027-contracts-zerotackle-v2.json).
+# Option years aren't counted as contracted (same rule as Grant's expired option).
+for n, last, note in [("Tino Fa'asuamaleaui", 2030, "Player option for 2031"), ("Kalyn Ponga", 2030, "Club option for 2031")]:
+    drop_after(n, last); player(n)["seasons"][last]["note"] = note
+player("Joseph Tapine")["seasons"][2027]["note"] = "Player option for 2028"
+player("Matthew Timoko")["seasons"][2027]["note"] = "Player option for 2028"
+for n, note in [("Chevy Stewart", "2027 is a mutual option"), ("Kyle McCarthy", "2027 is a player option"), ("Kahu Capper", "2027 is a club option")]:
+    player(n)["seasons"][2027]["note"] = note
+
 # C. Bears 2027 (club squad page + signing reports + follower answers)
 BEARS_27 = "Tyran Wishart,Toby Sexton,Sean Russell,Niwhai Puru,Nick Meaney,Mason Barber,Luke Laulilii,Jonathan Sua,Jack Cole,Harry Newman,Gehamat Shibasaki,Chris Vea'ila,Blake Wilson,Apa Twidle,Tyson Smoothy,Siosifa Talakai,Scott Sorensen,Morgan Smithies,Mikolaj Oledzki,Mavrik Geyer,Luke Smith,Liam Henry,Kit Laulilii,Josh Curran,James McDonnell,Iszac Fa'asuamaleaui,Corey Horsburgh".split(",")
 BEARS_POS = dict(zip(BEARS_27, "Halfback,Five-eighth,Centre,Halfback,Fullback,Fullback,Winger,Winger,Five-eighth,Centre,Winger,Centre,Winger,Halfback,Hooker,Second-row,Second-row,Lock,Prop,Second-row,Second-row,Prop,Lock,Lock,Second-row,Prop,Prop".split(",")))

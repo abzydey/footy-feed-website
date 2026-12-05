@@ -821,7 +821,8 @@
    {
     "season": 2027,
     "team": "raiders",
-    "list": "TOP_30"
+    "list": "TOP_30",
+    "note": "2027 is a mutual option"
    }
   ]
  },
@@ -894,7 +895,8 @@
     "season": 2027,
     "team": "raiders",
     "list": "TOP_30",
-    "salary": 950000
+    "salary": 950000,
+    "note": "Player option for 2028"
    }
   ]
  },
@@ -907,7 +909,8 @@
    {
     "season": 2027,
     "team": "raiders",
-    "list": "TOP_30"
+    "list": "TOP_30",
+    "note": "Player option for 2028"
    }
   ]
  },
@@ -2769,12 +2772,8 @@
     "season": 2030,
     "team": "titans",
     "list": "TOP_30",
-    "salary": 1200000
-   },
-   {
-    "season": 2031,
-    "team": "titans",
-    "list": "TOP_30"
+    "salary": 1200000,
+    "note": "Player option for 2031"
    }
   ]
  },
@@ -4628,7 +4627,8 @@
    {
     "season": 2027,
     "team": "knights",
-    "list": "TOP_30"
+    "list": "TOP_30",
+    "note": "2027 is a player option"
    }
   ]
  },
@@ -4720,12 +4720,8 @@
    {
     "season": 2030,
     "team": "knights",
-    "list": "TOP_30"
-   },
-   {
-    "season": 2031,
-    "team": "knights",
-    "list": "TOP_30"
+    "list": "TOP_30",
+    "note": "Club option for 2031"
    }
   ]
  },
@@ -8142,7 +8138,8 @@
    {
     "season": 2027,
     "team": "warriors",
-    "list": "TOP_30"
+    "list": "TOP_30",
+    "note": "2027 is a club option"
    }
   ]
  },

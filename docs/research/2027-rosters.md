@@ -125,3 +125,5 @@ Panthers/Dragons/Bears 27, Wests Tigers/Bulldogs/Dolphins/Knights/Eels 28,
 Titans/Rabbitohs/Warriors 29.
 
 Wil Sullivan (Knights): medically retired May 2026 — not in 2027 or 2028 counts. Knights 27 for 2027.
+
+Updated Zero Tackle file (6 Dec, v2 with options and per-season prices): no player or price changes; options added as notes. Fa'asuamaleaui (PO 2031) and Ponga (CO 2031) now to 2030; Stewart (MO), McCarthy (PO), Capper (CO) have 2027 as an option year — still counted for 2027.
