@@ -1,106 +1,195 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { api, Squad, SquadEntry } from "../lib/api";
+import { api, SquadGrid, SquadSeasonCell, TransferTeam } from "../lib/api";
 import { formatSalary } from "../lib/contracts";
+import { TEAM_BADGE_STYLE, teamAbbreviation, teamColors } from "../lib/teamBadge";
 import { RowListSkeleton } from "./ui/Skeleton";
 
-// A club's squad for a season, from its Squad tab: top 30 (and how many of
-// the 30 spots are open), development list, and anyone whose list isn't
-// known. Each player links to his page.
-export default function SquadView({ teamSlug, teamName }: { teamSlug: string; teamName: string }) {
-  const [season, setSeason] = useState<number | undefined>(undefined);
-  const [squad, setSquad] = useState<Squad | null>(null);
+// A club's contracts as one grid: a row per player, a cell per season
+// (2027–2031) filled in the club's colour while he's signed there, and in the
+// other club's colour (with its abbreviation) once he's signed elsewhere.
+// Reported deals have a dashed outline, development seasons a "D". Sorted by
+// when each contract ends, soonest first, so the off-contract list is on top.
+const YEARS = 5;
+
+type Row = SquadGrid["players"][number] & { until: number; cur: SquadSeasonCell | undefined };
+
+export default function SquadView({ teamSlug }: { teamSlug: string; teamName: string }) {
+  const [grid, setGrid] = useState<SquadGrid | null>(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
+    setGrid(null);
     setError(false);
-    api.getSquad(teamSlug, season).then(setSquad).catch(() => setError(true));
-  }, [teamSlug, season]);
+    api.getSquadGrid(teamSlug).then(setGrid).catch(() => setError(true));
+  }, [teamSlug]);
 
   if (error) return <p className="text-slate-500 text-sm">Couldn't load the squad.</p>;
-  if (!squad) return <RowListSkeleton count={8} />;
+  if (!grid) return <RowListSkeleton count={8} />;
 
-  const top30 = squad.players.filter((p) => p.list === "TOP_30" && !p.reported);
-  const dev = squad.players.filter((p) => p.list === "DEVELOPMENT" && !p.reported);
-  const unknown = squad.players.filter((p) => p.list === null && !p.reported);
-  const reported = squad.players.filter((p) => p.reported);
-  const open = Math.max(30 - top30.length, 0);
-  const seasons = squad.seasons.length ? squad.seasons.filter((s) => s >= 2027).slice(0, 4) : [squad.season];
+  const first = grid.firstSeason;
+  const years = Array.from({ length: YEARS }, (_, i) => first + i);
+  const teamId = grid.team.id;
+
+  const rows: Row[] = grid.players.map((p) => {
+    const atClub = new Set(p.seasons.filter((s) => s.team.id === teamId).map((s) => s.season));
+    const start = Math.min(...atClub);
+    let until = start;
+    while (atClub.has(until + 1)) until++;
+    return { ...p, until, cur: p.seasons.find((s) => s.season === first && s.team.id === teamId) };
+  });
+  const bySurname = (a: Row, b: Row) => surname(a.name).localeCompare(surname(b.name)) || a.name.localeCompare(b.name);
+  const current = rows.filter((r) => r.cur).sort((a, b) => a.until - b.until || bySurname(a, b));
+  const joining = rows
+    .filter((r) => !r.cur)
+    .sort((a, b) => firstAt(a, teamId) - firstAt(b, teamId) || bySurname(a, b));
+
+  const top30 = current.filter((r) => r.cur!.list === "TOP_30" && !r.cur!.reported).length;
+  const open = Math.max(30 - top30, 0);
+  const offContract = current.filter((r) => r.until === first && !r.seasons.some((s) => s.season === first + 1)).length;
+  const hasClub = current.length > 0;
 
   return (
     <div>
-      <div className="flex gap-1.5 mb-3 overflow-x-auto">
-        {seasons.map((s) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => setSeason(s)}
-            className={`text-[12.5px] font-bold rounded-full px-3.5 py-1.5 border transition-colors duration-150 ${
-              s === squad.season ? "bg-brand-violet border-brand-violet text-white" : "border-white/15 text-white/60 hover:text-white"
-            }`}
-          >
-            {s}
-          </button>
-        ))}
-      </div>
-
-      <div className="rounded-2xl bg-surface border border-white/[.07] px-4 py-3 mb-4 flex items-center justify-between">
-        <div>
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{squad.season} top 30</div>
-          <div className="text-white font-bold text-[15px] mt-0.5">
-            {top30.length} signed · {open ? `${open} open` : "Full"}
+      {hasClub && (
+        <div className="rounded-2xl bg-surface border border-white/[.07] px-4 py-3 mb-3 flex items-center justify-between gap-3">
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{first} top 30</div>
+            <div className="text-white font-bold text-[15px] mt-0.5">
+              {top30} signed · {open ? `${open} open` : "Full"}
+            </div>
+            <div className="text-[12.5px] text-slate-400 mt-0.5">
+              {offContract} off contract at the end of {first}
+            </div>
           </div>
+          <div className="font-display italic font-black text-[34px] text-brand-violet leading-none">{open || "✓"}</div>
         </div>
-        <div className="font-display italic font-black text-[34px] text-brand-violet leading-none">{open || "✓"}</div>
-      </div>
+      )}
 
-      <Section title={`Top 30 (${top30.length})`} players={top30} teamName={teamName} season={squad.season} />
-      {dev.length > 0 && <Section title={`Development (${dev.length})`} players={dev} teamName={teamName} season={squad.season} />}
-      {unknown.length > 0 && <Section title="Top 30 or development not known" players={unknown} teamName={teamName} season={squad.season} />}
-      {reported.length > 0 && <Section title="Reported, not yet announced" players={reported} teamName={teamName} season={squad.season} />}
+      <Legend team={grid.team} />
+
+      {hasClub && <Block title={`${first} squad (${current.length})`} rows={current} years={years} team={grid.team} />}
+      {joining.length > 0 && <Block title={`Joining later (${joining.length})`} rows={joining} years={years} team={grid.team} />}
 
       <p className="text-[12px] text-slate-500 leading-relaxed mt-4">
-        Contracts as reported. Clubs don't release salaries: figures shown are media reports, and players without one haven't had a salary reported. Clubs don't always say whether a young
+        Contracts as reported. Clubs don't release salaries: figures shown under a name are media reports, and players without one haven't had a salary reported. Clubs don't always say whether a young
         player is top 30 or development, so counts can change. Spot something wrong? Let us know.
       </p>
     </div>
   );
 }
 
-function Section({ title, players, season }: { title: string; players: SquadEntry[]; teamName: string; season: number }) {
+function Legend({ team }: { team: TransferTeam }) {
+  const c = cellColor(team);
+  return (
+    <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[11.5px] text-slate-400 mb-3">
+      <span className="flex items-center gap-1.5">
+        <span className="w-3.5 h-3.5 rounded-[4px]" style={{ background: c }} /> Signed
+      </span>
+      <span className="flex items-center gap-1.5">
+        <span className="w-3.5 h-3.5 rounded-[4px] grid place-items-center text-[8.5px] font-black" style={{ background: c, color: textOn(c) }}>D</span> Development
+      </span>
+      <span className="flex items-center gap-1.5">
+        <span className="w-3.5 h-3.5 rounded-[4px] border border-dashed" style={{ borderColor: c, background: `${c}40` }} /> Reported*
+      </span>
+      <span className="flex items-center gap-1.5">
+        <span className="w-3.5 h-3.5 rounded-[4px] border border-white/15" /> Not signed
+      </span>
+    </div>
+  );
+}
+
+function Block({ title, rows, years, team }: { title: string; rows: Row[]; years: number[]; team: TransferTeam }) {
+  const cols = { gridTemplateColumns: `minmax(0,1fr) repeat(${years.length}, 34px)` };
   return (
     <div className="mb-4">
       <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">{title}</h3>
-      <div className="bg-surface border border-white/[.07] rounded-2xl overflow-hidden divide-y divide-white/[.055]">
-        {players.map((p) => (
-          <Link
-            key={p.slug}
-            to={`/players/${p.slug}`}
-            className="flex items-center gap-3 px-4 py-2.5 hover:bg-white/[.03] transition-colors duration-150"
-          >
-            <span className="min-w-0 flex-1">
-              <span className="block text-white font-bold text-[14.5px] truncate">
-                {p.name}
-                {p.reported && <span className="text-brand-violet">*</span>}
-              </span>
-              {(p.position || p.nextClub) && (
-                <span className="block text-[12px] text-slate-400 truncate">
-                  {[p.position, p.nextClub ? `Joins ${p.nextClub.team.shortName} ${p.nextClub.from}${p.nextClub.reported ? "*" : ""}` : null]
-                    .filter(Boolean)
-                    .join(" · ")}
+      <div className="bg-surface border border-white/[.07] rounded-2xl overflow-hidden">
+        <div className="grid gap-[3px] items-center px-3 py-2 border-b border-white/[.055]" style={cols}>
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Player</span>
+          {years.map((y) => (
+            <span key={y} className="text-center text-[11px] font-bold text-slate-500 tabular-nums">
+              {String(y).slice(2)}
+            </span>
+          ))}
+        </div>
+        <div className="divide-y divide-white/[.055]">
+          {rows.map((r) => {
+            const salary = (r.cur ?? r.seasons.find((s) => s.team.id === team.id))?.salary;
+            const reported = r.seasons.some((s) => s.team.id === team.id && s.reported);
+            const sub = [r.position, salary != null ? formatSalary(salary) : null].filter(Boolean).join(" · ");
+            return (
+              <Link
+                key={r.slug}
+                to={`/players/${r.slug}`}
+                className="grid gap-[3px] items-center px-3 py-2 hover:bg-white/[.03] transition-colors duration-150"
+                style={cols}
+              >
+                <span className="min-w-0 pr-1.5">
+                  <span className="block text-white font-bold text-[14px] leading-tight truncate">
+                    {r.name}
+                    {reported && <span className="text-brand-violet">*</span>}
+                  </span>
+                  {sub && <span className="block text-[11.5px] text-slate-400 truncate">{sub}</span>}
                 </span>
-              )}
-            </span>
-            <span className="shrink-0 text-right">
-              <span className="block text-white text-[13px] font-semibold tabular-nums">
-                {p.contractUntil === season ? `${season} only` : `to ${p.contractUntil}`}
-              </span>
-              {p.salary != null && <span className="block text-[11.5px] text-slate-400 tabular-nums">{formatSalary(p.salary)} (reported)</span>}
-            </span>
-          </Link>
-        ))}
+                {years.map((y) => (
+                  <Cell key={y} s={r.seasons.find((s) => s.season === y)} teamId={team.id} />
+                ))}
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
+}
+
+function Cell({ s, teamId }: { s: SquadSeasonCell | undefined; teamId: string }) {
+  const base = "h-7 rounded-[6px] grid place-items-center text-[10px] font-black tracking-tight";
+  if (!s) return <span className={`${base} border border-white/10`} />;
+  const c = cellColor(s.team);
+  const own = s.team.id === teamId;
+  const label = own ? (s.list === "DEVELOPMENT" ? "D" : "") : teamAbbreviation(s.team);
+  const title = `${s.season}: ${s.team.shortName}${s.list === "DEVELOPMENT" ? " (development)" : ""}${s.reported ? " — reported" : ""}`;
+  if (s.reported)
+    return (
+      <span title={title} className={`${base} border-[1.5px] border-dashed`} style={{ borderColor: c, background: `${c}40`, color: own ? undefined : c }}>
+        <span className={own ? "text-white" : ""}>{label}</span>
+      </span>
+    );
+  return (
+    <span title={title} className={base} style={{ background: c, color: textOn(c), opacity: own ? 1 : 0.85 }}>
+      {label}
+    </span>
+  );
+}
+
+function surname(name: string) {
+  return name.split(" ").slice(-1)[0];
+}
+
+function firstAt(r: Row, teamId: string) {
+  return Math.min(...r.seasons.filter((s) => s.team.id === teamId).map((s) => s.season));
+}
+
+// A club colour that shows up on both the dark and the light card: the first
+// mid-tone one (not Panthers' black or Roosters' white), else the first that
+// isn't black or white (Manly's maroon), else Full Set Purple.
+function cellColor(team: TransferTeam): string {
+  const all = [...teamColors({ slug: team.slug, primaryColor: team.primaryColor ?? null }), ...(TEAM_BADGE_STYLE[team.slug]?.band ?? [])];
+  return all.find((c) => luminance(c) > 0.08 && luminance(c) < 0.6) ?? all.find((c) => luminance(c) > 0.02 && luminance(c) < 0.6) ?? "#A855F7";
+}
+
+function textOn(hex: string) {
+  return luminance(hex) > 0.45 ? "#0B1533" : "#FFFFFF";
+}
+
+function luminance(hex: string): number {
+  const n = parseInt(hex.replace("#", "").slice(0, 6), 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
 }

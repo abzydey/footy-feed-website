@@ -71,6 +71,19 @@ export interface Squad {
   seasons: number[];
   players: SquadEntry[];
 }
+export interface SquadSeasonCell {
+  season: number;
+  team: TransferTeam;
+  list: SquadList | null;
+  salary: number | null;
+  reported: boolean;
+  note: string | null;
+}
+export interface SquadGrid {
+  team: TransferTeam;
+  firstSeason: number;
+  players: { name: string; slug: string; position: string | null; seasons: SquadSeasonCell[] }[];
+}
 export interface PlayerSearchResult {
   name: string;
   slug: string;
@@ -434,6 +447,7 @@ export const api = {
   listFreeAgents: () => request<{ season: number; players: FreeAgent[] }>("/free-agents"),
   searchPlayers: (q: string) => request<PlayerSearchResult[]>(`/players/search?q=${encodeURIComponent(q)}`),
   getPlayer: (slug: string) => request<PlayerProfile>(`/players/${encodeURIComponent(slug)}`),
+  getSquadGrid: (team: string) => request<SquadGrid>(`/squads/${team}/grid`),
   getSquad: (team: string, season?: number) => request<Squad>(`/squads/${team}${season ? `?season=${season}` : ""}`),
   listGames: (round?: string) => request<Game[]>(`/games${round ? `?round=${encodeURIComponent(round)}` : ""}`),
   listRounds: () => request<string[]>("/games/rounds"),

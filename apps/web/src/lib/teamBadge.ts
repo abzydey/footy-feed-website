@@ -68,7 +68,7 @@ interface BadgeStyle {
   diagonalWeights?: number[];
 }
 
-const TEAM_BADGE_STYLE: Record<string, BadgeStyle> = {
+export const TEAM_BADGE_STYLE: Record<string, BadgeStyle> = {
   // Was "ring" (gold inner disc + maroon outer ring), which combined with
   // the shield clip-path made the maroon read as a thin, easy-to-miss edge
   // rather than an equal partner — looked like a flat gold circle at a
