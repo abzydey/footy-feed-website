@@ -199,6 +199,13 @@
     "season": 2027,
     "team": "broncos",
     "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "reported": true,
+    "note": "Contract length not reported"
    }
   ]
  },

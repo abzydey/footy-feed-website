@@ -118,7 +118,10 @@ for t in db["tr"]:
         continue
     if n in ("Josh Addo-Carr","Tony Sukkar"): continue
     p = player(n); seasons = p["seasons"]
-    if to == "png-chiefs" or (to=="perth-bears" and n=="Matt Burton"): start = 2028
+    # Deals that start later than the next free season: Mariner joins the Chiefs in 2029 (CODE, 5 Dec).
+    LATER_START = {"Deine Mariner": 2029}
+    if n in LATER_START: start = LATER_START[n]
+    elif to == "png-chiefs" or (to=="perth-bears" and n=="Matt Burton"): start = 2028
     elif t["kind"]=="RE_SIGNED" or t["from"]==to:
         start = 2027 if seasons.get(2027,{}).get("team")==to else 2028
     else:

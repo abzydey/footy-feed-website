@@ -129,3 +129,5 @@ Wil Sullivan (Knights): medically retired May 2026 — not in 2027 or 2028 count
 Updated Zero Tackle file (6 Dec, v2 with options and per-season prices): no player or price changes; options added as notes. Fa'asuamaleaui (PO 2031) and Ponga (CO 2031) now to 2030; Stewart (MO), McCarthy (PO), Capper (CO) have 2027 as an option year — still counted for 2027.
 
 Jarome Luai (5 Dec, owner sent CODE Sports 28 Aug): two-year Chiefs deal, 2028–29, player option for 2030. Squads and tracker updated (to 2029).
+
+Deine Mariner (5 Dec, owner): reported Chiefs deal from 2029 (CODE Sports 5 Dec: agreed to join the Chiefs in 2029; Broncos weighing a 2028 deal). Tracker entry reported; squads show 2029 Chiefs* with length not reported, 2028 open. Market wrap: show as 'from 2029'.
