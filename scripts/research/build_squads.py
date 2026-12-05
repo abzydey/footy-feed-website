@@ -188,6 +188,9 @@ for k, p in P.items():
 put("Jarome Luai", 2029, "png-chiefs", "TOP_30", 1200000, note="Player option for 2030")
 player("Jarome Luai")["seasons"][2028].pop("note", None)
 
+# Owner's position rulings (override the team lists)
+for n, pos in {"Jarome Luai": "Five-eighth"}.items(): player(n)["position"] = pos
+
 # H. Output
 out = []; slugs = collections.Counter()
 def slugify(s): return re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKD",s.lower()).encode("ascii","ignore").decode()).strip("-")
