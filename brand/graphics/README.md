@@ -42,6 +42,7 @@ should use it.
 | `roster-spots-2028.cjs` | Top-30 spots signed/open and development deals per club for a season |
 | `reported-deals.cjs` | Deals reported but not yet official, grouped by club |
 | `top-free-agents.cjs` | Top 10 free agents still available, with clubs linked in our stories (reported deals left out and named) |
+| `feature-player-search.cjs` | Feature announcement: two phone screens (screenshots in `assets/`) under a headline |
 | `where-will-he-land.cjs` | Instagram Story poll slides (1080×1920; render with `shot-story.cjs`), lower third left clear for the poll sticker |
 
 For the market wrap, pull the week's moves from
