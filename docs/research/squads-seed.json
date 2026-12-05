@@ -9772,8 +9772,13 @@
     "season": 2028,
     "team": "png-chiefs",
     "list": "TOP_30",
-    "salary": 500000,
-    "note": "Contract length not reported"
+    "salary": 500000
+   },
+   {
+    "season": 2029,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 500000
    }
   ]
  },
