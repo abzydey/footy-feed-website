@@ -174,6 +174,15 @@ for pl in db["players"]:
     k = key(pl["name"])
     if k in P and pl["position"] and not P[k]["position"]: P[k]["position"] = pl["position"]
 
+# G2. Positions from Full Set's own 2026 team lists (jersey numbers 1–13,
+# most-played position): docs/research/positions-from-team-lists.json
+TL = json.load(open(f"{ROOT}/docs/research/positions-from-team-lists.json"))
+TLK = {key(n): v for n, v in TL.items()}
+for k, p in P.items():
+    if not p["position"]:
+        for nm in [p["name"], *p["aliases"]]:
+            if key(nm) in TLK: p["position"] = TLK[key(nm)]; break
+
 # H. Output
 out = []; slugs = collections.Counter()
 def slugify(s): return re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKD",s.lower()).encode("ascii","ignore").decode()).strip("-")

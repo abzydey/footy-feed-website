@@ -26,7 +26,7 @@
   "name": "Shawn Blore",
   "slug": "shawn-blore",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -59,7 +59,7 @@
   "aliases": [
    "Pat Carrigan"
   ],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -167,7 +167,7 @@
   "name": "Ezra Mam",
   "slug": "ezra-mam",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -335,7 +335,7 @@
   "name": "Kotoni Staggs",
   "slug": "kotoni-staggs",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -402,7 +402,7 @@
   "name": "Reece Walsh",
   "slug": "reece-walsh",
   "aliases": [],
-  "position": null,
+  "position": "Fullback",
   "seasons": [
    {
     "season": 2027,
@@ -428,7 +428,7 @@
   "name": "Billy Walters",
   "slug": "billy-walters",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -492,7 +492,7 @@
   "name": "Coby Black",
   "slug": "coby-black",
   "aliases": [],
-  "position": null,
+  "position": "Halfback",
   "seasons": [
    {
     "season": 2027,
@@ -564,7 +564,7 @@
   "name": "Jaiyden Hunt",
   "slug": "jaiyden-hunt",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -613,7 +613,7 @@
   "name": "Ata Mariota",
   "slug": "ata-mariota",
   "aliases": [],
-  "position": null,
+  "position": "Lock",
   "seasons": [
    {
     "season": 2027,
@@ -644,7 +644,7 @@
   "name": "Noah Martin",
   "slug": "noah-martin",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -703,7 +703,7 @@
   "name": "Owen Pattie",
   "slug": "owen-pattie",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -767,7 +767,7 @@
   "name": "Simi Sasagi",
   "slug": "simi-sasagi",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -830,7 +830,7 @@
   "name": "Ethan Strange",
   "slug": "ethan-strange",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -848,7 +848,7 @@
   "name": "Jed Stuart",
   "slug": "jed-stuart",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -904,7 +904,7 @@
   "name": "Matthew Timoko",
   "slug": "matthew-timoko",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -936,7 +936,7 @@
   "name": "Kaeo Weekes",
   "slug": "kaeo-weekes",
   "aliases": [],
-  "position": null,
+  "position": "Fullback",
   "seasons": [
    {
     "season": 2027,
@@ -1078,7 +1078,7 @@
   "name": "Stephen Crichton",
   "slug": "stephen-crichton",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -1112,7 +1112,7 @@
   "name": "Lachlan Galvin",
   "slug": "lachlan-galvin",
   "aliases": [],
-  "position": null,
+  "position": "Halfback",
   "seasons": [
    {
     "season": 2027,
@@ -1155,7 +1155,7 @@
   "name": "Bailey Hayward",
   "slug": "bailey-hayward",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -1211,7 +1211,7 @@
   "name": "Viliame Kikau",
   "slug": "viliame-kikau",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -1242,7 +1242,7 @@
   "name": "Jacob Kiraz",
   "slug": "jacob-kiraz",
   "aliases": [],
-  "position": null,
+  "position": "Fullback",
   "seasons": [
    {
     "season": 2027,
@@ -1278,7 +1278,7 @@
   "name": "Freddy Lussick",
   "slug": "freddy-lussick",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -1314,7 +1314,7 @@
   "name": "Jacob Preston",
   "slug": "jacob-preston",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -1399,7 +1399,7 @@
   "name": "Leo Thompson",
   "slug": "leo-thompson",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -1425,7 +1425,7 @@
   "name": "Connor Tracey",
   "slug": "connor-tracey",
   "aliases": [],
-  "position": null,
+  "position": "Fullback",
   "seasons": [
    {
     "season": 2027,
@@ -1443,7 +1443,7 @@
   "name": "Enari Tuala",
   "slug": "enari-tuala",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -1530,7 +1530,7 @@
   "name": "Alex Conti",
   "slug": "alex-conti",
   "aliases": [],
-  "position": null,
+  "position": "Halfback",
   "seasons": [
    {
     "season": 2027,
@@ -1589,7 +1589,7 @@
   "name": "Blayke Brailey",
   "slug": "blayke-brailey",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -1617,7 +1617,7 @@
   "name": "Billy Burns",
   "slug": "billy-burns",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -1635,7 +1635,7 @@
   "name": "Jesse Colquhoun",
   "slug": "jesse-colquhoun",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -1707,7 +1707,7 @@
   "name": "Addin Fonua-Blake",
   "slug": "addin-fonua-blake",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -1727,7 +1727,7 @@
   "name": "Michael Gabrael",
   "slug": "michael-gabrael",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -1812,7 +1812,7 @@
   "name": "Nicho Hynes",
   "slug": "nicho-hynes",
   "aliases": [],
-  "position": null,
+  "position": "Halfback",
   "seasons": [
    {
     "season": 2027,
@@ -1838,7 +1838,7 @@
   "name": "KL Iro",
   "slug": "kl-iro",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -1938,7 +1938,7 @@
   "name": "Ronaldo Mulitalo",
   "slug": "ronaldo-mulitalo",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -1970,7 +1970,7 @@
   "name": "Riley Pollard",
   "slug": "riley-pollard",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -1988,7 +1988,7 @@
   "name": "Hohepa Puru",
   "slug": "hohepa-puru",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -2029,7 +2029,7 @@
   "name": "Braydon Trindall",
   "slug": "braydon-trindall",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -2126,7 +2126,7 @@
   "name": "Selwyn Cobbo",
   "slug": "selwyn-cobbo",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -2159,7 +2159,7 @@
   "name": "Kurt Donoghoe",
   "slug": "kurt-donoghoe",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -2203,7 +2203,7 @@
   "name": "Kulikefu Finefeuiaki",
   "slug": "kulikefu-finefeuiaki",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -2286,7 +2286,7 @@
   "name": "Tom Gilbert",
   "slug": "tom-gilbert",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -2304,7 +2304,7 @@
   "name": "Isaiya Katoa",
   "slug": "isaiya-katoa",
   "aliases": [],
-  "position": null,
+  "position": "Halfback",
   "seasons": [
    {
     "season": 2027,
@@ -2400,7 +2400,7 @@
   "name": "Jeremy Marshall-King",
   "slug": "jeremy-marshall-king",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -2418,7 +2418,7 @@
   "name": "Francis Molo",
   "slug": "francis-molo",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -2436,7 +2436,7 @@
   "name": "Tevita Naufahu",
   "slug": "tevita-naufahu",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -2472,7 +2472,7 @@
   "name": "Max Plath",
   "slug": "max-plath",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -2598,7 +2598,7 @@
   "name": "George Williams",
   "slug": "george-williams",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -2657,7 +2657,7 @@
   "name": "AJ Brimson",
   "slug": "aj-brimson",
   "aliases": [],
-  "position": null,
+  "position": "Fullback",
   "seasons": [
    {
     "season": 2027,
@@ -2689,7 +2689,7 @@
   "name": "Jayden Campbell",
   "slug": "jayden-campbell",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -2748,7 +2748,7 @@
   "name": "Tino Fa'asuamaleaui",
   "slug": "tino-fa-asuamaleaui",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -2807,7 +2807,7 @@
   "name": "Beau Fermor",
   "slug": "beau-fermor",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -2830,7 +2830,7 @@
   "name": "Jojo Fifita",
   "slug": "jojo-fifita",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -2893,7 +2893,7 @@
   "name": "Klese Haas",
   "slug": "klese-haas",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -2975,7 +2975,7 @@
   "name": "Mawene Hiroti",
   "slug": "mawene-hiroti",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -3037,7 +3037,7 @@
   "name": "Keano Kini",
   "slug": "keano-kini",
   "aliases": [],
-  "position": null,
+  "position": "Fullback",
   "seasons": [
    {
     "season": 2027,
@@ -3065,7 +3065,7 @@
   "name": "Kurtis Morrin",
   "slug": "kurtis-morrin",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -3289,7 +3289,7 @@
   "name": "Clayton Faulalo",
   "slug": "clayton-faulalo",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -3312,7 +3312,7 @@
   "name": "Josh Feledy",
   "slug": "josh-feledy",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -3384,7 +3384,7 @@
   "name": "Tolutau Koula",
   "slug": "tolutau-koula",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -3417,7 +3417,7 @@
   "name": "Simione Laiafi",
   "slug": "simione-laiafi",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -3499,7 +3499,7 @@
   "name": "Davvy Moale",
   "slug": "davvy-moale",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -3543,7 +3543,7 @@
   "name": "Haumole Olakau'atu",
   "slug": "haumole-olakau-atu",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -3607,7 +3607,7 @@
   "name": "Jason Saab",
   "slug": "jason-saab",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -3732,7 +3732,7 @@
   "name": "Brandon Wakeham",
   "slug": "brandon-wakeham",
   "aliases": [],
-  "position": null,
+  "position": "Halfback",
   "seasons": [
    {
     "season": 2027,
@@ -3956,7 +3956,7 @@
   "name": "Jahrome Hughes",
   "slug": "jahrome-hughes",
   "aliases": [],
-  "position": null,
+  "position": "Halfback",
   "seasons": [
    {
     "season": 2027,
@@ -3984,7 +3984,7 @@
   "name": "Jamayne Isaako",
   "slug": "jamayne-isaako",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -4015,7 +4015,7 @@
   "name": "Oryn Keeley",
   "slug": "oryn-keeley",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -4046,7 +4046,7 @@
   "name": "Moses Leo",
   "slug": "moses-leo",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -4097,7 +4097,7 @@
   "name": "Trent Loiero",
   "slug": "trent-loiero",
   "aliases": [],
-  "position": null,
+  "position": "Lock",
   "seasons": [
    {
     "season": 2027,
@@ -4170,7 +4170,7 @@
   "name": "Adam Pompey",
   "slug": "adam-pompey",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -4297,7 +4297,7 @@
   "name": "Bronson Xerri",
   "slug": "bronson-xerri",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -4429,7 +4429,7 @@
   "name": "Phoenix Crossland",
   "slug": "phoenix-crossland",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -4491,7 +4491,7 @@
   "name": "Cody Hopwood",
   "slug": "cody-hopwood",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -4581,7 +4581,7 @@
   "name": "Francis Manuleleua",
   "slug": "francis-manuleleua",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -4599,7 +4599,7 @@
   "name": "Greg Marzhew",
   "slug": "greg-marzhew",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -4636,7 +4636,7 @@
   "name": "Jermaine McEwen",
   "slug": "jermaine-mcewen",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -4654,7 +4654,7 @@
   "name": "Trey Mooney",
   "slug": "trey-mooney",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -4700,7 +4700,7 @@
   "name": "Kalyn Ponga",
   "slug": "kalyn-ponga",
   "aliases": [],
-  "position": null,
+  "position": "Fullback",
   "seasons": [
    {
     "season": 2027,
@@ -4769,7 +4769,7 @@
   "name": "Fletcher Sharpe",
   "slug": "fletcher-sharpe",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -4787,7 +4787,7 @@
   "name": "Sandon Smith",
   "slug": "sandon-smith",
   "aliases": [],
-  "position": null,
+  "position": "Halfback",
   "seasons": [
    {
     "season": 2027,
@@ -4815,7 +4815,7 @@
   "aliases": [
    "Dominic Young"
   ],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -4910,7 +4910,7 @@
   "name": "Braidon Burns",
   "slug": "braidon-burns",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -4946,7 +4946,7 @@
   "name": "Tom Chester",
   "slug": "tom-chester",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -4969,7 +4969,7 @@
   "name": "Jake Clifford",
   "slug": "jake-clifford",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -4987,7 +4987,7 @@
   "name": "Reuben Cotter",
   "slug": "reuben-cotter",
   "aliases": [],
-  "position": null,
+  "position": "Lock",
   "seasons": [
    {
     "season": 2027,
@@ -5007,7 +5007,7 @@
   "name": "Tom Dearden",
   "slug": "tom-dearden",
   "aliases": [],
-  "position": null,
+  "position": "Halfback",
   "seasons": [
    {
     "season": 2027,
@@ -5033,7 +5033,7 @@
   "name": "Robert Derby",
   "slug": "robert-derby",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -5064,7 +5064,7 @@
   "name": "Sione Katoa",
   "slug": "sione-katoa",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -5159,7 +5159,7 @@
   "name": "Heilum Luki",
   "slug": "heilum-luki",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -5185,7 +5185,7 @@
   "name": "Reed Mahoney",
   "slug": "reed-mahoney",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -5253,7 +5253,7 @@
   "name": "Griffin Neame",
   "slug": "griffin-neame",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -5276,7 +5276,7 @@
   "name": "Ronald Philitoga",
   "slug": "ronald-philitoga",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -5289,7 +5289,7 @@
   "name": "Jaxon Purdue",
   "slug": "jaxon-purdue",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -5501,7 +5501,7 @@
   "name": "Tallyn Da Silva",
   "slug": "tallyn-da-silva",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -5638,7 +5638,7 @@
   "name": "Brian Kelly",
   "slug": "brian-kelly",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -5669,7 +5669,7 @@
   "name": "Spencer Leniu",
   "slug": "spencer-leniu",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -5697,7 +5697,7 @@
   "name": "Jarome Luai",
   "slug": "jarome-luai",
   "aliases": [],
-  "position": null,
+  "position": "Halfback",
   "seasons": [
    {
     "season": 2027,
@@ -5730,7 +5730,7 @@
   "name": "Mitchell Moses",
   "slug": "mitchell-moses",
   "aliases": [],
-  "position": null,
+  "position": "Halfback",
   "seasons": [
    {
     "season": 2027,
@@ -5795,7 +5795,7 @@
   "name": "Will Penisini",
   "slug": "will-penisini",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -5826,7 +5826,7 @@
   "name": "Saxon Pryke",
   "slug": "saxon-pryke",
   "aliases": [],
-  "position": null,
+  "position": "Lock",
   "seasons": [
    {
     "season": 2027,
@@ -5975,7 +5975,7 @@
   "name": "Ronald Volkman",
   "slug": "ronald-volkman",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -6024,7 +6024,7 @@
   "name": "Paul Alamoti",
   "slug": "paul-alamoti",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -6153,7 +6153,7 @@
   "name": "Dylan Edwards",
   "slug": "dylan-edwards",
   "aliases": [],
-  "position": null,
+  "position": "Fullback",
   "seasons": [
    {
     "season": 2027,
@@ -6186,7 +6186,7 @@
   "name": "Luke Garner",
   "slug": "luke-garner",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -6204,7 +6204,7 @@
   "name": "Thomas Jenkins",
   "slug": "thomas-jenkins",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -6227,7 +6227,7 @@
   "name": "Mitch Kenny",
   "slug": "mitch-kenny",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -6329,7 +6329,7 @@
   "name": "Casey McLean",
   "slug": "casey-mclean",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -6433,7 +6433,7 @@
   "name": "Lindsay Smith",
   "slug": "lindsay-smith",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -6456,7 +6456,7 @@
   "name": "Izack Tago",
   "slug": "izack-tago",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -6489,7 +6489,7 @@
   "name": "Brian To'o",
   "slug": "brian-to-o",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -6563,7 +6563,7 @@
   "name": "Tallis Duncan",
   "slug": "tallis-duncan",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -6644,7 +6644,7 @@
   "name": "Jye Gray",
   "slug": "jye-gray",
   "aliases": [],
-  "position": null,
+  "position": "Fullback",
   "seasons": [
    {
     "season": 2027,
@@ -6667,7 +6667,7 @@
   "name": "Payne Haas",
   "slug": "payne-haas",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -6739,7 +6739,7 @@
   "name": "Alex Johnston",
   "slug": "alex-johnston",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -6816,7 +6816,7 @@
   "name": "Taane Milne",
   "slug": "taane-milne",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -6856,7 +6856,7 @@
   "name": "Cameron Murray",
   "slug": "cameron-murray",
   "aliases": [],
-  "position": null,
+  "position": "Lock",
   "seasons": [
    {
     "season": 2027,
@@ -6902,7 +6902,7 @@
   "name": "Brandon Smith",
   "slug": "brandon-smith",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -6946,7 +6946,7 @@
   "name": "Tevita Tatola",
   "slug": "tevita-tatola",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -6966,7 +6966,7 @@
   "name": "Cody Walker",
   "slug": "cody-walker",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -7084,7 +7084,7 @@
   "name": "Daniel Atkinson",
   "slug": "daniel-atkinson",
   "aliases": [],
-  "position": null,
+  "position": "Fullback",
   "seasons": [
    {
     "season": 2027,
@@ -7115,7 +7115,7 @@
   "name": "Ryan Couchman",
   "slug": "ryan-couchman",
   "aliases": [],
-  "position": null,
+  "position": "Lock",
   "seasons": [
    {
     "season": 2027,
@@ -7143,7 +7143,7 @@
   "name": "Toby Couchman",
   "slug": "toby-couchman",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -7171,7 +7171,7 @@
   "name": "Scott Drinkwater",
   "slug": "scott-drinkwater",
   "aliases": [],
-  "position": null,
+  "position": "Fullback",
   "seasons": [
    {
     "season": 2027,
@@ -7197,7 +7197,7 @@
   "name": "Dylan Egan",
   "slug": "dylan-egan",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -7312,7 +7312,7 @@
   "name": "Keaon Koloamatangi",
   "slug": "keaon-koloamatangi",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -7407,7 +7407,7 @@
   "name": "Kodi Nikorima",
   "slug": "kodi-nikorima",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -7466,7 +7466,7 @@
   "name": "Phillip Sami",
   "slug": "phillip-sami",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -7502,7 +7502,7 @@
   "name": "Hamish Stewart",
   "slug": "hamish-stewart",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -7565,7 +7565,7 @@
   "name": "Connor Watson",
   "slug": "connor-watson",
   "aliases": [],
-  "position": null,
+  "position": "Lock",
   "seasons": [
    {
     "season": 2027,
@@ -7608,7 +7608,7 @@
   "name": "Rex Bassingthwaighte",
   "slug": "rex-bassingthwaighte",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -7652,7 +7652,7 @@
   "name": "Lindsay Collins",
   "slug": "lindsay-collins",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -7695,7 +7695,7 @@
   "name": "Reuben Garrick",
   "slug": "reuben-garrick",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -7718,7 +7718,7 @@
   "name": "Benaiah Ioelu",
   "slug": "benaiah-ioelu",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -7794,7 +7794,7 @@
   "name": "Reece Robson",
   "slug": "reece-robson",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -7817,7 +7817,7 @@
   "name": "Toby Rodwell",
   "slug": "toby-rodwell",
   "aliases": [],
-  "position": null,
+  "position": "Halfback",
   "seasons": [
    {
     "season": 2027,
@@ -7835,7 +7835,7 @@
   "name": "Hugo Savala",
   "slug": "hugo-savala",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -7902,7 +7902,7 @@
   "name": "Tommy Talau",
   "slug": "tommy-talau",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -7928,7 +7928,7 @@
   "name": "Robert Toia",
   "slug": "robert-toia",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -8017,7 +8017,7 @@
   "name": "Naufahu Whyte",
   "slug": "naufahu-whyte",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -8040,7 +8040,7 @@
   "name": "Siua Wong",
   "slug": "siua-wong",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -8058,7 +8058,7 @@
   "name": "Grant Anderson",
   "slug": "grant-anderson",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -8147,7 +8147,7 @@
   "name": "Erin Clark",
   "slug": "erin-clark",
   "aliases": [],
-  "position": null,
+  "position": "Lock",
   "seasons": [
    {
     "season": 2027,
@@ -8170,7 +8170,7 @@
   "name": "Wayde Egan",
   "slug": "wayde-egan",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -8188,7 +8188,7 @@
   "name": "James Fisher-Harris",
   "slug": "james-fisher-harris",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -8254,7 +8254,7 @@
   "name": "Leka Halasima",
   "slug": "leka-halasima",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -8277,7 +8277,7 @@
   "name": "Chanel Harris-Tavita",
   "slug": "chanel-harris-tavita",
   "aliases": [],
-  "position": null,
+  "position": "Five-eighth",
   "seasons": [
    {
     "season": 2027,
@@ -8325,7 +8325,7 @@
   "name": "Eddie Ieremia-Toeava",
   "slug": "eddie-ieremia-toeava",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -8343,7 +8343,7 @@
   "name": "Alofiana Khan-Pereira",
   "slug": "alofiana-khan-pereira",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -8361,7 +8361,7 @@
   "name": "Jacob Laban",
   "slug": "jacob-laban",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -8541,7 +8541,7 @@
   "name": "Taine Tuaupiki",
   "slug": "taine-tuaupiki",
   "aliases": [],
-  "position": null,
+  "position": "Fullback",
   "seasons": [
    {
     "season": 2027,
@@ -8605,7 +8605,7 @@
   "name": "Dallin Watene-Zelezniak",
   "slug": "dallin-watene-zelezniak",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -8623,7 +8623,7 @@
   "name": "Bailey Biondi-Odo",
   "slug": "bailey-biondi-odo",
   "aliases": [],
-  "position": null,
+  "position": "Halfback",
   "seasons": [
    {
     "season": 2027,
@@ -8700,7 +8700,7 @@
   "name": "Jahream Bula",
   "slug": "jahream-bula",
   "aliases": [],
-  "position": null,
+  "position": "Fullback",
   "seasons": [
    {
     "season": 2027,
@@ -8769,7 +8769,7 @@
   "name": "Samuela Fainu",
   "slug": "samuela-fainu",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -8792,7 +8792,7 @@
   "name": "Sione Fainu",
   "slug": "sione-fainu",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -8872,7 +8872,7 @@
   "name": "Apisai Koroisau",
   "slug": "apisai-koroisau",
   "aliases": [],
-  "position": null,
+  "position": "Hooker",
   "seasons": [
    {
     "season": 2027,
@@ -8967,7 +8967,7 @@
   "name": "Terrell May",
   "slug": "terrell-may",
   "aliases": [],
-  "position": null,
+  "position": "Prop",
   "seasons": [
    {
     "season": 2027,
@@ -8999,7 +8999,7 @@
   "name": "Kai Pearce-Paul",
   "slug": "kai-pearce-paul",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,
@@ -9045,7 +9045,7 @@
   "name": "Solomone Saukuru",
   "slug": "solomone-saukuru",
   "aliases": [],
-  "position": null,
+  "position": "Centre",
   "seasons": [
    {
     "season": 2027,
@@ -9063,7 +9063,7 @@
   "name": "Alex Seyfarth",
   "slug": "alex-seyfarth",
   "aliases": [],
-  "position": null,
+  "position": "Lock",
   "seasons": [
    {
     "season": 2027,
@@ -9094,7 +9094,7 @@
   "name": "Sunia Turuva",
   "slug": "sunia-turuva",
   "aliases": [],
-  "position": null,
+  "position": "Winger",
   "seasons": [
    {
     "season": 2027,
@@ -9122,7 +9122,7 @@
   "name": "Alex Twal",
   "slug": "alex-twal",
   "aliases": [],
-  "position": null,
+  "position": "Lock",
   "seasons": [
    {
     "season": 2027,
@@ -9199,7 +9199,7 @@
   "name": "Tony Sukkar",
   "slug": "tony-sukkar",
   "aliases": [],
-  "position": null,
+  "position": "Second-row",
   "seasons": [
    {
     "season": 2027,

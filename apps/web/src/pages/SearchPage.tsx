@@ -37,7 +37,7 @@ export default function SearchPage() {
 
   useDocumentMeta({
     title: "Search",
-    description: "Search NRL podcast transcripts, chapters, and episodes on Full Set.",
+    description: "Search NRL players and contracts, and podcast transcripts, chapters and episodes on Full Set.",
     path: "/search",
     noindex: true,
   });
@@ -75,10 +75,10 @@ export default function SearchPage() {
   return (
     <div className="max-w-3xl mx-auto p-4">
       <h1 className="font-display italic font-black text-2xl sm:text-3xl tracking-tight text-white uppercase mb-1.5">
-        What's Been Said
+        Search
       </h1>
       <p className="text-slate-400 text-sm mb-4">
-        Search what NRL podcasts, shows, and clips have said about any player, team, or topic.
+        Find any player's contract and club, and what NRL podcasts, shows and clips have said about any player, team or topic.
       </p>
       <form onSubmit={handleSubmit} className="flex gap-2 mb-5">
         <input
