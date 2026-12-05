@@ -15,7 +15,8 @@ CLUB = {"Brisbane Broncos":"broncos","Canberra Raiders":"raiders","Canterbury-Ba
 ART_CLUB = {"Brisbane Broncos":"broncos","Canberra Raiders":"raiders","Canterbury-Bankstown Bulldogs":"bulldogs","Cronulla-Sutherland Sharks":"sharks","Gold Coast Titans":"titans","Manly Warringah Sea Eagles":"sea-eagles","Melbourne Storm":"storm","Newcastle Knights":"knights","New Zealand Warriors":"warriors","North Queensland Cowboys":"cowboys","Parramatta Eels":"eels","Penrith Panthers":"panthers","Perth Bears":"perth-bears","PNG Chiefs":"png-chiefs","South Sydney Rabbitohs":"rabbitohs","St George Illawarra Dragons":"dragons","Sydney Roosters":"roosters","The Dolphins":"dolphins","Wests Tigers":"wests-tigers"}
 
 RENAME = {"Clinton Gutherson":"Clint Gutherson","William Kennedy":"Will Kennedy","Samuel Hughes":"Sam Hughes","Dominic Young":"Dom Young","Penisini":"Richard Penisini","Elijah Salesa Leaumoana":"Elijah Salesa-Leaumoana","Kalani Going":"Kalani Leuluai-Going","Pat Carrigan":"Patrick Carrigan"}
-SKIP_ZT = {"Fynn Laffranchi","Zane Timmins"}           # train-and-trial
+SKIP_ZT = {"Fynn Laffranchi","Zane Timmins",            # train-and-trial
+           "Wil Sullivan"}                                # medically retired May 2026 (Knights)
 JUNIORS = {"Liam Challenor","Jamie Curran","Chris Matagi"}  # junior deals, not NRL lists
 
 def clean(n): return RENAME.get(re.sub(r"\s*\((c|cc)\)\s*$","",n).strip(), re.sub(r"\s*\((c|cc)\)\s*$","",n).strip())

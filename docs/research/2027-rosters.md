@@ -123,3 +123,5 @@ Follower replies to the @NRLCentral question (4 Dec, sent by the owner, applied)
 Counts now: Roosters 24, Cowboys 25, Broncos/Raiders/Sharks/Sea Eagles/Storm/
 Panthers/Dragons/Bears 27, Wests Tigers/Bulldogs/Dolphins/Knights/Eels 28,
 Titans/Rabbitohs/Warriors 29.
+
+Wil Sullivan (Knights): medically retired May 2026 — not in 2027 or 2028 counts. Knights 27 for 2027.
