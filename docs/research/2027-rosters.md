@@ -131,3 +131,5 @@ Updated Zero Tackle file (6 Dec, v2 with options and per-season prices): no play
 Jarome Luai (5 Dec, owner sent CODE Sports 28 Aug): two-year Chiefs deal, 2028–29, player option for 2030. Squads and tracker updated (to 2029).
 
 Deine Mariner (5 Dec, owner): reported Chiefs deal from 2029 (CODE Sports 5 Dec: agreed to join the Chiefs in 2029; Broncos weighing a 2028 deal). Tracker entry reported; squads show 2029 Chiefs* with length not reported, 2028 open. Market wrap: show as 'from 2029'.
+
+Chiefs lengths (5 Dec, from the club's announcements as quoted in coverage; NRL.com pages need a login): Alex Johnston one-year deal (2028 only); Joseph Manu two-year deal (2028–29); Luai 2028–29 with a 2030 option confirmed. Tracker updated. Still unknown: Matty Lees (club/Saints give no length; Rugby League Hub says two years, unconfirmed). Navale (reported): Telegraph via Zero Tackle says three years. O'Sullivan (reported): no length found.
