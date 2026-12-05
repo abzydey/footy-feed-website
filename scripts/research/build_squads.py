@@ -183,6 +183,11 @@ for k, p in P.items():
         for nm in [p["name"], *p["aliases"]]:
             if key(nm) in TLK: p["position"] = TLK[key(nm)]; break
 
+# G3. Contract lengths from later reports
+# Luai: two-year Chiefs deal (2028–29) with a player option for 2030 (CODE Sports, 28 Aug 2026).
+put("Jarome Luai", 2029, "png-chiefs", "TOP_30", 1200000, note="Player option for 2030")
+player("Jarome Luai")["seasons"][2028].pop("note", None)
+
 # H. Output
 out = []; slugs = collections.Counter()
 def slugify(s): return re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKD",s.lower()).encode("ascii","ignore").decode()).strip("-")
