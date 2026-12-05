@@ -52,8 +52,11 @@ For the market wrap, pull the week's moves from
 ## Photo posts (Post Maker)
 
 ```
-node brand/graphics/post.cjs <photo> <breaking|team|signing> "<headline>" "<summary>" <name> "<source>" [fromClub toClub]
+node brand/graphics/post.cjs <photo> <breaking|team|signing> "<headline>" "<summary>" <name> "<source>" [fromClub toClub | club]
 ```
+
+For team/breaking posts the optional last argument is the club slug for the colour
+stripe; leave it out for no stripe.
 
 Builds `brand/post-maker` and saves `out/<name>.png`. Use "team" (purple
 "Team news" kicker) for talking points that aren't breaking. A long source line

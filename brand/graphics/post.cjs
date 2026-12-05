@@ -2,7 +2,7 @@
 // claude.ai/artifact/Jny48jAg7azC8JxrGq1ncX. Only the Instagram post size is
 // saved: that's the only one the owner uses.
 //
-// node brand/graphics/post.cjs <photo> <breaking|team|signing> "<headline>" "<summary>" <name> "<source>" [fromClub toClub]
+// node brand/graphics/post.cjs <photo> <breaking|team|signing> "<headline>" "<summary>" <name> "<source>" [fromClub toClub | club]
 //   → brand/graphics/out/<name>.png
 // For a signing, fromClub/toClub are Team slugs; the same club both sides makes
 // a re-signing card ("Re-signed", with the summary instead of a club → club line).
@@ -22,6 +22,9 @@ execFileSync("node", [path.join(__dirname, "../post-maker/build.cjs"), maker]);
   await p.click(`[data-type="${type}"]`);
   await p.setInputFiles("#photo", path.resolve(photo));
   if (type === "signing") { await p.selectOption("#fromClub", fromClub); await p.selectOption("#toClub", toClub); }
+  // Team/breaking: the optional 7th argument is the club whose colours go on the
+  // stripe. Always set it, so the Post Maker's example club (Knights) never leaks in.
+  else await p.selectOption("#club", fromClub || "");
   await p.fill("#headline", headline);
   await p.fill("#summary", summary || "");
   await p.fill("#source", source || "");
