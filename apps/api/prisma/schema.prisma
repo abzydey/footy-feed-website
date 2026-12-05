@@ -118,6 +118,7 @@ model Team {
   transfersIn      Transfer[]        @relation("TransferTo")
   transfersOut     Transfer[]        @relation("TransferFrom")
   freeAgents       FreeAgent[]
+  squadSeasons     SquadSeason[]
 
   @@map("teams")
 }
@@ -889,4 +890,56 @@ model WorldCupSquad {
   updatedAt   DateTime @updatedAt
 
   @@map("world_cup_squads")
+}
+
+// ---------------------------------------------------------------------------
+// Squads and contracts: every NRL player we know of, and one row per season
+// he's contracted for (club, top 30 or development, reported salary). Its own
+// table, not Player: Player is the team-list/injury record the pollers write,
+// keyed per club, while a contract follows the player across clubs (e.g. a
+// 2027 Broncos season and 2028–30 Chiefs seasons). Loaded by
+// scripts/loadSquads.ts from docs/research (owner-checked data); our own
+// stories and the owner's rulings override the source lists.
+// ---------------------------------------------------------------------------
+model SquadPlayer {
+  id        String        @id @default(cuid())
+  name      String
+  slug      String        @unique
+  // Other spellings ("William Kennedy" for Will Kennedy) so search finds them.
+  aliases   String[]
+  position  String?
+  note      String?
+  seasons   SquadSeason[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([name])
+  @@map("squad_players")
+}
+
+enum SquadList {
+  TOP_30
+  DEVELOPMENT
+}
+
+model SquadSeason {
+  id        String      @id @default(cuid())
+  playerId  String
+  player    SquadPlayer @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  season    Int
+  teamId    String
+  team      Team        @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  // Null = not known whether top 30 or development.
+  list      SquadList?
+  // Reported salary for the season in dollars (media reports, never official).
+  salary    Int?
+  // Deal reported by the media but not announced by the club yet.
+  reported  Boolean     @default(false)
+  note      String?
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@unique([playerId, season])
+  @@index([teamId, season])
+  @@map("squad_seasons")
 }

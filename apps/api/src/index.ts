@@ -36,6 +36,7 @@ import injuriesRouter from "./routes/injuries";
 import articlesRouter from "./routes/articles";
 import transfersRouter from "./routes/transfers";
 import freeAgentsRouter from "./routes/freeAgents";
+import playersRouter, { squadsRouter } from "./routes/players";
 import worldCupRouter from "./routes/worldCup";
 import adminAlertsRouter from "./routes/adminAlerts";
 import adminDbBridgeRouter from "./routes/adminDbBridge";
@@ -100,6 +101,8 @@ app.use("/api/injuries", injuriesRouter);
 app.use("/api/articles", articlesRouter);
 app.use("/api/transfers", transfersRouter);
 app.use("/api/free-agents", freeAgentsRouter);
+app.use("/api/players", playersRouter);
+app.use("/api/squads", squadsRouter);
 app.use("/api/world-cup", worldCupRouter);
 
 // Admin panel (auth + write endpoints for events feed the brief pages + alerts)
