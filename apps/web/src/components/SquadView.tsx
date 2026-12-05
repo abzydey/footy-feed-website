@@ -12,6 +12,9 @@ import { RowListSkeleton } from "./ui/Skeleton";
 // Reported deals have a dashed outline, development seasons a "D". Sorted by
 // when each contract ends, soonest first, so the off-contract list is on top.
 const YEARS = 5;
+// Deals whose length hasn't been reported: the season after shows a "?" so
+// they don't read as one-year deals.
+const UNKNOWN_LENGTH = "Contract length not reported";
 
 type Row = SquadGrid["players"][number] & { until: number; cur: SquadSeasonCell | undefined };
 
@@ -96,6 +99,9 @@ function Legend({ team }: { team: TransferTeam }) {
       <span className="flex items-center gap-1.5">
         <span className="w-3.5 h-3.5 rounded-[4px] border border-white/15" /> Not signed
       </span>
+      <span className="flex items-center gap-1.5">
+        <span className="w-3.5 h-3.5 rounded-[4px] border border-dashed border-white/25 grid place-items-center text-[9px] font-black">?</span> Length not reported
+      </span>
     </div>
   );
 }
@@ -134,7 +140,7 @@ function Block({ title, rows, years, team }: { title: string; rows: Row[]; years
                   {sub && <span className="block text-[11.5px] text-slate-400 truncate">{sub}</span>}
                 </span>
                 {years.map((y) => (
-                  <Cell key={y} s={r.seasons.find((s) => s.season === y)} teamId={team.id} />
+                  <Cell key={y} s={r.seasons.find((s) => s.season === y)} teamId={team.id} unknownLength={r.seasons.some((s) => s.season === y - 1 && s.note === UNKNOWN_LENGTH)} />
                 ))}
               </Link>
             );
@@ -145,8 +151,14 @@ function Block({ title, rows, years, team }: { title: string; rows: Row[]; years
   );
 }
 
-function Cell({ s, teamId }: { s: SquadSeasonCell | undefined; teamId: string }) {
+function Cell({ s, teamId, unknownLength }: { s: SquadSeasonCell | undefined; teamId: string; unknownLength?: boolean }) {
   const base = "h-7 rounded-[6px] grid place-items-center text-[10px] font-black tracking-tight";
+  if (!s && unknownLength)
+    return (
+      <span title="Contract length not reported" className={`${base} border border-dashed border-white/25 text-slate-400 text-[12px]`}>
+        ?
+      </span>
+    );
   if (!s) return <span className={`${base} border border-white/10`} />;
   const c = cellColor(s.team);
   const own = s.team.id === teamId;
