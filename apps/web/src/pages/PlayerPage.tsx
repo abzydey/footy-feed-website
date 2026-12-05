@@ -67,6 +67,11 @@ export default function PlayerPage() {
             Reported to have agreed a deal with the {reportedNext.team.shortName} from {reportedNext.season}, not yet announced by the club.*
           </div>
         )}
+        <div className="text-[13px] text-slate-400 mt-1.5">
+          {player.seasons.some((s) => s.salary != null)
+            ? "Salary as reported in the media, not an official figure."
+            : "Salary not disclosed. Clubs don't release player salaries, so we only show figures reported in the media."}
+        </div>
         {offContract && player.freeAgent!.linked.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
             <span className="text-[12px] text-slate-500 mr-1">Linked:</span>

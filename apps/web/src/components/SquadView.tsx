@@ -61,7 +61,7 @@ export default function SquadView({ teamSlug, teamName }: { teamSlug: string; te
       {reported.length > 0 && <Section title="Reported, not yet announced" players={reported} teamName={teamName} season={squad.season} />}
 
       <p className="text-[12px] text-slate-500 leading-relaxed mt-4">
-        Contracts as reported. Salaries are media reports, not official figures. Clubs don't always say whether a young
+        Contracts as reported. Clubs don't release salaries: figures shown are media reports, and players without one haven't had a salary reported. Clubs don't always say whether a young
         player is top 30 or development, so counts can change. Spot something wrong? Let us know.
       </p>
     </div>
