@@ -52,6 +52,50 @@ export interface Transfer {
   } | null;
 }
 
+// Squads and player contracts (the API's SquadPlayer/SquadSeason).
+export type SquadList = "TOP_30" | "DEVELOPMENT";
+export interface SquadEntry {
+  name: string;
+  slug: string;
+  position: string | null;
+  list: SquadList | null;
+  salary: number | null;
+  reported: boolean;
+  note: string | null;
+  contractUntil: number;
+  nextClub: { team: TransferTeam; from: number; reported: boolean } | null;
+}
+export interface Squad {
+  team: TransferTeam;
+  season: number;
+  seasons: number[];
+  players: SquadEntry[];
+}
+export interface PlayerSearchResult {
+  name: string;
+  slug: string;
+  position: string | null;
+  team: TransferTeam | null;
+  contractUntil: number | null;
+}
+export interface PlayerProfile {
+  name: string;
+  slug: string;
+  position: string | null;
+  note: string | null;
+  seasons: { season: number; team: TransferTeam; list: SquadList | null; salary: number | null; reported: boolean; note: string | null }[];
+  freeAgent: {
+    season: number;
+    team: TransferTeam | null;
+    tier: FreeAgentTier | null;
+    linked: TransferTeam[];
+    freeAgentNow: boolean;
+    note: string | null;
+  } | null;
+  transfers: Transfer[];
+  stories: { id: string; headline: string; createdAt: string; sourceName: string | null; sourceUrl: string | null; slug: string | null; isOriginalArticle: boolean; type: string }[];
+}
+
 // One player on the free agency list (the API's FreeAgent, with where he
 // ended up worked out from the signings tracker).
 export type FreeAgentTier = "MARQUEE" | "STAR" | "ESTABLISHED" | "VALUE" | "RISING";
@@ -388,6 +432,9 @@ export const api = {
     return request<Transfer[]>(`/transfers${qs ? `?${qs}` : ""}`);
   },
   listFreeAgents: () => request<{ season: number; players: FreeAgent[] }>("/free-agents"),
+  searchPlayers: (q: string) => request<PlayerSearchResult[]>(`/players/search?q=${encodeURIComponent(q)}`),
+  getPlayer: (slug: string) => request<PlayerProfile>(`/players/${encodeURIComponent(slug)}`),
+  getSquad: (team: string, season?: number) => request<Squad>(`/squads/${team}${season ? `?season=${season}` : ""}`),
   listGames: (round?: string) => request<Game[]>(`/games${round ? `?round=${encodeURIComponent(round)}` : ""}`),
   listRounds: () => request<string[]>("/games/rounds"),
   getGame: (id: string) => request<GameDetail>(`/games/${id}`),

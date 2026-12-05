@@ -201,6 +201,19 @@ async function metaFor(path: string): Promise<PageMeta> {
     };
   }
 
+  if ((m = path.match(/^\/players\/([^/]+)$/))) {
+    const pl = await api<{ name: string; slug: string; position: string | null; seasons: { season: number; team: { name: string } }[] }>(`/players/${encodeURIComponent(m[1])}`);
+    if (!pl) return notFound(path);
+    const cur = pl.seasons.find((x) => x.season >= 2027) ?? pl.seasons[pl.seasons.length - 1];
+    const last = pl.seasons[pl.seasons.length - 1];
+    return {
+      title: `${pl.name} contract`,
+      description: `${pl.name}${cur ? ` (${cur.team.name})` : ""}${last ? `: signed to the end of ${last.season}` : ""}. Club by season, reported salary and the latest news on Full Set.`,
+      path: `/players/${pl.slug}`,
+      jsonLd: { "@context": "https://schema.org", "@type": "Person", name: pl.name, ...(cur ? { memberOf: { "@type": "SportsTeam", name: cur.team.name } } : {}), url: `${SITE_URL}/players/${pl.slug}` },
+    };
+  }
+
   if ((m = path.match(/^\/games\/([^/]+)$/))) {
     const r = await api<{ game: {
       id: string;

@@ -123,6 +123,15 @@ temp file first (avoids shell-quoting problems with apostrophes).
   announces their times.
 - `setLateMailUrl.ts <url>` — pin the weekly NRL.com team-list article.
 - `bulkImportInjuries.ts` — status-only injury import (never creates news).
+- Squads and contracts (player pages at /players/:slug, club Squad tab,
+  player search): `SquadPlayer`/`SquadSeason`, built by
+  `scripts/research/build_squads.py` from the Zero Tackle 2027 data in
+  `docs/research/`, the owner's rulings (encoded in that script), the tracker,
+  the free agency list and the 2028 roster article. After any signing,
+  re-signing or free agency change, run `bash scripts/refreshSquads.sh` (from
+  the repo root) so squads match. A top 30 vs development ruling or a reported
+  salary goes into build_squads.py, then refresh. Our stories win over the
+  source lists; salaries shown are media reports only.
 
 Team slugs: broncos, bulldogs, cowboys, dolphins, dragons, eels, knights,
 panthers, rabbitohs, raiders, roosters, sea-eagles, sharks, storm, titans,

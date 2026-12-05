@@ -7,6 +7,7 @@ import { useDocumentMeta } from "../lib/useDocumentMeta";
 import TeamBadge from "../components/TeamBadge";
 import TransferRow from "../components/TransferRow";
 import PageHero from "../components/ui/PageHero";
+import PlayerSearch from "../components/PlayerSearch";
 import { FeedSkeleton } from "../components/ui/Skeleton";
 
 // The season the off-season moves are for: from September on, next year.
@@ -86,6 +87,10 @@ export default function SigningsPage() {
         title="Signings Tracker"
         subtitle="Every confirmed signing, re-signing and departure, club by club."
       />
+
+      <div className="mt-3 mb-1">
+        <PlayerSearch />
+      </div>
 
       <Link
         to="/free-agents"

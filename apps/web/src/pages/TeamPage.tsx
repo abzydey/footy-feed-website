@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import SquadView from "../components/SquadView";
 
 import { api, EventItem, Game, LadderRow, Player, Team, TeamListStages } from "../lib/api";
 import { ordinal } from "../lib/format";
@@ -25,7 +26,7 @@ const INJURY_COLOR: Record<string, string> = {
   SUSPENDED: "text-brand-siren",
 };
 
-const TEAM_TABS = ["Overview", "Fixtures", "Stats"] as const;
+const TEAM_TABS = ["Overview", "Squad", "Fixtures", "Stats"] as const;
 type TeamTab = (typeof TEAM_TABS)[number];
 
 function formatKickoff(iso: string) {
@@ -322,6 +323,8 @@ export default function TeamPage() {
       </div>
 
       <div className="max-w-3xl mx-auto p-4">
+        {teamTab === "Squad" && <SquadView teamSlug={team.slug} teamName={team.shortName} />}
+
         {teamTab === "Stats" &&
           (ladderRow ? (
             <div className="bg-surface border border-white/[.07] rounded-2xl overflow-hidden">

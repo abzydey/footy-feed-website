@@ -1,0 +1,9944 @@
+[
+ {
+  "name": "Mitch Barnett",
+  "slug": "mitch-barnett",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Shawn Blore",
+  "slug": "shawn-blore",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Cameron Bukowski",
+  "slug": "cameron-bukowski",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Patrick Carrigan",
+  "slug": "patrick-carrigan",
+  "aliases": [
+   "Pat Carrigan"
+  ],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30",
+    "salary": 750000
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30",
+    "salary": 750000
+   }
+  ]
+ },
+ {
+  "name": "Phillip Coates",
+  "slug": "phillip-coates",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Wilson De Courcey",
+  "slug": "wilson-de-courcey",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tom Duffy",
+  "slug": "tom-duffy",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Dane Gagai",
+  "slug": "dane-gagai",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ben Hunt",
+  "slug": "ben-hunt",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Josiah Karapani",
+  "slug": "josiah-karapani",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ezra Mam",
+  "slug": "ezra-mam",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30",
+    "salary": 750000
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30",
+    "salary": 750000
+   },
+   {
+    "season": 2029,
+    "team": "broncos",
+    "list": "TOP_30",
+    "salary": 750000
+   }
+  ]
+ },
+ {
+  "name": "Deine Mariner",
+  "slug": "deine-mariner",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Blake Mozer",
+  "slug": "blake-mozer",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Cory Paix",
+  "slug": "cory-paix",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Hayze Perham",
+  "slug": "hayze-perham",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jonah Pezet",
+  "slug": "jonah-pezet",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Brendan Piakura",
+  "slug": "brendan-piakura",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jordan Riki",
+  "slug": "jordan-riki",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Preston Riki",
+  "slug": "preston-riki",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Va'a Semu",
+  "slug": "va-a-semu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kotoni Staggs",
+  "slug": "kotoni-staggs",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ben Talty",
+  "slug": "ben-talty",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Aublix Tawha",
+  "slug": "aublix-tawha",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Antonio Verhoeven",
+  "slug": "antonio-verhoeven",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Reece Walsh",
+  "slug": "reece-walsh",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30",
+    "salary": 800000
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30",
+    "salary": 800000
+   },
+   {
+    "season": 2029,
+    "team": "broncos",
+    "list": "TOP_30",
+    "salary": 800000
+   }
+  ]
+ },
+ {
+  "name": "Billy Walters",
+  "slug": "billy-walters",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Xavier Willison",
+  "slug": "xavier-willison",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 1000000
+   },
+   {
+    "season": 2029,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 1000000
+   },
+   {
+    "season": 2030,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 1000000
+   }
+  ]
+ },
+ {
+  "name": "Richard Penisini",
+  "slug": "richard-penisini",
+  "aliases": [
+   "Penisini"
+  ],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "broncos",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Coby Black",
+  "slug": "coby-black",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sione Finau",
+  "slug": "sione-finau",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Lipoi Hopoi",
+  "slug": "lipoi-hopoi",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Zac Hosking",
+  "slug": "zac-hosking",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jaiyden Hunt",
+  "slug": "jaiyden-hunt",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sebastian Kris",
+  "slug": "sebastian-kris",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Daine Laurie",
+  "slug": "daine-laurie",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ata Mariota",
+  "slug": "ata-mariota",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Myles Martin",
+  "slug": "myles-martin",
+  "aliases": [],
+  "position": "Lock",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Noah Martin",
+  "slug": "noah-martin",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Matty Nicholson",
+  "slug": "matty-nicholson",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Josiah Pahulu",
+  "slug": "josiah-pahulu",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Owen Pattie",
+  "slug": "owen-pattie",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Joe Roddy",
+  "slug": "joe-roddy",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ethan Sanders",
+  "slug": "ethan-sanders",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Simi Sasagi",
+  "slug": "simi-sasagi",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Xavier Savage",
+  "slug": "xavier-savage",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Malachi Smith",
+  "slug": "malachi-smith",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Chevy Stewart",
+  "slug": "chevy-stewart",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ethan Strange",
+  "slug": "ethan-strange",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jed Stuart",
+  "slug": "jed-stuart",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Savelio Tamale",
+  "slug": "savelio-tamale",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Joseph Tapine",
+  "slug": "joseph-tapine",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30",
+    "salary": 950000
+   }
+  ]
+ },
+ {
+  "name": "Matthew Timoko",
+  "slug": "matthew-timoko",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Mark Tuialii",
+  "slug": "mark-tuialii",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kaeo Weekes",
+  "slug": "kaeo-weekes",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30",
+    "salary": 850000
+   },
+   {
+    "season": 2029,
+    "team": "raiders",
+    "list": "TOP_30",
+    "salary": 850000
+   }
+  ]
+ },
+ {
+  "name": "Hudson Young",
+  "slug": "hudson-young",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30",
+    "salary": 650000
+   },
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 1000000
+   },
+   {
+    "season": 2029,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 1000000
+   }
+  ]
+ },
+ {
+  "name": "Mitchell Brophy",
+  "slug": "mitchell-brophy",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Sosaia Alatini",
+  "slug": "sosaia-alatini",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jaxson Allen",
+  "slug": "jaxson-allen",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Matt Burton",
+  "slug": "matt-burton",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30",
+    "salary": 750000
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Gordon Chan Kum Tong",
+  "slug": "gordon-chan-kum-tong",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Stephen Crichton",
+  "slug": "stephen-crichton",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30",
+    "salary": 850000
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2031,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Lachlan Galvin",
+  "slug": "lachlan-galvin",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30",
+    "salary": 750000
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30",
+    "salary": 750000
+   }
+  ]
+ },
+ {
+  "name": "Harry Hayes",
+  "slug": "harry-hayes",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Bailey Hayward",
+  "slug": "bailey-hayward",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sam Hughes",
+  "slug": "sam-hughes",
+  "aliases": [
+   "Samuel Hughes"
+  ],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Alekolasimi Jones",
+  "slug": "alekolasimi-jones",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Viliame Kikau",
+  "slug": "viliame-kikau",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Max King",
+  "slug": "max-king",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jacob Kiraz",
+  "slug": "jacob-kiraz",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Finau Latu",
+  "slug": "finau-latu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Freddy Lussick",
+  "slug": "freddy-lussick",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jesse McLean",
+  "slug": "jesse-mclean",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jacob Preston",
+  "slug": "jacob-preston",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2031,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jethro Rinakama",
+  "slug": "jethro-rinakama",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jaeman Salmon",
+  "slug": "jaeman-salmon",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jeral Skelton",
+  "slug": "jeral-skelton",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Logan Spinks",
+  "slug": "logan-spinks",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Leo Thompson",
+  "slug": "leo-thompson",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30",
+    "salary": 825000
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30",
+    "salary": 825000
+   },
+   {
+    "season": 2029,
+    "team": "bulldogs",
+    "list": "TOP_30",
+    "salary": 825000
+   }
+  ]
+ },
+ {
+  "name": "Connor Tracey",
+  "slug": "connor-tracey",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Enari Tuala",
+  "slug": "enari-tuala",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sitili Tupouniua",
+  "slug": "sitili-tupouniua",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30",
+    "salary": 600000
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30",
+    "salary": 600000
+   }
+  ]
+ },
+ {
+  "name": "Jack Underhill",
+  "slug": "jack-underhill",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Connor Votano",
+  "slug": "connor-votano",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Mitchell Woods",
+  "slug": "mitchell-woods",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Alex Conti",
+  "slug": "alex-conti",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2029,
+    "team": "bulldogs",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Kaawyn Patterson",
+  "slug": "kaawyn-patterson",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "bulldogs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jed Reardon",
+  "slug": "jed-reardon",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "bulldogs",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Blayke Brailey",
+  "slug": "blayke-brailey",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Billy Burns",
+  "slug": "billy-burns",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jesse Colquhoun",
+  "slug": "jesse-colquhoun",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Thomas Dellow",
+  "slug": "thomas-dellow",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Felix Fa'atili",
+  "slug": "felix-fa-atili",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Brad Fearnley",
+  "slug": "brad-fearnley",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Addin Fonua-Blake",
+  "slug": "addin-fonua-blake",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30",
+    "salary": 1000000
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30",
+    "salary": 1000000
+   }
+  ]
+ },
+ {
+  "name": "Michael Gabrael",
+  "slug": "michael-gabrael",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Harrison Hassett",
+  "slug": "harrison-hassett",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tuku Hau Tapuha",
+  "slug": "tuku-hau-tapuha",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Thomas Hazelton",
+  "slug": "thomas-hazelton",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Blake Hosking",
+  "slug": "blake-hosking",
+  "aliases": [],
+  "position": "Lock",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Nicho Hynes",
+  "slug": "nicho-hynes",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30",
+    "salary": 1000000
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30",
+    "salary": 1000000
+   },
+   {
+    "season": 2029,
+    "team": "sharks",
+    "list": "TOP_30",
+    "salary": 1000000
+   }
+  ]
+ },
+ {
+  "name": "KL Iro",
+  "slug": "kl-iro",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Liam Ison",
+  "slug": "liam-ison",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Leo Jaques",
+  "slug": "leo-jaques",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Riley Jones",
+  "slug": "riley-jones",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Oregon Kaufusi",
+  "slug": "oregon-kaufusi",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Will Kennedy",
+  "slug": "will-kennedy",
+  "aliases": [
+   "William Kennedy"
+  ],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ronaldo Mulitalo",
+  "slug": "ronaldo-mulitalo",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Briton Nikora",
+  "slug": "briton-nikora",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30",
+    "salary": 600000
+   }
+  ]
+ },
+ {
+  "name": "Riley Pollard",
+  "slug": "riley-pollard",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Hohepa Puru",
+  "slug": "hohepa-puru",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sam Stonestreet",
+  "slug": "sam-stonestreet",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Braydon Trindall",
+  "slug": "braydon-trindall",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30",
+    "salary": 650000
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30",
+    "salary": 650000
+   }
+  ]
+ },
+ {
+  "name": "Owen Trout",
+  "slug": "owen-trout",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Teig Wilton",
+  "slug": "teig-wilton",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kain Anderson",
+  "slug": "kain-anderson",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jack Bostock",
+  "slug": "jack-bostock",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Selwyn Cobbo",
+  "slug": "selwyn-cobbo",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2031,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kurt Donoghoe",
+  "slug": "kurt-donoghoe",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Herbie Farnworth",
+  "slug": "herbie-farnworth",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "John Fineanganofo",
+  "slug": "john-fineanganofo",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kulikefu Finefeuiaki",
+  "slug": "kulikefu-finefeuiaki",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tom Flegler",
+  "slug": "tom-flegler",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30",
+    "salary": 900000
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Trai Fuller",
+  "slug": "trai-fuller",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Zac Garton",
+  "slug": "zac-garton",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tom Gilbert",
+  "slug": "tom-gilbert",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Isaiya Katoa",
+  "slug": "isaiya-katoa",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30",
+    "salary": 650000
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30",
+    "salary": 650000
+   }
+  ]
+ },
+ {
+  "name": "Felise Kaufusi",
+  "slug": "felise-kaufusi",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Morgan Knowles",
+  "slug": "morgan-knowles",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kilarney Lavender",
+  "slug": "kilarney-lavender",
+  "aliases": [
+   "Killarney Lavender"
+  ],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Connelly Lemuelu",
+  "slug": "connelly-lemuelu",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30",
+    "reported": true,
+    "note": "Reported, not yet announced by the club"
+   }
+  ]
+ },
+ {
+  "name": "Jeremy Marshall-King",
+  "slug": "jeremy-marshall-king",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Francis Molo",
+  "slug": "francis-molo",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tevita Naufahu",
+  "slug": "tevita-naufahu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "LJ Nonu",
+  "slug": "lj-nonu",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Max Plath",
+  "slug": "max-plath",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Brian Pouniu",
+  "slug": "brian-pouniu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Elijah Rasmussen",
+  "slug": "elijah-rasmussen",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Brad Schneider",
+  "slug": "brad-schneider",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sebastian Su'a",
+  "slug": "sebastian-su-a",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Lewis Symonds",
+  "slug": "lewis-symonds",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Hamiso Tabuai-Fidow",
+  "slug": "hamiso-tabuai-fidow",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "George Williams",
+  "slug": "george-williams",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tyreece Tait",
+  "slug": "tyreece-tait",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Cooper Bai",
+  "slug": "cooper-bai",
+  "aliases": [],
+  "position": "Lock",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "AJ Brimson",
+  "slug": "aj-brimson",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30",
+    "salary": 850000
+   },
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 750000
+   },
+   {
+    "season": 2029,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 750000
+   },
+   {
+    "season": 2030,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 750000
+   }
+  ]
+ },
+ {
+  "name": "Jayden Campbell",
+  "slug": "jayden-campbell",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2031,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Adam Christensen",
+  "slug": "adam-christensen",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jaylan De Groot",
+  "slug": "jaylan-de-groot",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tino Fa'asuamaleaui",
+  "slug": "tino-fa-asuamaleaui",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30",
+    "salary": 1200000
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30",
+    "salary": 1200000
+   },
+   {
+    "season": 2029,
+    "team": "titans",
+    "list": "TOP_30",
+    "salary": 1200000
+   },
+   {
+    "season": 2030,
+    "team": "titans",
+    "list": "TOP_30",
+    "salary": 1200000
+   },
+   {
+    "season": 2031,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Siale Faeamani",
+  "slug": "siale-faeamani",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Max Feagai",
+  "slug": "max-feagai",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Beau Fermor",
+  "slug": "beau-fermor",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jojo Fifita",
+  "slug": "jojo-fifita",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Moeaki Fotuaika",
+  "slug": "moeaki-fotuaika",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30",
+    "salary": 750000
+   }
+  ]
+ },
+ {
+  "name": "Tony Francis",
+  "slug": "tony-francis",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Brock Gray",
+  "slug": "brock-gray",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Klese Haas",
+  "slug": "klese-haas",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Luke Hanson",
+  "slug": "luke-hanson",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Zane Harrison",
+  "slug": "zane-harrison",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Arama Hau",
+  "slug": "arama-hau",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Mawene Hiroti",
+  "slug": "mawene-hiroti",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Dean Ieremia",
+  "slug": "dean-ieremia",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Lachlan Ilias",
+  "slug": "lachlan-ilias",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sunny Kama",
+  "slug": "sunny-kama",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Keano Kini",
+  "slug": "keano-kini",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kurtis Morrin",
+  "slug": "kurtis-morrin",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Oliver Pascoe",
+  "slug": "oliver-pascoe",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Josh Patston",
+  "slug": "josh-patston",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tyler Pereira",
+  "slug": "tyler-pereira",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Chris Randall",
+  "slug": "chris-randall",
+  "aliases": [],
+  "position": "Lock",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Luke Sommerton",
+  "slug": "luke-sommerton",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jensen Taumoepeau",
+  "slug": "jensen-taumoepeau",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jai Bilish",
+  "slug": "jai-bilish",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Bodhi Sharpley",
+  "slug": "bodhi-sharpley",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Luke Brooks",
+  "slug": "luke-brooks",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30",
+    "salary": 650000
+   }
+  ]
+ },
+ {
+  "name": "Ethan Bullemor",
+  "slug": "ethan-bullemor",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kayliss Fatialofa",
+  "slug": "kayliss-fatialofa",
+  "aliases": [
+   "Kaylis Faitalofa"
+  ],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Clayton Faulalo",
+  "slug": "clayton-faulalo",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Josh Feledy",
+  "slug": "josh-feledy",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Hugo Hart",
+  "slug": "hugo-hart",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kobe Hetherington",
+  "slug": "kobe-hetherington",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Lehi Hopoate",
+  "slug": "lehi-hopoate",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tolutau Koula",
+  "slug": "tolutau-koula",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2031,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Simione Laiafi",
+  "slug": "simione-laiafi",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ashton Large",
+  "slug": "ashton-large",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Onitoni Large",
+  "slug": "onitoni-large",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Toni Mataele",
+  "slug": "toni-mataele",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Davvy Moale",
+  "slug": "davvy-moale",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Caleb Navale",
+  "slug": "caleb-navale",
+  "aliases": [],
+  "position": "Lock",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 475000,
+    "reported": true,
+    "note": "Contract length not reported"
+   }
+  ]
+ },
+ {
+  "name": "Haumole Olakau'atu",
+  "slug": "haumole-olakau-atu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30",
+    "salary": 850000
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30",
+    "salary": 850000
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30",
+    "salary": 850000
+   },
+   {
+    "season": 2030,
+    "team": "sea-eagles",
+    "list": "TOP_30",
+    "salary": 850000
+   },
+   {
+    "season": 2031,
+    "team": "sea-eagles",
+    "list": "TOP_30",
+    "salary": 850000
+   }
+  ]
+ },
+ {
+  "name": "Taniela Paseka",
+  "slug": "taniela-paseka",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30",
+    "salary": 725000
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30",
+    "salary": 725000
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30",
+    "salary": 725000
+   }
+  ]
+ },
+ {
+  "name": "Jason Saab",
+  "slug": "jason-saab",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jackson Shereb",
+  "slug": "jackson-shereb",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jake Simpkin",
+  "slug": "jake-simpkin",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Starford To'a",
+  "slug": "starford-to-a",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ben Trbojevic",
+  "slug": "ben-trbojevic",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jake Trbojevic",
+  "slug": "jake-trbojevic",
+  "aliases": [],
+  "position": "Lock",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tom Trbojevic",
+  "slug": "tom-trbojevic",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30",
+    "salary": 900000
+   }
+  ]
+ },
+ {
+  "name": "Corey Waddell",
+  "slug": "corey-waddell",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Brandon Wakeham",
+  "slug": "brandon-wakeham",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Joey Walsh",
+  "slug": "joey-walsh",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Navren Willett",
+  "slug": "navren-willett",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jai Bowden",
+  "slug": "jai-bowden",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Cooper Clarke",
+  "slug": "cooper-clarke",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2031,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2032,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Xavier Coates",
+  "slug": "xavier-coates",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sua Fa'alogo",
+  "slug": "sua-fa-alogo",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2031,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Harry Grant",
+  "slug": "harry-grant",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jack Hetherington",
+  "slug": "jack-hetherington",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jack Howarth",
+  "slug": "jack-howarth",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30",
+    "salary": 500000
+   }
+  ]
+ },
+ {
+  "name": "Stanley Huen",
+  "slug": "stanley-huen",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jahrome Hughes",
+  "slug": "jahrome-hughes",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jamayne Isaako",
+  "slug": "jamayne-isaako",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Eliesa Katoa",
+  "slug": "eliesa-katoa",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Oryn Keeley",
+  "slug": "oryn-keeley",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Josh King",
+  "slug": "josh-king",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Moses Leo",
+  "slug": "moses-leo",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ativalu Lisati",
+  "slug": "ativalu-lisati",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Trent Loiero",
+  "slug": "trent-loiero",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Alec MacDonald",
+  "slug": "alec-macdonald",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Cameron Munster",
+  "slug": "cameron-munster",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30",
+    "salary": 1100000
+   }
+  ]
+ },
+ {
+  "name": "Hugo Peel",
+  "slug": "hugo-peel",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Adam Pompey",
+  "slug": "adam-pompey",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Gabriel Satrick",
+  "slug": "gabriel-satrick",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Trent Toelau",
+  "slug": "trent-toelau",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kelma Tuilagi",
+  "slug": "kelma-tuilagi",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Stefano Utoikamanu",
+  "slug": "stefano-utoikamanu",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30",
+    "salary": 600000
+   }
+  ]
+ },
+ {
+  "name": "Manaia Waitere",
+  "slug": "manaia-waitere",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Hayden Watson",
+  "slug": "hayden-watson",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2031,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2032,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Bronson Xerri",
+  "slug": "bronson-xerri",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Preston Conn",
+  "slug": "preston-conn",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Matt Arthur",
+  "slug": "matt-arthur",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Bradman Best",
+  "slug": "bradman-best",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30",
+    "salary": 725000
+   }
+  ]
+ },
+ {
+  "name": "Dylan Brown",
+  "slug": "dylan-brown",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30",
+    "salary": 1300000
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30",
+    "salary": 1300000
+   },
+   {
+    "season": 2029,
+    "team": "knights",
+    "list": "TOP_30",
+    "salary": 1300000
+   },
+   {
+    "season": 2030,
+    "team": "knights",
+    "list": "TOP_30",
+    "salary": 1300000
+   },
+   {
+    "season": 2031,
+    "team": "knights",
+    "list": "TOP_30",
+    "salary": 1300000
+   }
+  ]
+ },
+ {
+  "name": "Thomas Cant",
+  "slug": "thomas-cant",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Mat Croker",
+  "slug": "mat-croker",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Phoenix Crossland",
+  "slug": "phoenix-crossland",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Lachlan Crouch",
+  "slug": "lachlan-crouch",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Harrison Graham",
+  "slug": "harrison-graham",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Peter Hola",
+  "slug": "peter-hola",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Cody Hopwood",
+  "slug": "cody-hopwood",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Fletcher Hunt",
+  "slug": "fletcher-hunt",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Matthew Hunter",
+  "slug": "matthew-hunter",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Asu Kepaoa",
+  "slug": "asu-kepaoa",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Dylan Lucas",
+  "slug": "dylan-lucas",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Francis Manuleleua",
+  "slug": "francis-manuleleua",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Greg Marzhew",
+  "slug": "greg-marzhew",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kyle McCarthy",
+  "slug": "kyle-mccarthy",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jermaine McEwen",
+  "slug": "jermaine-mcewen",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Trey Mooney",
+  "slug": "trey-mooney",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Marata Niukore",
+  "slug": "marata-niukore",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kalyn Ponga",
+  "slug": "kalyn-ponga",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2031,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jacob Saifiti",
+  "slug": "jacob-saifiti",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30",
+    "salary": 700000
+   }
+  ]
+ },
+ {
+  "name": "Elijah Salesa-Leaumoana",
+  "slug": "elijah-salesa-leaumoana",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Pasami Saulo",
+  "slug": "pasami-saulo",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Fletcher Sharpe",
+  "slug": "fletcher-sharpe",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sandon Smith",
+  "slug": "sandon-smith",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30",
+    "salary": 500000
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30",
+    "salary": 500000
+   },
+   {
+    "season": 2029,
+    "team": "knights",
+    "list": "TOP_30",
+    "salary": 500000
+   }
+  ]
+ },
+ {
+  "name": "Wil Sullivan",
+  "slug": "wil-sullivan",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Dom Young",
+  "slug": "dom-young",
+  "aliases": [
+   "Dominic Young"
+  ],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Fletcher Baker",
+  "slug": "fletcher-baker",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Adam Clune",
+  "slug": "adam-clune",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Diesel Hagan",
+  "slug": "diesel-hagan",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Toby Winter",
+  "slug": "toby-winter",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Braidon Burns",
+  "slug": "braidon-burns",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Joe Chan",
+  "slug": "joe-chan",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tom Chester",
+  "slug": "tom-chester",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jake Clifford",
+  "slug": "jake-clifford",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Reuben Cotter",
+  "slug": "reuben-cotter",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30",
+    "salary": 750000
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30",
+    "salary": 750000
+   }
+  ]
+ },
+ {
+  "name": "Tom Dearden",
+  "slug": "tom-dearden",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30",
+    "salary": 700000
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30",
+    "salary": 700000
+   },
+   {
+    "season": 2029,
+    "team": "cowboys",
+    "list": "TOP_30",
+    "salary": 700000
+   }
+  ]
+ },
+ {
+  "name": "Robert Derby",
+  "slug": "robert-derby",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Coen Hess",
+  "slug": "coen-hess",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sione Katoa",
+  "slug": "sione-katoa",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ethan King",
+  "slug": "ethan-king",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Mason Kira",
+  "slug": "mason-kira",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kaiden Lahrs",
+  "slug": "kaiden-lahrs",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Zac Laybutt",
+  "slug": "zac-laybutt",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 300000
+   },
+   {
+    "season": 2029,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 300000
+   }
+  ]
+ },
+ {
+  "name": "Soni Luke",
+  "slug": "soni-luke",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Heilum Luki",
+  "slug": "heilum-luki",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30",
+    "salary": 650000
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30",
+    "salary": 650000
+   },
+   {
+    "season": 2029,
+    "team": "cowboys",
+    "list": "TOP_30",
+    "salary": 650000
+   }
+  ]
+ },
+ {
+  "name": "Reed Mahoney",
+  "slug": "reed-mahoney",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Thomas Mikaele",
+  "slug": "thomas-mikaele",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jeremiah Nanai",
+  "slug": "jeremiah-nanai",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30",
+    "salary": 800000
+   },
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 900000
+   },
+   {
+    "season": 2029,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 900000
+   },
+   {
+    "season": 2030,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 900000
+   }
+  ]
+ },
+ {
+  "name": "Griffin Neame",
+  "slug": "griffin-neame",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ronald Philitoga",
+  "slug": "ronald-philitoga",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jaxon Purdue",
+  "slug": "jaxon-purdue",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jesse Ramien",
+  "slug": "jesse-ramien",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Liam Sutton",
+  "slug": "liam-sutton",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jason Taumalolo",
+  "slug": "jason-taumalolo",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30",
+    "salary": 950000
+   }
+  ]
+ },
+ {
+  "name": "James Walsh",
+  "slug": "james-walsh",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jake Elliott",
+  "slug": "jake-elliott",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Xavier Kerrisk",
+  "slug": "xavier-kerrisk",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Archie Mesritz",
+  "slug": "archie-mesritz",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Fanafou Seve",
+  "slug": "fanafou-seve",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "cowboys",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Matthew Watts",
+  "slug": "matthew-watts",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Leeroy Weatherall",
+  "slug": "leeroy-weatherall",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "cowboys",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Josh Addo-Carr",
+  "slug": "josh-addo-carr",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30",
+    "salary": 450000,
+    "note": "Eels pay $150,000 of his 2027 salary (reported). Mutual option for 2029"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Teancum Brown",
+  "slug": "teancum-brown",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tallyn Da Silva",
+  "slug": "tallyn-da-silva",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30",
+    "salary": 650000
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30",
+    "salary": 650000
+   },
+   {
+    "season": 2029,
+    "team": "eels",
+    "list": "TOP_30",
+    "salary": 650000
+   }
+  ]
+ },
+ {
+  "name": "Matt Doorey",
+  "slug": "matt-doorey",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Harrison Edwards",
+  "slug": "harrison-edwards",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jezaiah Funa-Iuta",
+  "slug": "jezaiah-funa-iuta",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Charlie Guymer",
+  "slug": "charlie-guymer",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "J'maine Hopgood",
+  "slug": "j-maine-hopgood",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Isaiah Iongi",
+  "slug": "isaiah-iongi",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kitione Kautoga",
+  "slug": "kitione-kautoga",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Brian Kelly",
+  "slug": "brian-kelly",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "William Latu",
+  "slug": "william-latu",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Spencer Leniu",
+  "slug": "spencer-leniu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jarome Luai",
+  "slug": "jarome-luai",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 1200000,
+    "note": "Contract length not reported"
+   }
+  ]
+ },
+ {
+  "name": "Luca Moretti",
+  "slug": "luca-moretti",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Mitchell Moses",
+  "slug": "mitchell-moses",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30",
+    "salary": 1300000
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30",
+    "salary": 1300000
+   },
+   {
+    "season": 2029,
+    "team": "eels",
+    "list": "TOP_30",
+    "salary": 1300000
+   }
+  ]
+ },
+ {
+  "name": "Araz Nanva",
+  "slug": "araz-nanva",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Joash Papalii",
+  "slug": "joash-papalii",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Junior Paulo",
+  "slug": "junior-paulo",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Will Penisini",
+  "slug": "will-penisini",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Christopher Petrus",
+  "slug": "christopher-petrus",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Saxon Pryke",
+  "slug": "saxon-pryke",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jordan Samrani",
+  "slug": "jordan-samrani",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "James Schiller",
+  "slug": "james-schiller",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Bailey Simonsson",
+  "slug": "bailey-simonsson",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ryley Smith",
+  "slug": "ryley-smith",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jaydn Su'A",
+  "slug": "jaydn-su-a",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ryda Talagi",
+  "slug": "ryda-talagi",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sam Tuivaiti",
+  "slug": "sam-tuivaiti",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ronald Volkman",
+  "slug": "ronald-volkman",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jack Williams",
+  "slug": "jack-williams",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Lorenzo Talataina",
+  "slug": "lorenzo-talataina",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Paul Alamoti",
+  "slug": "paul-alamoti",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tom Ale",
+  "slug": "tom-ale",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Zakauri Clarke",
+  "slug": "zakauri-clarke",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jett Cleary",
+  "slug": "jett-cleary",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Nathan Cleary",
+  "slug": "nathan-cleary",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30",
+    "salary": 1300000
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30",
+    "reported": true,
+    "note": "Reported, not yet announced by the club"
+   }
+  ]
+ },
+ {
+  "name": "Jack Cogger",
+  "slug": "jack-cogger",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jaxen Edgar",
+  "slug": "jaxen-edgar",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Dylan Edwards",
+  "slug": "dylan-edwards",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30",
+    "salary": 850000
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30",
+    "salary": 850000
+   }
+  ]
+ },
+ {
+  "name": "Sione Fonua",
+  "slug": "sione-fonua",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Luke Garner",
+  "slug": "luke-garner",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Thomas Jenkins",
+  "slug": "thomas-jenkins",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Mitch Kenny",
+  "slug": "mitch-kenny",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2031,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Liam Le Blanc",
+  "slug": "liam-le-blanc",
+  "aliases": [],
+  "position": "Lock",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Moses Leota",
+  "slug": "moses-leota",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30",
+    "salary": 675000
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kalani Leuluai-Going",
+  "slug": "kalani-leuluai-going",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Liam Martin",
+  "slug": "liam-martin",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30",
+    "salary": 750000
+   }
+  ]
+ },
+ {
+  "name": "Casey McLean",
+  "slug": "casey-mclean",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Patrick Moimoi",
+  "slug": "patrick-moimoi",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Isaiah Papali'i",
+  "slug": "isaiah-papali-i",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30",
+    "salary": 700000
+   }
+  ]
+ },
+ {
+  "name": "Luron Patea",
+  "slug": "luron-patea",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Billy Phillips",
+  "slug": "billy-phillips",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Billy Scott",
+  "slug": "billy-scott",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Lindsay Smith",
+  "slug": "lindsay-smith",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Izack Tago",
+  "slug": "izack-tago",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30",
+    "salary": 625000
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30",
+    "salary": 625000
+   }
+  ]
+ },
+ {
+  "name": "Blaize Talagi",
+  "slug": "blaize-talagi",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Brian To'o",
+  "slug": "brian-to-o",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30",
+    "salary": 625000
+   },
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 600000
+   },
+   {
+    "season": 2029,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 600000
+   },
+   {
+    "season": 2030,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 600000
+   }
+  ]
+ },
+ {
+  "name": "Isaah Yeo",
+  "slug": "isaah-yeo",
+  "aliases": [],
+  "position": "Lock",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "panthers",
+    "list": "TOP_30",
+    "salary": 850000
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "panthers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Euan Aitken",
+  "slug": "euan-aitken",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tallis Duncan",
+  "slug": "tallis-duncan",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "David Fifita",
+  "slug": "david-fifita",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Bronson Garlick",
+  "slug": "bronson-garlick",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jonah Glover",
+  "slug": "jonah-glover",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Campbell Graham",
+  "slug": "campbell-graham",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30",
+    "salary": 700000
+   }
+  ]
+ },
+ {
+  "name": "Jye Gray",
+  "slug": "jye-gray",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Payne Haas",
+  "slug": "payne-haas",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Lachlan Hubner",
+  "slug": "lachlan-hubner",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jamie Humphreys",
+  "slug": "jamie-humphreys",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Matthew Humphries",
+  "slug": "matthew-humphries",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Alex Johnston",
+  "slug": "alex-johnston",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 300000,
+    "note": "Contract length not reported"
+   }
+  ]
+ },
+ {
+  "name": "Sean Keppie",
+  "slug": "sean-keppie",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Elijah Keung",
+  "slug": "elijah-keung",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Edward Kosi",
+  "slug": "edward-kosi",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Peter Mamouzelos",
+  "slug": "peter-mamouzelos",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Taane Milne",
+  "slug": "taane-milne",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Latrell Mitchell",
+  "slug": "latrell-mitchell",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30",
+    "salary": 1100000
+   }
+  ]
+ },
+ {
+  "name": "Tyrone Munro",
+  "slug": "tyrone-munro",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Cameron Murray",
+  "slug": "cameron-murray",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30",
+    "salary": 1100000
+   },
+   {
+    "season": 2028,
+    "team": "rabbitohs",
+    "list": "TOP_30",
+    "salary": 1100000
+   }
+  ]
+ },
+ {
+  "name": "Talanoa Penitani",
+  "slug": "talanoa-penitani",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Latrell Siegwalt",
+  "slug": "latrell-siegwalt",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Brandon Smith",
+  "slug": "brandon-smith",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jayden Sullivan",
+  "slug": "jayden-sullivan",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Isaiah Tass",
+  "slug": "isaiah-tass",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tevita Tatola",
+  "slug": "tevita-tatola",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30",
+    "salary": 650000
+   },
+   {
+    "season": 2028,
+    "team": "rabbitohs",
+    "list": "TOP_30",
+    "salary": 650000
+   }
+  ]
+ },
+ {
+  "name": "Cody Walker",
+  "slug": "cody-walker",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30",
+    "note": "Club option for 2028"
+   }
+  ]
+ },
+ {
+  "name": "Ashton Ward",
+  "slug": "ashton-ward",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jack Wighton",
+  "slug": "jack-wighton",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "TOP_30",
+    "salary": 850000
+   }
+  ]
+ },
+ {
+  "name": "Maddax Fui",
+  "slug": "maddax-fui",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Dayne Jennings",
+  "slug": "dayne-jennings",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "John Radel",
+  "slug": "john-radel",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Dean Tauaa",
+  "slug": "dean-tauaa",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "rabbitohs",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "rabbitohs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Daniel Atkinson",
+  "slug": "daniel-atkinson",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Hayden Buchanan",
+  "slug": "hayden-buchanan",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ryan Couchman",
+  "slug": "ryan-couchman",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Toby Couchman",
+  "slug": "toby-couchman",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Scott Drinkwater",
+  "slug": "scott-drinkwater",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30",
+    "salary": 950000
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30",
+    "salary": 950000
+   },
+   {
+    "season": 2029,
+    "team": "dragons",
+    "list": "TOP_30",
+    "salary": 950000
+   }
+  ]
+ },
+ {
+  "name": "Dylan Egan",
+  "slug": "dylan-egan",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "David Fale",
+  "slug": "david-fale",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kyle Flanagan",
+  "slug": "kyle-flanagan",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Clint Gutherson",
+  "slug": "clint-gutherson",
+  "aliases": [
+   "Clinton Gutherson"
+  ],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30",
+    "salary": 800000
+   }
+  ]
+ },
+ {
+  "name": "Jacob Halangahu",
+  "slug": "jacob-halangahu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Valentine Holmes",
+  "slug": "valentine-holmes",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30",
+    "salary": 1000000
+   }
+  ]
+ },
+ {
+  "name": "Lyhkan King-Togia",
+  "slug": "lyhkan-king-togia",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Keaon Koloamatangi",
+  "slug": "keaon-koloamatangi",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2031,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jacob Liddle",
+  "slug": "jacob-liddle",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Luke Metcalf",
+  "slug": "luke-metcalf",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30",
+    "salary": 900000
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30",
+    "salary": 900000
+   },
+   {
+    "season": 2029,
+    "team": "dragons",
+    "list": "TOP_30",
+    "salary": 900000
+   }
+  ]
+ },
+ {
+  "name": "Connor Muhleisen",
+  "slug": "connor-muhleisen",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kodi Nikorima",
+  "slug": "kodi-nikorima",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Loko Pasifiki Tonga",
+  "slug": "loko-pasifiki-tonga",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kade Reed",
+  "slug": "kade-reed",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Phillip Sami",
+  "slug": "phillip-sami",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Cyrus Stanley-Traill",
+  "slug": "cyrus-stanley-traill",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Hamish Stewart",
+  "slug": "hamish-stewart",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Moses Suli",
+  "slug": "moses-suli",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30",
+    "salary": 600000
+   }
+  ]
+ },
+ {
+  "name": "Nick Tsougranis",
+  "slug": "nick-tsougranis",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Setu Tu",
+  "slug": "setu-tu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Connor Watson",
+  "slug": "connor-watson",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 450000
+   },
+   {
+    "season": 2029,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 450000
+   }
+  ]
+ },
+ {
+  "name": "Jacob Webster",
+  "slug": "jacob-webster",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Rex Bassingthwaighte",
+  "slug": "rex-bassingthwaighte",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Egan Butcher",
+  "slug": "egan-butcher",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Nat Butcher",
+  "slug": "nat-butcher",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Lindsay Collins",
+  "slug": "lindsay-collins",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30",
+    "salary": 725000
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30",
+    "salary": 725000
+   }
+  ]
+ },
+ {
+  "name": "Salesi Foketi",
+  "slug": "salesi-foketi",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Reuben Garrick",
+  "slug": "reuben-garrick",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Benaiah Ioelu",
+  "slug": "benaiah-ioelu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Taylor Losalu",
+  "slug": "taylor-losalu",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Victor Radley",
+  "slug": "victor-radley",
+  "aliases": [],
+  "position": "Lock",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30",
+    "salary": 750000
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30",
+    "reported": true
+   },
+   {
+    "season": 2029,
+    "team": "roosters",
+    "list": "TOP_30",
+    "reported": true
+   },
+   {
+    "season": 2030,
+    "team": "roosters",
+    "list": "TOP_30",
+    "reported": true
+   }
+  ]
+ },
+ {
+  "name": "Cody Ramsey",
+  "slug": "cody-ramsey",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Reece Robson",
+  "slug": "reece-robson",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Toby Rodwell",
+  "slug": "toby-rodwell",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Hugo Savala",
+  "slug": "hugo-savala",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Itula Seve",
+  "slug": "itula-seve",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Billy Smith",
+  "slug": "billy-smith",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Blake Steep",
+  "slug": "blake-steep",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tommy Talau",
+  "slug": "tommy-talau",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "James Tedesco",
+  "slug": "james-tedesco",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Robert Toia",
+  "slug": "robert-toia",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Braden Uele",
+  "slug": "braden-uele",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "De La Salle Va'a",
+  "slug": "de-la-salle-va-a",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sam Verrills",
+  "slug": "sam-verrills",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "DEVELOPMENT",
+    "note": "One-year development deal"
+   }
+  ]
+ },
+ {
+  "name": "Sam Walker",
+  "slug": "sam-walker",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30",
+    "salary": 1000000
+   },
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 1250000
+   },
+   {
+    "season": 2029,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 1250000
+   }
+  ]
+ },
+ {
+  "name": "Naufahu Whyte",
+  "slug": "naufahu-whyte",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Siua Wong",
+  "slug": "siua-wong",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Grant Anderson",
+  "slug": "grant-anderson",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30",
+    "salary": 400000
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30",
+    "salary": 400000
+   },
+   {
+    "season": 2029,
+    "team": "warriors",
+    "list": "TOP_30",
+    "salary": 400000
+   }
+  ]
+ },
+ {
+  "name": "Rocco Berry",
+  "slug": "rocco-berry",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tanah Boyd",
+  "slug": "tanah-boyd",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kurt Capewell",
+  "slug": "kurt-capewell",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kahu Capper",
+  "slug": "kahu-capper",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Erin Clark",
+  "slug": "erin-clark",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Wayde Egan",
+  "slug": "wayde-egan",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "James Fisher-Harris",
+  "slug": "james-fisher-harris",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30",
+    "salary": 950000
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30",
+    "salary": 950000
+   }
+  ]
+ },
+ {
+  "name": "Thomas Fletcher",
+  "slug": "thomas-fletcher",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jackson Ford",
+  "slug": "jackson-ford",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Leka Halasima",
+  "slug": "leka-halasima",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Chanel Harris-Tavita",
+  "slug": "chanel-harris-tavita",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Samuel Healey",
+  "slug": "samuel-healey",
+  "aliases": [
+   "Sam Healey"
+  ],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "dragons",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "dragons",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Eddie Ieremia-Toeava",
+  "slug": "eddie-ieremia-toeava",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Alofiana Khan-Pereira",
+  "slug": "alofiana-khan-pereira",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jacob Laban",
+  "slug": "jacob-laban",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ali Leiataua",
+  "slug": "ali-leiataua",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jye Linnane",
+  "slug": "jye-linnane",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Te Maire Martin",
+  "slug": "te-maire-martin",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sam McIntyre",
+  "slug": "sam-mcintyre",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Haizyn Mellars",
+  "slug": "haizyn-mellars",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Charnze Nicoll-Klokstad",
+  "slug": "charnze-nicoll-klokstad",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Riley Price",
+  "slug": "riley-price",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jason Salalilo",
+  "slug": "jason-salalilo",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tanner Stowers-Smith",
+  "slug": "tanner-stowers-smith",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Taine Tuaupiki",
+  "slug": "taine-tuaupiki",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Demitric Vaimauga",
+  "slug": "demitric-vaimauga",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Will Warbrick",
+  "slug": "will-warbrick",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Dallin Watene-Zelezniak",
+  "slug": "dallin-watene-zelezniak",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "warriors",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Bailey Biondi-Odo",
+  "slug": "bailey-biondi-odo",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "warriors",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Javon Andrews",
+  "slug": "javon-andrews",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jake Averillo",
+  "slug": "jake-averillo",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jayden Brailey",
+  "slug": "jayden-brailey",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jahream Bula",
+  "slug": "jahream-bula",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30",
+    "salary": 1000000
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30",
+    "salary": 1000000
+   },
+   {
+    "season": 2029,
+    "team": "wests-tigers",
+    "list": "TOP_30",
+    "salary": 1000000
+   },
+   {
+    "season": 2030,
+    "team": "wests-tigers",
+    "list": "TOP_30",
+    "salary": 1000000
+   }
+  ]
+ },
+ {
+  "name": "Adam Doueihi",
+  "slug": "adam-doueihi",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Latu Fainu",
+  "slug": "latu-fainu",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30",
+    "salary": 500000
+   }
+  ]
+ },
+ {
+  "name": "Samuela Fainu",
+  "slug": "samuela-fainu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sione Fainu",
+  "slug": "sione-fainu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tyson Frizell",
+  "slug": "tyson-frizell",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jared Haywood",
+  "slug": "jared-haywood",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Patrick Herbert",
+  "slug": "patrick-herbert",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Royce Hunt",
+  "slug": "royce-hunt",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Apisai Koroisau",
+  "slug": "apisai-koroisau",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jock Madden",
+  "slug": "jock-madden",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Heamasi Makasini",
+  "slug": "heamasi-makasini",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kurt Mann",
+  "slug": "kurt-mann",
+  "aliases": [],
+  "position": "Lock",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Taylan May",
+  "slug": "taylan-may",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Terrell May",
+  "slug": "terrell-may",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30",
+    "salary": 700000
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30",
+    "salary": 1000000
+   },
+   {
+    "season": 2029,
+    "team": "wests-tigers",
+    "list": "TOP_30",
+    "salary": 1000000
+   },
+   {
+    "season": 2030,
+    "team": "wests-tigers",
+    "list": "TOP_30",
+    "salary": 1000000
+   }
+  ]
+ },
+ {
+  "name": "Kai Pearce-Paul",
+  "slug": "kai-pearce-paul",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30",
+    "salary": 500000
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30",
+    "salary": 500000
+   }
+  ]
+ },
+ {
+  "name": "Fonua Pole",
+  "slug": "fonua-pole",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Ethan Roberts",
+  "slug": "ethan-roberts",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Solomone Saukuru",
+  "slug": "solomone-saukuru",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Alex Seyfarth",
+  "slug": "alex-seyfarth",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Junior Tupou",
+  "slug": "junior-tupou",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sunia Turuva",
+  "slug": "sunia-turuva",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Alex Twal",
+  "slug": "alex-twal",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jack Attard",
+  "slug": "jack-attard",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tino Tavana",
+  "slug": "tino-tavana",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Siotame Havea",
+  "slug": "siotame-havea",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Tony Sukkar",
+  "slug": "tony-sukkar",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "wests-tigers",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Heath Mason",
+  "slug": "heath-mason",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "DEVELOPMENT",
+    "note": "One-year development deal"
+   }
+  ]
+ },
+ {
+  "name": "Tyran Wishart",
+  "slug": "tyran-wishart",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Toby Sexton",
+  "slug": "toby-sexton",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sean Russell",
+  "slug": "sean-russell",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Niwhai Puru",
+  "slug": "niwhai-puru",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Nick Meaney",
+  "slug": "nick-meaney",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Mason Barber",
+  "slug": "mason-barber",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Luke Laulilii",
+  "slug": "luke-laulilii",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jonathan Sua",
+  "slug": "jonathan-sua",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jack Cole",
+  "slug": "jack-cole",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Harry Newman",
+  "slug": "harry-newman",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Gehamat Shibasaki",
+  "slug": "gehamat-shibasaki",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Chris Vea'ila",
+  "slug": "chris-vea-ila",
+  "aliases": [],
+  "position": "Centre",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Blake Wilson",
+  "slug": "blake-wilson",
+  "aliases": [],
+  "position": "Winger",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Apa Twidle",
+  "slug": "apa-twidle",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Tyson Smoothy",
+  "slug": "tyson-smoothy",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Siosifa Talakai",
+  "slug": "siosifa-talakai",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Scott Sorensen",
+  "slug": "scott-sorensen",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Morgan Smithies",
+  "slug": "morgan-smithies",
+  "aliases": [],
+  "position": "Lock",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Mikolaj Oledzki",
+  "slug": "mikolaj-oledzki",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Mavrik Geyer",
+  "slug": "mavrik-geyer",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Luke Smith",
+  "slug": "luke-smith",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Liam Henry",
+  "slug": "liam-henry",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Kit Laulilii",
+  "slug": "kit-laulilii",
+  "aliases": [],
+  "position": "Lock",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Josh Curran",
+  "slug": "josh-curran",
+  "aliases": [],
+  "position": "Lock",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "James McDonnell",
+  "slug": "james-mcdonnell",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Iszac Fa'asuamaleaui",
+  "slug": "iszac-fa-asuamaleaui",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Corey Horsburgh",
+  "slug": "corey-horsburgh",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jope Rauqe",
+  "slug": "jope-rauqe",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "DEVELOPMENT"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Cooper Watters",
+  "slug": "cooper-watters",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "perth-bears",
+    "list": "DEVELOPMENT",
+    "note": "Two-year deal"
+   },
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Matty Lees",
+  "slug": "matty-lees",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 500000,
+    "note": "Contract length not reported"
+   }
+  ]
+ },
+ {
+  "name": "Zac Lomax",
+  "slug": "zac-lomax",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 750000
+   },
+   {
+    "season": 2029,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 750000
+   },
+   {
+    "season": 2030,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 750000
+   }
+  ]
+ },
+ {
+  "name": "Joseph Manu",
+  "slug": "joseph-manu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 700000,
+    "note": "Contract length not reported"
+   }
+  ]
+ },
+ {
+  "name": "Lockyer-Azile Foliola",
+  "slug": "lockyer-azile-foliola",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30",
+    "reported": true
+   },
+   {
+    "season": 2029,
+    "team": "storm",
+    "list": "TOP_30",
+    "reported": true
+   }
+  ]
+ },
+ {
+  "name": "Sean O'Sullivan",
+  "slug": "sean-o-sullivan",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 300000,
+    "reported": true,
+    "note": "Contract length not reported"
+   }
+  ]
+ },
+ {
+  "name": "Liam Challenor",
+  "slug": "liam-challenor",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jamie Curran",
+  "slug": "jamie-curran",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Chris Matagi",
+  "slug": "chris-matagi",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Fynn Laffranchi",
+  "slug": "fynn-laffranchi",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "titans",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Emarly Bitungane",
+  "slug": "emarly-bitungane",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "perth-bears",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Toby Rudolf",
+  "slug": "toby-rudolf",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": null
+   }
+  ]
+ }
+]

@@ -295,6 +295,7 @@ export default function FreeAgentsPage() {
         subtitle="Every player off contract at the end of 2027, crossed off as they re-sign or move."
       />
 
+
       {error && <p className="text-red-400 text-sm">{error}</p>}
       {!data && !error && <FeedSkeleton count={4} />}
 

@@ -1,7 +1,8 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import { api } from "../lib/api";
+import { api, PlayerSearchResult } from "../lib/api";
+import { Link } from "react-router-dom";
 import { RowListSkeleton } from "../components/ui/Skeleton";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
@@ -32,6 +33,7 @@ export default function SearchPage() {
   const [results, setResults] = useState<Awaited<ReturnType<typeof api.search>> | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [players, setPlayers] = useState<PlayerSearchResult[]>([]);
 
   useDocumentMeta({
     title: "Search",
@@ -45,7 +47,9 @@ export default function SearchPage() {
     setLoading(true);
     setError(null);
     try {
-      setResults(await api.search(q));
+      const [r, p] = await Promise.all([api.search(q), api.searchPlayers(q).catch(() => [])]);
+      setResults(r);
+      setPlayers(p);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Search failed");
     } finally {
@@ -80,7 +84,7 @@ export default function SearchPage() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search what's been said, e.g. 'Broncos halfback'"
+          placeholder="Search players, or what's been said, e.g. 'Harry Grant'"
           className="flex-1 bg-black border border-white/20 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
         <button
@@ -94,7 +98,23 @@ export default function SearchPage() {
 
       {error && <p className="text-red-400 text-sm">{error}</p>}
       {loading && <RowListSkeleton count={3} />}
-      {results && results.length === 0 && <p className="text-slate-500 text-sm">No matches.</p>}
+      {players.length > 0 && (
+        <div className="mb-5">
+          <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Players</h2>
+          <div className="border border-white/10 divide-y divide-white/10">
+            {players.map((p) => (
+              <Link key={p.slug} to={`/players/${p.slug}`} className="flex items-center justify-between gap-3 px-3 py-2.5 hover:bg-white/[.04]">
+                <span className="min-w-0">
+                  <span className="block text-white font-bold truncate">{p.name}</span>
+                  <span className="block text-[12px] text-slate-400 truncate">{[p.position, p.team?.name].filter(Boolean).join(" · ")}</span>
+                </span>
+                {p.contractUntil && <span className="shrink-0 text-[12.5px] text-slate-300">Contract to {p.contractUntil}</span>}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+      {results && results.length === 0 && players.length === 0 && <p className="text-slate-500 text-sm">No matches.</p>}
 
       <div>
         {results?.map((r, i) => (

@@ -117,7 +117,13 @@ export const squadsRouter = Router();
 squadsRouter.get("/:teamSlug", async (req, res) => {
   const team = await prisma.team.findUnique({ where: { slug: req.params.teamSlug }, select: TEAM_SELECT });
   if (!team) return res.status(404).json({ error: "Team not found" });
-  const season = Number(req.query.season) || DEFAULT_SQUAD_SEASON;
+  const seasons = await prisma.squadSeason.groupBy({ by: ["season"], where: { teamId: team.id }, orderBy: { season: "asc" } });
+  const available = seasons.map((s) => s.season);
+  // A club with no squad yet for the default season (the Chiefs before 2028)
+  // opens on its first one.
+  const season =
+    Number(req.query.season) ||
+    (available.includes(DEFAULT_SQUAD_SEASON) ? DEFAULT_SQUAD_SEASON : available.find((s) => s > DEFAULT_SQUAD_SEASON) ?? DEFAULT_SQUAD_SEASON);
 
   const rows = await prisma.squadSeason.findMany({
     where: { teamId: team.id, season },
@@ -125,8 +131,6 @@ squadsRouter.get("/:teamSlug", async (req, res) => {
       player: { include: { seasons: { orderBy: { season: "asc" }, include: { team: { select: TEAM_SELECT } } } } },
     },
   });
-  const seasons = await prisma.squadSeason.groupBy({ by: ["season"], where: { teamId: team.id }, orderBy: { season: "asc" } });
-
   const players = rows
     .map((r) => {
       const until = contractUntil(r.player.seasons, team.id, season);
@@ -146,7 +150,7 @@ squadsRouter.get("/:teamSlug", async (req, res) => {
     })
     .sort((a, b) => a.name.split(" ").slice(-1)[0].localeCompare(b.name.split(" ").slice(-1)[0]) || a.name.localeCompare(b.name));
 
-  res.json({ team, season, seasons: seasons.map((s) => s.season), players });
+  res.json({ team, season, seasons: available, players });
 });
 
 export default router;

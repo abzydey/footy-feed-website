@@ -1,0 +1,189 @@
+"""Builds docs/research/squads-seed.json: every player we know of with one
+entry per contracted season (club, list, reported salary). Run:
+  python3 scripts/research/build_squads.py <db.json>
+db.json comes from a dump of FreeAgent/Transfer/Player rows and the 2028
+roster article (see scripts/research/README.md). Owner rulings live in
+docs/research/2027-rosters.md and are encoded below; our own stories win
+over the Zero Tackle lists."""
+import json, re, sys, unicodedata, difflib, collections
+
+ROOT = "/home/user/footy-feed-website"
+zt = json.load(open(f"{ROOT}/docs/research/2027-contracts-zerotackle.json"))
+db = json.load(open(sys.argv[1]))
+
+CLUB = {"Brisbane Broncos":"broncos","Canberra Raiders":"raiders","Canterbury-Bankstown Bulldogs":"bulldogs","Cronulla Sharks":"sharks","Dolphins":"dolphins","Gold Coast Titans":"titans","Manly Sea Eagles":"sea-eagles","Melbourne Storm":"storm","Newcastle Knights":"knights","North Queensland Cowboys":"cowboys","Parramatta Eels":"eels","Penrith Panthers":"panthers","South Sydney Rabbitohs":"rabbitohs","St George Illawarra Dragons":"dragons","Sydney Roosters":"roosters","New Zealand Warriors":"warriors","Wests Tigers":"wests-tigers"}
+ART_CLUB = {"Brisbane Broncos":"broncos","Canberra Raiders":"raiders","Canterbury-Bankstown Bulldogs":"bulldogs","Cronulla-Sutherland Sharks":"sharks","Gold Coast Titans":"titans","Manly Warringah Sea Eagles":"sea-eagles","Melbourne Storm":"storm","Newcastle Knights":"knights","New Zealand Warriors":"warriors","North Queensland Cowboys":"cowboys","Parramatta Eels":"eels","Penrith Panthers":"panthers","Perth Bears":"perth-bears","PNG Chiefs":"png-chiefs","South Sydney Rabbitohs":"rabbitohs","St George Illawarra Dragons":"dragons","Sydney Roosters":"roosters","The Dolphins":"dolphins","Wests Tigers":"wests-tigers"}
+
+RENAME = {"Clinton Gutherson":"Clint Gutherson","William Kennedy":"Will Kennedy","Samuel Hughes":"Sam Hughes","Dominic Young":"Dom Young","Penisini":"Richard Penisini","Elijah Salesa Leaumoana":"Elijah Salesa-Leaumoana","Kalani Going":"Kalani Leuluai-Going","Pat Carrigan":"Patrick Carrigan"}
+SKIP_ZT = {"Fynn Laffranchi","Zane Timmins"}           # train-and-trial
+JUNIORS = {"Liam Challenor","Jamie Curran","Chris Matagi"}  # junior deals, not NRL lists
+
+def clean(n): return RENAME.get(re.sub(r"\s*\((c|cc)\)\s*$","",n).strip(), re.sub(r"\s*\((c|cc)\)\s*$","",n).strip())
+def key(n): return "".join(c for c in unicodedata.normalize("NFKD",n.lower()) if c.isalnum())
+def money(v):
+    if not isinstance(v,str) or not v.startswith("$"): return None
+    m = re.match(r"\$([\d.]+)\s*([KkMm])", v)
+    if not m: return None
+    return int(round(float(m.group(1)) * (1000 if m.group(2).lower()=="k" else 1_000_000)))
+
+P = collections.OrderedDict()   # key -> {name, aliases, position, seasons{year: {...}}}
+def player(name):
+    k = key(name)
+    if k not in P: P[k] = {"name":name,"aliases":set(),"position":None,"seasons":{}}
+    return P[k]
+def put(name, year, team, lst=None, salary=None, reported=False, note=None, keep_list=False):
+    p = player(name); s = p["seasons"].get(year, {})
+    s.update({"team":team})
+    if lst is not None or not keep_list: s["list"] = lst if lst is not None else s.get("list")
+    if salary is not None: s["salary"] = salary
+    s["reported"] = reported or (s.get("reported") and s.get("team")==team and False)
+    if note: s["note"] = note
+    p["seasons"][year] = s
+def drop_after(name, last):
+    p = player(name)
+    for y in [y for y in p["seasons"] if y > last]: del p["seasons"][y]
+
+# A. Zero Tackle 2027 contract lists
+for r in zt:
+    raw = r["player"]; name = clean(raw)
+    if name in SKIP_ZT: continue
+    if name != re.sub(r"\s*\((c|cc)\)\s*$","",raw).strip(): player(name)["aliases"].add(re.sub(r"\s*\((c|cc)\)\s*$","",raw).strip())
+    club = CLUB[r["club"]]
+    for y in range(2027, 2032):
+        v = r["years"].get(str(y))
+        if not v: continue
+        if v == "?" and not (name == "Cameron Bukowski" and y == 2027) and not (name=="Itula Seve" and y<=2028): continue
+        lst = "TOP_30" if r["list"]=="Top 30" else "DEVELOPMENT"
+        if r["list"]=="Development" and r["notes"]=="Top 30 from 2028" and y>=2028: lst = "TOP_30"
+        if r["list"]=="Top 30" and r["notes"]=="Top 30 from 2028" and y==2027: lst = "DEVELOPMENT"
+        put(name, y, club, lst, money(v))
+
+# B. Owner's rulings (docs/research/2027-rosters.md)
+for n in ["Harry Grant","Jordan Riki","Joseph Tapine","Matthew Timoko","Cody Walker","Cameron Bukowski","Josiah Pahulu"]: drop_after(n, 2027)
+drop_after("Sebastian Su'a", 2028); put("Sebastian Su'a", 2028, "dolphins", "TOP_30", keep_list=True)
+for n in ["Cooper Clarke","Hayden Watson"]:
+    for y in range(2027, 2033): put(n, y, "storm", "TOP_30")
+put("Cody Walker", 2027, "rabbitohs", "TOP_30", note="Club option for 2028")
+for y in (2028, 2029): put("Salesi Foketi", y, "roosters", "TOP_30")
+put("Hugo Hart", 2027, "sea-eagles", "DEVELOPMENT"); put("Hugo Hart", 2028, "sea-eagles", "TOP_30"); drop_after("Hugo Hart", 2028)
+put("Itula Seve", 2027, "roosters", "TOP_30"); put("Itula Seve", 2028, "roosters", "TOP_30"); drop_after("Itula Seve", 2028)
+put("Sam Verrills", 2027, "roosters", "DEVELOPMENT", note="One-year development deal"); drop_after("Sam Verrills", 2027)
+put("Christopher Petrus", 2027, "eels", "DEVELOPMENT"); put("Christopher Petrus", 2028, "eels", None)
+put("Ryda Talagi", 2027, "eels", "DEVELOPMENT")
+for y in (2028, 2029): put("Ryda Talagi", y, "eels", None)
+put("Leeroy Weatherall", 2027, "cowboys", "DEVELOPMENT")
+put("Tony Sukkar", 2027, "wests-tigers", "TOP_30"); put("Tony Sukkar", 2028, "wests-tigers", "TOP_30")
+# Addo-Carr: released by the Eels, Wests Tigers 2027–28 ($450k in 2027, $150k of it paid by the Eels — SMH)
+player("Josh Addo-Carr")["seasons"].clear()
+put("Josh Addo-Carr", 2027, "wests-tigers", "TOP_30", 450000, note="Eels pay $150,000 of his 2027 salary (reported). Mutual option for 2029")
+put("Josh Addo-Carr", 2028, "wests-tigers", "TOP_30")
+# Heath Mason, Bears development 2027 (our story)
+put("Heath Mason", 2027, "perth-bears", "DEVELOPMENT", note="One-year development deal")
+
+# C. Bears 2027 (club squad page + signing reports + follower answers)
+BEARS_27 = "Tyran Wishart,Toby Sexton,Sean Russell,Niwhai Puru,Nick Meaney,Mason Barber,Luke Laulilii,Jonathan Sua,Jack Cole,Harry Newman,Gehamat Shibasaki,Chris Vea'ila,Blake Wilson,Apa Twidle,Tyson Smoothy,Siosifa Talakai,Scott Sorensen,Morgan Smithies,Mikolaj Oledzki,Mavrik Geyer,Luke Smith,Liam Henry,Kit Laulilii,Josh Curran,James McDonnell,Iszac Fa'asuamaleaui,Corey Horsburgh".split(",")
+BEARS_POS = dict(zip(BEARS_27, "Halfback,Five-eighth,Centre,Halfback,Fullback,Fullback,Winger,Winger,Five-eighth,Centre,Winger,Centre,Winger,Halfback,Hooker,Second-row,Second-row,Lock,Prop,Second-row,Second-row,Prop,Lock,Lock,Second-row,Prop,Prop".split(",")))
+for n in BEARS_27:
+    put(n, 2027, "perth-bears", "TOP_30"); player(n)["position"] = BEARS_POS[n]
+put("Jope Rauqe", 2027, "perth-bears", "DEVELOPMENT")
+put("Cooper Watters", 2027, "perth-bears", "DEVELOPMENT", note="Two-year deal"); put("Cooper Watters", 2028, "perth-bears", "DEVELOPMENT")
+
+# D. 2028 roster article (owner-checked 2028 squads)
+art = db["article"]; cur = None; art28 = collections.defaultdict(list)
+for line in art.split("\n"):
+    if line.startswith("## "): cur = ART_CLUB.get(line[3:].strip())
+    m = re.match(r"\*\*2028 squad \(\d+\):\*\* (.*)\.$", line)
+    if m and cur: art28[cur] = [x.strip() for x in m.group(1).split(", ")]
+
+# E. Signings tracker (our stories win)
+CHIEFS_SAL = {"Sam Walker":1250000,"Jarome Luai":1200000,"Hudson Young":1000000,"Xavier Willison":1000000,"Jeremiah Nanai":900000,"Zac Lomax":750000,"AJ Brimson":750000,"Joseph Manu":700000,"Brian To'o":600000,"Matty Lees":500000,"Caleb Navale":475000,"Connor Watson":450000,"Alex Johnston":300000,"Zac Laybutt":300000,"Sean O'Sullivan":300000}
+NRL = set(ART_CLUB.values())
+for t in db["tr"]:
+    n = clean(t["player"]); to = t["to"]
+    if n in JUNIORS or t["kind"] not in ("SIGNED","RE_SIGNED") or to not in NRL: 
+        if t["kind"] in ("RETIRED","RELEASED") or (t["kind"]=="SIGNED" and to not in NRL and t["from"] in NRL):
+            p = player(n); last_nrl = 2026 if t["kind"]!="SIGNED" else 2026
+            if n not in ("Sean O'Sullivan",): 
+                for y in [y for y in p["seasons"] if p["seasons"][y]["team"]==t["from"]]: del p["seasons"][y]
+        continue
+    if n in ("Josh Addo-Carr","Tony Sukkar"): continue
+    p = player(n); seasons = p["seasons"]
+    if to == "png-chiefs" or (to=="perth-bears" and n=="Matt Burton"): start = 2028
+    elif t["kind"]=="RE_SIGNED" or t["from"]==to:
+        start = 2027 if seasons.get(2027,{}).get("team")==to else 2028
+    else:
+        at_old = [y for y,s in seasons.items() if s["team"]==t["from"]]
+        start = (max(at_old)+1) if at_old and t["from"]!=to else 2027
+    end = t["until"] or start
+    if t["until"] is None and any(s["team"]==to for s in seasons.values()): end = max(y for y,s in seasons.items() if s["team"]==to)
+    had = {y for y,v in seasons.items() if v["team"]==to}
+    for y in [y for y in seasons if start<=y<=end and seasons[y]["team"]!=to]: del seasons[y]
+    for y in range(start, end+1):
+        lst = seasons.get(y,{}).get("list") if seasons.get(y,{}).get("team")==to else None
+        put(n, y, to, lst or "TOP_30", CHIEFS_SAL.get(n) if to=="png-chiefs" else None,
+            reported=t["reported"] and y not in had,
+            note=("Contract length not reported" if t["until"] is None and to=="png-chiefs" and y==start else None))
+    if t["until"]:
+        for y in [y for y in seasons if y>t["until"] and seasons[y]["team"]==to and y not in had]: del seasons[y]
+# reported re-signings that only live on the free agency list
+for f in db["fa"]:
+    if f["reportedTo"]:
+        n = clean(f["player"])
+        if 2028 not in player(n)["seasons"]: put(n, 2028, f["reportedTo"], "TOP_30", reported=True, note="Reported, not yet announced by the club")
+
+# F. Fill 2028 gaps from the roster article; Bears 2028
+for club, names in art28.items():
+    for n in names:
+        n = clean(n)
+        if key(n) not in P:
+            same_club = [k for k,v in P.items() if any(x["team"]==club for x in v["seasons"].values())]
+            m = difflib.get_close_matches(key(n), same_club, n=1, cutoff=0.85)
+            if m: P[m[0]]["aliases"].add(n); n = P[m[0]]["name"]
+        p = player(n)
+        if 2028 not in p["seasons"]:
+            put(n, 2028, club, "TOP_30", note=None)
+        if club == "perth-bears" and p["seasons"][2028]["team"]=="perth-bears" and n not in ("Cooper Watters",):
+            p["seasons"][2028]["list"] = p["seasons"][2028].get("list") or "TOP_30"
+
+# F2. Players who have since left the NRL, retired or been released (tracker)
+for t in db["tr"]:
+    if t["kind"] in ("RETIRED","RELEASED") or (t["kind"]=="SIGNED" and t["to"] not in NRL and t["from"] in NRL):
+        n = clean(t["player"])
+        if n == "Sean O'Sullivan" or key(n) not in P: continue
+        p = P[key(n)]
+        for y in [y for y in p["seasons"] if p["seasons"][y]["team"]==t["from"]]: del p["seasons"][y]
+
+# G. Everyone on the free agency list is contracted for 2027 somewhere
+for f in db["fa"]:
+    n = clean(f["player"]); p = player(n)
+    for a in f["aliases"]: p["aliases"].add(a)
+    if f["position"] and not p["position"]: p["position"] = f["position"]
+    if 2027 not in p["seasons"] and f["team"] in NRL and n not in JUNIORS:
+        put(n, 2027, f["team"], None)
+for pl in db["players"]:
+    k = key(pl["name"])
+    if k in P and pl["position"] and not P[k]["position"]: P[k]["position"] = pl["position"]
+
+# H. Output
+out = []; slugs = collections.Counter()
+def slugify(s): return re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKD",s.lower()).encode("ascii","ignore").decode()).strip("-")
+for k, p in P.items():
+    if not p["seasons"]: continue
+    s = slugify(p["name"]); slugs[s]+=1
+    if slugs[s] > 1:
+        first = min(p["seasons"]); s = f"{s}-{p['seasons'][first]['team']}"
+    out.append({"name":p["name"],"slug":s,"aliases":sorted(p["aliases"]-{p["name"]}),"position":p["position"],
+                "seasons":[{"season":y,**{kk:vv for kk,vv in v.items() if vv not in (None,False) or kk=="list"}} for y,v in sorted(p["seasons"].items())]})
+json.dump(out, open(f"{ROOT}/docs/research/squads-seed.json","w"), indent=1, ensure_ascii=False)
+
+# Report
+c27 = collections.Counter(); c28 = collections.Counter(); d27=collections.Counter()
+for p in out:
+    for s in p["seasons"]:
+        if s["season"]==2027 and s.get("list")=="TOP_30": c27[s["team"]]+=1
+        if s["season"]==2027 and s.get("list")=="DEVELOPMENT": d27[s["team"]]+=1
+        if s["season"]==2028 and s.get("list")=="TOP_30" and not s.get("reported"): c28[s["team"]]+=1
+print(len(out),"players")
+print("2027 top30:", dict(sorted(c27.items())))
+print("2027 dev:", dict(sorted(d27.items())))
+print("2028 top30 (confirmed):", dict(sorted(c28.items())))
