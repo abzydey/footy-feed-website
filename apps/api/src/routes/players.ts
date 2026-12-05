@@ -154,3 +154,25 @@ squadsRouter.get("/:teamSlug", async (req, res) => {
 });
 
 export default router;
+
+// GET /api/squads/:teamSlug/grid — the club's contract grid: everyone with a
+// season at the club from DEFAULT_SQUAD_SEASON on (current squad and players
+// joining later), each with all his seasons (including at other clubs).
+squadsRouter.get("/:teamSlug/grid", async (req, res) => {
+  const team = await prisma.team.findUnique({ where: { slug: req.params.teamSlug }, select: TEAM_SELECT });
+  if (!team) return res.status(404).json({ error: "Team not found" });
+  const players = await prisma.squadPlayer.findMany({
+    where: { seasons: { some: { teamId: team.id, season: { gte: DEFAULT_SQUAD_SEASON } } } },
+    include: { seasons: { where: { season: { gte: DEFAULT_SQUAD_SEASON } }, orderBy: { season: "asc" }, include: { team: { select: TEAM_SELECT } } } },
+  });
+  res.json({
+    team,
+    firstSeason: DEFAULT_SQUAD_SEASON,
+    players: players.map((p) => ({
+      name: p.name,
+      slug: p.slug,
+      position: p.position,
+      seasons: p.seasons.map((s) => ({ season: s.season, team: s.team, list: s.list, salary: s.salary, reported: s.reported, note: s.note })),
+    })),
+  });
+});
