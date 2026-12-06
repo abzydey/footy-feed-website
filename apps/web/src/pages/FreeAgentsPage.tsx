@@ -258,7 +258,7 @@ export default function FreeAgentsPage() {
       players.filter(
         (p) =>
           (!teamSlug || p.team?.slug === teamSlug) &&
-          (!position || p.position === position) &&
+          (!position || (p.position?.split("/") ?? []).includes(position)) &&
           (!q || p.player.toLowerCase().includes(q)) &&
           (show === "all" || (show === "done" ? isDone(p) : !isDone(p)))
       ),
