@@ -1,26 +1,26 @@
-// Weekly market wrap: every tracker move announced Mon 23 – Sun 29 Nov 2026.
+// Weekly market wrap: every tracker move announced Mon 30 Nov – Sun 6 Dec 2026
+// (Sean O'Sullivan's St Helens stopgap and Chiefs report left out, owner).
 const fs = require("fs");
 const { accent, page } = require("../common.cjs");
-// [player, from, to (short), until, kind]  kind: S signed, R re-signed
+// [player, from, to (short), [first, last] (last null = length not reported), kind]  kind: S signed, R re-signed
 const C = [
-  ["Hudson Young", "Raiders", "Chiefs", [2028, 2029], "S"],
-  ["AJ Brimson", "Titans", "Chiefs", [2028, 2030], "S"],
-  ["Matt Burton", "Bulldogs", "Bears", [2028, 2030], "S"],
-  ["Jeremiah Nanai", "Cowboys", "Chiefs", [2028, 2030], "S"],
-  ["Sam Walker", "Roosters", "Chiefs", [2028, 2029], "S"],
-  ["Matty Nicholson", "", "Raiders", [2028, 2030], "R"],
-  ["Adam Clune", "Huddersfield", "Knights", [2027, 2027], "S"],
-  ["Fletcher Baker", "", "Knights", [2027, 2027], "S"],
-  ["Liam Challenor", "", "Sharks", [2027, 2029], "R"],
-  ["Jamie Curran", "", "Sharks", [2027, 2028], "R"],
-  ["Chris Matagi", "St Helens", "Sharks", [2027, 2028], "S"],
+  ["Xavier Willison", "Broncos", "Chiefs", [2028, 2030], "S"],
+  ["Josh Addo-Carr", "Eels", "Tigers", [2027, 2028], "S"],
+  ["Jamal Fogarty", "Sea Eagles", "St Helens", [2027, 2029], "S"],
+  ["Sua Fa'alogo", "", "Storm", [2028, 2031], "R"],
+  ["Moses Leota", "", "Panthers", [2028, 2030], "R"],
+  ["Isaah Yeo", "", "Panthers", [2028, 2030], "R"],
+  ["Ativalu Lisati", "", "Storm", [2028, 2030], "R"],
+  ["Teig Wilton", "", "Sharks", [2028, 2030], "R"],
+  ["Salesi Foketi", "", "Roosters", [2028, 2029], "R"],
+  ["Sebastian Su'a", "", "Dolphins", [2028, 2028], "R"],
+  ["Tony Sukkar", "", "Tigers", [2027, 2028], "R"],
 ];
 const R = [
-  ["Victor Radley", "", "Roosters", [2028, 2030], "R"],
-  ["Lockyer-Azile Foliola", "", "Storm", [2028, 2029], "R"],
+  ["Deine Mariner", "Broncos", "Chiefs", [2029, null], "S"],
 ];
 const name = (s) => (s === "Tigers" ? "Wests Tigers" : s);
-const row = ([p, f, t, u, k], rep) => `<div class="row"><span class="bar" style="background:${accent(t)}"></span><span class="name">${p}${rep ? "<i>*</i>" : ""}</span><span class="move">${k === "R" ? `<em>Re-signed</em> ${name(t)}` : `${f ? `${name(f)} <span class="ar">→</span> ` : `<span class="ar">→</span> `}<b>${name(t)}</b>`}</span><span class="until">${u ? (u[0] === u[1] ? `${u[0]} only` : `${u[0]}–${String(u[1]).slice(2)}`) : "TBC"}</span></div>`;
+const row = ([p, f, t, u, k], rep) => `<div class="row"><span class="bar" style="background:${accent(t)}"></span><span class="name">${p}${rep ? "<i>*</i>" : ""}</span><span class="move">${k === "R" ? `<em>Re-signed</em> ${name(t)}` : `${f ? `${name(f)} <span class="ar">→</span> ` : `<span class="ar">→</span> `}<b>${name(t)}</b>`}</span><span class="until">${!u ? "TBC" : u[1] == null ? `From ${u[0]}` : u[0] === u[1] ? `${u[0]} only` : `${u[0]}–${String(u[1]).slice(2)}`}</span></div>`;
 const body = `<div class="sec">CONFIRMED BY THE CLUBS <span>SEASONS</span></div>${C.map((r) => row(r, false)).join("")}
 <div class="sec rep">REPORTED <span>SEASONS</span></div>${R.map((r) => row(r, true)).join("")}`;
 const css = `
@@ -38,4 +38,4 @@ h1{font-size:92px}
 .ar{color:#A855F7;font-weight:800}
 .until{width:140px;text-align:right;font-weight:700;font-size:21px;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
 `;
-fs.writeFileSync(require("path").join(__dirname, "../out/market-wrap.html"), page("MARKET WRAP", "NRL · WEEK OF 23–29 NOV", "<b>13 deals this week,</b> four of them to the PNG Chiefs", "", body, "* Reported in the media, not yet announced by the club. Seasons each deal covers. Chiefs deals start in 2028, their first season. Full tracker at fullset.au/signings.", css));
+fs.writeFileSync(require("path").join(__dirname, "../out/market-wrap.html"), page("MARKET WRAP", "NRL · WEEK OF 30 NOV – 6 DEC", "<b>12 deals this week,</b> eight of them re-signings", "", body, "* Reported in the media, not yet announced by the club; contract length not reported. Seasons each deal covers. Full tracker at fullset.au/signings.", css));
