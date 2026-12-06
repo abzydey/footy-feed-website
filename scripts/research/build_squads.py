@@ -191,6 +191,9 @@ for k, p in P.items():
 put("Jarome Luai", 2029, "png-chiefs", "TOP_30", 1200000, note="Player option for 2030")
 player("Jarome Luai")["seasons"][2028].pop("note", None)
 
+# Munster: reported two-year Souths deal from 2028, about $2.2 million (Danny Weidler, 7 Dec 2026)
+for y in (2028, 2029): put("Cameron Munster", y, "rabbitohs", "TOP_30", 1100000, reported=True)
+
 # Owner's position rulings (override the team lists)
 for n, pos in {"Jarome Luai": "Five-eighth", "Jack Bostock": "Centre/Winger"}.items(): player(n)["position"] = pos
 
