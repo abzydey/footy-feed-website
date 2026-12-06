@@ -25,6 +25,9 @@ execFileSync("node", [path.join(__dirname, "../post-maker/build.cjs"), maker]);
   // Team/breaking: the optional 7th argument is the club whose colours go on the
   // stripe. Always set it, so the Post Maker's example club (Knights) never leaks in.
   else await p.selectOption("#club", fromClub || "");
+  // PHOTO_FY=0..100 moves the photo crop (0 = keep the top, e.g. a head
+  // near the top edge; the Post Maker's default is 30).
+  if (process.env.PHOTO_FY) await p.$eval("#fy", (el, v) => { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); }, process.env.PHOTO_FY);
   await p.fill("#headline", headline);
   await p.fill("#summary", summary || "");
   await p.fill("#source", source || "");
