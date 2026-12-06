@@ -770,6 +770,10 @@ model Transfer {
   // Last season of the deal, e.g. 2028 for "until the end of 2028". Null
   // when the story doesn't say.
   contractUntil Int?
+  // First season of the deal when it starts later than the next one (Deine
+  // Mariner's reported Chiefs deal from 2029). Null = the next season. A deal
+  // starting after a free agency season doesn't take him off that market.
+  fromSeason    Int?
   // Reported by the media (e.g. "agreed to terms") but not yet announced
   // by the club. Shown as reported, and not counted as a done deal on the
   // free agency list. A later addTransfer.ts run of the same move without

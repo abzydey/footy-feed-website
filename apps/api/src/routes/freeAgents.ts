@@ -39,6 +39,8 @@ router.get("/", async (req, res) => {
         announcedAt: { gte: since },
         kind: { in: ["RE_SIGNED", "SIGNED", "RETIRED"] },
         OR: [{ contractUntil: null }, { contractUntil: { gte: season } }],
+        // A deal that starts after this season leaves him on this market.
+        AND: [{ OR: [{ fromSeason: null }, { fromSeason: { lte: season } }] }],
       },
       orderBy: { announcedAt: "desc" },
       include: {

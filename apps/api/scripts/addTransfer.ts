@@ -33,6 +33,8 @@ interface MoveInput {
   fromLabel?: string;
   toLabel?: string;
   until?: number;
+  // First season, only when the deal starts after next season (e.g. 2029).
+  from?: number;
   headline?: string;
   announcedAt?: string;
   reported?: boolean;
@@ -83,6 +85,7 @@ async function main() {
           data: {
             reported: false,
             ...(m.until !== undefined && { contractUntil: m.until }),
+            ...(m.from !== undefined && { fromSeason: m.from }),
             ...(event && { eventId: event.id, announcedAt: m.announcedAt ? new Date(m.announcedAt) : event.createdAt }),
           },
         });
@@ -102,6 +105,7 @@ async function main() {
         fromLabel: m.fromLabel ?? null,
         toLabel: m.toLabel ?? null,
         contractUntil: m.until ?? null,
+        fromSeason: m.from ?? null,
         reported: m.reported === true,
         eventId: event?.id ?? null,
         announcedAt: m.announcedAt ? new Date(m.announcedAt) : (event?.createdAt ?? new Date()),
