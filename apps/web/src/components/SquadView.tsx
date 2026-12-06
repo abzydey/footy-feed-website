@@ -26,6 +26,8 @@ export default function SquadView({ teamSlug }: { teamSlug: string; teamName: st
     setGrid(null);
     setError(false);
     api.getSquadGrid(teamSlug).then(setGrid).catch(() => setError(true));
+    // Counts the contract grid separately from the club page (tab, not a route).
+    api.trackPageView("squad").catch(() => {});
   }, [teamSlug]);
 
   if (error) return <p className="text-slate-500 text-sm">Couldn't load the squad.</p>;

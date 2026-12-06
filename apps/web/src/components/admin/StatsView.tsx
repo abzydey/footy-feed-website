@@ -9,6 +9,20 @@ const PAGE_LABEL: Record<string, string> = {
   ladder: "Ladder",
   social: "Social",
   podcasts: "Podcasts",
+  news: "News",
+  "team-lists": "Team lists",
+  highlights: "Highlights",
+  judiciary: "Judiciary",
+  story: "Stories",
+  article: "Full Set articles",
+  players: "Player pages",
+  squad: "Squad tab (contract grid)",
+  signings: "Signings",
+  "free-agents": "Free agents",
+  search: "Search",
+  injuries: "Injuries",
+  finals: "Finals",
+  "world-cup": "World Cup",
 };
 
 export default function StatsView({ token }: { token: string }) {

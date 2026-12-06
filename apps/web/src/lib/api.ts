@@ -53,6 +53,10 @@ export interface Transfer {
 }
 
 // Squads and player contracts (the API's SquadPlayer/SquadSeason).
+// Page labels the API counts (api/src/routes/pageviews.ts PAGES).
+export type PageLabel =
+  | "home" | "news" | "teams" | "games" | "team-lists" | "ladder" | "social" | "podcasts" | "highlights" | "judiciary"
+  | "story" | "article" | "players" | "squad" | "signings" | "free-agents" | "search" | "injuries" | "finals" | "world-cup";
 export type SquadList = "TOP_30" | "DEVELOPMENT";
 export interface SquadEntry {
   name: string;
@@ -600,7 +604,7 @@ export const api = {
     }),
   // Skipped entirely on the owner's own devices (see lib/visitor.ts).
   trackPageView: async (
-    page: "home" | "news" | "teams" | "games" | "team-lists" | "social" | "podcasts" | "ladder" | "highlights" | "judiciary"
+    page: PageLabel
   ) => {
     if (isOwnDevice()) return;
     const visitorId = getVisitorId();

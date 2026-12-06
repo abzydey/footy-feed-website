@@ -5,7 +5,13 @@ import { prisma } from "../lib/prisma";
 
 const router = Router();
 
-export const PAGES = ["home", "news", "teams", "games", "team-lists", "ladder", "social", "podcasts", "highlights", "judiciary"] as const;
+export const PAGES = [
+  "home", "news", "teams", "games", "team-lists", "ladder", "social", "podcasts", "highlights", "judiciary",
+  // Added 6 Dec 2026: story and article pages, player pages, the club Squad
+  // tab (contract grid), signings, free agency, search, injuries, finals and
+  // the World Cup pages.
+  "story", "article", "players", "squad", "signings", "free-agents", "search", "injuries", "finals", "world-cup",
+] as const;
 
 const pageViewSchema = z.object({
   page: z.enum(PAGES),

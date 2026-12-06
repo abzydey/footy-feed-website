@@ -7,7 +7,7 @@ import { onForegroundMessage } from "./lib/push";
 import { isNativeApp } from "./lib/platform";
 import { PullToRefresh, RefreshProvider } from "./lib/refresh";
 import { useScrollRestoration } from "./lib/scrollRestoration";
-import { api } from "./lib/api";
+import { api, type PageLabel } from "./lib/api";
 import HomePage from "./pages/HomePage";
 
 // Every page but Home loads on demand, so a first visit downloads only the
@@ -41,18 +41,17 @@ const WorldCupNationPage = lazy(() => import("./pages/WorldCupNationPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
 
-// Maps a route to one of the small fixed set of page labels the backend
-// tracks (see api/src/routes/pageviews.ts) — a team/game detail route counts
-// under its section (e.g. "/teams/broncos" -> "teams"), not as its own
-// label, matching prefixes ordered longest-first isn't needed since "/" is
-// handled separately below. Routes not listed here (search, admin) are
-// deliberately not tracked.
-const PAGE_BY_PATH_PREFIX: [prefix: string, page: "news" | "teams" | "games" | "team-lists" | "ladder" | "social" | "podcasts" | "highlights" | "judiciary"][] = [
-  // /feed/* (Top/My Teams/Signing News, formerly Home's in-place filter
-  // chips) counts under the same "news" bucket the backend already tracks —
-  // no new page label needed for what's conceptually still news browsing.
+// Maps a route to one of the fixed page labels the backend tracks (see
+// api/src/routes/pageviews.ts). Detail routes count under their section
+// ("/teams/broncos" -> "teams"); first match wins, so "/news/" (an article)
+// comes before "/news". The club Squad tab is counted by SquadView itself.
+// Admin and About aren't tracked.
+const PAGE_BY_PATH_PREFIX: [prefix: string, page: PageLabel][] = [
   ["/feed", "news"],
+  ["/news/", "article"],
   ["/news", "news"],
+  ["/story/", "story"],
+  ["/players/", "players"],
   ["/teams", "teams"],
   ["/team-lists", "team-lists"],
   ["/games", "games"],
@@ -61,6 +60,12 @@ const PAGE_BY_PATH_PREFIX: [prefix: string, page: "news" | "teams" | "games" | "
   ["/podcasts", "podcasts"],
   ["/highlights", "highlights"],
   ["/judiciary", "judiciary"],
+  ["/signings", "signings"],
+  ["/free-agents", "free-agents"],
+  ["/search", "search"],
+  ["/injuries", "injuries"],
+  ["/finals", "finals"],
+  ["/world-cup", "world-cup"],
 ];
 
 function usePageViewTracking() {
