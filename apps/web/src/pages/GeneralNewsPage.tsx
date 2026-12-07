@@ -10,6 +10,7 @@ import PageHero from "../components/ui/PageHero";
 import { FeedSkeleton } from "../components/ui/Skeleton";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { useRefreshTick } from "../lib/refresh";
+import { WORLD_CUP_IN_MENU } from "../lib/season";
 
 // Same pill style as Home's chip row (HomePage.tsx CHIPS) — "All" plus one
 // per team, filtering by the event's own tagged team (item.team.id), not a
@@ -18,6 +19,7 @@ import { useRefreshTick } from "../lib/refresh";
 // rows, each with its own teamId), so this is a precise filter, not a guess.
 // Not a team — the World Cup chip, which filters on the story's World Cup
 // tag instead (and can be opened directly as /news?filter=world-cup).
+// Shown only while WORLD_CUP_IN_MENU is on (hidden after the 2026 final).
 const WORLD_CUP = "__world-cup";
 
 function TeamChips({
@@ -31,7 +33,7 @@ function TeamChips({
 }) {
   return (
     <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1">
-      {[{ id: null, shortName: "All" }, { id: WORLD_CUP, shortName: "World Cup" }, ...teams].map((t) => {
+      {[{ id: null, shortName: "All" }, ...(WORLD_CUP_IN_MENU ? [{ id: WORLD_CUP, shortName: "World Cup" }] : []), ...teams].map((t) => {
         const active = selectedId === t.id;
         return (
           <button
@@ -65,7 +67,7 @@ export default function GeneralNewsPage() {
   const [items, setItems] = useState<EventItem[] | null>(() => readCachedFeed()?.filter((e) => e.type === "GENERAL_NEWS") ?? null);
   const [teams, setTeams] = useState<Team[]>([]);
   const [params] = useSearchParams();
-  const [selectedTeamId, setSelectedTeamId] = useState<string | null>(params.get("filter") === "world-cup" ? WORLD_CUP : null);
+  const [selectedTeamId, setSelectedTeamId] = useState<string | null>(WORLD_CUP_IN_MENU && params.get("filter") === "world-cup" ? WORLD_CUP : null);
   const [error, setError] = useState<string | null>(null);
 
   useDocumentMeta({
