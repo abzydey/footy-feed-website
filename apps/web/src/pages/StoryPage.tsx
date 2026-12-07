@@ -4,6 +4,8 @@ import { Link, useParams } from "react-router-dom";
 import { api, EventItem } from "../lib/api";
 import { SITE_URL, useDocumentMeta, useJsonLd } from "../lib/useDocumentMeta";
 import EventCard from "../components/EventCard";
+import ShareButton from "../components/ShareButton";
+import { storyPath } from "../lib/share";
 import { FeedSkeleton } from "../components/ui/Skeleton";
 
 // One news or signings story on its own page — where a headline from Home's
@@ -49,9 +51,12 @@ export default function StoryPage() {
 
   return (
     <div className="max-w-3xl mx-auto p-4 space-y-4">
-      <Link to="/news" className="inline-block text-[13px] font-bold text-brand-violet hover:text-brand-hover">
-        ← All news
-      </Link>
+      <div className="flex items-center justify-between">
+        <Link to="/news" className="inline-block text-[13px] font-bold text-brand-violet hover:text-brand-hover">
+          ← All news
+        </Link>
+        {story && <ShareButton path={storyPath(story)} title={story.headline} label className="text-[13px]" />}
+      </div>
       {error && <p className="text-slate-400 text-sm">That story isn't available any more.</p>}
       {!story && !error && <FeedSkeleton count={1} />}
       {story && <EventCard event={story} headingLevel="h1" />}

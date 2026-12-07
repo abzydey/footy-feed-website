@@ -2,6 +2,13 @@ import { getVisitorId, isOwnDevice } from "./visitor";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:4000/api";
 
+// Tells the offline notice (components/OfflineNotice.tsx) whether the API
+// can be reached: a fetch that never gets a response means no connection;
+// any response at all means we're back.
+function signalNetwork(ok: boolean) {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(ok ? "fullset:network-ok" : "fullset:network-error"));
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_URL}${path}`, {
     // Content-Type only when there's a body: on a cross-origin GET (the site
@@ -10,7 +17,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     // to the API before every read.
     headers: { ...(init?.body ? { "Content-Type": "application/json" } : {}), ...(init?.headers ?? {}) },
     ...init,
+  }).catch((err) => {
+    signalNetwork(false);
+    throw err;
   });
+  signalNetwork(true);
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
     throw new Error(body.error ? JSON.stringify(body.error) : `Request failed: ${res.status}`);

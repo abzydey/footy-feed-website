@@ -6,6 +6,7 @@ import Footer from "./components/Footer";
 import { onForegroundMessage } from "./lib/push";
 import { isNativeApp } from "./lib/platform";
 import { PullToRefresh, RefreshProvider } from "./lib/refresh";
+import OfflineNotice from "./components/OfflineNotice";
 import { useScrollRestoration } from "./lib/scrollRestoration";
 import { api, type PageLabel } from "./lib/api";
 import HomePage from "./pages/HomePage";
@@ -112,6 +113,7 @@ export default function App() {
       <div className="pb-[calc(3.5rem+env(safe-area-inset-bottom))] lg:pb-0">
         <Nav />
         <PullToRefresh />
+        <OfflineNotice />
         {/* Keyed on the path so each page fades in, the way app screens do,
             instead of swapping instantly like web pages. */}
         <main key={location.pathname} className="animate-page-in">

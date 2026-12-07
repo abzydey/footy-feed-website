@@ -4,6 +4,8 @@ import { Link, useParams } from "react-router-dom";
 import { api, EventItem } from "../lib/api";
 import { renderArticleMarkdown } from "../lib/markdown";
 import { SITE_URL, useDocumentMeta, useJsonLd } from "../lib/useDocumentMeta";
+import ShareButton from "../components/ShareButton";
+import { storyPath } from "../lib/share";
 import { FeedSkeleton } from "../components/ui/Skeleton";
 
 function formatPublishDate(iso: string) {
@@ -111,6 +113,7 @@ export default function NewsArticlePage() {
           <span className="font-bold text-white/70">By Full Set</span>
           <span className="w-[3px] h-[3px] rounded-full bg-white/25 shrink-0" />
           <time dateTime={article.createdAt}>{formatPublishDate(article.createdAt)}</time>
+          <ShareButton path={storyPath(article)} title={article.headline} label className="ml-auto text-[13px]" />
         </div>
 
         {article.team && (

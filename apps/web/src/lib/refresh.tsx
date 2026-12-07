@@ -14,6 +14,11 @@ export function RefreshProvider({ children }: { children: ReactNode }) {
   return <RefreshContext.Provider value={{ tick, refresh }}>{children}</RefreshContext.Provider>;
 }
 
+// Trigger a refresh from code (the offline notice's Try again).
+export function useRefresh(): () => void {
+  return useContext(RefreshContext).refresh;
+}
+
 export function useRefreshTick(): number {
   return useContext(RefreshContext).tick;
 }

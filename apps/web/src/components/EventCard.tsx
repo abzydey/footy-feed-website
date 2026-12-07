@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import { EventItem } from "../lib/api";
 import { timeAgo } from "../lib/format";
 import { STAGE_BADGE_CLASS, STAGE_LABEL } from "../lib/teamListStage";
+import { storyPath } from "../lib/share";
+import ShareButton from "./ShareButton";
 import TweetMediaView from "./TweetMediaView";
 
 const TYPE_LABEL: Record<string, string> = {
@@ -187,6 +189,10 @@ export default function EventCard({ event, compact = false, headingLevel = "h3" 
           </span>
           <span className="text-[11.5px] font-semibold text-white/46 truncate">{source}</span>
         </div>
+        <div className="shrink-0 flex items-center gap-4">
+        {(event.type === "GENERAL_NEWS" || event.type === "TRANSFER") && (
+          <ShareButton path={storyPath(event)} title={event.headline} className="p-1 -m-1" />
+        )}
         {event.isOriginalArticle && event.slug ? (
           <Link
             to={`/news/${event.slug}`}
@@ -206,6 +212,7 @@ export default function EventCard({ event, compact = false, headingLevel = "h3" 
             </a>
           )
         )}
+        </div>
       </div>
     </article>
   );
