@@ -13,6 +13,10 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- The top bar is navy in both themes, so the status bar (clock,
+             battery) always uses light icons. -->
+        <item name="android:statusBarColor">#0B1533</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
 
