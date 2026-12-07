@@ -1,7 +1,8 @@
 import { useState } from "react";
 
 import { Episode } from "../lib/api";
-import { getYouTubeEmbedUrl, getYouTubeVideoId, YOUTUBE_THUMBNAIL_QUALITIES } from "../lib/youtube";
+import { getYouTubeEmbedUrl, getYouTubeVideoId } from "../lib/youtube";
+import { SITE_URL } from "../lib/useDocumentMeta";
 import { Skeleton } from "./ui/Skeleton";
 
 export function formatDate(iso: string | null) {
@@ -17,36 +18,30 @@ function PlayIcon({ size = 22 }: { size?: number }) {
   );
 }
 
-// maxresdefault.jpg (1280x720) doesn't exist for every video — when it's
-// missing YouTube serves a tiny 120x90 grey placeholder instead of a real
-// 404 in some cases, so onError alone can't be trusted. Checks the loaded
-// image's actual size too, stepping down through sddefault/hqdefault (which
-// YouTube generates for every video) until one is a real photo, not the
-// placeholder.
+// Small thumbnails (mqdefault, 320x180 — YouTube makes one for every
+// video, and it's plenty for a 104px-wide row). Served through our own
+// domain (/yt/..., a rewrite in vercel.json to i.ytimg.com): on some iPhones
+// the YouTube image host is blocked or stalls in Safari, which left these
+// as black boxes (owner, 8 Dec 2026). The full-size 1280px images used
+// before were also ~150KB each, a lot for a page of thirty on mobile data.
+// If the video has no thumbnail at all, a branded placeholder shows instead
+// of a black box.
+const THUMB_QUALITIES = ["mqdefault", "hqdefault"] as const;
+
 function VideoThumbnail({ url }: { url: string }) {
   const [qualityIndex, setQualityIndex] = useState(0);
   const videoId = getYouTubeVideoId(url);
-  if (!videoId) return null;
-
-  const quality = YOUTUBE_THUMBNAIL_QUALITIES[qualityIndex];
-  const isLastQuality = qualityIndex === YOUTUBE_THUMBNAIL_QUALITIES.length - 1;
-
-  function stepDown() {
-    setQualityIndex((i) => Math.min(i + 1, YOUTUBE_THUMBNAIL_QUALITIES.length - 1));
+  if (!videoId || qualityIndex >= THUMB_QUALITIES.length) {
+    return <span className="absolute inset-0 bg-gradient-to-br from-brand-violet/45 to-surface-alt" />;
   }
-
   return (
     <img
-      src={`https://i.ytimg.com/vi/${videoId}/${quality}.jpg`}
+      src={`${SITE_URL}/yt/${videoId}/${THUMB_QUALITIES[qualityIndex]}.jpg`}
       alt=""
       loading="lazy"
+      decoding="async"
       className="w-full h-full object-cover"
-      onError={() => !isLastQuality && stepDown()}
-      onLoad={(e) => {
-        const img = e.currentTarget;
-        // YouTube's "no maxres available" placeholder is exactly 120x90.
-        if (!isLastQuality && img.naturalWidth === 120 && img.naturalHeight === 90) stepDown();
-      }}
+      onError={() => setQualityIndex((i) => i + 1)}
     />
   );
 }
