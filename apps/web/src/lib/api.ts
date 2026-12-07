@@ -54,6 +54,8 @@ export interface Transfer {
   fromSeason?: number | null;
   // Reported by the media, not yet announced by the club.
   reported: boolean;
+  // Reported and signed, in the cooling-off period before the club can announce it.
+  coolingOff?: boolean;
   announcedAt: string;
   event: {
     id: string;
@@ -151,6 +153,8 @@ export interface FreeAgent {
     kind: "RE_SIGNED" | "SIGNED" | "RETIRED";
     team: TransferTeam | null;
     story: { id: string; headline: string; sourceUrl: string | null; slug: string | null; isOriginalArticle: boolean } | null;
+    // Signed, waiting out the cooling-off period before the club announces it.
+    coolingOff?: boolean;
   } | null;
 }
 

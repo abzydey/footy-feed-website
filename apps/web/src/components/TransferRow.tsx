@@ -59,9 +59,9 @@ export default function TransferRow({ transfer: t, divider = true }: { transfer:
           {t.reported && (
             <span
               className="shrink-0 rounded-full px-2 py-[1px] text-[10px] font-extrabold uppercase tracking-wider text-brand-violet border border-dashed border-brand-violet/60"
-              title="Reported, not yet confirmed by the club"
+              title={t.coolingOff ? "Signed, in the cooling-off period before the club can announce it" : "Reported, not yet confirmed by the club"}
             >
-              Reported
+              {t.coolingOff ? "Cooling-off" : "Reported"}
             </span>
           )}
         </span>

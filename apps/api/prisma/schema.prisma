@@ -779,6 +779,10 @@ model Transfer {
   // free agency list. A later addTransfer.ts run of the same move without
   // "reported" confirms it.
   reported      Boolean      @default(false)
+  // Reported deal the player has actually signed, waiting out the 10-day
+  // cooling-off period before the club can announce it (Munster, 8 Dec
+  // 2026). Still not a done deal: shown as "signed, cooling-off".
+  coolingOff    Boolean      @default(false)
   // The news story it came from, for the "read more" link.
   eventId       String?
   event         Event?       @relation(fields: [eventId], references: [id], onDelete: SetNull)

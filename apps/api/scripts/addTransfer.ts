@@ -38,6 +38,9 @@ interface MoveInput {
   headline?: string;
   announcedAt?: string;
   reported?: boolean;
+  // With reported: signed, in the cooling-off period (club can't announce
+  // yet). Run again on an existing reported move to set it.
+  coolingOff?: boolean;
 }
 
 async function teamId(slug: string | undefined): Promise<string | null> {
@@ -84,12 +87,19 @@ async function main() {
           where: { id: existing.id },
           data: {
             reported: false,
+            coolingOff: false,
             ...(m.until !== undefined && { contractUntil: m.until }),
             ...(m.startSeason !== undefined && { fromSeason: m.startSeason }),
             ...(event && { eventId: event.id, announcedAt: m.announcedAt ? new Date(m.announcedAt) : event.createdAt }),
           },
         });
         console.log(`Confirmed (was reported): ${m.player} ${m.kind}`);
+      } else if (existing.reported && m.reported && m.coolingOff !== undefined) {
+        await prisma.transfer.update({
+          where: { id: existing.id },
+          data: { coolingOff: m.coolingOff, ...(event && { eventId: event.id }) },
+        });
+        console.log(`Updated reported move: ${m.player} ${m.kind}, cooling-off ${m.coolingOff}`);
       } else {
         console.log(`Skipped (already recorded): ${m.player} ${m.kind}`);
       }
@@ -107,6 +117,7 @@ async function main() {
         contractUntil: m.until ?? null,
         fromSeason: m.startSeason ?? null,
         reported: m.reported === true,
+        coolingOff: m.reported === true && m.coolingOff === true,
         eventId: event?.id ?? null,
         announcedAt: m.announcedAt ? new Date(m.announcedAt) : (event?.createdAt ?? new Date()),
       },

@@ -73,6 +73,7 @@ router.get("/", async (req, res) => {
               kind: (found?.reported ? found.kind : reportedTeam.id === a.team?.id ? "RE_SIGNED" : "SIGNED") as "RE_SIGNED" | "SIGNED" | "RETIRED",
               team: reportedTeam,
               story: found?.reported ? found.event : null,
+              coolingOff: found?.reported ? found.coolingOff : false,
             }
           : null;
       return {

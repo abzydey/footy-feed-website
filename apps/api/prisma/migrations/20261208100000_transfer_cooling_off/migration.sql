@@ -1,0 +1,1 @@
+ALTER TABLE "transfers" ADD COLUMN "coolingOff" BOOLEAN NOT NULL DEFAULT false;

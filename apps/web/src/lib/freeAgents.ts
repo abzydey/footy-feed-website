@@ -46,6 +46,7 @@ export function reportedText(p: FreeAgent): string {
   if (!r) return "";
   if (r.kind === "RE_SIGNED") return "Reported: staying";
   if (r.kind === "RETIRED") return "Reported: retiring";
+  if (r.coolingOff) return `→ ${r.team?.shortName ?? "new club"} (signed, cooling-off)`;
   return `Reported: ${r.team?.shortName ?? "new club"}`;
 }
 
