@@ -8,11 +8,12 @@
          Same logic as src/lib/theme.ts — keep the two in step. -->
     <script>
       try {
-        var t = localStorage.getItem("fs-theme") || "dark";
+        var t = localStorage.getItem("fs-theme");
+        if (t !== "light" && t !== "dark") t = "system";
         if (t === "system") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
       } catch (e) {
-        document.documentElement.dataset.theme = "dark";
+        document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       }
     </script>
     <meta name="description" content="Real-time NRL news, official team lists, live scores, the ladder, judiciary charges, injury updates, and podcast coverage — every club, one page. Follow your team for instant alerts." />

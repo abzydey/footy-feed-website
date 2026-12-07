@@ -1,6 +1,6 @@
-// Light/dark theme. The viewer picks Dark (the default, the brand's own
-// look), Light, or "Match my phone"; the choice lives in localStorage on
-// that device. index.html runs the same logic inline before first paint so
+// Light/dark theme. The viewer picks Dark, Light, or "Match my phone" (the
+// default since 7 Dec 2026, owner: follows the phone's own light/dark
+// setting); the choice lives in localStorage on that device. index.html runs the same logic inline before first paint so
 // the page never flashes the wrong theme — keep the two in step.
 //
 // How it works: every white/grey/navy in the app is a CSS variable (see
@@ -20,7 +20,7 @@ export function getThemePref(): ThemePref {
   } catch {
     // Storage blocked (private mode etc.) — fall through to the default.
   }
-  return "dark";
+  return "system";
 }
 
 function apply(pref: ThemePref) {

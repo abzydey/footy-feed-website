@@ -258,8 +258,9 @@ the pages stay under More as a record. The notes below are for reference.
 
 ## Web app conventions
 
-- Dark theme is the default; light mode and "Match my phone" are opt-in
-  (top-bar sun/moon + Appearance switch). Colours come from CSS variables:
+- "Match my phone" is the default theme (owner, 7 Dec 2026); Dark and Light are
+  picked with the top-bar sun/moon or the Appearance switch. The top bar
+  stays navy in both themes (`force-dark`). Colours come from CSS variables:
   use `text-white`, `text-slate-*`, `bg-surface*`, `bg-app`, `brand-violet`
   — never hardcoded neutral hex. Check new UI in both themes.
 - New page? Add it to `apps/web/middleware.ts` (STATIC_META or a pattern)
