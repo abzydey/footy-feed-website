@@ -61,7 +61,7 @@ nrl,footy,league,team lists,late mail,signings,free agents,injuries,scores,ladde
 
 **Copyright:** 2026 Full Set
 
-**Screenshots:** `docs/app-store/screenshots/` — six at 1320 × 2868, the 6.9" iPhone size
+**Screenshots:** `docs/app-store/screenshots-6.3/` — six at 1206 × 2622, for the "iPhone with Dynamic Island (medium display)" box App Store Connect shows now (`screenshots/` has the same six at 1320 × 2868 if a 6.9" box is ever asked for)
 (App Store Connect scales them down for smaller iPhones). Upload in order 1–6. The app is
 iPhone only, so no iPad screenshots are needed.
 
