@@ -68,6 +68,9 @@ export function FooterContent({ stacked = false }: { stacked?: boolean }) {
         <Link to="/about" className="hover:text-white transition-colors duration-150">
           About
         </Link>
+        <Link to="/privacy" className="hover:text-white transition-colors duration-150">
+          Privacy
+        </Link>
         {adminViaCopyright ? <Link to="/admin">{copyright}</Link> : <span>{copyright}</span>}
       </div>
 

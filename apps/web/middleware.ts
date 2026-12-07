@@ -67,6 +67,7 @@ const STATIC_META: Record<string, Omit<PageMeta, "path">> = {
   "/world-cup": { title: "Rugby League World Cup 2026", description: "Men's Rugby League World Cup 2026 fixtures, results, pool tables and news." },
   "/world-cup/teams": { title: "World Cup teams & squads", description: "Every men's Rugby League World Cup 2026 nation and its announced squad." },
   "/about": { title: "About", description: "About Full Set — a fan-focused companion for NRL supporters, with a page for every club." },
+  "/privacy": { title: "Privacy Policy", description: "How Full Set handles your information: no accounts, no ads, no selling data." },
   "/feed/top": { title: "Top Stories", description: "The biggest NRL stories right now." },
   "/feed/signings": { title: "Signing News", description: "The latest NRL signing news." },
   "/feed/my-teams": { title: "My Teams", description: "News from the clubs you follow.", noindex: true },

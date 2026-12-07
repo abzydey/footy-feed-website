@@ -31,6 +31,7 @@ const STATIC_PATHS = [
   "/podcasts",
   "/highlights",
   "/about",
+  "/privacy",
 ];
 
 function urlEntry(path: string, lastmod?: Date | null) {
