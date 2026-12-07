@@ -69,7 +69,9 @@ function PlayerRow({ p, divider }: { p: FreeAgent; divider: boolean }) {
       ) : reported ? (
         <span className="shrink-0 flex items-center gap-1.5">
           {p.reported!.kind === "SIGNED" && p.reported!.team && <TeamBadge team={p.reported!.team} size="sm" className="!w-5 !h-5 opacity-70" />}
-          <span className="rounded-full px-2 py-[2px] text-[10px] font-extrabold uppercase tracking-wider text-brand-violet border border-dashed border-brand-violet/60">
+          <span
+            className={`${p.reported!.coolingOff ? "rounded-lg py-[3px] text-center leading-tight whitespace-pre-line" : "rounded-full py-[2px]"} px-2 text-[10px] font-extrabold uppercase tracking-wider text-brand-violet border border-dashed border-brand-violet/60`}
+          >
             {reportedText(p)}
           </span>
         </span>

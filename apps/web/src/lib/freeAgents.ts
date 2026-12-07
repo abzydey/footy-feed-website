@@ -46,7 +46,8 @@ export function reportedText(p: FreeAgent): string {
   if (!r) return "";
   if (r.kind === "RE_SIGNED") return "Reported: staying";
   if (r.kind === "RETIRED") return "Reported: retiring";
-  if (r.coolingOff) return `→ ${r.team?.shortName ?? "new club"} (signed, cooling-off)`;
+  // Two lines (the chip wraps there), so the player's name keeps its room.
+  if (r.coolingOff) return `→ ${r.team?.shortName ?? "new club"}\n(signed, cooling-off)`;
   return `Reported: ${r.team?.shortName ?? "new club"}`;
 }
 
