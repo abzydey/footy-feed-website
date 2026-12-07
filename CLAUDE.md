@@ -187,6 +187,10 @@ straight away — no confirmation step, no tweet draft.
   re-signing) with setFreeAgents.ts. Reported deals show with an asterisk,
   not crossed off. When the club confirms, run the same addTransfer.ts move
   without `reported` (headline = the club's story) and clear `reportedTo`.
+  A deal the player has signed but the club can't announce yet (10-day
+  cooling-off period) stays reported with `"coolingOff": true` (run it on the
+  existing reported move): shown as "→ Club (signed, cooling-off)". Still
+  General News until the club announces it (owner, 8 Dec 2026).
 - Flag (don't silently change) anything odd: a tag that isn't in the story,
   a figure that contradicts an earlier story, a deal reported as confirmed
   that earlier reports said was only offered.
