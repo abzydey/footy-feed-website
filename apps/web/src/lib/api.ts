@@ -39,6 +39,8 @@ export interface Transfer {
   fromLabel: string | null;
   toLabel: string | null;
   contractUntil: number | null;
+  // First season when the deal starts after next season (Mariner, 2029).
+  fromSeason?: number | null;
   // Reported by the media, not yet announced by the club.
   reported: boolean;
   announcedAt: string;

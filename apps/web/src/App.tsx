@@ -19,6 +19,7 @@ const NewsArticlePage = lazy(() => import("./pages/NewsArticlePage"));
 const TeamsPage = lazy(() => import("./pages/TeamsPage"));
 const TeamPage = lazy(() => import("./pages/TeamPage"));
 const PlayerPage = lazy(() => import("./pages/PlayerPage"));
+const PlayersPage = lazy(() => import("./pages/PlayersPage"));
 const GamesPage = lazy(() => import("./pages/GamesPage"));
 const GamePage = lazy(() => import("./pages/GamePage"));
 const TeamListsPage = lazy(() => import("./pages/TeamListsPage"));
@@ -51,7 +52,7 @@ const PAGE_BY_PATH_PREFIX: [prefix: string, page: PageLabel][] = [
   ["/news/", "article"],
   ["/news", "news"],
   ["/story/", "story"],
-  ["/players/", "players"],
+  ["/players", "players"],
   ["/teams", "teams"],
   ["/team-lists", "team-lists"],
   ["/games", "games"],
@@ -124,6 +125,7 @@ export default function App() {
           <Route path="/story/:id" element={<StoryPage />} />
             <Route path="/teams" element={<TeamsPage />} />
             <Route path="/teams/:slug" element={<TeamPage />} />
+            <Route path="/players" element={<PlayersPage />} />
             <Route path="/players/:slug" element={<PlayerPage />} />
             <Route path="/games" element={<GamesPage />} />
             <Route path="/games/:id" element={<GamePage />} />

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import SquadView from "../components/SquadView";
 
 import { api, EventItem, Game, LadderRow, Player, Team, TeamListStages } from "../lib/api";
@@ -93,7 +93,10 @@ export default function TeamPage() {
   const [ladderRow, setLadderRow] = useState<LadderRow | null>(null);
   const [allGames, setAllGames] = useState<Game[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [teamTab, setTeamTab] = useState<TeamTab>("Overview");
+  // ?tab=squad opens straight on the contract grid (linked from Players).
+  const [searchParams] = useSearchParams();
+  const startTab = TEAM_TABS.find((t) => t.toLowerCase() === searchParams.get("tab")?.toLowerCase());
+  const [teamTab, setTeamTab] = useState<TeamTab>(startTab ?? "Overview");
 
   useEffect(() => {
     if (!slug) return;

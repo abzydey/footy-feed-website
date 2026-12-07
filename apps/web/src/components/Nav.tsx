@@ -60,6 +60,7 @@ const DESKTOP_LINKS: NavItem[] = IN_SEASON
 // dropdown skips the ones already in its menu bar. My Teams / Signing News /
 // Top Stories used to be the pills on Home — this is their home now.
 const MORE_LINKS: NavItem[] = [
+  { to: "/players", label: "Players" },
   { to: "/games", label: "Games" },
   { to: "/team-lists", label: "Team Lists" },
   { to: "/injuries", label: "Injuries" },
