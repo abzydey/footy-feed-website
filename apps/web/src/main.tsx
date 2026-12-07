@@ -5,11 +5,16 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import "./index.css";
 import { registerServiceWorker } from "./lib/push";
+import { lockZoom, openLinksInApp } from "./lib/nativeLinks";
 import { isNativeApp } from "./lib/platform";
 import { watchSystemTheme } from "./lib/theme";
 
 // Lets index.css apply app-only touches (no long-press link previews etc.).
-if (isNativeApp) document.documentElement.classList.add("native");
+if (isNativeApp) {
+  document.documentElement.classList.add("native");
+  lockZoom();
+  openLinksInApp();
+}
 
 // Fire-and-forget: a registration failure shouldn't block rendering, and
 // enablePushNotifications() re-checks/re-registers on its own if this

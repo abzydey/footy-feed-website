@@ -51,12 +51,13 @@ const PARTNERS = [
   },
 ];
 
-// An installed Home Screen web app (or the native app) has no address bar,
-// so /admin (unlisted on purpose — see Nav.tsx) is unreachable there by
-// typing the URL. Admin push alerts need that installed app on iPhone, so
-// there only the plain "© Full Set" text quietly becomes the way in — no
-// visible link styling, and the page is auth-gated regardless.
-const adminViaCopyright = isStandalone || isNativeApp;
+// An installed Home Screen web app has no address bar, so /admin (unlisted
+// on purpose — see Nav.tsx) is unreachable there by typing the URL. Admin
+// push alerts need that installed app on iPhone, so there only the plain
+// "© Full Set" text quietly becomes the way in — no visible link styling,
+// and the page is auth-gated regardless. Not in the App Store app (8 Dec
+// 2026): a hidden staff login there is a review risk; use the website.
+const adminViaCopyright = isStandalone && !isNativeApp;
 
 // About + © + the partner row. Rendered by the site footer, and inside the
 // More sheet in the app (where the footer itself is hidden — see App.tsx).
