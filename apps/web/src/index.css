@@ -63,6 +63,14 @@
 :root:not([data-theme="light"]) .logo-on-light {
   display: none;
 }
+/* Inside a navy band (the top bar keeps its navy in the light theme), the
+   white wordmark shows instead. */
+[data-theme="light"] .force-dark .logo-on-dark {
+  display: inline;
+}
+[data-theme="light"] .force-dark .logo-on-light {
+  display: none;
+}
 
 /* Partner logos are light artwork made for a dark background, so in the
    light theme they sit on a navy band. */

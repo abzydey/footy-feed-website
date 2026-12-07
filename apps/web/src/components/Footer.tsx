@@ -76,7 +76,7 @@ export function FooterContent({ stacked = false }: { stacked?: boolean }) {
       {/* force-dark + partner-band: the logos are light artwork, so in the
           light theme this row sits on a navy band (index.css). */}
       <div className="partner-band force-dark flex items-center gap-3">
-        <span className="font-display font-extrabold text-[9.5px] tracking-[.24em] text-white/42 uppercase">
+        <span className="font-display font-extrabold text-[9.5px] tracking-[.24em] text-white/40 uppercase">
           Our partners
         </span>
         <div className="flex items-center gap-4">

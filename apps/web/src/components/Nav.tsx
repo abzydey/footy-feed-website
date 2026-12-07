@@ -93,7 +93,9 @@ export default function Nav() {
 
   return (
     <>
-      <header className="sticky top-0 z-20 bg-app/75 backdrop-blur-sm border-b border-white/[.07] pt-[env(safe-area-inset-top)]">
+      {/* force-dark: the top bar stays navy in the light theme too (owner,
+          7 Dec 2026), with the white wordmark. */}
+      <header className="force-dark sticky top-0 z-20 bg-app/95 backdrop-blur-sm border-b border-white/[.07] pt-[env(safe-area-inset-top)]">
         {/* Phones: light/dark toggle left, logo centred, search right. */}
         <div className="lg:hidden flex items-center justify-between px-2 h-[52px]">
           <ThemeToggle className="w-11 h-11" />
