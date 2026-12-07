@@ -1,9 +1,9 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
-import { onForegroundMessage } from "./lib/push";
+import { onForegroundMessage, onNotificationTap } from "./lib/push";
 import { isNativeApp } from "./lib/platform";
 import { PullToRefresh, RefreshProvider } from "./lib/refresh";
 import OfflineNotice from "./components/OfflineNotice";
@@ -98,13 +98,20 @@ export default function App() {
   // (handled by the service worker) — a foreground/open tab has to be
   // handled manually, otherwise a push arriving while someone's looking at
   // the app would silently do nothing.
+  // In the app, iOS/Android show the banner themselves (presentationOptions
+  // in capacitor.config.ts) — and the app's web view has no Notification API.
   useEffect(() => {
+    if (isNativeApp) return;
     return onForegroundMessage((title, body) => {
       if (Notification.permission === "granted") {
         new Notification(title, { body, icon: "/icon-192.png" });
       }
     });
   }, []);
+
+  // Tapping a notification in the app opens its story.
+  const navigate = useNavigate();
+  useEffect(() => onNotificationTap((path) => navigate(path)), [navigate]);
 
   return (
     <RefreshProvider>

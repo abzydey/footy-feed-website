@@ -157,6 +157,36 @@ export async function followTarget(targetType: "TEAM" | "PLAYER" | "LEAGUE", tar
   return api.follow(token, targetType, targetId);
 }
 
+/**
+ * App only: when someone taps a notification, call back with the in-app path
+ * of the story it's about (the server sends the full link in data.link,
+ * e.g. https://www.fullset.au/story/<id>). Without this the app just opened
+ * on whatever page it was last on (owner, 8 Dec 2026). The plugin holds a
+ * tap that launched the app until this listener is added.
+ */
+export function onNotificationTap(callback: (path: string) => void) {
+  if (!isNative) return () => {};
+  let removed = false;
+  let handleToRemove: { remove: () => void } | undefined;
+  FirebaseMessaging.addListener("notificationActionPerformed", (event) => {
+    const link = (event.notification.data as { link?: unknown } | undefined)?.link;
+    if (typeof link !== "string") return;
+    try {
+      const url = new URL(link, "https://www.fullset.au");
+      callback(url.pathname + url.search);
+    } catch {
+      /* not a link we can open */
+    }
+  }).then((handle) => {
+    if (removed) handle.remove();
+    else handleToRemove = handle;
+  });
+  return () => {
+    removed = true;
+    handleToRemove?.remove();
+  };
+}
+
 /** Handle a push notification that arrives while the app is open/focused. */
 export function onForegroundMessage(callback: (title: string, body: string) => void) {
   if (isNative) {
