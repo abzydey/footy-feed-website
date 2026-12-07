@@ -103,7 +103,7 @@ export default function JudiciaryForm({ token }: { token: string }) {
             value={round}
             onChange={(e) => setRound(e.target.value)}
             placeholder="Round 27"
-            className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           />
         </label>
         <button
@@ -135,12 +135,12 @@ export default function JudiciaryForm({ token }: { token: string }) {
                 value={row.player}
                 onChange={(e) => updateRow(i, "player", e.target.value)}
                 placeholder="Player"
-                className="bg-black border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+                className="bg-surface-alt border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
               />
               <select
                 value={row.teamId}
                 onChange={(e) => updateRow(i, "teamId", e.target.value)}
-                className="bg-black border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+                className="bg-surface-alt border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
               >
                 <option value="">Club…</option>
                 {teams.map((t) => (
@@ -154,20 +154,20 @@ export default function JudiciaryForm({ token }: { token: string }) {
               value={row.charge}
               onChange={(e) => updateRow(i, "charge", e.target.value)}
               placeholder="Charge / incident (e.g. Grade 1 Careless High Tackle)"
-              className="w-full bg-black border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+              className="w-full bg-surface-alt border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
             />
             <div className="grid grid-cols-2 gap-2">
               <input
                 value={row.grade}
                 onChange={(e) => updateRow(i, "grade", e.target.value)}
                 placeholder="Grade (e.g. Grade 1)"
-                className="bg-black border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+                className="bg-surface-alt border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
               />
               <input
                 value={row.result}
                 onChange={(e) => updateRow(i, "result", e.target.value)}
                 placeholder="Result (e.g. Guilty - Early Guilty Plea)"
-                className="bg-black border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+                className="bg-surface-alt border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
               />
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -176,14 +176,14 @@ export default function JudiciaryForm({ token }: { token: string }) {
                 onChange={(e) => updateRow(i, "matchesToServe", e.target.value)}
                 placeholder="Matches to serve"
                 inputMode="numeric"
-                className="bg-black border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+                className="bg-surface-alt border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
               />
               <input
                 value={row.financialPenalty}
                 onChange={(e) => updateRow(i, "financialPenalty", e.target.value)}
                 placeholder="Fine ($, optional)"
                 inputMode="numeric"
-                className="bg-black border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+                className="bg-surface-alt border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
               />
             </div>
           </div>

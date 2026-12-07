@@ -90,7 +90,7 @@ function TeamSheetCard({ token, sheet }: { token: string; sheet: LateMailTeamShe
         <select
           value={stage}
           onChange={(e) => setStage(e.target.value as TeamListStage)}
-          className="bg-black border border-white/20 text-xs text-white px-2 py-1"
+          className="bg-surface-alt border border-white/20 text-xs text-white px-2 py-1"
         >
           {STAGES.map((s) => (
             <option key={s} value={s}>
@@ -133,7 +133,7 @@ function TeamSheetCard({ token, sheet }: { token: string; sheet: LateMailTeamShe
         value={body}
         onChange={(e) => setBody(e.target.value)}
         rows={4}
-        className="w-full bg-black border border-white/20 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+        className="w-full bg-surface-alt border border-white/20 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
       />
 
       <button
@@ -199,7 +199,7 @@ export default function LateMailForm({ token }: { token: string }) {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://www.nrl.com/news/2026/.../nrl-late-mail-round-27.../"
-            className="w-full bg-black border border-white/20 px-3 py-2 text-white text-sm focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white text-sm focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           />
         </label>
         <button

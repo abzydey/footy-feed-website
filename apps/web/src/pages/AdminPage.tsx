@@ -58,14 +58,14 @@ function LoginForm({ onLogin }: { onLogin: (token: string) => void }) {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="Email"
-        className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+        className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
       />
       <input
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         type="password"
         placeholder="Password"
-        className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+        className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
       />
       {error && <p className="text-red-400 text-sm">{error}</p>}
       <button className="w-full bg-brand-violet hover:bg-brand-hover text-white font-bold px-4 py-2 transition-all duration-150 active:scale-[0.98]">

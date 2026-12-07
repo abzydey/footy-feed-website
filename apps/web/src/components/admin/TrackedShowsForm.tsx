@@ -62,19 +62,19 @@ export default function TrackedShowsForm({ token }: { token: string }) {
           onChange={(e) => setName(e.target.value)}
           placeholder='Show name (e.g. "Triple M Rocks Footy NRL")'
           required
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
         <input
           value={youtubeChannelId}
           onChange={(e) => setYoutubeChannelId(e.target.value)}
           placeholder="YouTube channel ID (starts with UC…, optional)"
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
         <input
           value={spotifyShowId}
           onChange={(e) => setSpotifyShowId(e.target.value)}
           placeholder="Spotify show ID (optional)"
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
 
         <button

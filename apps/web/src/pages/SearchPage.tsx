@@ -85,7 +85,7 @@ export default function SearchPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search players, or what's been said, e.g. 'Harry Grant'"
-          className="flex-1 bg-black border border-white/20 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="flex-1 bg-surface-alt border border-white/20 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
         <button
           type="submit"

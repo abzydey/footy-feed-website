@@ -43,14 +43,14 @@ function TrySection({
             value={row.scorer}
             onChange={(e) => updateRow(i, "scorer", e.target.value)}
             placeholder="Scorer name"
-            className="flex-1 min-w-0 bg-black border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="flex-1 min-w-0 bg-surface-alt border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           />
           <input
             value={row.minute}
             onChange={(e) => updateRow(i, "minute", e.target.value)}
             placeholder="Min"
             inputMode="numeric"
-            className="w-16 shrink-0 bg-black border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="w-16 shrink-0 bg-surface-alt border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           />
           <button
             type="button"
@@ -114,7 +114,7 @@ function ResultForm({ token, game, onSaved }: { token: string; game: Game; onSav
             onChange={(e) => setHomeScore(e.target.value)}
             required
             inputMode="numeric"
-            className="w-full bg-black border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="w-full bg-surface-alt border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           />
         </label>
         <label className="text-xs text-slate-400 space-y-1">
@@ -124,7 +124,7 @@ function ResultForm({ token, game, onSaved }: { token: string; game: Game; onSav
             onChange={(e) => setAwayScore(e.target.value)}
             required
             inputMode="numeric"
-            className="w-full bg-black border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="w-full bg-surface-alt border border-white/20 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           />
         </label>
       </div>
@@ -182,7 +182,7 @@ function LiveScoreForm({ token, game, onSaved }: { token: string; game: Game; on
         required
         inputMode="numeric"
         placeholder={game.homeTeam.shortName}
-        className="w-16 bg-black border border-white/20 px-2 py-1 text-sm text-white focus:outline-none focus:border-brand-siren focus:ring-1 focus:ring-brand-siren/50 transition-colors duration-150"
+        className="w-16 bg-surface-alt border border-white/20 px-2 py-1 text-sm text-white focus:outline-none focus:border-brand-siren focus:ring-1 focus:ring-brand-siren/50 transition-colors duration-150"
       />
       <span className="text-slate-500">–</span>
       <input
@@ -191,13 +191,13 @@ function LiveScoreForm({ token, game, onSaved }: { token: string; game: Game; on
         required
         inputMode="numeric"
         placeholder={game.awayTeam.shortName}
-        className="w-16 bg-black border border-white/20 px-2 py-1 text-sm text-white focus:outline-none focus:border-brand-siren focus:ring-1 focus:ring-brand-siren/50 transition-colors duration-150"
+        className="w-16 bg-surface-alt border border-white/20 px-2 py-1 text-sm text-white focus:outline-none focus:border-brand-siren focus:ring-1 focus:ring-brand-siren/50 transition-colors duration-150"
       />
       <input
         value={liveClock}
         onChange={(e) => setLiveClock(e.target.value)}
         placeholder={`Clock, e.g. "43'"`}
-        className="w-28 bg-black border border-white/20 px-2 py-1 text-sm text-white focus:outline-none focus:border-brand-siren focus:ring-1 focus:ring-brand-siren/50 transition-colors duration-150"
+        className="w-28 bg-surface-alt border border-white/20 px-2 py-1 text-sm text-white focus:outline-none focus:border-brand-siren focus:ring-1 focus:ring-brand-siren/50 transition-colors duration-150"
       />
       <button
         disabled={status === "saving"}
@@ -255,7 +255,7 @@ function WeatherForm({ token, game, onSaved }: { token: string; game: Game; onSa
             onChange={(e) => setNote(e.target.value)}
             onBlur={() => save(flag, note)}
             placeholder="Note, e.g. Heavy rain forecast (optional)"
-            className="flex-1 min-w-[160px] bg-black border border-white/20 px-2 py-1 text-xs text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="flex-1 min-w-[160px] bg-surface-alt border border-white/20 px-2 py-1 text-xs text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           />
         </>
       )}
@@ -392,7 +392,7 @@ export default function GameForm({ token }: { token: string }) {
             value={homeTeamId}
             onChange={(e) => setHomeTeamId(e.target.value)}
             required
-            className="bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           >
             <option value="">Home team…</option>
             {teams.map((t) => (
@@ -405,7 +405,7 @@ export default function GameForm({ token }: { token: string }) {
             value={awayTeamId}
             onChange={(e) => setAwayTeamId(e.target.value)}
             required
-            className="bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           >
             <option value="">Away team…</option>
             {teams.map((t) => (
@@ -421,20 +421,20 @@ export default function GameForm({ token }: { token: string }) {
           onChange={(e) => setRound(e.target.value)}
           placeholder='Round (e.g. "Round 14" or "Grand Final")'
           required
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
         <input
           value={kickoffAt}
           onChange={(e) => setKickoffAt(e.target.value)}
           type="datetime-local"
           required
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
         <input
           value={venue}
           onChange={(e) => setVenue(e.target.value)}
           placeholder="Venue (optional)"
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
 
         <button

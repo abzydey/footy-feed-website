@@ -122,7 +122,7 @@ export default function PlayerForm({ token }: { token: string }) {
           value={teamSlug}
           onChange={(e) => setTeamSlug(e.target.value)}
           required
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         >
           <option value="">Select team…</option>
           {teams.map((t) => (
@@ -137,14 +137,14 @@ export default function PlayerForm({ token }: { token: string }) {
           onChange={(e) => setName(e.target.value)}
           placeholder="Player name"
           required
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
         <div className="grid grid-cols-2 gap-3">
           <input
             value={position}
             onChange={(e) => setPosition(e.target.value)}
             placeholder='Position (e.g. "Fullback")'
-            className="bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           />
           <input
             value={jerseyNumber}
@@ -152,7 +152,7 @@ export default function PlayerForm({ token }: { token: string }) {
             type="number"
             min={1}
             placeholder="Jersey #"
-            className="bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           />
         </div>
 
@@ -180,7 +180,7 @@ export default function PlayerForm({ token }: { token: string }) {
           onChange={(e) => setBulkText(e.target.value)}
           placeholder={"1. Reece Walsh, Fullback\n2. Selwyn Cobbo, Wing\n3. Herbie Farnworth, Centre\n..."}
           rows={8}
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
         <div className="flex items-center justify-between gap-3">
           <span className="text-xs text-slate-500">

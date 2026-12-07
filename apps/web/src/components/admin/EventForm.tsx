@@ -117,7 +117,7 @@ export default function EventForm({ token, onLogout }: { token: string; onLogout
           <select
             value={type}
             onChange={(e) => setType(e.target.value as typeof type)}
-            className="bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           >
             {EVENT_TYPES.map((t) => (
               <option key={t} value={t}>
@@ -133,7 +133,7 @@ export default function EventForm({ token, onLogout }: { token: string; onLogout
                 setTeamSlug(e.target.value);
                 setPlayerId("");
               }}
-              className="bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+              className="bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
             >
               <option value="">Select team…</option>
               {teams.map((t) => (
@@ -155,7 +155,7 @@ export default function EventForm({ token, onLogout }: { token: string; onLogout
           <select
             value={playerId}
             onChange={(e) => setPlayerId(e.target.value)}
-            className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           >
             <option value="">(Team-level — no specific player)</option>
             {players.map((p) => (
@@ -170,7 +170,7 @@ export default function EventForm({ token, onLogout }: { token: string; onLogout
           <select
             value={gameId}
             onChange={(e) => setGameId(e.target.value)}
-            className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           >
             <option value="">(Not tied to a specific game)</option>
             {games.map((g) => (
@@ -186,7 +186,7 @@ export default function EventForm({ token, onLogout }: { token: string; onLogout
             value={teamListStage}
             onChange={(e) => setTeamListStage(e.target.value as TeamListStage)}
             required
-            className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           >
             <option value="">Team list stage…</option>
             {STAGES.map((s) => (
@@ -201,7 +201,7 @@ export default function EventForm({ token, onLogout }: { token: string; onLogout
           <select
             value={newStatus}
             onChange={(e) => setNewStatus(e.target.value as typeof newStatus)}
-            className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           >
             <option value="">New status…</option>
             {STATUSES.map((s) => (
@@ -217,7 +217,7 @@ export default function EventForm({ token, onLogout }: { token: string; onLogout
           onChange={(e) => setHeadline(e.target.value)}
           placeholder={isSocialPost ? "Headline / handle (short)" : isGeneralNews ? "Headline (as published)" : "Headline (short)"}
           required
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
         {isGeneralNews && (
           <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Summary</label>
@@ -236,7 +236,7 @@ export default function EventForm({ token, onLogout }: { token: string; onLogout
           }
           required
           rows={isLineupChange ? 5 : 3}
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
         {isGeneralNews && (
           <p className="text-xs text-slate-500">
@@ -275,7 +275,7 @@ export default function EventForm({ token, onLogout }: { token: string; onLogout
               placeholder={"## A section heading\n\nA paragraph. Blank line between paragraphs. *italic* and **bold** both work."}
               required
               rows={16}
-              className="w-full bg-black border border-white/20 px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+              className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
             />
           </>
         )}
@@ -291,19 +291,19 @@ export default function EventForm({ token, onLogout }: { token: string; onLogout
               value={sourceAuthor}
               onChange={(e) => setSourceAuthor(e.target.value)}
               placeholder={isGeneralNews ? 'Author (e.g. "Michael Chammas")' : "Author (optional)"}
-              className="bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+              className="bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
             />
             <input
               value={sourceName}
               onChange={(e) => setSourceName(e.target.value)}
               placeholder={isGeneralNews ? 'Source name (e.g. "Daily Telegraph")' : "Source name (optional)"}
-              className="bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+              className="bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
             />
             <input
               value={sourceUrl}
               onChange={(e) => setSourceUrl(e.target.value)}
               placeholder={isGeneralNews ? "Source URL (Read more link)" : "Source URL (optional)"}
-              className="bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+              className="bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
             />
           </div>
         )}

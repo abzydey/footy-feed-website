@@ -62,7 +62,7 @@ export default function EpisodeForm({ token }: { token: string }) {
           value={podcastId}
           onChange={(e) => setPodcastId(e.target.value)}
           required
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         >
           <option value="">Select show…</option>
           {podcasts.map((p) => (
@@ -77,21 +77,21 @@ export default function EpisodeForm({ token }: { token: string }) {
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Episode title"
           required
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
         <textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Description (optional) — this is what makes the episode searchable via 'What's Been Said', so it's worth including real detail"
           rows={3}
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
         <input
           value={audioUrl}
           onChange={(e) => setAudioUrl(e.target.value)}
           placeholder="YouTube URL"
           required
-          className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
         <div>
           <label className="text-xs text-slate-500 block mb-1">Published date (optional — defaults to now)</label>
@@ -99,7 +99,7 @@ export default function EpisodeForm({ token }: { token: string }) {
             value={publishedAt}
             onChange={(e) => setPublishedAt(e.target.value)}
             type="datetime-local"
-            className="w-full bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+            className="w-full bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
           />
         </div>
 

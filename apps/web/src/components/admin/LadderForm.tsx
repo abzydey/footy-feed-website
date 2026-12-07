@@ -117,7 +117,7 @@ export default function LadderForm({ token }: { token: string }) {
           value={asOfRound}
           onChange={(e) => setAsOfRound(e.target.value)}
           placeholder="e.g. 25"
-          className="w-24 bg-black border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+          className="w-24 bg-surface-alt border border-white/20 px-3 py-2 text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
       </div>
       <label className="flex items-center gap-2 text-xs text-slate-400">
@@ -153,7 +153,7 @@ export default function LadderForm({ token }: { token: string }) {
                       min={0}
                       value={row[field]}
                       onChange={(e) => updateField(row.teamId, field, e.target.value)}
-                      className="w-14 bg-black border border-white/20 px-1.5 py-1 text-right text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+                      className="w-14 bg-surface-alt border border-white/20 px-1.5 py-1 text-right text-white focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
                     />
                   </td>
                 ))}
@@ -163,7 +163,7 @@ export default function LadderForm({ token }: { token: string }) {
                     value={row.form}
                     onChange={(e) => updateForm(row.teamId, e.target.value)}
                     placeholder="WWLWW"
-                    className="w-20 bg-black border border-white/20 px-1.5 py-1 text-right text-white tracking-widest placeholder:text-slate-600 focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
+                    className="w-20 bg-surface-alt border border-white/20 px-1.5 py-1 text-right text-white tracking-widest placeholder:text-slate-600 focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
                   />
                 </td>
               </tr>
