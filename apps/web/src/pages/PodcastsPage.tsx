@@ -50,12 +50,12 @@ export default function PodcastsPage() {
   return (
     <div className="max-w-3xl mx-auto p-4 space-y-6">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="font-display italic font-black text-2xl sm:text-3xl tracking-tight text-white uppercase">Podcasts</h1>
+        <h1 className="shrink-0 font-display italic font-black text-2xl sm:text-3xl tracking-tight text-white uppercase">Podcasts</h1>
         {channels.length > 1 && (
           <select
             value={channelFilter}
             onChange={(e) => setChannelFilter(e.target.value)}
-            className="bg-surface border border-white/15 rounded-lg text-[13px] font-semibold text-white pl-3 pr-8 py-2 focus:outline-none focus:border-brand-violet transition-colors duration-150"
+            className="min-w-0 max-w-[58%] sm:max-w-xs truncate bg-surface border border-white/15 rounded-lg text-[13px] font-semibold text-white pl-3 pr-8 py-2 focus:outline-none focus:border-brand-violet transition-colors duration-150"
           >
             <option value="all">All shows</option>
             {channels.map((c) => (
