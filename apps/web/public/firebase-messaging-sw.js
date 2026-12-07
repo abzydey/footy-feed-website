@@ -43,10 +43,25 @@ self.addEventListener("fetch", (event) => {
 
 const messaging = firebase.messaging();
 
+// A message with a "notification" part (every story alert) is shown by the
+// Firebase SDK itself, with the icon, photo and link the API sends; showing
+// it here as well would make a second, plainer copy. Only data-only messages
+// are drawn here.
 messaging.onBackgroundMessage((payload) => {
-  const { title, body } = payload.notification ?? {};
-  self.registration.showNotification(title ?? "Full Set", {
+  if (payload.notification) return;
+  const { title, body, link } = payload.data ?? {};
+  if (!title) return;
+  self.registration.showNotification(title, {
     body: body ?? "",
     icon: "/icon-192.png",
+    badge: "/favicon-48.png",
+    data: { link },
   });
+});
+
+self.addEventListener("notificationclick", (event) => {
+  const link = event.notification.data?.link;
+  if (!link) return;
+  event.notification.close();
+  event.waitUntil(clients.openWindow(link));
 });

@@ -85,9 +85,24 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
   // Real send: one message per subscriber token, batched in a single call.
   // sendEachForMulticast returns responses in the same order as the tokens
   // array, so index them back to subscribers to log success/failure per fan.
+  // What each platform shows beside the text. Without an icon, a desktop
+  // browser shows a blank square that looks like an error (owner, 7 Dec 2026).
+  // The story's own photo, when it has one, shows as the large image where
+  // the platform supports it (Chrome/Edge, Android); a tap opens the story.
+  const SITE = "https://www.fullset.au";
+  const media = Array.isArray(event.media) ? (event.media as { url?: string }[]) : [];
+  const image = media.find((m) => typeof m?.url === "string" && m.url.startsWith("https://"))?.url;
+  const link = event.isOriginalArticle && event.slug ? `${SITE}/news/${event.slug}` : `${SITE}/story/${event.id}`;
+
   const response = await messaging.sendEachForMulticast({
     tokens: subscribers.map((s) => s.fcmToken),
-    notification: { title: notificationTitle, body: event.body },
+    notification: { title: notificationTitle, body: event.body, ...(image && { imageUrl: image }) },
+    webpush: {
+      notification: { icon: `${SITE}/icon-192.png`, badge: `${SITE}/favicon-48.png`, ...(image && { image }) },
+      fcmOptions: { link },
+    },
+    android: { notification: { icon: "ic_stat_fullset", color: "#A855F7", ...(image && { imageUrl: image }) } },
+    data: { link },
   });
 
   await Promise.all(

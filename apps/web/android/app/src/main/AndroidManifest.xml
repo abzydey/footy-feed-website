@@ -27,6 +27,12 @@
             android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
         </provider>
+
+        <!-- Push notifications: the white Full Set mark in the status bar
+             (Android shows a grey square for a full-colour app icon) and
+             Full Set Purple as the accent. Source: brand/fullset-notification-icon.svg -->
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_fullset" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/fullset_purple" />
     </application>
 
     <!-- Permissions -->
