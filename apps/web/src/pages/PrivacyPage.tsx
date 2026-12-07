@@ -101,8 +101,11 @@ export default function PrivacyPage() {
 
         <Section title="Contact">
           <p>
-            Full Set is run from Australia. A contact email for privacy questions and deletion requests will be
-            listed here.
+            Full Set is run from Australia. For privacy questions or deletion requests, email{" "}
+            <a href="mailto:thefullsetapp@gmail.com" className="text-brand-violet hover:text-brand-hover font-semibold">
+              thefullsetapp@gmail.com
+            </a>
+            .
           </p>
         </Section>
       </div>
