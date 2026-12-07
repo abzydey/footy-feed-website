@@ -24,8 +24,8 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
   });
   if (!event) return;
 
-  // GENERAL_NEWS has no team/player — it fans out to LEAGUE followers only.
-  // Everything else fans out to whoever follows the relevant team/player.
+  // Everything but GENERAL_NEWS fans out to whoever follows the relevant
+  // team/player (GENERAL_NEWS: see fanOutWhere below).
   let targetIds = [event.teamId, event.playerId, event.player?.teamId].filter(
     (id): id is string => Boolean(id)
   );
@@ -35,9 +35,16 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
   if (targetIds.length === 0 && event.game) {
     targetIds = [event.game.homeTeamId, event.game.awayTeamId];
   }
+  // GENERAL_NEWS reaches league-wide news followers, plus the followers of
+  // the club it's tagged to (each club copy carries one teamId).
   const fanOutWhere =
     event.type === "GENERAL_NEWS"
-      ? { targetType: "LEAGUE" as const, targetId: GENERAL_NEWS_TARGET_ID }
+      ? {
+          OR: [
+            { targetType: "LEAGUE" as const, targetId: GENERAL_NEWS_TARGET_ID },
+            ...(event.teamId ? [{ targetType: "TEAM" as const, targetId: event.teamId }] : []),
+          ],
+        }
       : {
           OR: [
             { targetType: "TEAM" as const, targetId: { in: targetIds } },
@@ -62,7 +69,33 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
       ? `🚨 LATE CHANGE: ${event.headline}`
       : event.headline;
 
+  // One story is published as one row per club (and a signing as a TRANSFER
+  // + GENERAL_NEWS pair), each notified on its own. Someone who follows
+  // league news, or two of the clubs, used to get the same alert once per
+  // copy (owner, 8 Dec 2026). Skip anyone already sent another copy of this
+  // story: same headline and source link, in the last two days.
+  if (event.type === "GENERAL_NEWS" || event.type === "TRANSFER") {
+    const siblings = await prisma.event.findMany({
+      where: {
+        id: { not: event.id },
+        type: { in: ["GENERAL_NEWS", "TRANSFER"] },
+        headline: event.headline,
+        sourceUrl: event.sourceUrl,
+        createdAt: { gte: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000) },
+      },
+      select: { id: true },
+    });
+    if (siblings.length > 0) {
+      const alreadySent = await prisma.notificationLog.findMany({
+        where: { eventId: { in: siblings.map((e) => e.id) }, subscriberId: { in: [...uniqueSubscribers.keys()] } },
+        select: { subscriberId: true },
+      });
+      for (const { subscriberId } of alreadySent) uniqueSubscribers.delete(subscriberId);
+    }
+  }
+
   const subscribers = [...uniqueSubscribers.values()];
+  if (subscribers.length === 0) return;
   const messaging = getFirebaseMessaging();
 
   if (!messaging) {
