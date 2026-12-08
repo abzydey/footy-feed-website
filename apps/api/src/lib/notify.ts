@@ -23,6 +23,10 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
     include: { team: true, player: { include: { team: true } }, game: true },
   });
   if (!event) return;
+  // Club X posts stay in the feed but don't send alerts: "@nrl_storm" with a
+  // tweet underneath, several a day, drowned out news and team lists (owner,
+  // 8 Dec 2026).
+  if (event.type === "SOCIAL_POST") return;
 
   // Everything but GENERAL_NEWS fans out to whoever follows the relevant
   // team/player (GENERAL_NEWS: see fanOutWhere below).
