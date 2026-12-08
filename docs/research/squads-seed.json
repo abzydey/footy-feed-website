@@ -635,19 +635,6 @@
   ]
  },
  {
-  "name": "Myles Martin",
-  "slug": "myles-martin",
-  "aliases": [],
-  "position": "Lock",
-  "seasons": [
-   {
-    "season": 2027,
-    "team": "raiders",
-    "list": "TOP_30"
-   }
-  ]
- },
- {
   "name": "Noah Martin",
   "slug": "noah-martin",
   "aliases": [],
@@ -10097,6 +10084,32 @@
     "season": 2027,
     "team": "sharks",
     "list": null
+   }
+  ]
+ },
+ {
+  "name": "Ethan Alaia",
+  "slug": "ethan-alaia",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Vena Patuki-Case",
+  "slug": "vena-patuki-case",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "TOP_30"
    }
   ]
  }
