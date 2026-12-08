@@ -3726,6 +3726,18 @@
     "team": "sea-eagles",
     "list": "TOP_30",
     "salary": 900000
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30",
+    "reported": true
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30",
+    "reported": true
    }
   ]
  },
