@@ -6411,6 +6411,21 @@
     "team": "panthers",
     "list": "TOP_30",
     "salary": 700000
+   },
+   {
+    "season": 2028,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "panthers",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "panthers",
+    "list": "TOP_30"
    }
   ]
  },
