@@ -15,12 +15,31 @@ const [photo, type, headline, summary, name, source, fromClub, toClub] = process
 const out = path.join(__dirname, "out");
 const maker = path.join(out, "postmaker.html");
 execFileSync("node", [path.join(__dirname, "../post-maker/build.cjs"), maker]);
+// The photo fills the 1080×1350 card. A small one (e.g. a 620px-wide web image)
+// would be stretched and post blurry (owner, 8 Dec 2026), and the owner often
+// needs posts quickly with whatever photo they have: so small photos are first
+// upscaled with an AI super-resolution model (upscale.py). NO_UPSCALE=1 skips it.
+let photoIn = path.resolve(photo);
+let note = "";
+try {
+  const [w, h] = execFileSync("python3", ["-c", "import sys;from PIL import Image;print(*Image.open(sys.argv[1]).size)", photoIn]).toString().trim().split(" ").map(Number);
+  const stretch = Math.max(1080 / w, 1350 / h);
+  if (stretch > 1.3) {
+    if (process.env.NO_UPSCALE) note = `WARNING: photo is ${w}×${h}, stretched ${stretch.toFixed(1)}× to fill the post, so it will look soft.`;
+    else {
+      const up = path.join(out, "_upscaled.png");
+      console.log(execFileSync("python3", [path.join(__dirname, "upscale.py"), photoIn, up], { stdio: ["ignore", "pipe", "inherit"] }).toString().trim());
+      photoIn = up;
+      note = `Note: photo was ${w}×${h}; upscaled before use. A bigger original is still better if one turns up.`;
+    }
+  }
+} catch (e) { console.log("Upscale skipped: " + e.message); }
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1400, height: 1000 } });
   await p.goto("file://" + maker, { waitUntil: "networkidle" });
   await p.click(`[data-type="${type}"]`);
-  await p.setInputFiles("#photo", path.resolve(photo));
+  await p.setInputFiles("#photo", photoIn);
   if (type === "signing") { await p.selectOption("#fromClub", fromClub); await p.selectOption("#toClub", toClub); }
   // Team/breaking: the optional 7th argument is the club whose colours go on the
   // stripe. Always set it, so the Post Maker's example club (Knights) never leaks in.
@@ -38,13 +57,6 @@ execFileSync("node", [path.join(__dirname, "../post-maker/build.cjs"), maker]);
     : Buffer.from(await p.evaluate(async (u) => Array.from(new Uint8Array(await (await fetch(u)).arrayBuffer())), src));
   fs.writeFileSync(path.join(out, name + ".png"), buf);
   console.log(path.join(out, name + ".png"));
-  // The photo fills the 1080×1350 card. A small one (e.g. a 620px-wide web
-  // image) gets stretched and posts blurry (owner, 8 Dec 2026): say so, so a
-  // bigger copy can be found before it goes up.
-  try {
-    const [w, h] = execFileSync("python3", ["-c", "import sys;from PIL import Image;print(*Image.open(sys.argv[1]).size)", path.resolve(photo)]).toString().trim().split(" ").map(Number);
-    const stretch = Math.max(1080 / w, 1350 / h);
-    if (stretch > 1.3) console.log(`WARNING: photo is ${w}×${h}, stretched ${stretch.toFixed(1)}× to fill the post, so it will look soft. A copy at least 1350px tall works best: ask for a bigger one.`);
-  } catch {}
+  if (note) console.log(note);
   await b.close();
 })();
