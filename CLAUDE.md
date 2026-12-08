@@ -15,7 +15,7 @@ These notes carry over everything learned in earlier sessions. Read
 | API + every background job | Railway, Singapore. Project `1fa8c9ca-2ad8-484c-b958-c9e1ca91b8d8`, service `ac31e72e-e5b6-4db9-868d-116bf806cb7f`. Deploys on push to `main` |
 | Website | Vercel project `footy-feed-website-web`, root `apps/web`, primary domain **www.fullset.au** (fullset.au redirects). Deploys on push |
 | Database | Neon project `fullset-sg` (Singapore). The only database — the old us-east one was deleted 2026-10-15 |
-| iOS/Android apps | Capacitor shells in `apps/web/ios` and `apps/web/android`, built on Codemagic (`codemagic.yaml`). Web changes reach the apps only after a Codemagic build |
+| iOS/Android apps | Capacitor shells in `apps/web/ios` and `apps/web/android`, built on Codemagic (`codemagic.yaml`). The app bundles its own copy of the screens (no live server URL): web/UI changes reach the apps only after a Codemagic build; API and data changes are live in the apps at once |
 | Push notifications | Firebase project `footy-feed-281c9` |
 | Search | Google Search Console (Domain property fullset.au), sitemap `https://www.fullset.au/sitemap.xml` |
 | Session log (continuity record) | https://claude.ai/artifact/Jnp56yzuxDPNYWnsYijDLS |
