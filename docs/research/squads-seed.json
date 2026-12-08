@@ -3522,22 +3522,19 @@
     "season": 2028,
     "team": "png-chiefs",
     "list": "TOP_30",
-    "salary": 475000,
-    "reported": true
+    "salary": 475000
    },
    {
     "season": 2029,
     "team": "png-chiefs",
     "list": "TOP_30",
-    "salary": 475000,
-    "reported": true
+    "salary": 475000
    },
    {
     "season": 2030,
     "team": "png-chiefs",
     "list": "TOP_30",
-    "salary": 475000,
-    "reported": true
+    "salary": 475000
    }
   ]
  },
