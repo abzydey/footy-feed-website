@@ -46,6 +46,8 @@ try {
   else await p.selectOption("#club", fromClub || "");
   // PHOTO_FY=0..100 moves the photo crop (0 = keep the top, e.g. a head
   // near the top edge; the Post Maker's default is 30).
+  // PHOTO_FX=0..100 moves it left/right (100 = keep the right edge; default 50).
+  if (process.env.PHOTO_FX) await p.$eval("#fx", (el, v) => { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); }, process.env.PHOTO_FX);
   if (process.env.PHOTO_FY) await p.$eval("#fy", (el, v) => { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); }, process.env.PHOTO_FY);
   await p.fill("#headline", headline);
   await p.fill("#summary", summary || "");
