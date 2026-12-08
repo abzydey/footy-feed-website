@@ -166,9 +166,14 @@ for t in db["tr"]:
         p = P[key(n)]
         for y in [y for y in p["seasons"] if p["seasons"][y]["team"]==t["from"]]: del p["seasons"][y]
 
-# G. Everyone on the free agency list is contracted for 2027 somewhere
+# G. Everyone on the free agency list is contracted for 2027 somewhere,
+# unless the tracker has him released/retired by that club (e.g. Salesa-Leaumoana,
+# released early by the Knights 8 Dec 2026: he stays on the list as available now).
+GONE = {(key(clean(t["player"])), t["from"]) for t in db["tr"] if t["kind"] in ("RETIRED","RELEASED")}
 for f in db["fa"]:
-    n = clean(f["player"]); p = player(n)
+    n = clean(f["player"])
+    if (key(n), f["team"]) in GONE: continue
+    p = player(n)
     for a in f["aliases"]: p["aliases"].add(a)
     if f["position"] and not p["position"]: p["position"] = f["position"]
     if 2027 not in p["seasons"] and f["team"] in NRL and n not in JUNIORS:
