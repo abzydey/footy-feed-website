@@ -38,12 +38,12 @@ const KIND_RANK: Record<SearchResult["kind"], number> = { transcript: 0, chapter
 
 function pickBestResult(results: SearchResult[]): SearchResult | null {
   if (results.length === 0) return null;
+  // Newest first (owner, 8 Dec 2026: a month-old chapter was beating last
+  // night's episodes); the kind only breaks a tie within the same episode.
   return [...results].sort((a, b) => {
-    const rank = KIND_RANK[a.kind] - KIND_RANK[b.kind];
-    if (rank !== 0) return rank;
     const at = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
     const bt = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
-    return bt - at;
+    return bt - at || KIND_RANK[a.kind] - KIND_RANK[b.kind];
   })[0];
 }
 

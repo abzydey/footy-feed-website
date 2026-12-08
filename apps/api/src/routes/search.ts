@@ -36,9 +36,24 @@ router.get("/", async (req, res) => {
   const q = String(req.query.q ?? "").trim();
   if (!q) return res.json([]);
 
+  // A player's full name also matches his surname alone ("Munster"), since
+  // shows mostly write just that — but only when no other player shares the
+  // surname, so "Walker" doesn't pull in every Walker (owner, 8 Dec 2026).
+  const terms = [q];
+  const words = q.split(/\s+/);
+  if (words.length >= 2) {
+    const surname = words[words.length - 1];
+    const [exact, sameSurname] = await Promise.all([
+      prisma.squadPlayer.count({ where: { name: { equals: q, mode: "insensitive" } } }),
+      prisma.squadPlayer.count({ where: { name: { endsWith: ` ${surname}`, mode: "insensitive" } } }),
+    ]);
+    if (exact > 0 && sameSurname === 1 && surname.length >= 4) terms.push(surname);
+  }
+  const anyText = (field: string) => terms.map((t) => ({ [field]: { contains: t, mode: "insensitive" as const } }));
+
   const [transcriptSegments, chapters, curatedEpisodes] = await Promise.all([
     prisma.transcriptSegment.findMany({
-      where: { text: { contains: q, mode: "insensitive" } },
+      where: { OR: anyText("text") },
       orderBy: { startSeconds: "asc" },
       take: 20,
       include: {
@@ -46,15 +61,16 @@ router.get("/", async (req, res) => {
       },
     }),
     prisma.externalEpisodeChapter.findMany({
-      where: { label: { contains: q, mode: "insensitive" } },
-      take: 20,
+      where: { OR: anyText("label") },
+      orderBy: { externalEpisode: { publishedAt: "desc" } },
+      take: 30,
       include: {
         externalEpisode: { include: { trackedShow: { select: { name: true } } } },
       },
     }),
     prisma.episode.findMany({
       where: {
-        OR: [{ title: { contains: q, mode: "insensitive" } }, { description: { contains: q, mode: "insensitive" } }],
+        OR: [...anyText("title"), ...anyText("description")],
       },
       orderBy: { publishedAt: { sort: "desc", nulls: "last" } },
       take: 20,
@@ -67,7 +83,7 @@ router.get("/", async (req, res) => {
   const externalEpisodeMatches = await prisma.externalEpisode.findMany({
     where: {
       id: { notIn: [...chapterEpisodeIds] },
-      OR: [{ title: { contains: q, mode: "insensitive" } }, { description: { contains: q, mode: "insensitive" } }],
+      OR: [...anyText("title"), ...anyText("description")],
     },
     orderBy: { publishedAt: { sort: "desc", nulls: "last" } },
     take: 20,
@@ -124,6 +140,11 @@ router.get("/", async (req, res) => {
       })
     ),
   ];
+
+  // Newest first, so the latest talk about a player leads (a chapter and its
+  // own episode share a date; the chapter, being timestamped, goes first).
+  const rank = { transcript: 0, chapter: 1, episode: 2 } as const;
+  results.sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "") || rank[a.kind] - rank[b.kind]);
 
   res.json(results);
 });
