@@ -205,6 +205,10 @@ for y in (2028, 2029): put("Cameron Munster", y, "rabbitohs", "TOP_30", 1100000,
 for n in ("Ethan Alaia", "Vena Patuki-Case"): put(n, 2027, "raiders", "TOP_30")
 if key("Myles Martin") in P: P[key("Myles Martin")]["seasons"].pop(2027, None)
 
+# Bunty Afoa: re-signed by the Wests Tigers for 2027 (club, 9 Dec 2026); was on a
+# 2026 development deal and missing from the 2027 source lists. List not stated.
+put("Bunty Afoa", 2027, "wests-tigers", "TOP_30"); player("Bunty Afoa")["position"] = player("Bunty Afoa")["position"] or "Prop"
+
 # Owner's position rulings (override the team lists)
 for n, pos in {"Jarome Luai": "Five-eighth", "Jack Bostock": "Centre/Winger"}.items(): player(n)["position"] = pos
 
