@@ -23,7 +23,7 @@ Full Set isn't affiliated with the NRL.
 
 **Promotional text (170)**
 
-Every NRL club's news, team lists, signings and free agency in one place, with an alert the moment your team list drops or a story breaks.
+Every NRL club's news, team lists, live scores, signings and free agency in one place, with an alert the moment your team list drops or a story breaks.
 
 **Description (4000)**
 
