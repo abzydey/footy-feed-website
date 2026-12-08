@@ -1264,6 +1264,29 @@
   ]
  },
  {
+  "name": "Finau Latu",
+  "slug": "finau-latu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "knights",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
   "name": "Freddy Lussick",
   "slug": "freddy-lussick",
   "aliases": [],
@@ -4788,7 +4811,7 @@
    {
     "season": 2027,
     "team": "knights",
-    "list": "TOP_30"
+    "list": null
    }
   ]
  },
