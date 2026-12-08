@@ -10151,5 +10151,57 @@
     "list": "TOP_30"
    }
   ]
+ },
+ {
+  "name": "Sam Hyne",
+  "slug": "sam-hyne",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Saxon Innes",
+  "slug": "saxon-innes",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Shaun Packer",
+  "slug": "shaun-packer",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Roman Tuaimau",
+  "slug": "roman-tuaimau",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "raiders",
+    "list": "DEVELOPMENT"
+   }
+  ]
  }
 ]

@@ -203,6 +203,8 @@ for y in (2028, 2029): put("Cameron Munster", y, "rabbitohs", "TOP_30", 1100000,
 # adds Ethan Alaia and Vena Patuki-Case; Myles Martin isn't on it (Zero Tackle had
 # him top 30 for 2027 only), so he comes off the Raiders squad until we know more.
 for n in ("Ethan Alaia", "Vena Patuki-Case"): put(n, 2027, "raiders", "TOP_30")
+# Raiders' 2027 squad tracker (raiders.com.au, 8 Dec 2026): development players.
+for n in ("Sam Hyne", "Saxon Innes", "Shaun Packer", "Roman Tuaimau"): put(n, 2027, "raiders", "DEVELOPMENT")
 if key("Myles Martin") in P: P[key("Myles Martin")]["seasons"].pop(2027, None)
 
 # Bunty Afoa: re-signed by the Wests Tigers for 2027 (club, 9 Dec 2026); was on a
