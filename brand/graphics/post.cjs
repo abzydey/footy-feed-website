@@ -38,5 +38,13 @@ execFileSync("node", [path.join(__dirname, "../post-maker/build.cjs"), maker]);
     : Buffer.from(await p.evaluate(async (u) => Array.from(new Uint8Array(await (await fetch(u)).arrayBuffer())), src));
   fs.writeFileSync(path.join(out, name + ".png"), buf);
   console.log(path.join(out, name + ".png"));
+  // The photo fills the 1080×1350 card. A small one (e.g. a 620px-wide web
+  // image) gets stretched and posts blurry (owner, 8 Dec 2026): say so, so a
+  // bigger copy can be found before it goes up.
+  try {
+    const [w, h] = execFileSync("python3", ["-c", "import sys;from PIL import Image;print(*Image.open(sys.argv[1]).size)", path.resolve(photo)]).toString().trim().split(" ").map(Number);
+    const stretch = Math.max(1080 / w, 1350 / h);
+    if (stretch > 1.3) console.log(`WARNING: photo is ${w}×${h}, stretched ${stretch.toFixed(1)}× to fill the post, so it will look soft. A copy at least 1350px tall works best: ask for a bigger one.`);
+  } catch {}
   await b.close();
 })();
