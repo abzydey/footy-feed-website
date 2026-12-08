@@ -1,7 +1,8 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import { api, PlayerSearchResult } from "../lib/api";
+import { api, PlayerSearchResult, Team } from "../lib/api";
+import TeamBadge from "../components/TeamBadge";
 import { Link } from "react-router-dom";
 import { RowListSkeleton } from "../components/ui/Skeleton";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
@@ -34,6 +35,45 @@ export default function SearchPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [players, setPlayers] = useState<PlayerSearchResult[]>([]);
+  const [teams, setTeams] = useState<Team[]>([]);
+  // Results update as you type (owner, 8 Dec 2026): players and clubs almost
+  // straight away, what's been said a moment later. seq drops answers to an
+  // older query that arrive after a newer one.
+  const seq = useRef(0);
+  const [typedSearch, setTypedSearch] = useState(false);
+
+  useEffect(() => {
+    api.listTeams().then(setTeams).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const term = query.trim();
+    const id = ++seq.current;
+    if (term.length < 2) {
+      if (!term) {
+        setPlayers([]);
+        setResults(null);
+      }
+      return;
+    }
+    setTypedSearch(true);
+    const quick = setTimeout(() => {
+      api.searchPlayers(term).then((p) => id === seq.current && setPlayers(p)).catch(() => {});
+    }, 150);
+    const full = setTimeout(() => {
+      api.search(term).then((r) => id === seq.current && setResults(r)).catch(() => {});
+    }, 450);
+    return () => {
+      clearTimeout(quick);
+      clearTimeout(full);
+    };
+  }, [query]);
+
+  const term = query.trim().toLowerCase();
+  const clubs =
+    term.length >= 2
+      ? teams.filter((t) => [t.name, t.shortName, t.slug.replace(/-/g, " ")].some((n) => n.toLowerCase().includes(term))).slice(0, 4)
+      : [];
 
   useDocumentMeta({
     title: "Search",
@@ -44,10 +84,12 @@ export default function SearchPage() {
 
   async function runSearch(q: string) {
     if (!q.trim()) return;
+    const id = ++seq.current;
     setLoading(true);
     setError(null);
     try {
       const [r, p] = await Promise.all([api.search(q), api.searchPlayers(q).catch(() => [])]);
+      if (id !== seq.current) return;
       setResults(r);
       setPlayers(p);
     } catch (err) {
@@ -84,6 +126,10 @@ export default function SearchPage() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          type="search"
+          enterKeyHint="search"
+          autoCapitalize="words"
+          autoCorrect="off"
           placeholder="Search players, or what's been said, e.g. 'Harry Grant'"
           className="flex-1 bg-surface-alt border border-white/20 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-brand-violet focus:ring-1 focus:ring-brand-violet/50 transition-colors duration-150"
         />
@@ -97,7 +143,20 @@ export default function SearchPage() {
       </form>
 
       {error && <p className="text-red-400 text-sm">{error}</p>}
-      {loading && <RowListSkeleton count={3} />}
+      {loading && !typedSearch && <RowListSkeleton count={3} />}
+      {clubs.length > 0 && (
+        <div className="mb-5">
+          <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Clubs</h2>
+          <div className="border border-white/10 divide-y divide-white/10">
+            {clubs.map((t) => (
+              <Link key={t.id} to={`/teams/${t.slug}`} className="flex items-center gap-3 px-3 py-2.5 hover:bg-white/[.04]">
+                <TeamBadge team={t} size="sm" />
+                <span className="text-white font-bold truncate">{t.name}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
       {players.length > 0 && (
         <div className="mb-5">
           <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Players</h2>
@@ -114,7 +173,7 @@ export default function SearchPage() {
           </div>
         </div>
       )}
-      {results && results.length === 0 && players.length === 0 && <p className="text-slate-500 text-sm">No matches.</p>}
+      {results && results.length === 0 && players.length === 0 && clubs.length === 0 && <p className="text-slate-500 text-sm">No matches.</p>}
 
       <div>
         {results?.map((r, i) => (
