@@ -196,8 +196,9 @@ for k, p in P.items():
 put("Jarome Luai", 2029, "png-chiefs", "TOP_30", 1200000, note="Player option for 2030")
 player("Jarome Luai")["seasons"][2028].pop("note", None)
 
-# Munster: reported two-year Souths deal from 2028, about $2.2 million (Danny Weidler, 7 Dec 2026)
-for y in (2028, 2029): put("Cameron Munster", y, "rabbitohs", "TOP_30", 1100000, reported=True)
+# Munster: two-year Souths deal from 2028 (club option 2030), confirmed by the Rabbitohs 10 Dec 2026;
+# about $2.2 million reported (Danny Weidler, 7 Dec 2026)
+for y in (2028, 2029): put("Cameron Munster", y, "rabbitohs", "TOP_30", 1100000)
 
 # Raiders' official 2027 top 30 (NRL/Raiders graphic, as of 9 Dec 2026, 28 names):
 # adds Ethan Alaia and Vena Patuki-Case; Myles Martin isn't on it (Zero Tackle had
