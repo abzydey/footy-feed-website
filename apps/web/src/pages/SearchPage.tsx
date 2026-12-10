@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import { api, NewsSearchResult, PlayerSearchResult, Team } from "../lib/api";
+import { api, PlayerSearchResult, Team } from "../lib/api";
 import TeamBadge from "../components/TeamBadge";
 import { Link } from "react-router-dom";
 import { RowListSkeleton } from "../components/ui/Skeleton";
@@ -36,7 +36,6 @@ export default function SearchPage() {
   const [error, setError] = useState<string | null>(null);
   const [players, setPlayers] = useState<PlayerSearchResult[]>([]);
   const [teams, setTeams] = useState<Team[]>([]);
-  const [news, setNews] = useState<NewsSearchResult[]>([]);
   // Results update as you type (owner, 8 Dec 2026): players and clubs almost
   // straight away, what's been said a moment later. seq drops answers to an
   // older query that arrive after a newer one.
@@ -53,7 +52,6 @@ export default function SearchPage() {
     if (term.length < 2) {
       if (!term) {
         setPlayers([]);
-        setNews([]);
         setResults(null);
       }
       return;
@@ -61,7 +59,6 @@ export default function SearchPage() {
     setTypedSearch(true);
     const quick = setTimeout(() => {
       api.searchPlayers(term).then((p) => id === seq.current && setPlayers(p)).catch(() => {});
-      api.searchNews(term).then((n) => id === seq.current && setNews(n)).catch(() => {});
     }, 150);
     const full = setTimeout(() => {
       api.search(term).then((r) => id === seq.current && setResults(r)).catch(() => {});
@@ -91,11 +88,10 @@ export default function SearchPage() {
     setLoading(true);
     setError(null);
     try {
-      const [r, p, n] = await Promise.all([api.search(q), api.searchPlayers(q).catch(() => []), api.searchNews(q).catch(() => [])]);
+      const [r, p] = await Promise.all([api.search(q), api.searchPlayers(q).catch(() => [])]);
       if (id !== seq.current) return;
       setResults(r);
       setPlayers(p);
-      setNews(n);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Search failed");
     } finally {
@@ -124,7 +120,7 @@ export default function SearchPage() {
         Search
       </h1>
       <p className="text-slate-400 text-sm mb-4">
-        Find any player's contract and club, our news, and what NRL podcasts, shows and clips have said about any player, team or topic.
+        Find any player's contract and club, and what NRL podcasts, shows and clips have said about any player, team or topic.
       </p>
       <form onSubmit={handleSubmit} className="flex gap-2 mb-5">
         <input
@@ -181,26 +177,7 @@ export default function SearchPage() {
           </div>
         </div>
       )}
-      {news.length > 0 && (
-        <div className="mb-5">
-          <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">News</h2>
-          <div className="border border-white/10 divide-y divide-white/10">
-            {news.map((s) => (
-              <Link
-                key={s.id}
-                to={s.isOriginalArticle && s.slug ? `/news/${s.slug}` : `/story/${s.id}`}
-                className="block px-3 py-2.5 hover:bg-white/[.04]"
-              >
-                <span className="block text-white font-bold leading-snug">{s.headline}</span>
-                <span className="block text-[12px] text-slate-400 mt-0.5">
-                  {[s.sourceName, new Date(s.createdAt).toLocaleDateString("en-AU", { day: "numeric", month: "short" })].filter(Boolean).join(" · ")}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-      {results && results.length === 0 && players.length === 0 && clubs.length === 0 && news.length === 0 && <p className="text-slate-500 text-sm">No matches.</p>}
+      {results && results.length === 0 && players.length === 0 && clubs.length === 0 && <p className="text-slate-500 text-sm">No matches.</p>}
 
       <div>
         {results?.map((r, i) => (
