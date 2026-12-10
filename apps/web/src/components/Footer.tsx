@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { isNativeApp, isStandalone } from "../lib/platform";
+import AppStoreBadge from "./AppStoreBadge";
 import ThemePicker from "./ThemePicker";
 
 // Site-wide footer — About link + a single equal-treatment partner row.
@@ -76,6 +77,8 @@ export function FooterContent({ stacked = false }: { stacked?: boolean }) {
       </div>
 
       <ThemePicker />
+
+      <AppStoreBadge />
 
       {/* force-dark + partner-band: the logos are light artwork, so in the
           light theme this row sits on a navy band (index.css). */}
