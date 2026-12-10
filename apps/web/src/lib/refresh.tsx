@@ -1,5 +1,6 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useRef, useState } from "react";
 
+import { clearApiCache } from "./api";
 import { isNativeApp, tapHaptic } from "./platform";
 
 // Pull to refresh, app only (browsers already have their own). A pull bumps
@@ -10,7 +11,10 @@ const RefreshContext = createContext<{ tick: number; refresh: () => void }>({ ti
 
 export function RefreshProvider({ children }: { children: ReactNode }) {
   const [tick, setTick] = useState(0);
-  const refresh = useCallback(() => setTick((t) => t + 1), []);
+  const refresh = useCallback(() => {
+    clearApiCache(); // a pull always fetches fresh (see api.ts)
+    setTick((t) => t + 1);
+  }, []);
   return <RefreshContext.Provider value={{ tick, refresh }}>{children}</RefreshContext.Provider>;
 }
 

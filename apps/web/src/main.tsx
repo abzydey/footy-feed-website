@@ -8,6 +8,7 @@ import { registerServiceWorker } from "./lib/push";
 import { lockZoom, openLinksInApp } from "./lib/nativeLinks";
 import { isNativeApp } from "./lib/platform";
 import { maybeAskForReview } from "./lib/appReview";
+import { warmTabs } from "./lib/api";
 import { watchSystemTheme } from "./lib/theme";
 
 // Lets index.css apply app-only touches (no long-press link previews etc.).
@@ -16,6 +17,7 @@ if (isNativeApp) {
   lockZoom();
   openLinksInApp();
   maybeAskForReview();
+  setTimeout(warmTabs, 3000);
 }
 
 // Fire-and-forget: a registration failure shouldn't block rendering, and

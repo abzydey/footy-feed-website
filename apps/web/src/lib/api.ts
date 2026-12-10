@@ -1,3 +1,4 @@
+import { needsLivePolling } from "./liveGamePolling";
 import { getVisitorId, isOwnDevice } from "./visitor";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:4000/api";
@@ -9,7 +10,68 @@ function signalNetwork(ok: boolean) {
   if (typeof window !== "undefined") window.dispatchEvent(new Event(ok ? "fullset:network-ok" : "fullset:network-error"));
 }
 
+// Remembers recent answers so switching tabs is instant (owner, 11 Dec
+// 2026: "a 2-3 second lag when I open new tabs"). Each tab used to fetch
+// from scratch and show a loading state on every visit. Now a page reads
+// what it got before straight away: under 30 seconds old it's used as is;
+// up to 15 minutes old it's shown at once and quietly refetched, so the
+// next visit has the new copy. Only read-only lists are kept, never
+// anything personal or admin. Game lists are kept only while none of their
+// games is live or about to kick off, so live scores are always fetched
+// fresh. Pull to refresh empties it (refresh.tsx), so a pull always
+// fetches fresh.
+const FRESH_MS = 30 * 1000;
+const STALE_MS = 15 * 60 * 1000;
+const CACHEABLE = /^\/(feed|teams|transfers|free-agents|players|squads|injuries|finals-injuries|judiciary|ladder|podcasts|social|articles|search(?=\?)|search\/trending|games(?=\?|$)|games\/rounds|world-cup\/squads|world-cup\/matches(?=\?|$))(\/|\?|$)/;
+const cache = new Map<string, { at: number; data: unknown }>();
+const inflight = new Map<string, Promise<unknown>>();
+
+export function clearApiCache(): void {
+  cache.clear();
+}
+
+function fetchAndRemember<T>(path: string): Promise<T> {
+  const pending = inflight.get(path);
+  if (pending) return pending as Promise<T>;
+  const p = fetchJson<T>(path)
+    .then((data) => {
+      cache.set(path, { at: Date.now(), data });
+      return data;
+    })
+    .finally(() => inflight.delete(path));
+  inflight.set(path, p);
+  return p;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  if (init || !CACHEABLE.test(path)) return fetchJson<T>(path, init);
+  const hit = cache.get(path);
+  if (hit && hasLiveGame(hit.data)) return fetchAndRemember<T>(path);
+  const age = hit ? Date.now() - hit.at : Infinity;
+  if (hit && age < FRESH_MS) return hit.data as T;
+  if (hit && age < STALE_MS) {
+    fetchAndRemember<T>(path).catch(() => {});
+    return hit.data as T;
+  }
+  return fetchAndRemember<T>(path);
+}
+
+function hasLiveGame(data: unknown): boolean {
+  const rows = Array.isArray(data) ? data : [data];
+  return rows.some(
+    (g) => g && typeof g === "object" && "status" in g && "kickoffAt" in g && needsLivePolling(g as { status: string; kickoffAt: string })
+  );
+}
+
+// Fetches in the background what the bottom tabs open with, a few seconds
+// after the app starts, so even the first tap on a tab is instant.
+export function warmTabs(): void {
+  for (const path of ["/feed", "/feed/pinned", "/games", "/teams", "/transfers"]) {
+    fetchAndRemember(path).catch(() => {});
+  }
+}
+
+async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_URL}${path}`, {
     // Content-Type only when there's a body: on a cross-origin GET (the site
     // and the app both call the API on another domain) that header alone
