@@ -149,6 +149,26 @@ router.get("/", async (req, res) => {
   res.json(results);
 });
 
+// GET /api/search/news?q=... — our own stories (Signings and General News)
+// whose headline or summary mention the query, newest first, one per story
+// (a story tagged to several clubs is one row per club). Search showed only
+// podcasts until the owner asked where the news was (10 Dec 2026).
+router.get("/news", async (req, res) => {
+  const q = String(req.query.q ?? "").trim();
+  if (q.length < 2) return res.json([]);
+  const rows = await prisma.event.findMany({
+    where: {
+      type: { in: ["GENERAL_NEWS", "TRANSFER", "NEWS"] },
+      OR: [{ headline: { contains: q, mode: "insensitive" } }, { body: { contains: q, mode: "insensitive" } }],
+    },
+    orderBy: { createdAt: "desc" },
+    take: 60,
+    select: { id: true, headline: true, createdAt: true, sourceName: true, slug: true, isOriginalArticle: true },
+  });
+  const seen = new Set<string>();
+  res.json(rows.filter((r) => (seen.has(r.headline) ? false : (seen.add(r.headline), true))).slice(0, 8));
+});
+
 // GET /api/search/trending — the player most mentioned across recent
 // podcast content, for Home's "What's Been Said" teaser to search for
 // automatically instead of a hardcoded topic. Cross-references real Player

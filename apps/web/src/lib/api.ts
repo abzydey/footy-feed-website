@@ -109,6 +109,16 @@ export interface PlayerSearchResult {
   position: string | null;
   team: TransferTeam | null;
   contractUntil: number | null;
+  next?: { team: TransferTeam | null; from: number; reported: boolean } | null;
+}
+
+export interface NewsSearchResult {
+  id: string;
+  headline: string;
+  createdAt: string;
+  sourceName: string | null;
+  slug: string | null;
+  isOriginalArticle: boolean;
 }
 export interface PlayerProfile {
   name: string;
@@ -477,6 +487,7 @@ export const api = {
   listPodcasts: () => request<Podcast[]>("/podcasts"),
   listEpisodesBrowse: () => request<Episode[]>("/podcasts/episodes"),
   search: (q: string) => request<SearchResult[]>(`/search?q=${encodeURIComponent(q)}`),
+  searchNews: (q: string) => request<NewsSearchResult[]>(`/search/news?q=${encodeURIComponent(q)}`),
   getTrendingTopic: () => request<{ topic: string | null }>(`/search/trending`),
   follow: (fcmToken: string, targetType: "TEAM" | "PLAYER" | "LEAGUE", targetId: string) =>
     request(`/follows`, { method: "POST", body: JSON.stringify({ fcmToken, targetType, targetId }) }),

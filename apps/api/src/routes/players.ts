@@ -37,12 +37,16 @@ router.get("/search", async (req, res) => {
   res.json(
     players.map((p) => {
       const now = p.seasons.find((s) => s.season >= DEFAULT_SQUAD_SEASON) ?? p.seasons[p.seasons.length - 1];
+      // Where he goes next, if he's signed somewhere else for a later season
+      // (Best: Knights to 2027, then "Eels from 2028").
+      const next = now ? p.seasons.find((s) => s.season > now.season && s.teamId !== now.teamId) : undefined;
       return {
         name: p.name,
         slug: p.slug,
         position: p.position,
         team: now?.team ?? null,
         contractUntil: now ? contractUntil(p.seasons, now.teamId, now.season) : null,
+        next: next ? { team: next.team, from: next.season, reported: next.reported } : null,
       };
     })
   );
