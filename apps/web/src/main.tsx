@@ -7,6 +7,7 @@ import "./index.css";
 import { registerServiceWorker } from "./lib/push";
 import { lockZoom, openLinksInApp } from "./lib/nativeLinks";
 import { isNativeApp } from "./lib/platform";
+import { maybeAskForReview } from "./lib/appReview";
 import { watchSystemTheme } from "./lib/theme";
 
 // Lets index.css apply app-only touches (no long-press link previews etc.).
@@ -14,6 +15,7 @@ if (isNativeApp) {
   document.documentElement.classList.add("native");
   lockZoom();
   openLinksInApp();
+  maybeAskForReview();
 }
 
 // Fire-and-forget: a registration failure shouldn't block rendering, and
