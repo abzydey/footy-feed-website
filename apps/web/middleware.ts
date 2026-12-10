@@ -32,6 +32,7 @@ const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.png`;
 // edge, so no browser CORS involved.
 const API_URL = "https://footy-feedapi-production.up.railway.app/api";
 const TIMEOUT_MS = 2500;
+const APP_STORE_URL = "https://apps.apple.com/app/full-set/id6813437087";
 
 interface PageMeta {
   title: string; // page part only; " | Full Set" is appended
@@ -318,6 +319,9 @@ export default async function middleware(request: Request) {
   if (request.method !== "GET") return next();
   const url = new URL(request.url);
   const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : "/";
+  // fullset.au/app → the App Store listing: a short link for posts and bios,
+  // since a new app doesn't show in App Store search yet (11 Dec 2026).
+  if (path.toLowerCase() === "/app") return Response.redirect(APP_STORE_URL, 302);
 
   try {
     const [meta, shell] = await Promise.all([
