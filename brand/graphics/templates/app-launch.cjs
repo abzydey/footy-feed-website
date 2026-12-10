@@ -3,12 +3,11 @@
 const fs = require("fs"), path = require("path");
 const { page } = require("../common.cjs");
 const shots = ["1-home", "4-signings"];
-const imgs = shots.map((s, i) => `<img class="shot ${i ? "b" : "a"}" src="../../../docs/app-store/screenshots/${s}.png">`).join("");
+const imgs = shots.map((s, i) => `<img class="shot" src="../../../docs/app-store/screenshots/${s}.png">`).join("");
 const css = `
 h1{font-size:88px}
-.shots{display:flex;justify-content:center;gap:40px;margin-top:24px}
-.shot{width:318px;border-radius:34px;border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 60px rgba(168,85,247,.22)}
-.b{margin-top:24px}
+.shots{display:flex;align-items:flex-start;justify-content:center;gap:40px;margin-top:24px}
+.shot{width:326px;border-radius:34px;border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 60px rgba(168,85,247,.22)}
 .store{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:14px 26px;border-radius:16px;background:#fff;color:#0B1533;font-weight:800;font-size:26px}
 .store svg{width:30px;height:30px}
 `;
