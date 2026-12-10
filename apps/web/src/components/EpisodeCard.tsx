@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { Episode } from "../lib/api";
 import { getYouTubeEmbedUrl, getYouTubeVideoId } from "../lib/youtube";
+import { isNativeApp } from "../lib/platform";
 import { SITE_URL } from "../lib/useDocumentMeta";
 import { Skeleton } from "./ui/Skeleton";
 
@@ -54,13 +55,18 @@ function VideoThumbnail({ url }: { url: string }) {
 export function EpisodeCard({ episode }: { episode: Episode }) {
   const [playing, setPlaying] = useState(false);
   const embedUrl = getYouTubeEmbedUrl(episode.audioUrl);
+  // In the app, play through fullset.au/yt-embed.html: YouTube won't play
+  // an embed on the app's own built-in pages (Error 153, see that file).
+  const videoId = getYouTubeVideoId(episode.audioUrl);
+  const playerSrc =
+    isNativeApp && videoId ? `${SITE_URL}/yt-embed.html?v=${videoId}` : `${embedUrl}?autoplay=1`;
 
   if (playing && embedUrl) {
     return (
       <article className="rounded-xl bg-surface border border-white/10 shadow-card overflow-hidden">
         <div className="aspect-video bg-black">
           <iframe
-            src={`${embedUrl}?autoplay=1`}
+            src={playerSrc}
             title={episode.title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Full Set video</title>
+<style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:100%;height:100%;display:block}</style>
+</head>
+<body>
+<!-- YouTube player for the iOS/Android app (11 Dec 2026). The app's screens
+     are served from the phone (capacitor://localhost), which sends YouTube no
+     website address, and YouTube refuses to play ("Error 153"). Loading the
+     player from this page on www.fullset.au gives it one. ?v=<video id> -->
+<script>
+  var id = (new URLSearchParams(location.search).get("v") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 20);
+  if (id) {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&origin=" + encodeURIComponent(location.origin);
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.title = "Video";
+    document.body.appendChild(f);
+  }
+</script>
+</body>
+</html>
