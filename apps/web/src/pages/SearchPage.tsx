@@ -13,6 +13,13 @@ function formatTime(seconds: number) {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
+// "9 Dec", with the year when it isn't this year ("28 Nov 2025").
+function formatDate(iso: string) {
+  const d = new Date(iso);
+  const sameYear = d.getFullYear() === new Date().getFullYear();
+  return d.toLocaleDateString("en-AU", { day: "numeric", month: "short", ...(sameYear ? {} : { year: "numeric" }) });
+}
+
 // transcript/chapter results carry a startSeconds and show a timestamp
 // instead; episode-level matches (no specific moment) show this label.
 const KIND_LABEL: Record<"transcript" | "chapter" | "episode", string> = {
@@ -182,12 +189,15 @@ export default function SearchPage() {
       <div>
         {results?.map((r, i) => (
           <article key={i} className="border-b border-white/10 py-5">
-            <div className="flex justify-between text-xs text-slate-500 mb-1">
-              <span className="font-bold text-brand-heliotrope uppercase tracking-wider">{r.podcast}</span>
+            <div className="flex justify-between gap-3 text-xs text-slate-500 mb-1">
+              <span className="min-w-0 truncate">
+                <span className="font-bold text-brand-heliotrope uppercase tracking-wider">{r.podcast}</span>
+                {r.publishedAt && <span className="text-slate-400"> · {formatDate(r.publishedAt)}</span>}
+              </span>
               {r.startSeconds !== null ? (
-                <span className="font-mono">{formatTime(r.startSeconds)}</span>
+                <span className="shrink-0 font-mono">{formatTime(r.startSeconds)}</span>
               ) : (
-                <span className="uppercase tracking-wider">{KIND_LABEL[r.kind]}</span>
+                <span className="shrink-0 uppercase tracking-wider">{KIND_LABEL[r.kind]}</span>
               )}
             </div>
             <div className="text-white font-display font-extrabold text-lg sm:text-xl leading-tight">
