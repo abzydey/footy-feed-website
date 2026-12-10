@@ -32,6 +32,27 @@ interface SearchResult {
 //
 // v1 implementation: simple ILIKE scans, same reasoning as before (fine at
 // this volume; upgrade to tsvector+GIN once there's real traffic).
+// Surnames that are also everyday words; see keep() below.
+const COMMON_WORD_SURNAMES = new Set([
+  "best", "young", "king", "brown", "green", "white", "black", "hill", "price", "wood", "rose", "long",
+  "little", "hope", "may", "field", "bell", "ball", "hunt", "cook", "page", "lane", "love", "wise", "close",
+  "gray", "grey", "bird", "fox", "hall", "stone", "west", "north", "rich", "sharp", "strong", "cross",
+  "burns", "banks", "march", "story", "power", "grant", "hope", "brook", "marsh", "reed", "street",
+]);
+
+// Words that put a mention in a rugby league context: NRL, Origin, every
+// club's name and short name. Cached for an hour.
+let leagueCache: { re: RegExp; at: number } | null = null;
+async function leagueContext(): Promise<RegExp> {
+  if (leagueCache && Date.now() - leagueCache.at < 3600_000) return leagueCache.re;
+  const teams = await prisma.team.findMany({ select: { name: true, shortName: true } });
+  const words = ["NRL", "rugby league", "Origin", "Kangaroos", "Blues", "Maroons", ...teams.flatMap((t) => [t.name, t.shortName])]
+    .filter(Boolean)
+    .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  leagueCache = { re: new RegExp(`\\b(${[...new Set(words)].join("|")})\\b`, "i"), at: Date.now() };
+  return leagueCache.re;
+}
+
 router.get("/", async (req, res) => {
   const q = String(req.query.q ?? "").trim();
   if (!q) return res.json([]);
@@ -39,17 +60,37 @@ router.get("/", async (req, res) => {
   // A player's full name also matches his surname alone ("Munster"), since
   // shows mostly write just that — but only when no other player shares the
   // surname, so "Walker" doesn't pull in every Walker (owner, 8 Dec 2026).
-  const terms = [q];
+  // The surname is matched as a capitalised whole word ("Grant", not
+  // "grant"), and a surname that is also an everyday word ("Best", "Young")
+  // only counts next to rugby league words: "Bradman Best" was returning
+  // racing "Best Bets" and "the very best of" clips (owner, 10 Dec 2026).
+  let surname: string | null = null;
   const words = q.split(/\s+/);
   if (words.length >= 2) {
-    const surname = words[words.length - 1];
+    const last = words[words.length - 1];
     const [exact, sameSurname] = await Promise.all([
-      prisma.squadPlayer.count({ where: { name: { equals: q, mode: "insensitive" } } }),
-      prisma.squadPlayer.count({ where: { name: { endsWith: ` ${surname}`, mode: "insensitive" } } }),
+      prisma.squadPlayer.findFirst({ where: { name: { equals: q, mode: "insensitive" } }, select: { name: true } }),
+      prisma.squadPlayer.count({ where: { name: { endsWith: ` ${last}`, mode: "insensitive" } } }),
     ]);
-    if (exact > 0 && sameSurname === 1 && surname.length >= 4) terms.push(surname);
+    if (exact && sameSurname === 1 && last.length >= 4) surname = exact.name.split(/\s+/).pop() ?? null;
   }
-  const anyText = (field: string) => terms.map((t) => ({ [field]: { contains: t, mode: "insensitive" as const } }));
+  const escape = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const surnameRe = surname ? new RegExp(`(^|[^\\p{L}])${escape(surname)}($|[^\\p{L}])`, "u") : null;
+  const commonWord = surname ? COMMON_WORD_SURNAMES.has(surname.toLowerCase()) : false;
+  const leagueRe = commonWord ? await leagueContext() : null;
+  const qLower = q.toLowerCase();
+  // Whether a row's full text really mentions the search (the database
+  // match is wider: case-insensitive and not whole-word).
+  const keep = (...texts: (string | null | undefined)[]) => {
+    const text = texts.filter(Boolean).join(" \n ");
+    if (text.toLowerCase().includes(qLower)) return true;
+    if (!surnameRe || !surnameRe.test(text)) return false;
+    return !leagueRe || leagueRe.test(text);
+  };
+  const anyText = (field: string) => [
+    { [field]: { contains: q, mode: "insensitive" as const } },
+    ...(surname ? [{ [field]: { contains: surname } }] : []),
+  ];
 
   const [transcriptSegments, chapters, curatedEpisodes] = await Promise.all([
     prisma.transcriptSegment.findMany({
@@ -79,6 +120,9 @@ router.get("/", async (req, res) => {
   ]);
 
   const chapterEpisodeIds = new Set(chapters.map((c) => c.externalEpisodeId));
+  const keptSegments = transcriptSegments.filter((t) => keep(t.text));
+  const keptChapters = chapters.filter((c) => keep(c.label, c.externalEpisode.title));
+  const keptCurated = curatedEpisodes.filter((e) => keep(e.title, e.description));
 
   const externalEpisodeMatches = await prisma.externalEpisode.findMany({
     where: {
@@ -93,7 +137,7 @@ router.get("/", async (req, res) => {
   const snippetOf = (text: string) => (text.length > 220 ? `${text.slice(0, 220)}…` : text);
 
   const results: SearchResult[] = [
-    ...transcriptSegments.map(
+    ...keptSegments.map(
       (segment): SearchResult => ({
         kind: "transcript",
         podcast: segment.episode.podcast.name,
@@ -104,7 +148,7 @@ router.get("/", async (req, res) => {
         publishedAt: segment.episode.publishedAt?.toISOString() ?? null,
       })
     ),
-    ...chapters.map((chapter): SearchResult => {
+    ...keptChapters.map((chapter): SearchResult => {
       const ep = chapter.externalEpisode;
       const timedUrl = ep.source === "YOUTUBE" ? `${ep.url}&t=${chapter.timestampSeconds}s` : ep.url;
       return {
@@ -117,7 +161,7 @@ router.get("/", async (req, res) => {
         publishedAt: ep.publishedAt?.toISOString() ?? null,
       };
     }),
-    ...externalEpisodeMatches.map(
+    ...externalEpisodeMatches.filter((e) => keep(e.title, e.description)).map(
       (ep): SearchResult => ({
         kind: "episode",
         podcast: ep.trackedShow.name,
@@ -128,7 +172,7 @@ router.get("/", async (req, res) => {
         publishedAt: ep.publishedAt?.toISOString() ?? null,
       })
     ),
-    ...curatedEpisodes.map(
+    ...keptCurated.map(
       (ep): SearchResult => ({
         kind: "episode",
         podcast: ep.podcast.name,
