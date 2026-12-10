@@ -4414,6 +4414,26 @@
     "team": "knights",
     "list": "TOP_30",
     "salary": 725000
+   },
+   {
+    "season": 2028,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "eels",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2031,
+    "team": "eels",
+    "list": "TOP_30"
    }
   ]
  },
