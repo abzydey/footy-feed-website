@@ -28,7 +28,7 @@ h1{font-family:Saira,sans-serif;font-style:italic;font-weight:900;font-size:112p
 <div class="foot"><img src="../../fullset-header-lockup.svg"><span>fullset.au</span></div></body></html>`;
   fs.writeFileSync(require("path").join(__dirname, "../out/" + file), html);
 };
-card({ file: "no-popups.html", kicker: "OUR PROMISE", title: "NO POP-UP ADS.<br>EVER.", sub: "You should never have to fight your screen to read the footy.",
+card({ file: "no-popups.html", kicker: "THE FULL SET PROMISE", title: "NO POP-UP ADS.<br>EVER.", sub: "You should never have to fight your screen to read the footy.",
   items: [["No pop-ups", "Nothing jumping in front of the story you're reading."],
           ["No autoplay video ads", "No videos following you down the page."],
           ["No chasing X's", "Never 20 crosses just to get to the news."],
