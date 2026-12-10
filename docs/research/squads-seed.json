@@ -3714,6 +3714,16 @@
     "season": 2027,
     "team": "sea-eagles",
     "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sea-eagles",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "sea-eagles",
+    "list": "TOP_30"
    }
   ]
  },
@@ -3745,14 +3755,12 @@
    {
     "season": 2028,
     "team": "sea-eagles",
-    "list": "TOP_30",
-    "reported": true
+    "list": "TOP_30"
    },
    {
     "season": 2029,
     "team": "sea-eagles",
-    "list": "TOP_30",
-    "reported": true
+    "list": "TOP_30"
    }
   ]
  },
