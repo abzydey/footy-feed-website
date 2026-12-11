@@ -6,6 +6,10 @@ import { Browser } from "@capacitor/browser";
 // fullset.au itself stays inside the app. Anything else (mailto:, tel:) is
 // left to the system.
 const OWN_HOSTS = new Set(["fullset.au", "www.fullset.au"]);
+// YouTube links go to the system instead (owner, 11 Dec 2026): iOS opens
+// them in the YouTube app when it's installed, and in Safari when it isn't.
+// The in-app sheet loaded YouTube's mobile site slowly, often blank.
+const SYSTEM_HOSTS = new Set(["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"]);
 
 export function openLinksInApp(): void {
   document.addEventListener(
@@ -25,6 +29,11 @@ export function openLinksInApp(): void {
       e.preventDefault();
       if (OWN_HOSTS.has(url.hostname)) {
         window.location.assign(url.pathname + url.search + url.hash);
+        return;
+      }
+      if (SYSTEM_HOSTS.has(url.hostname)) {
+        // Capacitor hands window.open to iOS (UIApplication.open).
+        window.open(url.href, "_blank");
         return;
       }
       Browser.open({ url: url.href, presentationStyle: "popover", toolbarColor: "#0B1533" }).catch(() => {
