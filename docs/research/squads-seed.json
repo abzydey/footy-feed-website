@@ -10102,6 +10102,24 @@
   ]
  },
  {
+  "name": "Gairo Voro",
+  "slug": "gairo-voro",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "png-chiefs",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
   "name": "Liam Challenor",
   "slug": "liam-challenor",
   "aliases": [],
