@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 
 import BrandLogo from "./BrandLogo";
 import { FooterContent } from "./Footer";
 import ThemePicker from "./ThemePicker";
 import ThemeToggle from "./ThemeToggle";
-import { isNativeApp, tapHaptic } from "../lib/platform";
+import { isNativeApp, isStandalone, tapHaptic } from "../lib/platform";
 import { FINALS_IN_MENU, IN_SEASON, WORLD_CUP_IN_MENU } from "../lib/season";
 
 // Navigation, two layouts from one list of pages:
@@ -85,7 +85,21 @@ function matches(pathname: string, item: NavItem) {
 
 export default function Nav() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const [sheetOpen, setSheetOpen] = useState(false);
+
+  // The app (and a Home Screen web app) has no browser back button (owner,
+  // 11 Dec 2026: "on this page on the app how do I go back"). Off the four
+  // tab pages, the top bar's left button becomes Back in place of the
+  // light/dark toggle (still under More → Appearance). Opened straight onto
+  // a page (a notification or link) with nothing to go back to, it goes Home.
+  const showBack = (isNativeApp || isStandalone) && !TABS.some((t) => pathname === t.to);
+  const goBack = () => {
+    tapHaptic();
+    const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+    if (idx > 0) navigate(-1);
+    else navigate("/", { replace: true });
+  };
 
   // Picking a page anywhere closes the sheet.
   useEffect(() => setSheetOpen(false), [pathname]);
@@ -97,9 +111,22 @@ export default function Nav() {
       {/* force-dark: the top bar stays navy in the light theme too (owner,
           7 Dec 2026), with the white wordmark. */}
       <header className="force-dark sticky top-0 z-20 bg-app/95 backdrop-blur-sm border-b border-white/[.07] pt-[env(safe-area-inset-top)]">
-        {/* Phones: light/dark toggle left, logo centred, search right. */}
+        {/* Phones: light/dark toggle (Back off the tab pages, in the app) left, logo centred, search right. */}
         <div className="lg:hidden flex items-center justify-between px-2 h-[52px]">
-          <ThemeToggle className="w-11 h-11" />
+          {showBack ? (
+            <button
+              type="button"
+              onClick={goBack}
+              aria-label="Back"
+              className="w-11 h-11 flex items-center justify-center text-slate-300 hover:text-white"
+            >
+              <svg width="20" height="16" viewBox="0 0 20 16" fill="none" aria-hidden="true">
+                <path d="M8 1L1 8l7 7M1 8h18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          ) : (
+            <ThemeToggle className="w-11 h-11" />
+          )}
           <Link to="/" aria-label="Full Set home">
             <BrandLogo className="h-[30px] w-auto" />
           </Link>
