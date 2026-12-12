@@ -93,6 +93,10 @@ for n, note in [("Chevy Stewart", "2027 is a mutual option"), ("Kyle McCarthy", 
 # his 2027 club option wasn't taken up. Owner: the NRL's list is correct.
 drop_after("Kahu Capper", 2026)
 
+# Charlie Dickson: on the NRL's official Dolphins 2027 top 30 (as of 11 Dec
+# 2026), missing from the source lists. Contract length not known.
+put("Charlie Dickson", 2027, "dolphins", "TOP_30")
+
 # C. Bears 2027 (club squad page + signing reports + follower answers)
 BEARS_27 = "Tyran Wishart,Toby Sexton,Sean Russell,Niwhai Puru,Nick Meaney,Mason Barber,Luke Laulilii,Jonathan Sua,Jack Cole,Harry Newman,Gehamat Shibasaki,Chris Vea'ila,Blake Wilson,Apa Twidle,Tyson Smoothy,Siosifa Talakai,Scott Sorensen,Morgan Smithies,Mikolaj Oledzki,Mavrik Geyer,Luke Smith,Liam Henry,Kit Laulilii,Josh Curran,James McDonnell,Iszac Fa'asuamaleaui,Corey Horsburgh".split(",")
 BEARS_POS = dict(zip(BEARS_27, "Halfback,Five-eighth,Centre,Halfback,Fullback,Fullback,Winger,Winger,Five-eighth,Centre,Winger,Centre,Winger,Halfback,Hooker,Second-row,Second-row,Lock,Prop,Second-row,Second-row,Prop,Lock,Lock,Second-row,Prop,Prop".split(",")))

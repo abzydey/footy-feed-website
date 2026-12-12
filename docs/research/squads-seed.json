@@ -9365,6 +9365,19 @@
   ]
  },
  {
+  "name": "Charlie Dickson",
+  "slug": "charlie-dickson",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
   "name": "Tyran Wishart",
   "slug": "tyran-wishart",
   "aliases": [],
