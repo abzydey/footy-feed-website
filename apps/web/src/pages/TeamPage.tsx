@@ -4,7 +4,7 @@ import SquadView from "../components/SquadView";
 
 import { api, EventItem, Game, LadderRow, Player, Team, TeamListStages } from "../lib/api";
 import { ordinal } from "../lib/format";
-import { tapHaptic } from "../lib/platform";
+import { isNativeApp, isStandalone, tapHaptic } from "../lib/platform";
 import { teamColors } from "../lib/teamBadge";
 import EventCard from "../components/EventCard";
 import FollowButton from "../components/FollowButton";
@@ -226,11 +226,14 @@ export default function TeamPage() {
         }}
       >
         <div className="max-w-3xl mx-auto flex items-center justify-between mb-4">
+          {/* In the app the top bar already has a Back arrow. */}
+          {isNativeApp || isStandalone ? <span /> : (
           <button type="button" onClick={() => navigate(-1)} aria-label="Back" className="text-white/70 hover:text-white transition-colors duration-150">
             <svg width="20" height="16" viewBox="0 0 20 16" fill="none">
               <path d="M8 1L1 8l7 7M1 8h18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
+          )}
           <FollowButton targetType="TEAM" targetId={team.id} label="FOLLOW" followingLabel="FOLLOWING" />
         </div>
 
