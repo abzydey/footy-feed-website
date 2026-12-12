@@ -2899,7 +2899,7 @@
    {
     "season": 2027,
     "team": "titans",
-    "list": "TOP_30"
+    "list": null
    }
   ]
  },
@@ -3043,7 +3043,7 @@
    {
     "season": 2027,
     "team": "titans",
-    "list": "TOP_30"
+    "list": null
    }
   ]
  },
@@ -3138,7 +3138,7 @@
    {
     "season": 2027,
     "team": "titans",
-    "list": "TOP_30"
+    "list": null
    },
    {
     "season": 2028,
@@ -9373,6 +9373,19 @@
    {
     "season": 2027,
     "team": "dolphins",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Jett Liu",
+  "slug": "jett-liu",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "titans",
     "list": "TOP_30"
    }
   ]

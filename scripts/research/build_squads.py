@@ -96,6 +96,13 @@ drop_after("Kahu Capper", 2026)
 # Charlie Dickson: on the NRL's official Dolphins 2027 top 30 (as of 11 Dec
 # 2026), missing from the source lists. Contract length not known.
 put("Charlie Dickson", 2027, "dolphins", "TOP_30")
+# Titans: the NRL's official 2027 top 30 (as of 10 Dec 2026). Jett Liu is on it
+# but not in the source lists; Brock Gray, Sunny Kama and Tyler Pereira are
+# contracted but not in the top 30, so their 2027 list is left unknown (not
+# assumed to be development) until the club's development list turns up.
+put("Jett Liu", 2027, "titans", "TOP_30")
+for n in ("Brock Gray", "Sunny Kama", "Tyler Pereira"):
+    player(n)["seasons"][2027]["list"] = None
 
 # C. Bears 2027 (club squad page + signing reports + follower answers)
 BEARS_27 = "Tyran Wishart,Toby Sexton,Sean Russell,Niwhai Puru,Nick Meaney,Mason Barber,Luke Laulilii,Jonathan Sua,Jack Cole,Harry Newman,Gehamat Shibasaki,Chris Vea'ila,Blake Wilson,Apa Twidle,Tyson Smoothy,Siosifa Talakai,Scott Sorensen,Morgan Smithies,Mikolaj Oledzki,Mavrik Geyer,Luke Smith,Liam Henry,Kit Laulilii,Josh Curran,James McDonnell,Iszac Fa'asuamaleaui,Corey Horsburgh".split(",")
