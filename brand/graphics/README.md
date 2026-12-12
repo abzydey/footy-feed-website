@@ -24,6 +24,12 @@ Keep it that way in any new template.
 3. `node brand/graphics/shot.cjs <name>` → `out/<name>.png` (it warns if the
    content runs off the page).
 
+Videos: an animated template exposes `setT(seconds)` (see
+`templates/app-launch-video.cjs`, the gold "App out now" video).
+`node brand/graphics/video.cjs <name> <seconds>` → `out/<name>.mp4` (30 fps,
+no audio: add a sound in Instagram). `FRAMES="1,5,9" node … video.cjs <name>`
+renders just those moments as PNGs to check before the full render.
+
 `common.cjs` holds the shared page (background, header, footnote, footer):
 `page(title, kicker, sub, headHtml, body, note, extraCss)`, plus
 `accent(clubShortName)` for a club colour that reads on navy. New graphics
