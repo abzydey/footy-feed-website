@@ -29,6 +29,10 @@ Videos: an animated template exposes `setT(seconds)` (see
 `node brand/graphics/video.cjs <name> <seconds>` → `out/<name>.mp4` (30 fps,
 no audio: add a sound in Instagram). `FRAMES="1,5,9" node … video.cjs <name>`
 renders just those moments as PNGs to check before the full render.
+Sound: `sfx/launch_stadium_audio.py out.wav 10` builds the stadium video's
+sound from scratch (no samples): floodlight clunks, crowd, whistle, hit,
+camera clicks, timed to the video. Join with
+`ffmpeg -i out/app-launch-stadium.mp4 -i out.wav -c:v copy -c:a aac -shortest out/app-launch-stadium-sound.mp4`.
 
 `common.cjs` holds the shared page (background, header, footnote, footer):
 `page(title, kicker, sub, headHtml, body, note, extraCss)`, plus
