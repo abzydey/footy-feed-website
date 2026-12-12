@@ -103,6 +103,9 @@ put("Charlie Dickson", 2027, "dolphins", "TOP_30")
 put("Jett Liu", 2027, "titans", "TOP_30")
 for n in ("Brock Gray", "Sunny Kama", "Tyler Pereira"):
     player(n)["seasons"][2027]["list"] = None
+# Broncos: Tupou Francis is on the NRL's official 2027 top 30 (as of 7 Dec 2026)
+# but not in the source lists.
+put("Tupou Francis", 2027, "broncos", "TOP_30")
 
 # C. Bears 2027 (club squad page + signing reports + follower answers)
 BEARS_27 = "Tyran Wishart,Toby Sexton,Sean Russell,Niwhai Puru,Nick Meaney,Mason Barber,Luke Laulilii,Jonathan Sua,Jack Cole,Harry Newman,Gehamat Shibasaki,Chris Vea'ila,Blake Wilson,Apa Twidle,Tyson Smoothy,Siosifa Talakai,Scott Sorensen,Morgan Smithies,Mikolaj Oledzki,Mavrik Geyer,Luke Smith,Liam Henry,Kit Laulilii,Josh Curran,James McDonnell,Iszac Fa'asuamaleaui,Corey Horsburgh".split(",")
