@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import { EventItem, Team, TeamListStages } from "../lib/api";
 import { STAGE_BADGE_CLASS, STAGE_LABEL, TeamListStage } from "../lib/teamListStage";
+import { usePlayerSlugs } from "../lib/playerLinks";
 import { sameTimeDayBefore } from "../lib/sydneyTime";
 import TeamBadge from "./TeamBadge";
 
@@ -203,6 +204,7 @@ function PlayerColumn({
   omittedNames: Set<string>;
   changedNames: Set<string>;
 }) {
+  const slugFor = usePlayerSlugs();
   if (players.length === 0) return null;
   return (
     <div className="space-y-0.5">
@@ -213,17 +215,22 @@ function PlayerColumn({
         return (
           <div key={p.number} className="flex gap-1.5 text-[12.5px] leading-tight">
             <span className="shrink-0 w-4 text-slate-500 tabular-nums">{p.number}</span>
-            <span
-              className={
-                omitted
-                  ? "text-slate-500 line-through truncate"
-                  : changed
-                    ? "text-brand-heliotrope font-bold truncate"
-                    : "text-slate-200 truncate"
-              }
-            >
-              {p.name}
-            </span>
+            {(() => {
+              const cls = omitted
+                ? "text-slate-500 line-through truncate"
+                : changed
+                  ? "text-brand-heliotrope font-bold truncate"
+                  : "text-slate-200 truncate";
+              // Each name opens the player's page, when he has one.
+              const slug = slugFor(p.name.replace(/\s*\(.*?\)\s*/g, " "));
+              return slug ? (
+                <Link to={`/players/${slug}`} className={`${cls} hover:text-brand-hover`}>
+                  {p.name}
+                </Link>
+              ) : (
+                <span className={cls}>{p.name}</span>
+              );
+            })()}
           </div>
         );
       })}

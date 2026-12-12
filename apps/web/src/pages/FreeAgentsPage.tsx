@@ -33,8 +33,8 @@ const chip = (active: boolean) =>
 
 // One player. A deal only reported (not yet confirmed) gets a dashed
 // "Reported" chip. Crossed off (struck through in purple) once he's re-signed,
-// signed elsewhere or retired, with the outcome on the right; tapping a
-// crossed-off player opens the story.
+// signed elsewhere or retired, with the outcome on the right. Tapping a
+// player opens his page; one without a page opens the deal's story.
 function PlayerRow({ p, divider }: { p: FreeAgent; divider: boolean }) {
   const done = isDone(p);
   const reported = isReported(p);
@@ -85,6 +85,13 @@ function PlayerRow({ p, divider }: { p: FreeAgent; divider: boolean }) {
     </>
   );
   const cls = `flex items-center gap-3 py-[11px] ${divider ? "border-t border-white/[.05]" : ""}`;
+  if (p.playerSlug) {
+    return (
+      <Link to={`/players/${p.playerSlug}`} className={`${cls} hover:opacity-80`}>
+        {content}
+      </Link>
+    );
+  }
   if (story) {
     return (
       <Link to={story.isOriginalArticle && story.slug ? `/news/${story.slug}` : `/story/${story.id}`} className={`${cls} hover:opacity-80`}>

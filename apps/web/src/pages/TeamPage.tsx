@@ -14,6 +14,7 @@ import TeamMovesCard from "../components/TeamMovesCard";
 import { FeedSkeleton } from "../components/ui/Skeleton";
 import { SITE_URL, useDocumentMeta, useJsonLd } from "../lib/useDocumentMeta";
 import { kickoffTimeTbc } from "../lib/sydneyTime";
+import { usePlayerSlugs } from "../lib/playerLinks";
 
 // Brand rule: no green/amber/red status colours — Siren (the one warm
 // accent) is reserved for things that matter right now, which "OUT" for an
@@ -80,6 +81,7 @@ function FixtureRow({ team, game }: { team: Team; game: Game }) {
 export default function TeamPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const slugFor = usePlayerSlugs();
   const [data, setData] = useState<{
     team: Team;
     players: Player[];
@@ -473,7 +475,13 @@ export default function TeamPage() {
                     className="flex items-center justify-between gap-2.5 px-3.5 py-3 border-b border-white/[.055] last:border-0"
                   >
                     <span className="flex flex-col gap-0.5 min-w-0">
-                      <span className="text-[13.5px] font-bold text-white truncate">{player.name}</span>
+                      {slugFor(player.name) ? (
+                        <Link to={`/players/${slugFor(player.name)}`} className="text-[13.5px] font-bold text-white truncate hover:text-brand-hover">
+                          {player.name}
+                        </Link>
+                      ) : (
+                        <span className="text-[13.5px] font-bold text-white truncate">{player.name}</span>
+                      )}
                       <span className="text-[11px] font-medium text-white/42 truncate">
                         {player.currentStatusNote ?? "No details provided"}
                       </span>

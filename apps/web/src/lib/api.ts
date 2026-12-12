@@ -106,6 +106,8 @@ export type TransferTeam = Pick<Team, "id" | "name" | "shortName" | "slug" | "pr
 export interface Transfer {
   id: string;
   player: string;
+  // His player page (/players/:slug), when he has one.
+  playerSlug?: string | null;
   kind: TransferKind;
   fromTeam: TransferTeam | null;
   toTeam: TransferTeam | null;
@@ -207,6 +209,7 @@ export type FreeAgentStatus = "AVAILABLE" | "RE_SIGNED" | "SIGNED" | "RETIRED";
 export interface FreeAgent {
   id: string;
   player: string;
+  playerSlug?: string | null;
   position: string | null;
   tier: FreeAgentTier | null;
   team: TransferTeam | null;
@@ -395,6 +398,7 @@ export interface Player {
 
 export interface InjuredPlayer extends Player {
   team: Team;
+  playerSlug?: string | null;
 }
 
 export interface LadderRow {
@@ -539,6 +543,7 @@ export const api = {
   },
   listFreeAgents: () => request<{ season: number; players: FreeAgent[] }>("/free-agents"),
   searchPlayers: (q: string) => request<PlayerSearchResult[]>(`/players/search?q=${encodeURIComponent(q)}`),
+  playerSlugs: () => request<Record<string, string>>("/players/slugs"),
   getPlayer: (slug: string) => request<PlayerProfile>(`/players/${encodeURIComponent(slug)}`),
   getSquadGrid: (team: string) => request<SquadGrid>(`/squads/${team}/grid`),
   getSquad: (team: string, season?: number) => request<Squad>(`/squads/${team}${season ? `?season=${season}` : ""}`),

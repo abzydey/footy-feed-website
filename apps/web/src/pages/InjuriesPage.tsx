@@ -72,7 +72,13 @@ export default function InjuriesPage() {
                 {rows.map((p) => (
                   <div key={p.id} className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <span className="text-[13px] font-bold text-white">{p.name}</span>
+                      {p.playerSlug ? (
+                        <Link to={`/players/${p.playerSlug}`} className="text-[13px] font-bold text-white hover:text-brand-hover">
+                          {p.name}
+                        </Link>
+                      ) : (
+                        <span className="text-[13px] font-bold text-white">{p.name}</span>
+                      )}
                       {p.currentStatusNote && (
                         <span className="text-[12px] text-slate-500"> — {p.currentStatusNote}</span>
                       )}

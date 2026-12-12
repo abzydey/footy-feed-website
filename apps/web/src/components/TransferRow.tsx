@@ -38,8 +38,9 @@ function shortDate(iso: string): string {
 
 // One player move. The badge is the club the move is "for" (the new or
 // staying club; the old club for a release/retirement). Tapping opens the
-// story it came from: a Full Set article in-app, anything else on the
-// outlet's site.
+// player's page (owner, 12 Dec 2026: every player should be tappable), which
+// lists the move and its story; a player without a page opens the story it
+// came from: a Full Set article in-app, anything else on the outlet's site.
 export default function TransferRow({ transfer: t, divider = true }: { transfer: Transfer; divider?: boolean }) {
   const badgeTeam = t.kind === "RELEASED" || t.kind === "RETIRED" ? t.fromTeam : t.toTeam;
 
@@ -75,6 +76,13 @@ export default function TransferRow({ transfer: t, divider = true }: { transfer:
   );
 
   const cls = `flex items-center gap-3 py-[11px] ${divider ? "border-t border-white/[.05]" : ""}`;
+  if (t.playerSlug) {
+    return (
+      <Link to={`/players/${t.playerSlug}`} className={`${cls} hover:opacity-80`}>
+        {content}
+      </Link>
+    );
+  }
   const ev = t.event;
   if (ev?.isOriginalArticle && ev.slug) {
     return (

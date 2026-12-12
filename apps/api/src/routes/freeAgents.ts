@@ -1,5 +1,6 @@
 import { Router } from "express";
 
+import { playerSlugLookup } from "../lib/playerSlugs";
 import { prisma } from "../lib/prisma";
 
 const router = Router();
@@ -57,6 +58,7 @@ router.get("/", async (req, res) => {
     if (!latestMove.has(key)) latestMove.set(key, m); // newest first
   }
   const teamBySlug = new Map(teams.map((t) => [t.slug, t]));
+  const slugOf = await playerSlugLookup();
 
   res.json({
     season,
@@ -79,6 +81,7 @@ router.get("/", async (req, res) => {
       return {
         id: a.id,
         player: a.player,
+        playerSlug: slugOf(a.player, ...a.aliases),
         position: a.position,
         tier: a.tier,
         team: a.team,

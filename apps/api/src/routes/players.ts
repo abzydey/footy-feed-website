@@ -1,5 +1,6 @@
 import { Router } from "express";
 
+import { allPlayerSlugs } from "../lib/playerSlugs";
 import { prisma } from "../lib/prisma";
 
 // Player search, player pages and club squads, from SquadPlayer/SquadSeason
@@ -50,6 +51,13 @@ router.get("/search", async (req, res) => {
       };
     })
   );
+});
+
+// GET /api/players/slugs — { nameKey: slug } for every player with a page
+// (names and aliases), so the web app can link names in team lists.
+router.get("/slugs", async (_req, res) => {
+  res.set("Cache-Control", "public, max-age=600");
+  res.json(await allPlayerSlugs());
 });
 
 // GET /api/players/:slug — everything we know about one player.

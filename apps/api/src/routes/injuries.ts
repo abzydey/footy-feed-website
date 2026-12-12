@@ -1,5 +1,6 @@
 import { Router } from "express";
 
+import { playerSlugLookup } from "../lib/playerSlugs";
 import { prisma } from "../lib/prisma";
 
 const router = Router();
@@ -18,7 +19,8 @@ router.get("/", async (_req, res) => {
     include: { team: { select: teamSelect } },
     orderBy: [{ team: { name: "asc" } }, { name: "asc" }],
   });
-  res.json(players);
+  const slugOf = await playerSlugLookup();
+  res.json(players.map((p) => ({ ...p, playerSlug: slugOf(p.name) })));
 });
 
 export default router;
