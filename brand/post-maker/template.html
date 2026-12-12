@@ -430,7 +430,7 @@
       headline: $("headline").value.trim() || " ",
       summary: type === "breaking" || type === "team" || resign ? $("summary").value.trim() : "",
       source: $("source").value.trim(),
-      kicker: type === "breaking" ? "Breaking" : resign ? "Re-signed" : type === "signing" ? "Signed" : type === "team" ? "Team news" : $("resultKicker").value.trim(),
+      kicker: window.KICKER_OVERRIDE || (type === "breaking" ? "Breaking" : resign ? "Re-signed" : type === "signing" ? "Signed" : type === "team" ? "Team news" : $("resultKicker").value.trim()),
       stripes: type === "signing" ? [stripeOf($("fromClub").value), stripeOf($("toClub").value)]
         : (type === "team" || type === "breaking") && $("club").value ? [stripeOf($("club").value)] : [],
       move: type === "signing" && !resign ? [clubName($("fromClub").value), clubName($("toClub").value)] : null,

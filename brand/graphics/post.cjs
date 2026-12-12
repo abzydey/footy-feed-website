@@ -37,6 +37,8 @@ try {
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1400, height: 1000 } });
+  // KICKER="Explainer" replaces the label above the headline (e.g. "Team news").
+  if (process.env.KICKER) await p.addInitScript((k) => { window.KICKER_OVERRIDE = k; }, process.env.KICKER);
   await p.goto("file://" + maker, { waitUntil: "networkidle" });
   await p.click(`[data-type="${type}"]`);
   await p.setInputFiles("#photo", photoIn);
