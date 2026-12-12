@@ -44,6 +44,17 @@ node brand/graphics/hyperframes/launch-stadium.cjs launch
 cd launch && npx -y hyperframes@0.10.37 check && npx -y hyperframes@0.10.37 render -o ../out/app-launch-ad.mp4
 ```
 
+"Set of six" ad (`hyperframes/set-of-six.cjs`, 16 s, 1080x1920 or 1080x1350):
+six tackles, one app feature each, broadcast HUD, payoff THAT'S THE FULL SET.
+Sound: `python3 sfx/set_of_six_audio.py assets/sound.wav` (120 BPM, cuts on
+the beat). Its project's `assets/` needs `fonts/archivo-wide-black.woff2`
+(Google Fonts Archivo, width 125, weight 900), `fonts/archivo-bold.woff2`, and
+iPhone screenshots (1170 wide) in `screens/`: player-dark, contract (the
+contract card cropped from player-dark), fa-light, tl-dark (a game page
+scrolled to its team lists), news-light and news-light-tall (/news at
+390x2600). Then `node brand/graphics/hyperframes/set-of-six.cjs <project> 1080x1920`
+(and again for 1080x1350 in a second project), check, render.
+
 `common.cjs` holds the shared page (background, header, footnote, footer):
 `page(title, kicker, sub, headHtml, body, note, extraCss)`, plus
 `accent(clubShortName)` for a club colour that reads on navy. New graphics
