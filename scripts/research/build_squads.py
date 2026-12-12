@@ -87,8 +87,11 @@ for n, last, note in [("Tino Fa'asuamaleaui", 2030, "Player option for 2031"), (
     drop_after(n, last); player(n)["seasons"][last]["note"] = note
 player("Joseph Tapine")["seasons"][2027]["note"] = "Player option for 2028"
 player("Matthew Timoko")["seasons"][2027]["note"] = "Player option for 2028"
-for n, note in [("Chevy Stewart", "2027 is a mutual option"), ("Kyle McCarthy", "2027 is a player option"), ("Kahu Capper", "2027 is a club option")]:
+for n, note in [("Chevy Stewart", "2027 is a mutual option"), ("Kyle McCarthy", "2027 is a player option")]:
     player(n)["seasons"][2027]["note"] = note
+# Kahu Capper: left off the NRL's official Warriors 2027 top 30 (12 Dec 2026);
+# his 2027 club option wasn't taken up. Owner: the NRL's list is correct.
+drop_after("Kahu Capper", 2026)
 
 # C. Bears 2027 (club squad page + signing reports + follower answers)
 BEARS_27 = "Tyran Wishart,Toby Sexton,Sean Russell,Niwhai Puru,Nick Meaney,Mason Barber,Luke Laulilii,Jonathan Sua,Jack Cole,Harry Newman,Gehamat Shibasaki,Chris Vea'ila,Blake Wilson,Apa Twidle,Tyson Smoothy,Siosifa Talakai,Scott Sorensen,Morgan Smithies,Mikolaj Oledzki,Mavrik Geyer,Luke Smith,Liam Henry,Kit Laulilii,Josh Curran,James McDonnell,Iszac Fa'asuamaleaui,Corey Horsburgh".split(",")
@@ -170,13 +173,15 @@ for t in db["tr"]:
 # unless the tracker has him released/retired by that club (e.g. Salesa-Leaumoana,
 # released early by the Knights 8 Dec 2026: he stays on the list as available now).
 GONE = {(key(clean(t["player"])), t["from"]) for t in db["tr"] if t["kind"] in ("RETIRED","RELEASED")}
+# Free agents an official 2027 list leaves out (owner's ruling: that list is right).
+OFF_2027_LIST = {"Kahu Capper"}
 for f in db["fa"]:
     n = clean(f["player"])
     if (key(n), f["team"]) in GONE: continue
     p = player(n)
     for a in f["aliases"]: p["aliases"].add(a)
     if f["position"] and not p["position"]: p["position"] = f["position"]
-    if 2027 not in p["seasons"] and f["team"] in NRL and n not in JUNIORS:
+    if 2027 not in p["seasons"] and f["team"] in NRL and n not in JUNIORS and n not in OFF_2027_LIST:
         put(n, 2027, f["team"], None)
 for pl in db["players"]:
     k = key(pl["name"])
