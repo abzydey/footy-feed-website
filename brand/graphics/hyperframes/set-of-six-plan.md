@@ -2,10 +2,11 @@
 
 Source: `set-of-six.cjs` and `../sfx/set_of_six_audio.py`. Timings and cuts stay the same.
 
-1. **Opening ball.** It doesn't read as a rugby league ball. Redraw it as a generic
-   league ball: a long prolate shape (about 1.6:1) with pointed ends, four panel seams
-   and a stitched lace line. Spin it end over end, side-on, not like a flat disc. No
-   brand marks.
+1. **Opening ball.** It doesn't read as a rugby league ball. Use the ball from the
+   Full Set logo (owner, 12 Dec): the purple ball with white seams in the FS mark
+   (`brand/fullset-appicon.svg`). Take its paths straight from the SVG; don't redraw
+   it. It spins in end over end, then lands in its spot in the FS mark, so the ball
+   becomes the logo's ball (replaces the smash and shards).
 2. **Tackle 3, team lists.** Show that lists update and players get crossed off.
    Capture a real 24-hour update from the app (dark theme) with the omitted players
    struck through ("Omitted from the 21 — ..."). Animate the stages INITIAL → 24-HOUR
