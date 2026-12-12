@@ -22,3 +22,13 @@ Source: `set-of-six.cjs` and `../sfx/set_of_six_audio.py`. Timings and cuts stay
 5. Re-render both sizes (9:16, 4:5), run `check`, look at snapshots and send.
    Audio: add a notification ping at 10.5 s, and a pen-scratch tick on each
    strikethrough in tackle 3.
+
+## Owner's answers (12 Dec)
+- Team list: the 2026 Grand Final's 24-hour update (game cmukeq6610001vv9ubmtdjz95).
+- Tackle 3 title: "EVERY TEAM LIST. / EVERY UPDATE."
+- Live scores in tackle 5: the Grand Final, ticking up to the real final score.
+- Screenshots: a mix of dark and light, as now.
+- Setup: the HyperFrames skills aren't in the repo, and the scratchpad projects are gone.
+  Reinstall with `npx skills add heygen-com/hyperframes` (don't send the usage beacon).
+  Re-download the Archivo and JetBrains Mono fonts from the Google Fonts CSS API (browser
+  user agent), recapture the screens, then rebuild with `set-of-six.cjs`.
