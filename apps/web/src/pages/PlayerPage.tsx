@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
-import { api, PlayerProfile } from "../lib/api";
+import { api, PlayerProfile, SearchResult } from "../lib/api";
 import { formatSalary, LIST_LABEL } from "../lib/contracts";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import TeamBadge from "../components/TeamBadge";
@@ -10,17 +10,48 @@ import NotFoundPage from "./NotFoundPage";
 
 // One player: club, contract year by year (club, top 30 or development,
 // reported salary), free agency status and links, tracker moves and our
-// stories about him.
+// stories about him, then what's been said about him on podcasts and shows
+// (the same results as searching his name, owner 12 Dec 2026).
+const SAID_SHOWN = 5;
+
+function saidDate(iso: string) {
+  const d = new Date(iso);
+  const sameYear = d.getFullYear() === new Date().getFullYear();
+  return d.toLocaleDateString("en-AU", { day: "numeric", month: "short", ...(sameYear ? {} : { year: "numeric" }) });
+}
+
+function saidTime(seconds: number) {
+  return `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
+}
+
 export default function PlayerPage() {
   const { slug = "" } = useParams();
   const [player, setPlayer] = useState<PlayerProfile | null>(null);
   const [missing, setMissing] = useState(false);
+  const [said, setSaid] = useState<SearchResult[] | null>(null);
 
   useEffect(() => {
     setPlayer(null);
     setMissing(false);
+    setSaid(null);
     api.getPlayer(slug).then(setPlayer).catch(() => setMissing(true));
   }, [slug]);
+
+  useEffect(() => {
+    if (!player) return;
+    let live = true;
+    api
+      .search(player.name)
+      .then((r) => {
+        // One row per episode: a show can match on a moment and on its description.
+        const seen = new Set<string>();
+        if (live) setSaid(r.filter((x) => (seen.has(x.episodeTitle) ? false : (seen.add(x.episodeTitle), true))));
+      })
+      .catch(() => live && setSaid([]));
+    return () => {
+      live = false;
+    };
+  }, [player]);
 
   const current = player?.seasons.find((s) => s.season >= 2027) ?? player?.seasons[player.seasons.length - 1];
   const last = player?.seasons[player.seasons.length - 1];
@@ -138,6 +169,34 @@ export default function PlayerPage() {
                   {[s.sourceName, new Date(s.createdAt).toLocaleDateString(undefined, { day: "numeric", month: "short" })].filter(Boolean).join(" · ")}
                 </div>
               </Link>
+            ))}
+          </div>
+        </>
+      )}
+
+      {said && said.length > 0 && (
+        <>
+          <div className="flex items-baseline justify-between mt-6 mb-2">
+            <h2 className="font-display font-bold text-[17px] tracking-[.06em] text-white uppercase">What's been said</h2>
+            {said.length > SAID_SHOWN && (
+              <Link to={`/search?q=${encodeURIComponent(player.name)}`} className="text-[12.5px] font-bold text-brand-violet hover:text-brand-hover">
+                See all {said.length} →
+              </Link>
+            )}
+          </div>
+          <div className="bg-surface border border-white/[.07] rounded-2xl overflow-hidden divide-y divide-white/[.055]">
+            {said.slice(0, SAID_SHOWN).map((r, i) => (
+              <a key={i} href={r.url} target="_blank" rel="noreferrer" className="block px-4 py-3 hover:bg-white/[.03]">
+                <div className="flex justify-between gap-3 text-[11.5px] text-slate-500 mb-0.5">
+                  <span className="min-w-0 truncate">
+                    <span className="font-bold text-brand-heliotrope uppercase tracking-wider">{r.podcast}</span>
+                    {r.publishedAt && <span className="text-slate-400"> · {saidDate(r.publishedAt)}</span>}
+                  </span>
+                  {r.startSeconds !== null && <span className="shrink-0 font-mono">{saidTime(r.startSeconds)}</span>}
+                </div>
+                <div className="text-white text-[14px] font-semibold leading-snug">{r.episodeTitle}</div>
+                <p className="text-slate-300 text-[13px] leading-relaxed mt-0.5 line-clamp-3">"{r.snippet}"</p>
+              </a>
             ))}
           </div>
         </>
