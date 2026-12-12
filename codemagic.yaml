@@ -147,6 +147,25 @@ workflows:
         # a real failed build: "unrecognized arguments: --create") and isn't
         # needed now that a matching profile actually exists to find.
         script: xcode-project use-profiles
+      # fullset.au links open the app only if the App Store profile includes
+      # Associated Domains (ticked on the App ID at developer.apple.com, then
+      # the profile regenerated and re-fetched in Codemagic). Until it does,
+      # drop the entitlement so the build still signs; links just keep
+      # opening in Safari.
+      - name: Keep Associated Domains only if the profile allows it
+        script: |
+          ENT=apps/web/ios/App/App/App.entitlements
+          FOUND=""
+          for f in "$HOME/Library/MobileDevice/Provisioning Profiles/"*.mobileprovision; do
+            [ -f "$f" ] || continue
+            if security cms -D -i "$f" 2>/dev/null | grep -q "au.fullset.app" && security cms -D -i "$f" 2>/dev/null | grep -q "com.apple.developer.associated-domains"; then FOUND=1; fi
+          done
+          if [ -n "$FOUND" ]; then
+            echo "OK: profile includes Associated Domains — fullset.au links will open the app"
+          else
+            /usr/libexec/PlistBuddy -c "Delete :com.apple.developer.associated-domains" "$ENT" || true
+            echo "WARNING: profile has no Associated Domains — building without it (links open in Safari)"
+          fi
       # Apple rejects an upload whose build number isn't higher than every
       # one before it, so this sets it automatically: latest TestFlight
       # build + 1 (looked up via the App Store Connect integration above),

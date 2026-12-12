@@ -1,5 +1,7 @@
 import { Fragment, ReactNode } from "react";
 
+import { PlayerLinkedText } from "./playerLinks";
+
 // A deliberately small markdown renderer for Full Set original articles —
 // not a general-purpose parser. Original articles are written by us (see
 // CONTRIBUTING-news.md's original-article section), so the format is
@@ -20,7 +22,8 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
     if (part.startsWith("*") && part.endsWith("*")) {
       return <em key={key}>{part.slice(1, -1)}</em>;
     }
-    return <Fragment key={key}>{part}</Fragment>;
+    // Player names open their pages, in paragraphs only (not headings).
+    return keyPrefix.startsWith("p-") ? <PlayerLinkedText key={key} text={part} /> : <Fragment key={key}>{part}</Fragment>;
   });
 }
 

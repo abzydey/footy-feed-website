@@ -6,6 +6,7 @@ import { timeAgo } from "../lib/format";
 import { STAGE_BADGE_CLASS, STAGE_LABEL } from "../lib/teamListStage";
 import { storyPath } from "../lib/share";
 import ShareButton from "./ShareButton";
+import { PlayerLinkedText } from "../lib/playerLinks";
 import TweetMediaView from "./TweetMediaView";
 
 const TYPE_LABEL: Record<string, string> = {
@@ -175,7 +176,7 @@ export default function EventCard({ event, compact = false, headingLevel = "h3" 
       <p
         className={`text-white/56 leading-[1.48] mt-[7px] [text-wrap:pretty] whitespace-pre-line ${compact ? "text-[13px]" : "text-[13.5px]"}`}
       >
-        {event.body}
+        {event.body && <PlayerLinkedText text={event.body} />}
       </p>
       {/* A photo attached to a news story (addNews.ts "media"), shown the
           same way as a social post's. */}

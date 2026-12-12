@@ -4,6 +4,7 @@ import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import { onForegroundMessage, onNotificationTap } from "./lib/push";
+import { onOwnLinkOpen } from "./lib/nativeLinks";
 import { isNativeApp } from "./lib/platform";
 import { PullToRefresh, RefreshProvider } from "./lib/refresh";
 import OfflineNotice from "./components/OfflineNotice";
@@ -112,6 +113,7 @@ export default function App() {
   // Tapping a notification in the app opens its story.
   const navigate = useNavigate();
   useEffect(() => onNotificationTap((path) => navigate(path)), [navigate]);
+  useEffect(() => (isNativeApp ? onOwnLinkOpen((path) => navigate(path)) : undefined), [navigate]);
 
   return (
     <RefreshProvider>

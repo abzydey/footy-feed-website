@@ -1,3 +1,4 @@
+import { App as CapApp } from "@capacitor/app";
 import { Browser } from "@capacitor/browser";
 
 // App only. A web link (an outlet's story, a club page, X, YouTube) opens in
@@ -9,7 +10,19 @@ const OWN_HOSTS = new Set(["fullset.au", "www.fullset.au"]);
 // YouTube links go to the system instead (owner, 11 Dec 2026): iOS opens
 // them in the YouTube app when it's installed, and in Safari when it isn't.
 // The in-app sheet loaded YouTube's mobile site slowly, often blank.
-const SYSTEM_HOSTS = new Set(["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"]);
+// X links too (owner, 12 Dec 2026): the X app, where people are logged in.
+const SYSTEM_HOSTS = new Set([
+  "youtube.com",
+  "www.youtube.com",
+  "m.youtube.com",
+  "youtu.be",
+  "x.com",
+  "www.x.com",
+  "mobile.x.com",
+  "twitter.com",
+  "www.twitter.com",
+  "mobile.twitter.com",
+]);
 
 export function openLinksInApp(): void {
   document.addEventListener(
@@ -28,7 +41,9 @@ export function openLinksInApp(): void {
       if (url.origin === window.location.origin) return; // the app's own routes
       e.preventDefault();
       if (OWN_HOSTS.has(url.hostname)) {
-        window.location.assign(url.pathname + url.search + url.hash);
+        // Router navigation, not a reload: React Router follows popstate.
+        window.history.pushState({}, "", url.pathname + url.search + url.hash);
+        window.dispatchEvent(new PopStateEvent("popstate"));
         return;
       }
       if (SYSTEM_HOSTS.has(url.hostname)) {
@@ -50,4 +65,28 @@ export function lockZoom(): void {
   document
     .querySelector('meta[name="viewport"]')
     ?.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover");
+}
+
+// App only: a fullset.au link tapped anywhere on the phone (Messages,
+// Instagram, Safari) opens the app (Associated Domains, App.entitlements and
+// apps/web/public/.well-known/apple-app-site-association). Calls back with
+// the in-app path to show.
+export function onOwnLinkOpen(callback: (path: string) => void): () => void {
+  let removed = false;
+  let handle: { remove: () => void } | undefined;
+  CapApp.addListener("appUrlOpen", ({ url }) => {
+    try {
+      const u = new URL(url);
+      if (OWN_HOSTS.has(u.hostname)) callback(u.pathname + u.search + u.hash);
+    } catch {
+      /* not a link we can open */
+    }
+  }).then((h) => {
+    if (removed) h.remove();
+    else handle = h;
+  });
+  return () => {
+    removed = true;
+    handle?.remove();
+  };
 }
