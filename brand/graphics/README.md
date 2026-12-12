@@ -34,6 +34,16 @@ sound from scratch (no samples): floodlight clunks, crowd, whistle, hit,
 camera clicks, timed to the video. Join with
 `ffmpeg -i out/app-launch-stadium.mp4 -i out.wav -c:v copy -c:a aac -shortest out/app-launch-stadium-sound.mp4`.
 
+HyperFrames ad (`hyperframes/launch-stadium.cjs`, 11 s, with sound, the
+launch post): needs app screenshots home/signings/player/team/news.png and
+lockup.svg in a project's `assets/`.
+```
+npx -y hyperframes@0.10.37 init launch --non-interactive --skip-skills
+python3 brand/graphics/sfx/launch_stadium_audio.py launch/assets/sound.wav 11 ad
+node brand/graphics/hyperframes/launch-stadium.cjs launch
+cd launch && npx -y hyperframes@0.10.37 check && npx -y hyperframes@0.10.37 render -o ../out/app-launch-ad.mp4
+```
+
 `common.cjs` holds the shared page (background, header, footnote, footer):
 `page(title, kicker, sub, headHtml, body, note, extraCss)`, plus
 `accent(clubShortName)` for a club colour that reads on navy. New graphics
