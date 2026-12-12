@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6W9935BZC2.au.fullset.app"],
+        "components": [
+          { "/": "/admin*", "exclude": true },
+          { "/": "/yt/*", "exclude": true },
+          { "/": "/sitemap.xml", "exclude": true },
+          { "/": "/*" }
+        ]
+      }
+    ]
+  }
+}
