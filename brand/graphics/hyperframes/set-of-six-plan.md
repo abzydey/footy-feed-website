@@ -16,9 +16,9 @@ Source: `set-of-six.cjs` and `../sfx/set_of_six_audio.py`. Timings and cuts stay
    collage of four real screens that slide in on the beat: news, podcasts, the social
    (X) feed and the "What's been said" mentions.
 4. **Tackle 5, "NEVER MISS A MOVE."** A lock screen. A Full Set push notification
-   drops in on the 10.5 s slam, then live scores tick up. Notification text: check
-   the tracker first. Owner's suggestion: "Cam Munster has signed with Souths". Use
-   it only if confirmed; otherwise use a confirmed signing.
+   drops in on the 10.5 s slam, then live scores tick up. Notification: Cameron Munster's signing with the
+   Rabbitohs (confirmed by the club, owner 12 Dec). Wording like a real Full Set push,
+   e.g. "Cameron Munster signs with the Rabbitohs".
 5. Re-render both sizes (9:16, 4:5), run `check`, look at snapshots and send.
    Audio: add a notification ping at 10.5 s, and a pen-scratch tick on each
    strikethrough in tackle 3.
