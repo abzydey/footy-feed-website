@@ -3840,7 +3840,7 @@
    {
     "season": 2027,
     "team": "storm",
-    "list": "TOP_30"
+    "list": null
    },
    {
     "season": 2028,
@@ -3992,7 +3992,7 @@
    {
     "season": 2027,
     "team": "storm",
-    "list": "TOP_30"
+    "list": null
    },
    {
     "season": 2028,
@@ -4325,7 +4325,7 @@
    {
     "season": 2027,
     "team": "storm",
-    "list": "TOP_30"
+    "list": null
    },
    {
     "season": 2028,
@@ -9399,6 +9399,32 @@
    {
     "season": 2027,
     "team": "broncos",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Angus Hinchey",
+  "slug": "angus-hinchey",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Siulagi Tuimalata-Brown",
+  "slug": "siulagi-tuimalata-brown",
+  "aliases": [],
+  "position": null,
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "storm",
     "list": "TOP_30"
    }
   ]
