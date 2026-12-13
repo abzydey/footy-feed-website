@@ -106,6 +106,13 @@ for n in ("Brock Gray", "Sunny Kama", "Tyler Pereira"):
 # Broncos: Tupou Francis is on the NRL's official 2027 top 30 (as of 7 Dec 2026)
 # but not in the source lists.
 put("Tupou Francis", 2027, "broncos", "TOP_30")
+# Storm: the NRL's official 2027 top 30 (as of 14 Dec 2026, 26 names). Angus
+# Hinchey and Siulagi Tuimalata-Brown are on it but not in the source lists; Jai
+# Bowden, Stanley Huen and Hayden Watson are contracted but not on it, so their
+# 2027 list is left unknown until the club's development list turns up.
+for n in ("Angus Hinchey", "Siulagi Tuimalata-Brown"):
+    put(n, 2027, "storm", "TOP_30")
+# (Their 2027 list is cleared at the end, after the tracker's re-signings.)
 
 # C. Bears 2027 (club squad page + signing reports + follower answers)
 BEARS_27 = "Tyran Wishart,Toby Sexton,Sean Russell,Niwhai Puru,Nick Meaney,Mason Barber,Luke Laulilii,Jonathan Sua,Jack Cole,Harry Newman,Gehamat Shibasaki,Chris Vea'ila,Blake Wilson,Apa Twidle,Tyson Smoothy,Siosifa Talakai,Scott Sorensen,Morgan Smithies,Mikolaj Oledzki,Mavrik Geyer,Luke Smith,Liam Henry,Kit Laulilii,Josh Curran,James McDonnell,Iszac Fa'asuamaleaui,Corey Horsburgh".split(",")
@@ -233,6 +240,10 @@ put("Bunty Afoa", 2027, "wests-tigers", "TOP_30"); player("Bunty Afoa")["positio
 
 # Owner's position rulings (override the team lists)
 for n, pos in {"Jarome Luai": "Five-eighth", "Jack Bostock": "Centre/Winger"}.items(): player(n)["position"] = pos
+
+# Storm players contracted for 2027 but off the NRL's official top 30 (see B).
+for n in ("Jai Bowden", "Stanley Huen", "Hayden Watson"):
+    player(n)["seasons"][2027]["list"] = None
 
 # H. Output
 out = []; slugs = collections.Counter()
