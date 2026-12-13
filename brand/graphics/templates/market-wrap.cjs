@@ -1,4 +1,4 @@
-// Weekly market wrap: every tracker move announced Mon 7 – Sun 13 Dec 2026
+// Weekly market wrap: every tracker move announced Mon 7 – Sun 13 Dec 2026, plus Utoikamanu (Mon 14 Dec, owner)
 // (all confirmed by the clubs; Latu's and Salesa-Leaumoana's releases folded
 // into their new deals). Re-signings show the new seasons the deal adds.
 const fs = require("fs");
@@ -7,6 +7,7 @@ const { accent, page } = require("../common.cjs");
 const C = [
   ["Cameron Munster", "Storm", "Rabbitohs", [2028, 2029], "S"],
   ["Bradman Best", "Knights", "Eels", [2028, 2031], "S"],
+  ["Stefano Utoikamanu", "Storm", "Roosters", [2028, 2031], "S"],
   ["Liam Martin", "Panthers", "Raiders", [2028, 2030], "S"],
   ["Blaize Talagi", "Panthers", "Cowboys", [2028, 2030], "S"],
   ["Caleb Navale", "Sea Eagles", "Chiefs", [2028, 2030], "S"],
@@ -29,10 +30,10 @@ ${R.length ? `<div class="sec rep">REPORTED <span>SEASONS</span></div>${R.map((r
 const css = `
 .wrap{padding-top:78px}
 h1{font-size:92px}
-.sec{display:flex;justify-content:space-between;font-weight:800;font-size:17px;letter-spacing:2.5px;color:#A855F7;margin:36px 0 10px;padding-bottom:8px;border-bottom:1.5px solid rgba(255,255,255,.1)}
+.sec{display:flex;justify-content:space-between;font-weight:800;font-size:17px;letter-spacing:2.5px;color:#A855F7;margin:30px 0 10px;padding-bottom:8px;border-bottom:1.5px solid rgba(255,255,255,.1)}
 .sec span{color:rgba(255,255,255,.62)}
 .sec.rep{margin-top:34px}
-.row{height:54px}
+.row{height:51px}
 .name{width:390px;font-size:26px}
 .name i{font-style:normal;color:#A855F7;margin-left:3px}
 .move{flex:1;font-weight:600;font-size:22px;color:rgba(255,255,255,.62)}
@@ -41,4 +42,4 @@ h1{font-size:92px}
 .ar{color:#A855F7;font-weight:800}
 .until{width:140px;text-align:right;font-weight:700;font-size:21px;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
 `;
-fs.writeFileSync(require("path").join(__dirname, "../out/market-wrap.html"), page("MARKET WRAP", "NRL · WEEK OF 7 – 13 DEC", "<b>15 deals this week,</b> all confirmed by the clubs", "", body, "Seasons each deal covers; for re-signings, the seasons added. Full tracker at fullset.au/signings.", css));
+fs.writeFileSync(require("path").join(__dirname, "../out/market-wrap.html"), page("MARKET WRAP", "NRL · WEEK OF 7 – 14 DEC", "<b>16 deals this week,</b> all confirmed by the clubs", "", body, "Seasons each deal covers; for re-signings, the seasons added. Full tracker at fullset.au/signings.", css));
