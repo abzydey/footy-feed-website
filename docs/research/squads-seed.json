@@ -4300,6 +4300,26 @@
     "team": "storm",
     "list": "TOP_30",
     "salary": 600000
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2030,
+    "team": "roosters",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2031,
+    "team": "roosters",
+    "list": "TOP_30"
    }
   ]
  },
