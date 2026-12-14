@@ -101,7 +101,8 @@ temp file first (avoids shell-quoting problems with apostrophes).
 - `addNews.ts` — publish a news story. Fields: `headline`, `summary`,
   `source`, `author`, `link`, `team` (Team slug), `type` (`TRANSFER` for a
   Signings copy; default GENERAL_NEWS), `worldCup: true`, `articleBody`
-  (makes it a Full Set original at /news/:slug), `media` (photos: put the
+  (makes it a Full Set original at /news/:slug), `breaking: true` (owner says
+  BREAKING: the alert reads "🚨 BREAKING · Club"), `media` (photos: put the
   file in `apps/web/public/news/`, push, then
   `[{ "url": "https://www.fullset.au/news/x.jpg", "width": .., "height": .. }]`).
   One run = one row for one club; run it once per tagged club. It notifies
