@@ -45,6 +45,8 @@ interface NewsInput {
   // A Rugby League World Cup story — also shows on /world-cup and under
   // the News page's World Cup filter.
   worldCup?: boolean;
+  // true labels the alert "🚨 BREAKING" (owner, 14 Dec 2026).
+  breaking?: boolean;
   // Photos to show on the card, e.g. [{ "url": "https://www.fullset.au/news/x.jpg", "width": 360, "height": 383 }]
   // (put the file in apps/web/public/news/ and push first).
   media?: { url: string; width?: number; height?: number }[];
@@ -108,6 +110,7 @@ async function main() {
       sourceUrl: input.link || undefined,
       isOriginalArticle,
       worldCup: Boolean(input.worldCup),
+      breaking: Boolean(input.breaking),
       media: input.media?.length
         ? input.media.map((m) => ({ type: "photo", url: m.url, previewUrl: null, width: m.width ?? null, height: m.height ?? null }))
         : undefined,

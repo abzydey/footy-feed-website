@@ -65,12 +65,29 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
     follows.map((follow: any) => [follow.subscriberId, follow.subscriber])
   );
 
-  // A FINAL-stage team list is the last-minute-change moment fantasy/punting
-  // users care about most — flag it clearly in the notification itself
-  // rather than relying on the admin to word the headline urgently.
-  const notificationTitle =
-    event.type === "LINEUP_CHANGE" && event.teamListStage === "FINAL"
-      ? `🚨 LATE CHANGE: ${event.headline}`
+  // Alerts lead with a short label and the club, and put the whole headline
+  // in the body, so it isn't cut off (owner, 14 Dec 2026):
+  //   🚨 BREAKING · Eels / ✍️ SIGNINGS · Roosters / 📋 TEAM LISTS · Storm /
+  //   🚨 LATE CHANGE · Storm (a FINAL-stage list) / 📰 Eels (other news).
+  const where = event.team?.shortName ?? event.player?.team?.shortName ?? "NRL";
+  const isFinalList = event.type === "LINEUP_CHANGE" && event.teamListStage === "FINAL";
+  const label = (event as any).breaking
+    ? "🚨 BREAKING · "
+    : isFinalList
+      ? "🚨 LATE CHANGE · "
+      : event.type === "LINEUP_CHANGE"
+        ? "📋 TEAM LISTS · "
+        : event.type === "TRANSFER"
+          ? "✍️ SIGNINGS · "
+          : event.type === "INJURY"
+            ? "🩹 INJURY · "
+            : "📰 ";
+  const notificationTitle = label + where;
+  // News: the headline is the message. Team lists and injuries: the headline,
+  // then the details underneath.
+  const notificationBody =
+    event.type === "LINEUP_CHANGE" || event.type === "INJURY"
+      ? [event.headline, event.body].filter(Boolean).join("\n")
       : event.headline;
 
   // One story is published as one row per club (and a signing as a TRANSFER
@@ -133,7 +150,9 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
 
   const response = await messaging.sendEachForMulticast({
     tokens: subscribers.map((s) => s.fcmToken),
-    notification: { title: notificationTitle, body: event.body, ...(image && { imageUrl: image }) },
+    notification: { title: notificationTitle, body: notificationBody, ...(image && { imageUrl: image }) },
+    // iPhone: play the alert sound (without it iOS alerts can arrive silently).
+    apns: { payload: { aps: { sound: "default" } } },
     webpush: {
       notification: { icon: `${SITE}/icon-192.png`, badge: `${SITE}/favicon-48.png`, ...(image && { image }) },
       fcmOptions: { link },

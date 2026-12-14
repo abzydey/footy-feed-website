@@ -360,6 +360,8 @@ model Event {
   // (notify.ts never branches on this), etc. — only EventCard's "Read
   // more" link and the article page itself care about it.
   isOriginalArticle Boolean @default(false)
+  // Breaking news: the alert is labelled "🚨 BREAKING" (owner, 14 Dec 2026).
+  breaking Boolean @default(false)
   // A Rugby League World Cup story — shown on /world-cup and under the
   // News page's World Cup filter, alongside its normal club tag(s).
   worldCup          Boolean @default(false)
