@@ -125,6 +125,19 @@ app.use("/api/admin/alerts", adminAlertsRouter);
 // arg) — see README "Railway's per-service build/start commands" note for
 // the other half of the Railway setup (the @full-set/api workspace name).
 const port = Number(process.env.PORT ?? 4000);
+
+// A failed database call inside a route or poller (e.g. Neon unreachable for a
+// few minutes) must not take the whole API down: on 14 Dec 2026 one such error
+// in GET /api/games crashed the server, Railway stopped restarting it, and the
+// site and app were down for 7 hours. Log it and keep serving; requests start
+// working again as soon as the database is back.
+process.on("unhandledRejection", (reason) => {
+  console.error("[process] unhandled rejection (kept running):", reason);
+});
+process.on("uncaughtException", (err) => {
+  console.error("[process] uncaught exception (kept running):", err);
+});
+
 app.listen(port, () => {
   console.log(`Full Set API listening on http://localhost:${port}`);
   startTwitterPoller();
