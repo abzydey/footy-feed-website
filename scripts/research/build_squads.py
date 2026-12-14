@@ -60,7 +60,7 @@ for r in zt:
         put(name, y, club, lst, money(v))
 
 # B. Owner's rulings (docs/research/2027-rosters.md)
-for n in ["Harry Grant","Jordan Riki","Joseph Tapine","Matthew Timoko","Cody Walker","Cameron Bukowski","Josiah Pahulu"]: drop_after(n, 2027)
+for n in ["Harry Grant","Jordan Riki","Matthew Timoko","Cody Walker","Cameron Bukowski","Josiah Pahulu"]: drop_after(n, 2027)
 drop_after("Sebastian Su'a", 2028); put("Sebastian Su'a", 2028, "dolphins", "TOP_30", keep_list=True)
 for n in ["Cooper Clarke","Hayden Watson"]:
     for y in range(2027, 2033): put(n, y, "storm", "TOP_30")
@@ -85,7 +85,10 @@ put("Heath Mason", 2027, "perth-bears", "DEVELOPMENT", note="One-year developmen
 # Option years aren't counted as contracted (same rule as Grant's expired option).
 for n, last, note in [("Tino Fa'asuamaleaui", 2030, "Player option for 2031"), ("Kalyn Ponga", 2030, "Club option for 2031")]:
     drop_after(n, last); player(n)["seasons"][last]["note"] = note
-player("Joseph Tapine")["seasons"][2027]["note"] = "Player option for 2028"
+# Joseph Tapine took up his 2028 player option; 2029 is also his option (his own
+# interview, March 2026; follower, 14 Dec; owner agreed). Off the free agency list.
+drop_after("Joseph Tapine", 2028); put("Joseph Tapine", 2028, "raiders", "TOP_30", keep_list=True)
+player("Joseph Tapine")["seasons"][2028]["note"] = "Player option for 2029"
 player("Matthew Timoko")["seasons"][2027]["note"] = "Player option for 2028"
 for n, note in [("Chevy Stewart", "2027 is a mutual option"), ("Kyle McCarthy", "2027 is a player option")]:
     player(n)["seasons"][2027]["note"] = note

@@ -883,14 +883,19 @@
   "name": "Joseph Tapine",
   "slug": "joseph-tapine",
   "aliases": [],
-  "position": "Prop",
+  "position": "Lock",
   "seasons": [
    {
     "season": 2027,
     "team": "raiders",
     "list": "TOP_30",
-    "salary": 950000,
-    "note": "Player option for 2028"
+    "salary": 950000
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30",
+    "note": "Player option for 2029"
    }
   ]
  },
