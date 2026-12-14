@@ -7,8 +7,12 @@
 // The project needs these in assets/ (see brand/graphics/README.md):
 //   fonts/archivo-wide-black.woff2  (Archivo, width 125, weight 900)
 //   fonts/archivo-bold.woff2        (Archivo, weight 700)
-//   screens/player-dark.png contract.png fa-light.png tl-dark.png
-//   screens/news-light.png news-light-tall.png  (iPhone screenshots, 1170 wide)
+//   screens/player-dark.png contract.png fa-light.png news-light.png
+//   news-light-tall.png pod-dark.png social-light.png wbs-light.png
+//   tl-tall.png tl-top.png tl-bot.png  (iPhone screenshots, 1170 wide; the
+//   team list is the 2026 Grand Final page, Roosters' lists, dark)
+//   ball.svg letters.svg  (fullset-lockup.svg split into the ball and the F S)
+//   icon.png  (brand/generated/appicon/appicon-180.png)
 //   sound.wav  (python3 brand/graphics/sfx/set_of_six_audio.py)
 // The logo files are copied in from brand/ by this script.
 const fs = require("fs");
@@ -104,35 +108,30 @@ const L = (id, g) => r3(g - S[id]); // scene-local time for a global time
 
 const scenes = {};
 
-// OPEN: black; a footy spins at the lens and smashes into the Full Set mark.
+// OPEN: black; the ball from the Full Set mark tumbles in from the lens and
+// lands in its spot in the mark; the F and S slam in around it.
 {
-  const cx = W / 2, cy = H / 2, MW = V ? 600 : 540;
-  const shards = Array.from({ length: 10 }, (_, i) => {
-    const a = (i / 10) * Math.PI * 2 + 0.3;
-    const d = (V ? 820 : 700) * (0.7 + ((i * 37) % 10) / 25);
-    return { a, dx: Math.round(Math.cos(a) * d), dy: Math.round(Math.sin(a) * d), r: (i % 2 ? 1 : -1) * (180 + i * 40), s: 40 + ((i * 53) % 50) };
-  });
+  const cx = W / 2, cy = H / 2, MW = V ? 640 : 560, MH = Math.round((MW * 655) / 913);
+  const mx = (W - MW) / 2, my = Math.round(cy - MH / 2);
+  // Ball centre in the mark's viewBox (52..965 x 185..840): (241, 675).
+  const ox = (((241 - 52) / 913) * 100).toFixed(2) + "%", oy = (((675 - 185) / 655) * 100).toFixed(2) + "%";
   scenes.open = scene(
     "open",
     `<div class="bg" style="background:${BLACK}"></div>
-  <div id="op-flash" class="bg" style="background:${PAPER};opacity:0"></div>
+  <div id="op-flash" class="bg" style="background:${PURPLE};opacity:0"></div>
   <div id="op-stage" style="position:absolute;inset:0">
-    ${shards.map((s, i) => `<div class="shard" id="op-sh${i}" style="left:${cx - s.s / 2}px;top:${cy - s.s / 2}px;width:${s.s}px;height:${s.s}px"></div>`).join("")}
-    <img id="op-mark" src="assets/mark.svg" alt="Full Set" style="position:absolute;left:${(W - MW) / 2}px;top:${Math.round(cy - (MW * 655) / 913 / 2)}px;width:${MW}px;opacity:0">
-    <svg id="op-ball" viewBox="-230 -140 460 280" style="position:absolute;left:${cx - 230}px;top:${cy - 140}px;width:460px;height:280px">
-      <ellipse rx="214" ry="124" fill="${GOLD}" stroke="${BLACK}" stroke-width="12"/>
-      <path d="M-214 0 Q0 -96 214 0 M-214 0 Q0 96 214 0" fill="none" stroke="${BLACK}" stroke-width="8"/>
-      <path d="M-70 -34 L70 -34" stroke="${BLACK}" stroke-width="7" stroke-dasharray="10 12"/>
-    </svg>
+    <div id="op-ring" style="position:absolute;left:${Math.round(mx + MW * 0.207 - 160)}px;top:${Math.round(my + MH * 0.748 - 160)}px;width:320px;height:320px;border-radius:50%;border:14px solid ${GOLD};opacity:0"></div>
+    <img id="op-letters" src="assets/letters.svg" alt="" style="position:absolute;left:${mx}px;top:${my}px;width:${MW}px;height:${MH}px;opacity:0">
+    <img id="op-ball" src="assets/ball.svg" alt="" style="position:absolute;left:${mx}px;top:${my}px;width:${MW}px;height:${MH}px;transform-origin:${ox} ${oy}">
   </div>`,
-    `.shard{position:absolute;background:${GOLD};clip-path:polygon(50% 0,100% 100%,0 70%);opacity:0}`,
-    `tl.fromTo("#op-ball", { rotation: -40, scale: 0.5 }, { rotation: 860, scale: 1.05, duration: 0.9, ease: "power2.in" }, 0);
-tl.to("#op-ball", { scale: 1.9, opacity: 0, duration: 0.07, ease: "power1.out" }, 0.9);
-tl.fromTo("#op-flash", { opacity: 0 }, { keyframes: [{ opacity: 1, duration: 0.001 }, { opacity: 1, duration: 0.066 }, { opacity: 0, duration: 0.001 }] }, 0.9);
-tl.fromTo("#op-mark", { opacity: 0, scale: 1.7, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.32, ease: "expo.out" }, 0.966);
-${shards.map((s, i) => `tl.fromTo("#op-sh${i}", { opacity: 1, x: 0, y: 0, rotation: 0 }, { x: ${s.dx}, y: ${s.dy}, rotation: ${s.r}, duration: 0.5, ease: "power3.out" }, 0.9);`).join("\n")}
-${shake("#op-stage", 0.966, 22)}
-tl.to("#op-mark", { scale: 0.94, duration: 0.2, ease: "power2.in" }, 1.29);`
+    ``,
+    `tl.fromTo("#op-ball", { x: ${Math.round(W * 0.55)}, y: ${Math.round(-H * 0.42)}, rotation: -900, scale: 3.2 }, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.9, ease: "power2.in" }, 0);
+tl.to("#op-ball", { keyframes: [{ scaleX: 1.14, scaleY: 0.86, duration: 0.05 }, { scaleX: 0.96, scaleY: 1.04, duration: 0.08 }, { scaleX: 1, scaleY: 1, duration: 0.1 }] }, 0.9);
+tl.fromTo("#op-flash", { opacity: 0 }, { keyframes: [{ opacity: 0.9, duration: 0.001 }, { opacity: 0.9, duration: 0.05 }, { opacity: 0, duration: 0.001 }] }, 0.9);
+tl.fromTo("#op-ring", { scale: 0.3, opacity: 1 }, { scale: 2.6, opacity: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, 0.9);
+tl.fromTo("#op-letters", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 0.93);
+${shake("#op-stage", 0.93, 22)}
+tl.to("#op-stage", { scale: 0.94, duration: 0.2, ease: "power2.in" }, 1.29);`
   );
 }
 
@@ -203,121 +202,154 @@ tl.fromTo("#t2-n", { scale: 1 }, { keyframes: [{ scale: 1.35, duration: 0.06 }, 
   );
 }
 
-// TACKLE 3: paper. TEAM LISTS. Numbers 1-17 cascade like a team sheet, then
-// THE SECOND THEY DROP. and the real team list drops in. TUESDAY 4PM tag.
+// TACKLE 3: paper. EVERY TEAM LIST. -> EVERY UPDATE. The real Grand Final team
+// list (dark): INITIAL stamp, then 24-HOUR as the players who dropped out are
+// struck through in orange, then FINAL as the page scrolls to the final update.
 {
-  const id = "t3", size = 150, ty = TOP, th = titleH(2, size);
-  const POS = ["FULLBACK", "WING", "CENTRE", "CENTRE", "WING", "FIVE-EIGHTH", "HALFBACK", "PROP", "HOOKER", "PROP", "2ND ROW", "2ND ROW", "LOCK", "BENCH", "BENCH", "BENCH", "BENCH"];
-  const gTop = ty + th + (V ? 50 : 30), gBot = V ? H - 380 : H - 90;
-  const rows = 9, rh = Math.floor((gBot - gTop) / rows);
-  const colW = (W - 2 * M) / 2;
-  const nSize = Math.round(rh * 0.62);
-  const cells = POS.map((p, i) => {
-    const col = i < 9 ? 0 : 1, row = i < 9 ? i : i - 9;
-    return `<div class="row" style="left:${M + col * colW}px;top:${gTop + row * rh}px;width:${colW - 20}px;height:${rh}px"><div class="in" id="t3-r${i}"><b style="font-size:${nSize}px">${i + 1}</b><i>${p}</i></div></div>`;
-  });
-  const s2 = V ? 104 : 100, th2 = titleH(2, s2);
-  const py = ty + th2 + (V ? 60 : 36), px = Math.round((W - PW) / 2);
+  const id = "t3", size = V ? 124 : 112, ty = TOP, th = titleH(2, size);
+  const py = ty + th + (V ? 50 : 34), px = Math.round((W - PW) / 2);
+  const k = IW / 1170, tallH = Math.round(3960 * k), topH = Math.round(170 * k), botH = Math.round(260 * k);
+  const SCROLL = Math.round(1300 * k);
+  // Omitted from the Roosters' initial list (screenshot px): Watson, Talau, Butcher.
+  const strikes = [[668, 598, 262], [668, 1036, 226], [668, 1088, 232]];
+  const sw = Math.max(3, Math.round((3 * IW) / 390));
+  const tagX = V ? W - M - 300 : W - M - 290, tagY = py + (V ? 70 : 50);
+  const tags = [["INITIAL", PURPLE], ["24-HOUR", PURPLE], ["FINAL", "#FF6B2C"]];
   scenes[id] = scene(
     id,
     `<div class="bg" id="t3-bg" style="background:${PAPER}"></div>
-  <div id="t3-posts" style="position:absolute;inset:0"></div>
-  ${title("t3-t", ["TEAM", "LISTS."], size, ty, BLACK)}
-  ${title("t3-u", ["THE SECOND", "THEY DROP."], s2, ty, BLACK).replace('class="ttl"', 'class="ttl" data-layout-allow-overlap')}
-  <div id="t3-grid" style="position:absolute;inset:0">${cells.join("")}</div>
-  ${phone("t3-ph", "tl-dark.png", px, py, BLACK, PURPLE)}
-  <div id="t3-tag" style="position:absolute;left:${V ? W - M - 330 : W - M - 310}px;top:${py + (V ? 60 : 40)}px">TUESDAY 4PM</div>`,
-    `.row{position:absolute;overflow:hidden;border-top:4px solid ${BLACK}}
-.row .in{display:flex;align-items:baseline;gap:22px;height:100%;padding-top:6px}
-.row b{font-family:"FS Wide";font-weight:900;color:${BLACK};line-height:1;min-width:${Math.round(nSize * 1.5)}px}
-.row i{font-style:normal;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:28px;letter-spacing:.06em;color:${BLACK}}
-#t3-tag{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:${V ? 40 : 36}px;letter-spacing:.08em;color:${PAPER};background:${BLACK};padding:14px 24px;border:4px solid ${PURPLE}}`,
+  ${title("t3-t", ["EVERY", "TEAM LIST."], size, ty, BLACK)}
+  ${title("t3-u", ["UPDATE."], size, ty + Math.round(size * 0.92), BLACK).replace('class="ttl"', 'class="ttl" data-layout-allow-overlap')}
+  <div class="phone" id="t3-ph" style="left:${px}px;top:${py}px;background:${BLACK};box-shadow:${Math.round(PW * 0.04)}px ${Math.round(PW * 0.04)}px 0 ${PURPLE}">
+    <div class="scr">
+      <div id="t3-scroll" style="position:absolute;left:0;top:0;width:${IW}px;height:${tallH}px">
+        <img src="assets/screens/tl-tall.png" alt="" style="height:${tallH}px">
+        ${strikes.map(([x, y, w], i) => `<div class="strk" id="t3-s${i}" style="left:${Math.round(x * k)}px;top:${Math.round(y * k - sw / 2)}px;width:${Math.round(w * k)}px;height:${sw}px"></div>`).join("")}
+      </div>
+      <img src="assets/screens/tl-top.png" alt="" style="height:${topH}px">
+      <img src="assets/screens/tl-bot.png" alt="" style="top:auto;bottom:0;height:${botH}px">
+    </div>
+  </div>
+  ${tags.map(([t, c], i) => `<div class="tag" id="t3-g${i}" style="left:${tagX}px;top:${tagY}px;border-color:${c}">${t}</div>`).join("")}`,
+    `.strk{position:absolute;background:#FF6B2C;border-radius:${sw}px;transform-origin:0 50%;transform:scaleX(0)}
+.tag{position:absolute;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:${V ? 40 : 36}px;letter-spacing:.08em;color:${PAPER};background:${BLACK};padding:14px 24px;border:5px solid;opacity:0}`,
     `tl.fromTo("#t3-bg", { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.2, ease: "power4.in" }, 0);
 ${slam("#t3-t-0", 0.2)}
 ${slam("#t3-t-1", 0.3)}
-${Array.from({ length: 17 }, (_, i) => `tl.fromTo("#t3-r${i}", { yPercent: -110 }, { yPercent: 0, duration: 0.22, ease: "expo.out" }, ${L(id, 5.62 + i * 0.04)});`).join("\n")}
-// phase 2: the sheet and the title leave, the list drops.
-tl.to("#t3-grid", { y: ${H}, duration: 0.24, ease: "power3.in" }, ${L(id, 6.72)});
-tl.to(["#t3-t-0", "#t3-t-1"], { yPercent: -150, duration: 0.16, ease: "power3.in" }, ${L(id, 6.72)});
-tl.fromTo(["#t3-u-0", "#t3-u-1"], { yPercent: 150 }, { yPercent: 0, duration: 0.3, ease: "expo.out", stagger: 0.08 }, ${L(id, 6.85)});
-tl.fromTo("#t3-ph", { y: ${-H - 200}, rotation: 0 }, { y: 0, rotation: -3, duration: 0.24, ease: "power3.in" }, ${L(id, 6.76)});
-${shake("#t3-ph", L(id, 7.0), 12)}
-tl.fromTo("#t3-tag", { scale: 2, rotation: -16, opacity: 0 }, { scale: 1, rotation: -6, opacity: 1, duration: 0.16, ease: "power4.out" }, ${L(id, 7.5)});`
+tl.fromTo("#t3-ph", { y: ${H}, rotation: 4 }, { y: 0, rotation: -3, duration: 0.4, ease: "expo.out" }, ${L(id, 5.85)});
+const pop = (sel, at) => tl.fromTo(sel, { scale: 2, rotation: -16, opacity: 0 }, { scale: 1, rotation: -6, opacity: 1, duration: 0.16, ease: "power4.out" }, at);
+pop("#t3-g0", ${L(id, 6.15)});
+tl.to("#t3-t-1", { yPercent: -150, duration: 0.16, ease: "power3.in" }, ${L(id, 6.66)});
+${slam("#t3-u-0", L(id, 6.8))}
+tl.set("#t3-g0", { opacity: 0 }, ${L(id, 6.8)});
+pop("#t3-g1", ${L(id, 6.8)});
+${[6.98, 7.13, 7.28].map((g, i) => `tl.fromTo("#t3-s${i}", { scaleX: 0 }, { scaleX: 1, duration: 0.12, ease: "power2.out" }, ${L(id, g)});`).join("\n")}
+tl.fromTo("#t3-scroll", { y: 0 }, { y: ${-SCROLL}, duration: 0.5, ease: "power3.inOut" }, ${L(id, 7.55)});
+tl.set("#t3-g1", { opacity: 0 }, ${L(id, 7.75)});
+pop("#t3-g2", ${L(id, 7.75)});
+${shake("#t3-ph", L(id, 7.78), 10)}`
   );
 }
 
-// TACKLE 4: black. EVERY STORY. The news feed (light) flicks past fast; top
-// bar and tab bar stay put, as in the app. Goalposts drawn behind.
+// TACKLE 4: black. EVERY STORY. Four real screens land on the beat: news
+// (scrolling), podcasts, the social feed and What's been said.
 {
   const id = "t4", size = 150, ty = TOP, th = titleH(2, size);
-  const py = ty + th + (V ? 56 : 40), px = Math.round((W - PW) / 2);
-  const tallH = Math.round((IW * 7800) / 1170);
-  const postW = V ? 700 : 760, postX = (W - postW) / 2;
+  const w = V ? 370 : 290, pd = Math.round(w * 0.035), iw = w - 2 * pd, ih = Math.round(iw * SCR), ph = ih + 2 * pd;
+  const top0 = ty + th + (V ? 70 : 44);
+  const xs = V ? [24, 246, 466, 686] : [40, 280, 520, 760];
+  const ys = [40, 0, 60, 10].map((d) => top0 + d), rots = [-7, -2, 3, 8];
+  const tallH = Math.round((iw * 7800) / 1170);
+  const screens = [null, "pod-dark.png", "social-light.png", "wbs-light.png"];
+  const labels = ["NEWS", "PODCASTS", "SOCIAL", "WHAT'S BEEN SAID"];
+  const postW = V ? 760 : 760, postX = (W - postW) / 2;
+  const inner = (i) =>
+    i === 0
+      ? `<img id="t4-tall" src="assets/screens/news-light-tall.png" alt="" style="width:${iw}px;height:${tallH}px"><div class="fix" style="top:0;height:${Math.round(ih * 0.064)}px"></div><div class="fix" style="bottom:0;height:${Math.round(ih * 0.084)}px;background-position:0 100%"></div>`
+      : `<img src="assets/screens/${screens[i]}" alt="" style="width:${iw}px;height:${ih}px">`;
   scenes[id] = scene(
     id,
     `<div class="bg" id="t4-bg" style="background:${BLACK}">
-    <svg style="position:absolute;left:${postX}px;top:${py - 120}px" width="${postW}" height="${H}" viewBox="0 0 ${postW} ${H}"><path d="M12 0 V${H} M${postW - 12} 0 V${H} M12 ${Math.round(PH * 0.42)} H${postW - 12}" stroke="${PURPLE}" stroke-width="18" fill="none"/></svg>
+    <svg style="position:absolute;left:${postX}px;top:${top0 - 80}px" width="${postW}" height="${H}" viewBox="0 0 ${postW} ${H}"><path d="M12 0 V${H} M${postW - 12} 0 V${H} M12 ${Math.round(ph * 0.42)} H${postW - 12}" stroke="${PURPLE}" stroke-width="18" fill="none"/></svg>
   </div>
   ${title("t4-t", ["EVERY", "STORY."], size, ty, PAPER)}
-  ${phone(
-    "t4-ph",
-    "news-light-tall.png",
-    px,
-    py,
-    "#1A1A22",
-    PURPLE,
-    `<div class="fix" style="top:0;height:${Math.round(IH * 0.064)}px"></div><div class="fix" style="bottom:0;height:${Math.round(IH * 0.084)}px;background-position:0 100%"></div>`
-  )}`,
-    `#t4-ph .fix{position:absolute;left:0;right:0;background:url("assets/screens/news-light.png") 0 0/${IW}px ${IH}px no-repeat}
-#t4-ph-img{height:${tallH}px}`,
+  ${xs.map((x, i) => `<div class="card" id="t4-c${i}" style="left:${x}px;top:${ys[i]}px;width:${w}px" data-layout-allow-overlap data-layout-allow-occlusion>
+    <div class="ph" style="width:${w}px;height:${ph}px;padding:${pd}px;border-radius:${Math.round(w * 0.14)}px;box-shadow:${Math.round(w * 0.04)}px ${Math.round(w * 0.04)}px 0 ${PURPLE}"><div class="sc" style="width:${iw}px;height:${ih}px;border-radius:${Math.round(w * 0.11)}px">${inner(i)}</div></div>
+    <div class="lab">${labels[i]}</div>
+  </div>`).join("")}`,
+    `.card{position:absolute}
+.card .ph{background:#1A1A22}
+.card .sc{position:relative;overflow:hidden;background:#000}
+.card .sc img{position:absolute;left:0;top:0;display:block}
+.card .fix{position:absolute;left:0;right:0;background:url("assets/screens/news-light.png") 0 0/${iw}px ${ih}px no-repeat}
+.lab{position:absolute;left:34px;top:${V ? -58 : -46}px;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:${V ? 28 : 22}px;letter-spacing:.04em;color:${BLACK};background:${GOLD};padding:5px 10px;white-space:nowrap}`,
     `tl.fromTo("#t4-bg", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.2, ease: "power4.in" }, 0);
 ${slam("#t4-t-0", 0.2)}
 ${slam("#t4-t-1", 0.3)}
-tl.fromTo("#t4-ph", { y: ${H} }, { y: 0, duration: 0.4, ease: "expo.out" }, ${L(id, 8.6)});
-tl.fromTo("#t4-ph-img", { y: 0 }, { y: ${-(tallH - IH)}, duration: 1.25, ease: "power3.inOut" }, ${L(id, 8.95)});`
+${rots.map((r, i) => `tl.fromTo("#t4-c${i}", { y: ${H}, rotation: ${r + (i % 2 ? 10 : -10)} }, { y: 0, rotation: ${r}, duration: 0.32, ease: "expo.out" }, ${L(id, 8.6 + i * 0.25)});`).join("\n")}
+tl.fromTo("#t4-tall", { y: 0 }, { y: ${-(tallH - ih)}, duration: 1.4, ease: "power2.inOut" }, ${L(id, 8.95)});
+${rots.map((r, i) => `tl.fromTo("#t4-c${i}", { scale: 1 }, { keyframes: [{ scale: 1.06, duration: 0.06 }, { scale: 1, duration: 0.16 }] }, ${L(id, 9.75 + i * 0.125)});`).join("\n")}`
   );
 }
 
-// TACKLE 5: gold. NEVER MISS A MOVE. Word by word; pass arcs whip across.
+// TACKLE 5: gold. NEVER MISS A MOVE. Word by word over a lock screen: a Full
+// Set alert lands (the Munster signing), then the Grand Final score ticks up.
 {
-  const id = "t5", size = V ? 200 : 168;
-  const words = ["NEVER", "MISS", "A", "MOVE."];
-  const lh = Math.round(size * 0.92);
-  const ty = Math.round((TOP + (V ? 1520 : H - 100)) / 2 - 2 * lh);
-  const arcs = [
-    { p: [[-200, H * 0.78], [W * 0.5, H * 0.18], [W + 200, H * 0.62]], at: 10.62, d: 0.38 },
-    { p: [[W + 200, H * 0.36], [W * 0.45, H * 0.02], [-200, H * 0.5]], at: 11.62, d: 0.3 },
-    { p: [[-200, H * 0.3], [W * 0.55, H * 0.95], [W + 200, H * 0.86]], at: 11.95, d: 0.3 },
-  ].map((a) => ({ ...a, p: a.p.map(([x, y]) => [Math.round(x), Math.round(y)]) }));
+  const id = "t5", size = V ? 112 : 100, ty = TOP, lp = Math.round(size * 0.92);
+  const py = ty + 2 * lp + (V ? 56 : 30), px = Math.round((W - PW) / 2);
+  const u = IW / 390; // lock screen is laid out in iPhone points
+  const P = (n) => Math.round(n * u);
   scenes[id] = scene(
     id,
     `<div class="bg" id="t5-bg" style="background:${GOLD}"></div>
-  <svg id="t5-arcs" style="position:absolute;left:0;top:0" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-    ${arcs.map((a, i) => `<path id="t5-a${i}" d="M${a.p[0]} Q${a.p[1]} ${a.p[2]}" fill="none" stroke="${i === 1 ? PURPLE : BLACK}" stroke-width="12" stroke-linecap="round"/>`).join("")}
-  </svg>
-  ${words.map((w, i) => `<div class="ttl" style="top:${ty + i * lh}px;font-size:${size}px;color:${BLACK}"><span class="ln"><span id="t5-w${i}">${w}</span></span></div>`).join("")}
-  ${arcs.map((a, i) => `<svg class="ball" id="t5-b${i}" viewBox="-230 -140 460 280" width="150" height="92" style="position:absolute;left:-75px;top:-46px"><ellipse rx="214" ry="124" fill="${i === 1 ? GOLD : PAPER}" stroke="${BLACK}" stroke-width="22"/><path d="M-214 0 Q0 -96 214 0 M-214 0 Q0 96 214 0" fill="none" stroke="${BLACK}" stroke-width="16"/></svg>`).join("")}`,
-    ``,
+  <div class="ttl" style="top:${ty}px;font-size:${size}px;color:${BLACK}"><span class="w" id="t5-w0">NEVER</span> <span class="w" id="t5-w1">MISS</span></div>
+  <div class="ttl" style="top:${ty + lp}px;font-size:${size}px;color:${BLACK}"><span class="w" id="t5-w2">A</span> <span class="w" id="t5-w3">MOVE.</span></div>
+  <div class="phone" id="t5-ph" style="left:${px}px;top:${py}px;background:${BLACK};box-shadow:${Math.round(PW * 0.04)}px ${Math.round(PW * 0.04)}px 0 ${PURPLE}">
+    <div class="scr" id="t5-lock">
+      <div class="lk-date">Monday 14 December</div>
+      <div class="lk-time">8:14</div>
+      <div class="nt" id="t5-nt">
+        <img src="assets/icon.png" alt="">
+        <div class="nt-b"><div class="nt-h"><span>FULL SET</span><span>now</span></div>
+        <div class="nt-t">Rabbitohs confirm Cameron Munster signing for 2028 and 2029</div>
+        <div class="nt-s">Signed to the end of 2029.</div></div>
+      </div>
+      <div class="lv" id="t5-lv">
+        <div class="lv-h"><span class="dot"></span>GRAND FINAL · <span id="t5-st">LIVE</span></div>
+        <div class="lv-s"><span>Roosters</span><b id="t5-h">0</b><i>–</i><b id="t5-a">0</b><span>Knights</span></div>
+      </div>
+    </div>
+  </div>`,
+    `.w{display:inline-block;opacity:0}
+#t5-lock{background:linear-gradient(170deg,#3B1C8C 0%,#160B35 55%,#0B0B0F 100%)}
+.lk-date{position:absolute;left:0;right:0;top:${P(64)}px;text-align:center;font-size:${P(18)}px;color:rgba(242,238,228,.85)}
+.lk-time{position:absolute;left:0;right:0;top:${P(84)}px;text-align:center;font-family:"FS Wide";font-size:${P(78)}px;line-height:1;color:${PAPER}}
+.nt{position:absolute;left:${P(10)}px;right:${P(10)}px;top:${P(250)}px;display:flex;gap:${P(10)}px;background:rgba(245,243,250,.94);border-radius:${P(20)}px;padding:${P(12)}px ${P(13)}px;opacity:0}
+#t5-lock .nt img{position:static;width:${P(38)}px;height:${P(38)}px;border-radius:${P(9)}px;flex:none}
+.nt-b{flex:1;min-width:0}
+.nt-h{display:flex;justify-content:space-between;font-size:${P(12)}px;letter-spacing:.04em;color:#6B6880}
+.nt-t{font-size:${P(15)}px;line-height:1.25;color:#0F0F17;margin-top:${P(2)}px}
+.nt-s{font-size:${P(14)}px;line-height:1.25;color:#3A3848;margin-top:${P(2)}px}
+.lv{position:absolute;left:${P(10)}px;right:${P(10)}px;top:${P(390)}px;background:rgba(11,11,15,.88);border:${P(2)}px solid rgba(168,85,247,.6);border-radius:${P(20)}px;padding:${P(14)}px ${P(16)}px;opacity:0}
+.lv-h{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:${P(12)}px;letter-spacing:.08em;color:rgba(242,238,228,.8)}
+.lv-h .dot{display:inline-block;width:${P(8)}px;height:${P(8)}px;border-radius:50%;background:#FF6B2C;margin-right:${P(7)}px;vertical-align:1px}
+.lv-s{display:flex;align-items:center;justify-content:space-between;margin-top:${P(8)}px;color:${PAPER}}
+.lv-s span{font-size:${P(16)}px;width:${P(80)}px}
+.lv-s span:last-child{text-align:right}
+.lv-s b{font-family:"FS Wide";font-size:${P(40)}px;line-height:1;display:inline-block;min-width:${P(52)}px;text-align:center}
+.lv-s i{font-style:normal;font-size:${P(26)}px;opacity:.6}`,
     `tl.fromTo("#t5-bg", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.2, ease: "power4.in" }, 0);
-${[10.5, 11.0, 11.25, 11.5].map((g, i) => `tl.fromTo("#t5-w${i}", { yPercent: 0, scale: 1.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "expo.out" }, ${L(id, g)});\n${shake(`#t5-w${i}`, L(id, g) + 0.05, 10)}`).join("\n")}
-// pass arcs: a line whips through, a ball rides its head.
-const ARCS = ${JSON.stringify(arcs.map((a) => a.p))};
-const q = (p, u) => [ (1-u)*(1-u)*p[0][0] + 2*(1-u)*u*p[1][0] + u*u*p[2][0], (1-u)*(1-u)*p[0][1] + 2*(1-u)*u*p[1][1] + u*u*p[2][1] ];
-ARCS.forEach((p, i) => {
-  let len = 0, prev = q(p, 0);
-  for (let k = 1; k <= 200; k++) { const c = q(p, k / 200); len += Math.hypot(c[0] - prev[0], c[1] - prev[1]); prev = c; }
-  len = Math.ceil(len);
-  const at = ${JSON.stringify(arcs.map((a) => L(id, a.at)))}[i], d = ${JSON.stringify(arcs.map((a) => a.d))}[i];
-  const path = "#t5-a" + i, ball = "#t5-b" + i;
-  tl.fromTo(path, { attr: { "stroke-dasharray": len + " " + len, "stroke-dashoffset": len } }, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: "power2.in" }, at);
-  tl.to(path, { attr: { "stroke-dashoffset": -len }, duration: d * 0.8, ease: "power2.in" }, at + d);
-  const pr = { u: 0 };
-  tl.fromTo(pr, { u: 0 }, { u: 1, duration: d, ease: "power2.in", onUpdate: () => {
-    const [x, y] = q(p, pr.u), [x2, y2] = q(p, Math.min(1, pr.u + 0.01));
-    gsap.set(ball, { x, y, rotation: Math.atan2(y2 - y, x2 - x) * 57.3 });
-  } }, at);
-  tl.set(ball, { x: -400, y: -400 }, 0);
-});`
+${[10.5, 11.0, 11.25, 11.5].map((g, i) => `tl.fromTo("#t5-w${i}", { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "expo.out" }, ${L(id, g)});\n${shake(`#t5-w${i}`, L(id, g) + 0.05, 10)}`).join("\n")}
+tl.fromTo("#t5-ph", { y: ${H} }, { y: 0, duration: 0.34, ease: "expo.out" }, ${L(id, 10.52)});
+tl.fromTo("#t5-nt", { y: ${-P(90)}, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.5)" }, ${L(id, 10.75)});
+tl.fromTo("#t5-lv", { y: ${P(60)}, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "expo.out" }, ${L(id, 11.6)});
+const sc = { v: 0 };
+tl.fromTo(sc, { v: 0 }, { v: 1, duration: 0.5, ease: "power1.out", onUpdate: () => {
+  document.getElementById("t5-h").textContent = String(Math.round(19 * sc.v));
+  document.getElementById("t5-a").textContent = String(Math.round(18 * sc.v));
+} }, ${L(id, 11.7)});
+tl.set("#t5-st", { textContent: "FULL TIME" }, ${L(id, 12.22)});
+tl.fromTo("#t5-h", { scale: 1 }, { keyframes: [{ scale: 1.4, duration: 0.06 }, { scale: 1, duration: 0.14 }] }, ${L(id, 12.22)});`
   );
 }
 

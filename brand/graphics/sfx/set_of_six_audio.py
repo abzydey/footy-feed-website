@@ -25,12 +25,15 @@ BEAT = 0.5
 
 CUTS = [1.5, 3.5, 5.5, 8.5, 10.5]
 SMASH, HUD_ON, WHISTLE, BIG, LOGO = 0.9, 1.2, 12.5, 13.0, 13.5
-NUMBERS = [round(5.62 + k * 0.04, 3) for k in range(17)]
+STAMPS = [6.15, 6.8, 7.75]  # INITIAL, 24-HOUR, FINAL
+STRIKES = [6.98, 7.13, 7.28]  # players crossed off
+CARDS = [8.6, 8.85, 9.1, 9.35]  # tackle 4 screens
+PING = 10.75  # Full Set alert on the lock screen
+SCORE = (11.7, 12.22)  # Grand Final score ticks up, then FULL TIME
 WORDS = [10.5, 11.0, 11.25, 11.5]
-ARCS = [(10.62, 0.38), (11.62, 0.3), (11.95, 0.3)]
-PHONES = [1.75, 3.75, 7.0, 8.75]  # phones arriving
-STAMP = 7.5
-SCROLL = (8.9, 10.2)
+PHONES = [1.75, 3.75, 5.85, 10.52]  # phones arriving
+TL_SCROLL = (7.55, 8.05)
+SCROLL = (8.95, 10.35)
 BAR_FILL = (4.2, 4.9)
 
 
@@ -128,7 +131,7 @@ mix = np.zeros(N)
 drums = np.zeros(N)
 bass = np.zeros(N)
 
-# --- 0-0.9: the ball spins in (whoosh whose wobble speeds up), smash at 0.9.
+# --- 0-0.9: the logo's ball tumbles in (whoosh whose wobble speeds up) and lands at 0.9.
 x = tt(0.9)
 spin = bp(noise(len(x)), 500, 5000)
 rate = 6 + 22 * (x / x[-1]) ** 1.5
@@ -137,9 +140,9 @@ place(mix, norm(spin * wob * (x / x[-1]) ** 1.8), 0.0, 0.42)
 place(mix, hit(1.6), SMASH, 0.9)
 place(mix, crash(), SMASH, 0.35)
 place(mix, clap(), SMASH, 0.5)
-# glass-ish crunch on the smash
-x = tt(0.4)
-place(mix, norm(bp(noise(len(x)), 2500, 11000) * np.exp(-x * 14)), SMASH, 0.25)
+# low thud as the ball lands in the mark
+x = tt(0.3)
+place(mix, norm(np.sin(2 * np.pi * (70 + 90 * np.exp(-x * 30)) * x) * np.exp(-x * 12)), SMASH, 0.5)
 
 # --- 1.0-1.5: snare pickup into the first cut, HUD tick.
 for k in range(8):
@@ -201,22 +204,35 @@ for k in range(12):
 x = tt(0.12)
 place(mix, norm(np.sin(2 * np.pi * (900 + 600 * np.exp(-x * 40)) * x) * np.exp(-x * 30)), b, 0.18)
 
-# team-sheet numbers: one quiet key tick each.
-for at in NUMBERS:
-    place(mix, tick(), at, 0.1)
-place(mix, hit(0.8), 7.0, 0.35)  # team list lands
+# team list stamps (INITIAL, 24-HOUR, FINAL): a thump each.
 x = tt(0.25)
-place(mix, norm(bp(noise(len(x)), 150, 2500) * np.exp(-x * 22)), STAMP, 0.4)  # TUESDAY 4PM stamp
+for at in STAMPS:
+    place(mix, norm(bp(noise(len(x)), 150, 2500) * np.exp(-x * 22)), at, 0.4)
+# a pen scratch for each player crossed off
+x = tt(0.13)
+for at in STRIKES:
+    env = np.minimum(1, x / 0.02) * np.exp(-np.maximum(0, x - 0.02) * 25)
+    place(mix, norm(bp(noise(len(x)), 1800, 7000) * env * (0.6 + 0.4 * np.sin(2 * np.pi * 70 * x))), at, 0.3)
+place(mix, whoosh(TL_SCROLL[1] - TL_SCROLL[0]), TL_SCROLL[0], 0.18)
+# tackle 4 screens landing on the beat
+for at in CARDS:
+    place(mix, whoosh(0.22), at - 0.16, 0.16)
 
 # news scroll: a long flick.
 place(mix, whoosh(SCROLL[1] - SCROLL[0]), SCROLL[0], 0.2)
 
-# tackle 5: each word slams; pass arcs whip.
+# tackle 5: each word slams; the alert pings; the score ticks up.
 for w in WORDS:
     place(mix, kick(1.2), w, 0.5)
     place(mix, clap(), w, 0.35)
-for at, ln in ARCS:
-    place(mix, whoosh(ln), at, 0.3)
+x = tt(0.35)
+for f, d in ((1568.0, 0.0), (2093.0, 0.09)):
+    place(mix, norm(np.sin(2 * np.pi * f * x) * np.exp(-x * 14)), PING + d, 0.22)
+a, b = SCORE
+for k in range(10):
+    place(mix, tick(), a + (b - a - 0.05) * (k / 9) ** 0.8, 0.07)
+x = tt(0.12)
+place(mix, norm(np.sin(2 * np.pi * (900 + 600 * np.exp(-x * 40)) * x) * np.exp(-x * 30)), b, 0.18)
 
 # build into 12.5: snare roll and riser, a short drop-out just before.
 for k in range(16):
