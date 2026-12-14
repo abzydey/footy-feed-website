@@ -85,8 +85,8 @@ put("Heath Mason", 2027, "perth-bears", "DEVELOPMENT", note="One-year developmen
 # Option years aren't counted as contracted (same rule as Grant's expired option).
 for n, last, note in [("Tino Fa'asuamaleaui", 2030, "Player option for 2031"), ("Kalyn Ponga", 2030, "Club option for 2031")]:
     drop_after(n, last); player(n)["seasons"][last]["note"] = note
-# Joseph Tapine took up his 2028 player option; 2029 is also his option (his own
-# interview, March 2026; follower, 14 Dec; owner agreed). Off the free agency list.
+# Joseph Tapine: contracted for 2028, with a player option for 2029 (his own
+# interview, March 2026, per the owner, 14 Dec). Off the free agency list.
 drop_after("Joseph Tapine", 2028); put("Joseph Tapine", 2028, "raiders", "TOP_30", keep_list=True)
 player("Joseph Tapine")["seasons"][2028]["note"] = "Player option for 2029"
 player("Matthew Timoko")["seasons"][2027]["note"] = "Player option for 2028"
