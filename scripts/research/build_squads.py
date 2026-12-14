@@ -254,6 +254,10 @@ for n, pos in {"Jarome Luai": "Five-eighth", "Jack Bostock": "Centre/Winger"}.it
 for n in ("Jai Bowden", "Stanley Huen", "Hayden Watson"):
     player(n)["seasons"][2027]["list"] = None
 
+# Watene-Zelezniak's 2028 is a player option (see B): drop the 2028 season the
+# roster article fills back in.
+player("Dallin Watene-Zelezniak")["seasons"].pop(2028, None)
+
 # H. Output
 out = []; slugs = collections.Counter()
 def slugify(s): return re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKD",s.lower()).encode("ascii","ignore").decode()).strip("-")
