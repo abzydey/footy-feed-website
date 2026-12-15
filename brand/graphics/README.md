@@ -69,6 +69,7 @@ should use it.
 | `signed-for-2028.cjs` | Players signed for a season, by club |
 | `origin-rounds.cjs`, `frequent-flyers.cjs`, `toughest-roads.cjs`, `who-they-play-twice.cjs`, `game-days.cjs` | 2027 draw graphics (data in `data/`) |
 | `news-cards.cjs` | Text-only news cards |
+| `transfer-buzz.cjs` | A day's transfer news as a two-slide carousel: one card per story, club stripe, OFFICIAL or REPORTED tag |
 | `roster-spots-2027.cjs` | Same for 2027, with notes for players not confirmed as top 30 or development |
 | `roster-spots-2028.cjs` | Top-30 spots signed/open and development deals per club for a season |
 | `reported-deals.cjs` | Deals reported but not yet official, grouped by club |
