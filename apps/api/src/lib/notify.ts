@@ -94,7 +94,11 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
   // + GENERAL_NEWS pair), each notified on its own. Someone who follows
   // league news, or two of the clubs, used to get the same alert once per
   // copy (owner, 8 Dec 2026). Skip anyone already sent another copy of this
-  // story: same headline and source link, in the last two days.
+  // story: same headline and source link, alerted in the last two days. The
+  // window is on when the alert went out, not when the row was created: an
+  // updated story (the top 30 hub, renamed and re-alerted as clubs are added)
+  // keeps its original createdAt, and a createdAt window sent every fan one
+  // alert per club copy (owner, 15 Dec 2026).
   if (event.type === "GENERAL_NEWS" || event.type === "TRANSFER") {
     const siblings = await prisma.event.findMany({
       where: {
@@ -102,13 +106,16 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
         type: { in: ["GENERAL_NEWS", "TRANSFER"] },
         headline: event.headline,
         sourceUrl: event.sourceUrl,
-        createdAt: { gte: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000) },
       },
       select: { id: true },
     });
     if (siblings.length > 0) {
       const alreadySent = await prisma.notificationLog.findMany({
-        where: { eventId: { in: siblings.map((e) => e.id) }, subscriberId: { in: [...uniqueSubscribers.keys()] } },
+        where: {
+          eventId: { in: siblings.map((e) => e.id) },
+          subscriberId: { in: [...uniqueSubscribers.keys()] },
+          sentAt: { gte: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000) },
+        },
         select: { subscriberId: true },
       });
       for (const { subscriberId } of alreadySent) uniqueSubscribers.delete(subscriberId);
