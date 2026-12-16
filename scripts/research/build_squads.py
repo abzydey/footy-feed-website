@@ -93,6 +93,9 @@ player("Dallin Watene-Zelezniak")["seasons"][2027]["note"] = "Player option for 
 # per the owner, 14 Dec). Options aren't counted as contracted, so he stays a free agent.
 player("Joseph Tapine")["seasons"][2027]["note"] = "Player options for 2028 and 2029"
 player("Matthew Timoko")["seasons"][2027]["note"] = "Player option for 2028"
+# Deine Mariner: Broncos to the end of 2027, Chiefs for 2029 and 2030, nothing for
+# 2028 yet (CODE, 16 Dec 2026: the Broncos may offer him a one-year extension).
+player("Deine Mariner")["seasons"][2027]["note"] = "No contract for 2028; joins the PNG Chiefs in 2029"
 for n, note in [("Chevy Stewart", "2027 is a mutual option"), ("Kyle McCarthy", "2027 is a player option")]:
     player(n)["seasons"][2027]["note"] = note
 # Kahu Capper: left off the NRL's official Warriors 2027 top 30 (12 Dec 2026);

@@ -198,14 +198,20 @@
    {
     "season": 2027,
     "team": "broncos",
-    "list": "TOP_30"
+    "list": "TOP_30",
+    "note": "No contract for 2028; joins the PNG Chiefs in 2029"
    },
    {
     "season": 2029,
     "team": "png-chiefs",
     "list": "TOP_30",
-    "reported": true,
-    "note": "Contract length not reported"
+    "reported": true
+   },
+   {
+    "season": 2030,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "reported": true
    }
   ]
  },
