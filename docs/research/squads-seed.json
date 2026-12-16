@@ -5214,7 +5214,7 @@
    {
     "season": 2027,
     "team": "cowboys",
-    "list": "TOP_30"
+    "list": null
    }
   ]
  },
@@ -5512,7 +5512,7 @@
    {
     "season": 2027,
     "team": "cowboys",
-    "list": "DEVELOPMENT"
+    "list": "TOP_30"
    }
   ]
  },
