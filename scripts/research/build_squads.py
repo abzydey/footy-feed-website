@@ -267,6 +267,12 @@ for n in ("Jai Bowden", "Stanley Huen", "Hayden Watson"):
 # roster article fills back in.
 player("Dallin Watene-Zelezniak")["seasons"].pop(2028, None)
 
+# Jack Bostock: Knights 2028-2030, about $2.4m over three years (CODE Sports,
+# 16 Dec 2026), i.e. about $800,000 a season. Signed, in the cooling-off period.
+for y in (2028, 2029, 2030):
+    s = player("Jack Bostock")["seasons"].get(y)
+    if s and s.get("team") == "knights": s["salary"] = 800000
+
 # H. Output
 out = []; slugs = collections.Counter()
 def slugify(s): return re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKD",s.lower()).encode("ascii","ignore").decode()).strip("-")

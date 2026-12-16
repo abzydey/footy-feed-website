@@ -2147,6 +2147,27 @@
     "season": 2027,
     "team": "dolphins",
     "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "knights",
+    "list": "TOP_30",
+    "reported": true,
+    "salary": 800000
+   },
+   {
+    "season": 2029,
+    "team": "knights",
+    "list": "TOP_30",
+    "reported": true,
+    "salary": 800000
+   },
+   {
+    "season": 2030,
+    "team": "knights",
+    "list": "TOP_30",
+    "reported": true,
+    "salary": 800000
    }
   ]
  },
