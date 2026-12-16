@@ -85,6 +85,16 @@
     "season": 2027,
     "team": "broncos",
     "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "storm",
+    "list": "TOP_30"
    }
   ]
  },
@@ -3940,6 +3950,16 @@
   "seasons": [
    {
     "season": 2027,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2029,
     "team": "storm",
     "list": "TOP_30"
    }
