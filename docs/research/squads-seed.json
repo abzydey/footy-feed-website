@@ -2691,6 +2691,12 @@
   "position": "Lock",
   "seasons": [
    {
+    "season": 2027,
+    "team": "storm",
+    "list": null,
+    "note": "Released early by the Titans to join the Storm for 2027"
+   },
+   {
     "season": 2028,
     "team": "storm",
     "list": "TOP_30"

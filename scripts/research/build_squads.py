@@ -281,8 +281,10 @@ for y in (2028, 2029, 2030):
     if s and s.get("team") == "knights": s["salary"] = 850000
 
 # Cooper Bai: the Titans released him from 2027, the last year of his deal (17 Dec
-# 2026). Not yet signed anywhere for 2027; Storm from 2028.
-player("Cooper Bai")["seasons"].pop(2027, None)
+# 2026), and he joins the Storm immediately (owner). Not on the Storm's official
+# top 30 (as of 14 Dec), so his 2027 list is left unknown.
+put("Cooper Bai", 2027, "storm", note="Released early by the Titans to join the Storm for 2027")
+player("Cooper Bai")["seasons"][2027]["list"] = None
 
 # H. Output
 out = []; slugs = collections.Counter()
