@@ -2691,11 +2691,6 @@
   "position": "Lock",
   "seasons": [
    {
-    "season": 2027,
-    "team": "titans",
-    "list": "TOP_30"
-   },
-   {
     "season": 2028,
     "team": "storm",
     "list": "TOP_30"

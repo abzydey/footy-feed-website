@@ -280,6 +280,10 @@ for y in (2028, 2029, 2030):
     s = player("Jack Bostock")["seasons"].get(y)
     if s and s.get("team") == "knights": s["salary"] = 850000
 
+# Cooper Bai: the Titans released him from 2027, the last year of his deal (17 Dec
+# 2026). Not yet signed anywhere for 2027; Storm from 2028.
+player("Cooper Bai")["seasons"].pop(2027, None)
+
 # H. Output
 out = []; slugs = collections.Counter()
 def slugify(s): return re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKD",s.lower()).encode("ascii","ignore").decode()).strip("-")
