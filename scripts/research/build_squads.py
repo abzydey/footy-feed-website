@@ -263,7 +263,7 @@ if key("Myles Martin") in P: P[key("Myles Martin")]["seasons"].pop(2027, None)
 put("Bunty Afoa", 2027, "wests-tigers", "TOP_30"); player("Bunty Afoa")["position"] = player("Bunty Afoa")["position"] or "Prop"
 
 # Owner's position rulings (override the team lists)
-for n, pos in {"Jarome Luai": "Five-eighth", "Jack Bostock": "Centre/Winger"}.items(): player(n)["position"] = pos
+for n, pos in {"Jarome Luai": "Five-eighth", "Jack Bostock": "Centre/Winger", "Sean O'Sullivan": "Halfback/Five-eighth"}.items(): player(n)["position"] = pos
 
 # Storm players contracted for 2027 but off the NRL's official top 30 (see B).
 for n in ("Jai Bowden", "Stanley Huen", "Hayden Watson"):

@@ -10257,22 +10257,6 @@
   ]
  },
  {
-  "name": "Sean O'Sullivan",
-  "slug": "sean-o-sullivan",
-  "aliases": [],
-  "position": null,
-  "seasons": [
-   {
-    "season": 2028,
-    "team": "png-chiefs",
-    "list": "TOP_30",
-    "salary": 300000,
-    "reported": true,
-    "note": "Contract length not reported"
-   }
-  ]
- },
- {
   "name": "Bunty Afoa",
   "slug": "bunty-afoa",
   "aliases": [],
@@ -10300,6 +10284,26 @@
     "season": 2029,
     "team": "png-chiefs",
     "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Sean O'Sullivan",
+  "slug": "sean-o-sullivan",
+  "aliases": [],
+  "position": "Halfback/Five-eighth",
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 300000
+   },
+   {
+    "season": 2029,
+    "team": "png-chiefs",
+    "list": "TOP_30",
+    "salary": 300000
    }
   ]
  },
