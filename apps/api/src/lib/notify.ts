@@ -83,6 +83,17 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
             ? "🩹 INJURY · "
             : "🏉 ";
   const notificationTitle = label + where;
+  // A club news story also reaches league-wide news followers. Those who
+  // don't follow that club see "NRL", not the club: a league story tagged to
+  // several clubs read "Rabbitohs" to them because that copy went first
+  // (owner, 18 Dec 2026).
+  const clubFollowerIds = new Set(
+    follows.filter((f: any) => f.targetType === "TEAM").map((f: any) => f.subscriberId)
+  );
+  const titleFor = (subscriberId: string) =>
+    event.type === "GENERAL_NEWS" && event.team && !clubFollowerIds.has(subscriberId)
+      ? label + "NRL"
+      : notificationTitle;
   // News: the headline is the message. Team lists and injuries: the headline,
   // then the details underneath.
   const notificationBody =
@@ -132,7 +143,7 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
     for (const subscriber of subscribers) {
       console.log(
         `[notify] would push to subscriber ${subscriber.id} (token ${subscriber.fcmToken.slice(0, 8)}…): ` +
-          `"${notificationTitle}"`
+          `"${titleFor(subscriber.id)}"`
       );
       await prisma.notificationLog.upsert({
         where: { eventId_subscriberId: { eventId: event.id, subscriberId: subscriber.id } },
@@ -155,40 +166,53 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
   const image = media.find((m) => typeof m?.url === "string" && m.url.startsWith("https://"))?.url;
   const link = event.isOriginalArticle && event.slug ? `${SITE}/news/${event.slug}` : `${SITE}/story/${event.id}`;
 
-  const response = await messaging.sendEachForMulticast({
-    tokens: subscribers.map((s) => s.fcmToken),
-    notification: { title: notificationTitle, body: notificationBody, ...(image && { imageUrl: image }) },
-    // iPhone: play the alert sound (without it iOS alerts can arrive silently).
-    apns: { payload: { aps: { sound: "default" } } },
-    webpush: {
-      notification: { icon: `${SITE}/icon-192.png`, badge: `${SITE}/favicon-48.png`, ...(image && { image }) },
-      fcmOptions: { link },
-    },
-    android: { notification: { icon: "ic_stat_fullset", color: "#A855F7", ...(image && { imageUrl: image }) } },
-    data: { link },
-  });
+  // One multicast per title (club followers, league-only followers).
+  const evId = event.id;
+  const groups = new Map<string, any[]>();
+  for (const s of subscribers) {
+    const t = titleFor(s.id);
+    groups.set(t, [...(groups.get(t) ?? []), s]);
+  }
+  for (const [title, group] of groups) {
+    await sendGroup(title, group);
+  }
 
-  await Promise.all(
-    response.responses.map((result, i) => {
-      const subscriber = subscribers[i];
-      if (result.success) {
-        console.log(`[notify] sent to subscriber ${subscriber.id} (token ${subscriber.fcmToken.slice(0, 8)}…)`);
-      } else {
-        console.error(
-          `[notify] failed for subscriber ${subscriber.id} (token ${subscriber.fcmToken.slice(0, 8)}…):`,
-          result.error?.message
-        );
-      }
-      return prisma.notificationLog.upsert({
-        where: { eventId_subscriberId: { eventId: event.id, subscriberId: subscriber.id } },
-        create: {
-          eventId: event.id,
-          subscriberId: subscriber.id,
-          status: result.success ? "SENT" : "FAILED",
-          error: result.success ? undefined : result.error?.message,
-        },
-        update: {},
-      });
-    })
-  );
+  async function sendGroup(title: string, subscribers: any[]) {
+    const response = await messaging!.sendEachForMulticast({
+      tokens: subscribers.map((s) => s.fcmToken),
+      notification: { title, body: notificationBody, ...(image && { imageUrl: image }) },
+      // iPhone: play the alert sound (without it iOS alerts can arrive silently).
+      apns: { payload: { aps: { sound: "default" } } },
+      webpush: {
+        notification: { icon: `${SITE}/icon-192.png`, badge: `${SITE}/favicon-48.png`, ...(image && { image }) },
+        fcmOptions: { link },
+      },
+      android: { notification: { icon: "ic_stat_fullset", color: "#A855F7", ...(image && { imageUrl: image }) } },
+      data: { link },
+    });
+
+    await Promise.all(
+      response.responses.map((result, i) => {
+        const subscriber = subscribers[i];
+        if (result.success) {
+          console.log(`[notify] sent to subscriber ${subscriber.id} (token ${subscriber.fcmToken.slice(0, 8)}…)`);
+        } else {
+          console.error(
+            `[notify] failed for subscriber ${subscriber.id} (token ${subscriber.fcmToken.slice(0, 8)}…):`,
+            result.error?.message
+          );
+        }
+        return prisma.notificationLog.upsert({
+          where: { eventId_subscriberId: { eventId: evId, subscriberId: subscriber.id } },
+          create: {
+            eventId: evId,
+            subscriberId: subscriber.id,
+            status: result.success ? "SENT" : "FAILED",
+            error: result.success ? undefined : result.error?.message,
+          },
+          update: {},
+        });
+      })
+    );
+  }
 }
