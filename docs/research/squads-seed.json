@@ -4893,6 +4893,24 @@
     "team": "knights",
     "list": "TOP_30",
     "salary": 700000
+   },
+   {
+    "season": 2028,
+    "team": "storm",
+    "list": "TOP_30",
+    "reported": true
+   },
+   {
+    "season": 2029,
+    "team": "storm",
+    "list": "TOP_30",
+    "reported": true
+   },
+   {
+    "season": 2030,
+    "team": "storm",
+    "list": "TOP_30",
+    "reported": true
    }
   ]
  },
