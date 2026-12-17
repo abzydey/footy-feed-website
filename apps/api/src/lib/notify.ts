@@ -68,7 +68,7 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
   // Alerts lead with a short label and the club, and put the whole headline
   // in the body, so it isn't cut off (owner, 14 Dec 2026):
   //   🚨 BREAKING · Eels / ✍️ SIGNINGS · Roosters / 📋 TEAM LISTS · Storm /
-  //   🚨 LATE CHANGE · Storm (a FINAL-stage list) / 📰 Eels (other news).
+  //   🚨 LATE CHANGE · Storm (a FINAL-stage list) / 🏉 Eels (other news).
   const where = event.team?.shortName ?? event.player?.team?.shortName ?? "NRL";
   const isFinalList = event.type === "LINEUP_CHANGE" && event.teamListStage === "FINAL";
   const label = (event as any).breaking
@@ -81,7 +81,7 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
           ? "✍️ SIGNINGS · "
           : event.type === "INJURY"
             ? "🩹 INJURY · "
-            : "📰 ";
+            : "🏉 ";
   const notificationTitle = label + where;
   // News: the headline is the message. Team lists and injuries: the headline,
   // then the details underneath.
