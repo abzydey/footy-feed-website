@@ -40,6 +40,7 @@ import playersRouter, { squadsRouter } from "./routes/players";
 import worldCupRouter from "./routes/worldCup";
 import adminAlertsRouter from "./routes/adminAlerts";
 import adminDbBridgeRouter from "./routes/adminDbBridge";
+import { publicApiRateLimit } from "./lib/rateLimit";
 import { startTwitterPoller } from "./lib/socialPoller";
 import { startPodcastDiscoveryPoller } from "./lib/podcastDiscoveryPoller";
 import { startLiveScorePolling } from "./lib/liveScorePoller";
@@ -70,6 +71,12 @@ const allowedOrigins = (process.env.CORS_ORIGIN ?? "http://localhost:5173")
 // each preflight is a full round trip to the API, which from Australia is
 // most of a request's cost. compression gzips JSON (the feed is ~50KB raw).
 app.use(cors({ origin: allowedOrigins, maxAge: 86400 }));
+// The API is for the Full Set apps and website only: tell crawlers to stay out.
+app.get("/robots.txt", (_req, res) => {
+  res.type("text/plain").send("User-agent: *\nDisallow: /\n");
+});
+// Slows down anyone scraping the public API (see lib/rateLimit.ts).
+app.use("/api", publicApiRateLimit);
 app.use(compression());
 // Long articles can pass through the database bridge, so it takes more.
 app.use("/api/admin/db-bridge", express.json({ limit: "5mb" }));

@@ -69,6 +69,7 @@ const STATIC_META: Record<string, Omit<PageMeta, "path">> = {
   "/world-cup/teams": { title: "World Cup teams & squads", description: "Every men's Rugby League World Cup 2026 nation and its announced squad." },
   "/about": { title: "About", description: "About Full Set — a fan-focused companion for NRL supporters, with a page for every club." },
   "/privacy": { title: "Privacy Policy", description: "How Full Set handles your information: no accounts, no ads, no selling data." },
+  "/terms": { title: "Terms of Use", description: "The rules for using Full Set: what's ours, what you can share, and what you can't copy." },
   "/feed/top": { title: "Top Stories", description: "The biggest NRL stories right now." },
   "/feed/signings": { title: "Signing News", description: "The latest NRL signing news." },
   "/feed/my-teams": { title: "My Teams", description: "News from the clubs you follow.", noindex: true },
@@ -81,7 +82,12 @@ function escapeHtml(s: string): string {
 }
 
 async function api<T>(path: string): Promise<T | null> {
-  const res = await fetch(`${API_URL}${path}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+  // x-fullset-edge: link-preview lookups from many visitors share this
+  // server's address, so the API's rate limit skips them.
+  const res = await fetch(`${API_URL}${path}`, {
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+    headers: { "x-fullset-edge": "1" },
+  });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`API ${res.status}`);
   return res.json() as Promise<T>;

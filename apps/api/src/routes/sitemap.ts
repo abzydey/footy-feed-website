@@ -32,6 +32,7 @@ const STATIC_PATHS = [
   "/highlights",
   "/about",
   "/privacy",
+  "/terms",
 ];
 
 function urlEntry(path: string, lastmod?: Date | null) {
