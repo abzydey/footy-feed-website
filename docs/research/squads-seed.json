@@ -10328,6 +10328,19 @@
   ]
  },
  {
+  "name": "Toby Rudolf",
+  "slug": "toby-rudolf",
+  "aliases": [],
+  "position": "Prop",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": null
+   }
+  ]
+ },
+ {
   "name": "Liam Challenor",
   "slug": "liam-challenor",
   "aliases": [],
@@ -10389,19 +10402,6 @@
     "season": 2028,
     "team": "perth-bears",
     "list": "TOP_30"
-   }
-  ]
- },
- {
-  "name": "Toby Rudolf",
-  "slug": "toby-rudolf",
-  "aliases": [],
-  "position": "Prop",
-  "seasons": [
-   {
-    "season": 2027,
-    "team": "sharks",
-    "list": null
    }
   ]
  },
