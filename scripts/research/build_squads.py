@@ -137,6 +137,10 @@ put("Jake Elliott", 2027, "cowboys", "TOP_30")
 # Burton is on it but not in the source lists; Connor Muhleisen is contracted but
 # not on it, so his 2027 list is left unknown (cleared at the end).
 put("Oliver Burton", 2027, "dragons", "TOP_30")
+# Knights: the NRL's official 2027 top 30 (as of 19 Dec 2026, 28 names). Toby
+# Winter is on it (development in the source lists). The graphic's
+# "Manulelelua" is Francis Manuleleua and "Matthew Arthur" is Matt Arthur.
+put("Toby Winter", 2027, "knights", "TOP_30")
 
 # C. Bears 2027 (club squad page + signing reports + follower answers)
 BEARS_27 = "Tyran Wishart,Toby Sexton,Sean Russell,Niwhai Puru,Nick Meaney,Mason Barber,Luke Laulilii,Jonathan Sua,Jack Cole,Harry Newman,Gehamat Shibasaki,Chris Vea'ila,Blake Wilson,Apa Twidle,Tyson Smoothy,Siosifa Talakai,Scott Sorensen,Morgan Smithies,Mikolaj Oledzki,Mavrik Geyer,Luke Smith,Liam Henry,Kit Laulilii,Josh Curran,James McDonnell,Iszac Fa'asuamaleaui,Corey Horsburgh".split(",")
