@@ -76,6 +76,7 @@ should use it.
 | `top-free-agents.cjs` | Top 10 free agents still available, with clubs linked in our stories (reported deals left out and named) |
 | `feature-player-search.cjs` | Feature announcement: two phone screens (screenshots in `assets/`) under a headline |
 | `feature-whats-been-said.cjs` | Feature post: the Home "What's Been Said" card above a phone screen of podcast search results |
+| `top-30-tracker.cjs` | Which clubs have released their official top 30 (player counts) and which are still waiting |
 | `where-will-he-land.cjs` | Instagram Story poll slides (1080×1920; render with `shot-story.cjs`), lower third left clear for the poll sticker |
 
 For the market wrap, pull the week's moves from
