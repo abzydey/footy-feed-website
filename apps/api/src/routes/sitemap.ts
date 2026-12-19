@@ -33,6 +33,7 @@ const STATIC_PATHS = [
   "/about",
   "/privacy",
   "/terms",
+  "/contracts-explained",
 ];
 
 function urlEntry(path: string, lastmod?: Date | null) {

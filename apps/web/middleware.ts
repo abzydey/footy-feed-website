@@ -69,6 +69,10 @@ const STATIC_META: Record<string, Omit<PageMeta, "path">> = {
   "/world-cup/teams": { title: "World Cup teams & squads", description: "Every men's Rugby League World Cup 2026 nation and its announced squad." },
   "/about": { title: "About", description: "About Full Set — a fan-focused companion for NRL supporters, with a page for every club." },
   "/privacy": { title: "Privacy Policy", description: "How Full Set handles your information: no accounts, no ads, no selling data." },
+  "/contracts-explained": {
+    title: "NRL Contracts Explained",
+    description: "Top 30 and development lists, free agency and the 1 November rule, options, cooling-off periods, ratchets and more: how NRL contracts work, in plain English.",
+  },
   "/terms": { title: "Terms of Use", description: "The rules for using Full Set: what's ours, what you can share, and what you can't copy." },
   "/feed/top": { title: "Top Stories", description: "The biggest NRL stories right now." },
   "/feed/signings": { title: "Signing News", description: "The latest NRL signing news." },

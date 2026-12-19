@@ -167,6 +167,20 @@ export interface SquadGrid {
   firstSeason: number;
   players: { name: string; slug: string; position: string | null; seasons: SquadSeasonCell[] }[];
 }
+export interface ClubSummary {
+  team: TransferTeam;
+  season: number;
+  squad: { top30: number; open: number; development: number; unknownList: number; offContract: number };
+  nextSeason: { season: number; signed: number; reported: number };
+  moves: { gains: number; losses: number; reSigned: number; reported: number };
+  freeAgents: { total: number; available: number; top: { player: string; playerSlug: string | null; reported: boolean }[] };
+  updatedAt: string | null;
+}
+export interface DataUpdated {
+  transfers: string | null;
+  freeAgents: string | null;
+  squads: string | null;
+}
 export interface PlayerSearchResult {
   name: string;
   slug: string;
@@ -546,6 +560,8 @@ export const api = {
   playerSlugs: () => request<Record<string, string>>("/players/slugs"),
   getPlayer: (slug: string) => request<PlayerProfile>(`/players/${encodeURIComponent(slug)}`),
   getSquadGrid: (team: string) => request<SquadGrid>(`/squads/${team}/grid`),
+  getClubSummary: (team: string) => request<ClubSummary>(`/squads/${team}/summary`),
+  getDataUpdated: () => request<DataUpdated>(`/updated`),
   getSquad: (team: string, season?: number) => request<Squad>(`/squads/${team}${season ? `?season=${season}` : ""}`),
   listGames: (round?: string) => request<Game[]>(`/games${round ? `?round=${encodeURIComponent(round)}` : ""}`),
   listRounds: () => request<string[]>("/games/rounds"),

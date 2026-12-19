@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import ClubSnapshot from "../components/ClubSnapshot";
 import SquadView from "../components/SquadView";
 
 import { api, EventItem, Game, LadderRow, Player, Team, TeamListStages } from "../lib/api";
@@ -404,6 +405,7 @@ export default function TeamPage() {
 
         {teamTab === "Overview" && (
           <>
+            <ClubSnapshot teamSlug={team.slug} onOpenSquad={() => setTeamTab("Squad")} />
             {/* No games left this season: lead with the club's off-season
                 moves instead (the team list section below hides itself). */}
             {(!nextFixture || isOffSeason) && <TeamMovesCard teamId={team.id} teamSlug={team.slug} teamName={team.shortName} />}

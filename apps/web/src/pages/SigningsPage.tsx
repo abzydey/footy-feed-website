@@ -6,6 +6,7 @@ import { useRefreshTick } from "../lib/refresh";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import TeamBadge from "../components/TeamBadge";
 import TransferRow from "../components/TransferRow";
+import LastUpdated from "../components/LastUpdated";
 import PageHero from "../components/ui/PageHero";
 import PlayerSearch from "../components/PlayerSearch";
 import { FeedSkeleton } from "../components/ui/Skeleton";
@@ -87,6 +88,7 @@ export default function SigningsPage() {
         title="Signings Tracker"
         subtitle="Every confirmed signing, re-signing and departure, club by club."
       />
+      <LastUpdated kind="transfers" className="-mt-3" />
 
       <div className="mt-3 mb-1">
         <PlayerSearch />

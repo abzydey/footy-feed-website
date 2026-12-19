@@ -31,6 +31,12 @@ const nameKey = (s: string) =>
 // on the list, not a way off it.
 router.get("/", async (req, res) => {
   const season = Number(req.query.season) || FREE_AGENCY_SEASON;
+  res.json({ season, players: await loadFreeAgents(season) });
+});
+
+// The free agency list with each player's outcome (shared with the club
+// summary in routes/players.ts).
+export async function loadFreeAgents(season: number = FREE_AGENCY_SEASON) {
   const since = new Date(Date.UTC(season - 2, 8, 1));
 
   const [agents, moves, teams] = await Promise.all([
@@ -60,44 +66,41 @@ router.get("/", async (req, res) => {
   const teamBySlug = new Map(teams.map((t) => [t.slug, t]));
   const slugOf = await playerSlugLookup();
 
-  res.json({
-    season,
-    players: agents.map((a) => {
-      const found = [a.player, ...a.aliases].map((n) => latestMove.get(nameKey(n))).find(Boolean) ?? null;
-      // A move only reported by the media (not yet announced by the club)
-      // leaves him on the market, shown as reported; so does reportedTo,
-      // for reports that aren't in the signings tracker.
-      const move = found && !found.reported ? found : null;
-      const reportedTeam = found?.reported ? found.toTeam : a.reportedTo ? teamBySlug.get(a.reportedTo) ?? null : null;
-      const reported =
-        !move && reportedTeam
-          ? {
-              kind: (found?.reported ? found.kind : reportedTeam.id === a.team?.id ? "RE_SIGNED" : "SIGNED") as "RE_SIGNED" | "SIGNED" | "RETIRED",
-              team: reportedTeam,
-              story: found?.reported ? found.event : null,
-              coolingOff: found?.reported ? found.coolingOff : false,
-            }
-          : null;
-      return {
-        id: a.id,
-        player: a.player,
-        playerSlug: slugOf(a.player, ...a.aliases),
-        position: a.position,
-        tier: a.tier,
-        team: a.team,
-        linked: a.linked.map((s) => teamBySlug.get(s)).filter(Boolean),
-        freeAgentNow: a.freeAgentNow,
-        note: a.note,
-        status: move ? move.kind : "AVAILABLE",
-        newTeam: move?.toTeam ?? null,
-        newTeamLabel: move?.toLabel ?? null,
-        until: move?.contractUntil ?? null,
-        decidedAt: move?.announcedAt ?? null,
-        story: move?.event ?? null,
-        reported,
-      };
-    }),
+  return agents.map((a) => {
+    const found = [a.player, ...a.aliases].map((n) => latestMove.get(nameKey(n))).find(Boolean) ?? null;
+    // A move only reported by the media (not yet announced by the club)
+    // leaves him on the market, shown as reported; so does reportedTo,
+    // for reports that aren't in the signings tracker.
+    const move = found && !found.reported ? found : null;
+    const reportedTeam = found?.reported ? found.toTeam : a.reportedTo ? teamBySlug.get(a.reportedTo) ?? null : null;
+    const reported =
+      !move && reportedTeam
+        ? {
+            kind: (found?.reported ? found.kind : reportedTeam.id === a.team?.id ? "RE_SIGNED" : "SIGNED") as "RE_SIGNED" | "SIGNED" | "RETIRED",
+            team: reportedTeam,
+            story: found?.reported ? found.event : null,
+            coolingOff: found?.reported ? found.coolingOff : false,
+          }
+        : null;
+    return {
+      id: a.id,
+      player: a.player,
+      playerSlug: slugOf(a.player, ...a.aliases),
+      position: a.position,
+      tier: a.tier,
+      team: a.team,
+      linked: a.linked.map((s) => teamBySlug.get(s)).filter(Boolean),
+      freeAgentNow: a.freeAgentNow,
+      note: a.note,
+      status: move ? move.kind : "AVAILABLE",
+      newTeam: move?.toTeam ?? null,
+      newTeamLabel: move?.toLabel ?? null,
+      until: move?.contractUntil ?? null,
+      decidedAt: move?.announcedAt ?? null,
+      story: move?.event ?? null,
+      reported,
+    };
   });
-});
+}
 
 export default router;

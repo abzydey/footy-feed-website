@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { api, SquadGrid, SquadSeasonCell, TransferTeam } from "../lib/api";
 import { formatSalary } from "../lib/contracts";
 import { TEAM_BADGE_STYLE, teamAbbreviation, teamColors } from "../lib/teamBadge";
+import LastUpdated from "./LastUpdated";
 import { RowListSkeleton } from "./ui/Skeleton";
 
 // A club's contracts as one grid: a row per player, a cell per season
@@ -16,7 +17,25 @@ const YEARS = 5;
 // they don't read as one-year deals.
 const UNKNOWN_LENGTH = "Contract length not reported";
 
-type Row = SquadGrid["players"][number] & { until: number; cur: SquadSeasonCell | undefined };
+type Option = "PO" | "CO" | "MO";
+type Row = SquadGrid["players"][number] & { until: number; cur: SquadSeasonCell | undefined; options: Map<number, Option> };
+
+// Option years, from the season notes build_squads.py writes: "Player option
+// for 2028", "Player options for 2028 and 2029", "Club option for 2031",
+// "2027 is a mutual option". Option years aren't counted as contracted.
+const OPTION_KIND: Record<string, Option> = { player: "PO", club: "CO", mutual: "MO" };
+const OPTION_NAME: Record<Option, string> = { PO: "Player option", CO: "Club option", MO: "Mutual option" };
+function optionYears(seasons: SquadSeasonCell[], teamId: string): Map<number, Option> {
+  const out = new Map<number, Option>();
+  for (const s of seasons) {
+    if (s.team.id !== teamId || !s.note) continue;
+    const ahead = s.note.match(/\b(player|club|mutual) options? for (\d{4})(?: and (\d{4}))?/i);
+    if (ahead) for (const y of [ahead[2], ahead[3]]) if (y) out.set(Number(y), OPTION_KIND[ahead[1].toLowerCase()]);
+    const self = s.note.match(/\b(\d{4}) is a (player|club|mutual) option/i);
+    if (self) out.set(Number(self[1]), OPTION_KIND[self[2].toLowerCase()]);
+  }
+  return out;
+}
 
 export default function SquadView({ teamSlug }: { teamSlug: string; teamName: string }) {
   const [grid, setGrid] = useState<SquadGrid | null>(null);
@@ -42,7 +61,7 @@ export default function SquadView({ teamSlug }: { teamSlug: string; teamName: st
     const start = Math.min(...atClub);
     let until = start;
     while (atClub.has(until + 1)) until++;
-    return { ...p, until, cur: p.seasons.find((s) => s.season === first && s.team.id === teamId) };
+    return { ...p, until, cur: p.seasons.find((s) => s.season === first && s.team.id === teamId), options: optionYears(p.seasons, teamId) };
   });
   const bySurname = (a: Row, b: Row) => surname(a.name).localeCompare(surname(b.name)) || a.name.localeCompare(b.name);
   const current = rows.filter((r) => r.cur).sort((a, b) => a.until - b.until || bySurname(a, b));
@@ -79,8 +98,12 @@ export default function SquadView({ teamSlug }: { teamSlug: string; teamName: st
 
       <p className="text-[12px] text-slate-500 leading-relaxed mt-4">
         Contracts as reported. Clubs don't release salaries: figures shown under a name are media reports, and players without one haven't had a salary reported. Clubs don't always say whether a young
-        player is top 30 or development, so counts can change. Spot something wrong? Let us know.
+        player is top 30 or development, so counts can change. Spot something wrong? Let us know.{" "}
+        <Link to="/contracts-explained" className="font-bold text-slate-400 hover:text-white">
+          How NRL contracts work →
+        </Link>
       </p>
+      <LastUpdated kind="squads" className="mt-1.5" />
     </div>
   );
 }
@@ -97,6 +120,9 @@ function Legend({ team }: { team: TransferTeam }) {
       </span>
       <span className="flex items-center gap-1.5">
         <span className="w-3.5 h-3.5 rounded-[4px] border border-dashed" style={{ borderColor: c, background: `${c}40` }} /> Reported*
+      </span>
+      <span className="flex items-center gap-1.5">
+        <span className="h-3.5 px-1 rounded-[4px] border-[1.5px] grid place-items-center text-[8px] font-black" style={{ borderColor: c }}>PO</span> Player, club (CO) or mutual (MO) option
       </span>
       <span className="flex items-center gap-1.5">
         <span className="w-3.5 h-3.5 rounded-[4px] border border-white/15" /> Not signed
@@ -142,7 +168,13 @@ function Block({ title, rows, years, team }: { title: string; rows: Row[]; years
                   {sub && <span className="block text-[11.5px] text-slate-400 truncate">{sub}</span>}
                 </span>
                 {years.map((y) => (
-                  <Cell key={y} s={r.seasons.find((s) => s.season === y)} teamId={team.id} unknownLength={r.seasons.some((s) => s.season === y - 1 && s.note === UNKNOWN_LENGTH)} />
+                  <Cell
+                    key={y}
+                    s={r.seasons.find((s) => s.season === y)}
+                    team={team}
+                    option={r.options.get(y)}
+                    unknownLength={r.seasons.some((s) => s.season === y - 1 && s.note === UNKNOWN_LENGTH)}
+                  />
                 ))}
               </Link>
             );
@@ -153,8 +185,18 @@ function Block({ title, rows, years, team }: { title: string; rows: Row[]; years
   );
 }
 
-function Cell({ s, teamId, unknownLength }: { s: SquadSeasonCell | undefined; teamId: string; unknownLength?: boolean }) {
+function Cell({ s, team, option, unknownLength }: { s: SquadSeasonCell | undefined; team: TransferTeam; option?: Option; unknownLength?: boolean }) {
   const base = "h-7 rounded-[6px] grid place-items-center text-[10px] font-black tracking-tight";
+  const teamId = team.id;
+  // An option year: outlined in the club's colour, with who holds the option.
+  if (option && (!s || s.team.id === teamId)) {
+    const c = cellColor(team);
+    return (
+      <span title={`${OPTION_NAME[option]}${s ? ` (${s.season})` : ""}`} className={`${base} border-[1.5px] text-[9px]`} style={{ borderColor: c, background: `${c}26` }}>
+        <span className="text-white">{option}</span>
+      </span>
+    );
+  }
   if (!s && unknownLength)
     return (
       <span title="Contract length not reported" className={`${base} border border-dashed border-white/25 text-slate-400 text-[12px]`}>

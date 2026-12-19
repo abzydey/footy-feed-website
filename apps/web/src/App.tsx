@@ -44,6 +44,7 @@ const WorldCupNationPage = lazy(() => import("./pages/WorldCupNationPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 const TermsPage = lazy(() => import("./pages/TermsPage"));
+const ContractsExplainedPage = lazy(() => import("./pages/ContractsExplainedPage"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
 
 // Maps a route to one of the fixed page labels the backend tracks (see
@@ -160,6 +161,7 @@ export default function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
+            <Route path="/contracts-explained" element={<ContractsExplainedPage />} />
             <Route path="/admin" element={<AdminPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

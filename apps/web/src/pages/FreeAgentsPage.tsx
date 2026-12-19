@@ -18,6 +18,7 @@ import {
 import { useRefreshTick } from "../lib/refresh";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import TeamBadge from "../components/TeamBadge";
+import LastUpdated from "../components/LastUpdated";
 import PageHero from "../components/ui/PageHero";
 import { FeedSkeleton } from "../components/ui/Skeleton";
 
@@ -303,6 +304,7 @@ export default function FreeAgentsPage() {
         title="Free Agent Tracker"
         subtitle="Every player off contract at the end of 2027, crossed off as they re-sign or move."
       />
+      <LastUpdated kind="freeAgents" className="-mt-3" />
 
       {error && <p className="text-red-400 text-sm">{error}</p>}
       {!data && !error && <FeedSkeleton count={4} />}

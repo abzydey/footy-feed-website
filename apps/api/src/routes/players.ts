@@ -1,6 +1,7 @@
 import { Router } from "express";
 
 import { allPlayerSlugs } from "../lib/playerSlugs";
+import { loadFreeAgents } from "./freeAgents";
 import { prisma } from "../lib/prisma";
 
 // Player search, player pages and club squads, from SquadPlayer/SquadSeason
@@ -186,5 +187,71 @@ squadsRouter.get("/:teamSlug/grid", async (req, res) => {
       position: p.position,
       seasons: p.seasons.map((s) => ({ season: s.season, team: s.team, list: s.list, salary: s.salary, reported: s.reported, note: s.note })),
     })),
+  });
+});
+
+const TIER_ORDER = ["MARQUEE", "STAR", "ESTABLISHED", "VALUE", "RISING"];
+
+// GET /api/squads/:teamSlug/summary — "where they stand": the club's top 30
+// for the coming season, who's signed for the one after, its moves, and its
+// players on the free agency market. Squad counts are confirmed deals only;
+// reported ones are counted apart.
+squadsRouter.get("/:teamSlug/summary", async (req, res) => {
+  const team = await prisma.team.findUnique({ where: { slug: req.params.teamSlug }, select: TEAM_SELECT });
+  if (!team) return res.status(404).json({ error: "Team not found" });
+  const season = DEFAULT_SQUAD_SEASON;
+  const next = season + 1;
+
+  const [rows, nextRows, moves, agents, lastSquad] = await Promise.all([
+    prisma.squadSeason.findMany({
+      where: { teamId: team.id, season },
+      select: { list: true, reported: true, player: { select: { seasons: { select: { season: true } } } } },
+    }),
+    prisma.squadSeason.findMany({ where: { teamId: team.id, season: next }, select: { list: true, reported: true } }),
+    prisma.transfer.findMany({
+      where: { OR: [{ toTeamId: team.id }, { fromTeamId: team.id }] },
+      select: { kind: true, toTeamId: true, fromTeamId: true, reported: true, updatedAt: true },
+    }),
+    loadFreeAgents(),
+    prisma.squadSeason.findFirst({ where: { teamId: team.id }, orderBy: { updatedAt: "desc" }, select: { updatedAt: true } }),
+  ]);
+
+  const confirmed = rows.filter((r) => !r.reported);
+  const top30 = confirmed.filter((r) => r.list === "TOP_30").length;
+  const own = agents
+    .filter((a) => a.team?.id === team.id)
+    .sort((a, b) => (a.tier ? TIER_ORDER.indexOf(a.tier) : 9) - (b.tier ? TIER_ORDER.indexOf(b.tier) : 9) || a.player.localeCompare(b.player));
+  const available = own.filter((a) => a.status === "AVAILABLE");
+  const times = [lastSquad?.updatedAt, ...moves.map((m) => m.updatedAt), ...own.map((a) => a.decidedAt)].filter(Boolean) as Date[];
+
+  res.json({
+    team,
+    season,
+    squad: {
+      top30,
+      open: Math.max(30 - top30, 0),
+      development: confirmed.filter((r) => r.list === "DEVELOPMENT").length,
+      unknownList: confirmed.filter((r) => r.list == null).length,
+      offContract: rows.filter((r) => !r.player.seasons.some((s) => s.season === next)).length,
+    },
+    nextSeason: {
+      season: next,
+      signed: nextRows.filter((r) => !r.reported && r.list !== "DEVELOPMENT").length,
+      reported: nextRows.filter((r) => r.reported).length,
+    },
+    // Same groups as the Off-season moves card below it on the club page
+    // (components/TeamMovesCard.tsx), reported deals included and counted.
+    moves: {
+      gains: moves.filter((m) => m.kind === "SIGNED" && m.toTeamId === team.id).length,
+      losses: moves.filter((m) => m.kind !== "RE_SIGNED" && m.fromTeamId === team.id).length,
+      reSigned: moves.filter((m) => m.kind === "RE_SIGNED" && m.toTeamId === team.id).length,
+      reported: moves.filter((m) => m.reported).length,
+    },
+    freeAgents: {
+      total: own.length,
+      available: available.length,
+      top: available.slice(0, 3).map((a) => ({ player: a.player, playerSlug: a.playerSlug, reported: !!a.reported })),
+    },
+    updatedAt: times.length ? new Date(Math.max(...times.map((d) => new Date(d).getTime()))).toISOString() : null,
   });
 });
