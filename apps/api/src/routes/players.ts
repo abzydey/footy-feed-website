@@ -222,6 +222,16 @@ squadsRouter.get("/:teamSlug/summary", async (req, res) => {
     .filter((a) => a.team?.id === team.id)
     .sort((a, b) => (a.tier ? TIER_ORDER.indexOf(a.tier) : 9) - (b.tier ? TIER_ORDER.indexOf(b.tier) : 9) || a.player.localeCompare(b.player));
   const available = own.filter((a) => a.status === "AVAILABLE");
+  // Still on next season's market but already signed elsewhere for later
+  // (Mariner: Chiefs from 2029) isn't a name for the "on the market" line.
+  const signedLater = new Set(
+    (
+      await prisma.squadSeason.findMany({
+        where: { season: { gt: next }, teamId: { not: team.id }, player: { slug: { in: available.map((a) => a.playerSlug).filter(Boolean) as string[] } } },
+        select: { player: { select: { slug: true } } },
+      })
+    ).map((r) => r.player.slug)
+  );
   const times = [lastSquad?.updatedAt, ...moves.map((m) => m.updatedAt), ...own.map((a) => a.decidedAt)].filter(Boolean) as Date[];
 
   res.json({
@@ -250,7 +260,7 @@ squadsRouter.get("/:teamSlug/summary", async (req, res) => {
     freeAgents: {
       total: own.length,
       available: available.length,
-      top: available.slice(0, 3).map((a) => ({ player: a.player, playerSlug: a.playerSlug, reported: !!a.reported })),
+      top: available.filter((a) => !a.playerSlug || !signedLater.has(a.playerSlug)).slice(0, 3).map((a) => ({ player: a.player, playerSlug: a.playerSlug, reported: !!a.reported })),
     },
     updatedAt: times.length ? new Date(Math.max(...times.map((d) => new Date(d).getTime()))).toISOString() : null,
   });

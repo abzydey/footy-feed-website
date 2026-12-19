@@ -36,8 +36,14 @@ export default function ClubSnapshot({ teamSlug, onOpenSquad }: { teamSlug: stri
     });
   tiles.push({
     label: `Signed for ${nextSeason.season}`,
-    value: String(nextSeason.signed),
-    sub: nextSeason.reported ? `+${nextSeason.reported} reported` : hasSquad ? "Top 30 contracts" : "First NRL season",
+    value: `${nextSeason.signed}/30`,
+    sub: [
+      nextSeason.signed < 30 ? `${30 - nextSeason.signed} spot${30 - nextSeason.signed === 1 ? "" : "s"} to fill` : "Full",
+      nextSeason.reported ? `+${nextSeason.reported} reported` : null,
+      hasSquad ? null : "first NRL season",
+    ]
+      .filter(Boolean)
+      .join(" · "),
   });
   if (hasSquad)
     tiles.push({
