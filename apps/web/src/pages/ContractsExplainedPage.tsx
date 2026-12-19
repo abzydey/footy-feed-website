@@ -7,7 +7,19 @@ import { useDocumentMeta } from "../lib/useDocumentMeta";
 // 2026: the terms behind the signings tracker, free agency list, squads and
 // club pages, in plain language, plus how Full Set marks each one. Linked
 // from every club's "Where they stand" card and Squad tab. Keep it to rules
-// we're sure of: no salary cap figures or list limits unless checked.
+// we're sure of. Salary cap figures and rules are from NRL.com's official
+// salary cap page (nrl.com/operations/integrity/salary-cap, read 19 Dec 2026,
+// covering the 2023–27 agreement) and NRL.com's "NRL Unpacked" with the
+// salary cap auditor (29 Apr 2022; only its process details, not its 2022
+// figures). Update the table once the cap for 2028 on is announced.
+
+const CAP: [number, string, string][] = [
+  [2023, "$11.05m", "$11.45m"],
+  [2024, "$11.25m", "$11.65m"],
+  [2025, "$11.4m", "$11.8m"],
+  [2026, "$11.55m", "$11.95m"],
+  [2027, "$11.7m", "$12.1m"],
+];
 
 const DESCRIPTION =
   "Top 30 and development lists, free agency and the 1 November rule, options, cooling-off periods, ratchets and more: how NRL contracts work, in plain English.";
@@ -36,6 +48,7 @@ const CONTENTS: [string, string][] = [
   ["moves", "Signed, re-signed, released, retired"],
   ["reported", "Reported vs confirmed"],
   ["options", "Player, club and mutual options"],
+  ["salary-cap", "The salary cap"],
   ["money", "Salaries and ratchets"],
   ["releases", "Early releases"],
   ["train-and-trial", "Train and trial"],
@@ -70,8 +83,11 @@ export default function ContractsExplainedPage() {
       <div className="space-y-8 text-slate-300 text-[14.5px] leading-relaxed">
         <Section id="top-30" title="Top 30 and development players">
           <p>
-            Each NRL club registers a top squad of up to 30 players. These are the players the salary cap is built around, and
-            they make up most of the club's NRL team each week.
+            Each NRL club has a top squad of 30 players. The salary cap covers the 30 highest-paid players at each club (see{" "}
+            <a href="#salary-cap" className="font-bold text-white underline decoration-white/30">
+              the salary cap
+            </a>
+            ), and they make up most of the club's NRL team each week.
           </p>
           <p>
             Clubs also keep a smaller development list of younger players on smaller deals. A development player can be
@@ -170,6 +186,68 @@ export default function ContractsExplainedPage() {
             option years are outlined on a club's contract grid and marked PO (player option), CO (club option) or MO
             (mutual option). They aren't counted as contracted seasons.
           </OnFullSet>
+        </Section>
+
+        <Section id="salary-cap" title="The salary cap">
+          <p>
+            Every club has the same cap on what it can pay its top 30. It's made up of a base cap, a $300,000 allowance for
+            veteran and developed players, and a $100,000 allowance for cars:
+          </p>
+          <div className="rounded-xl bg-surface border border-white/[.07] overflow-hidden text-[13.5px]">
+            <div className="grid grid-cols-3 px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-white/[.055]">
+              <span>Season</span>
+              <span className="text-right">Base cap</span>
+              <span className="text-right">Total</span>
+            </div>
+            {CAP.map(([y, base, total]) => (
+              <div key={y} className="grid grid-cols-3 px-3.5 py-2 border-b border-white/[.055] last:border-0 tabular-nums">
+                <span className="text-white font-bold">{y}</span>
+                <span className="text-right">{base}</span>
+                <span className="text-right text-white font-bold">{total}</span>
+              </div>
+            ))}
+          </div>
+          <p>
+            These figures come from the agreement between the NRL and the players' union that runs from 2023 to 2027. The
+            cap from 2028 on is part of the next agreement and hasn't been announced yet.
+          </p>
+          <ul className="list-disc pl-5 space-y-1.5">
+            <li>
+              <b className="text-white">Clubs must spend at least 97.5%</b> of the cap, so no club can sit well under it.
+            </li>
+            <li>
+              <b className="text-white">Contract deadlines:</b> each club must have at least 24 of its top 30 signed by 1
+              November, 28 by the Monday before Round 1, and all 30 by 30 June.
+            </li>
+            <li>
+              <b className="text-white">Veteran and developed player allowance:</b> for players the club developed before they
+              made the NRL, or who have been in its top 30 for at least 8 years, or in a top 30 for at least 10 years across
+              the game.
+            </li>
+            <li>
+              <b className="text-white">Bonuses count too.</b> Match payments are counted using how many NRL games the player
+              played the year before, and other bonuses are counted if he's expected to earn them, such as a State of Origin
+              bonus for a player who played Origin last year.
+            </li>
+            <li>
+              <b className="text-white">Outside the cap:</b> deals with companies that have nothing to do with the club (there's
+              no limit on these, but each must be approved), deals with the NRL's own sponsors, university or TAFE fees,
+              approved traineeships, reasonable relocation costs, payments from representative games and events such as the All Stars,
+              and prize money. Money from anyone paid to get a player to join a club counts toward the cap.
+            </li>
+            <li>
+              <b className="text-white">Policing it:</b> every contract is lodged with the NRL's salary cap auditor, who has 10
+              days to decide whether to register it. Clubs are audited every year, and a club that goes over the cap or makes
+              undisclosed payments is issued a breach notice.
+            </li>
+          </ul>
+          <p className="text-[13px] text-slate-500">
+            Source:{" "}
+            <a href="https://www.nrl.com/operations/integrity/salary-cap/" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+              NRL.com, The Salary Cap
+            </a>
+            ; NRL.com, "NRL Unpacked: How does the salary cap work?" (2022).
+          </p>
         </Section>
 
         <Section id="money" title="Salaries and ratchets">
