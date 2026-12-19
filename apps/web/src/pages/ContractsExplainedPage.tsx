@@ -10,8 +10,9 @@ import { useDocumentMeta } from "../lib/useDocumentMeta";
 // we're sure of. Salary cap figures and rules are from NRL.com's official
 // salary cap page (nrl.com/operations/integrity/salary-cap, read 19 Dec 2026,
 // covering the 2023–27 agreement) and NRL.com's "NRL Unpacked" with the
-// salary cap auditor (29 Apr 2022; only its process details, not its 2022
-// figures). Update the table once the cap for 2028 on is announced.
+// salary cap auditor (29 Apr 2022, article and video transcript; only its
+// process details, not its 2022 figures: $9.4m cap, 95% minimum, $310k
+// average). Update the table once the cap for 2028 on is announced.
 
 const CAP: [number, string, string][] = [
   [2023, "$11.05m", "$11.45m"],
@@ -237,16 +238,30 @@ export default function ContractsExplainedPage() {
             </li>
             <li>
               <b className="text-white">Policing it:</b> every contract is lodged with the NRL's salary cap auditor, who has 10
-              days to decide whether to register it. Clubs are audited every year, and a club that goes over the cap or makes
-              undisclosed payments is issued a breach notice.
+              days to decide whether to register it. A contract can't put the club over the cap, has to be signed and witnessed
+              properly, and has to be negotiated by an accredited agent or a family member unless the player represents
+              himself. The auditor tracks every club's cap position for this season and future ones every day, clubs are
+              audited every year, and a club that goes over the cap or makes undisclosed payments is issued a breach notice.
             </li>
           </ul>
+          <h3 className="font-bold text-[15px] text-white pt-1">How clubs use the cap</h3>
+          <p>
+            Clubs spend it in different ways. Some pay a few stars at the top, which means more players on minimum deals.
+            Others have no true marquee player but plenty paid around the average. Money paid out to players who have left
+            the club early can count against the cap too.
+          </p>
+          <p>
+            The most common myth, according to the NRL's salary cap auditor: when a big-money player leaves, his club doesn't
+            suddenly have all that money free to spend. Most of it has usually gone already, on re-signing other players,
+            contract extensions and bonuses that kicked in.
+          </p>
           <p className="text-[13px] text-slate-500">
             Source:{" "}
             <a href="https://www.nrl.com/operations/integrity/salary-cap/" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
               NRL.com, The Salary Cap
             </a>
-            ; NRL.com, "NRL Unpacked: How does the salary cap work?" (2022).
+            ; NRL.com, "NRL Unpacked: How does the salary cap work?" with salary cap auditor Matthew Faulkner (2022; its
+            figures are out of date, the process isn't).
           </p>
         </Section>
 
