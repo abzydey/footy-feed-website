@@ -1,28 +1,24 @@
-// Weekly market wrap: every tracker move announced Mon 7 – Sun 13 Dec 2026, plus Utoikamanu (Mon 14 Dec, owner)
-// (all confirmed by the clubs; Latu's and Salesa-Leaumoana's releases folded
-// into their new deals). Re-signings show the new seasons the deal adds.
+// Weekly market wrap: every tracker move announced Tue 15 – Sun 20 Dec 2026
+// (Utoikamanu, 14 Dec, was in the previous wrap). Re-signings show the new
+// seasons the deal adds. Bostock is reported and in the cooling-off period.
 const fs = require("fs");
 const { accent, page } = require("../common.cjs");
 // [player, from, to (short), [first, last] (last null = length not reported), kind]  kind: S signed, R re-signed
 const C = [
-  ["Cameron Munster", "Storm", "Rabbitohs", [2028, 2029], "S"],
-  ["Bradman Best", "Knights", "Eels", [2028, 2031], "S"],
-  ["Stefano Utoikamanu", "Storm", "Roosters", [2028, 2031], "S"],
-  ["Liam Martin", "Panthers", "Raiders", [2028, 2030], "S"],
-  ["Blaize Talagi", "Panthers", "Cowboys", [2028, 2030], "S"],
-  ["Caleb Navale", "Sea Eagles", "Chiefs", [2028, 2030], "S"],
-  ["Finau Latu", "Bulldogs", "Knights", [2027, 2029], "S"],
-  ["Elijah Salesa-Leaumoana", "Knights", "Titans", [2027, 2029], "S"],
-  ["Braydon Trindall", "", "Sharks", [2029, 2031], "R"],
-  ["Isaiah Papali'i", "", "Panthers", [2028, 2030], "R"],
-  ["Tom Trbojevic", "", "Sea Eagles", [2028, 2029], "R"],
-  ["Ben Trbojevic", "", "Sea Eagles", [2028, 2029], "R"],
-  ["David Fifita", "", "Rabbitohs", [2028, 2029], "R"],
-  ["Gairo Voro", "", "Chiefs", [2028, 2029], "R"],
-  ["Josh Patston", "", "Titans", [2028, 2028], "R"],
-  ["Bunty Afoa", "", "Tigers", [2027, 2027], "R"],
+  ["Deine Mariner", "Broncos", "Chiefs", [2029, 2030], "S"],
+  ["Phillip Coates", "Broncos", "Storm", [2028, 2029], "S"],
+  ["Sean O'Sullivan", "", "Chiefs", [2028, 2029], "S"],
+  ["Victor Radley", "", "Roosters", [2028, 2031], "R"],
+  ["Jack Williams", "", "Eels", [2028, 2030], "R"],
+  ["Xavier Coates", "", "Storm", [2028, 2029], "R"],
+  ["Nat Butcher", "", "Roosters", [2028, 2029], "R"],
+  ["Jethro Rinakama", "", "Bulldogs", [2028, 2029], "R"],
+  ["Toby Rudolf", "", "Sharks", [2027, 2027], "R"],
 ];
-const R = [];
+const R = [
+  ["Jacob Saifiti", "Knights", "Storm", [2028, 2030], "S"],
+  ["Jack Bostock", "Dolphins", "Knights", [2028, 2030], "S"],
+];
 const name = (s) => (s === "Tigers" ? "Wests Tigers" : s);
 const row = ([p, f, t, u, k], rep) => `<div class="row"><span class="bar" style="background:${accent(t)}"></span><span class="name">${p}${rep ? "<i>*</i>" : ""}</span><span class="move">${k === "R" ? `<em>Re-signed</em> ${name(t)}` : `${f ? `${name(f)} <span class="ar">→</span> ` : `<span class="ar">→</span> `}<b>${name(t)}</b>`}</span><span class="until">${!u ? "TBC" : u[1] == null ? `From ${u[0]}` : u[0] === u[1] ? `${u[0]} only` : `${u[0]}–${String(u[1]).slice(2)}`}</span></div>`;
 const body = `<div class="sec">CONFIRMED BY THE CLUBS <span>SEASONS</span></div>${C.map((r) => row(r, false)).join("")}
@@ -42,4 +38,4 @@ h1{font-size:92px}
 .ar{color:#A855F7;font-weight:800}
 .until{width:140px;text-align:right;font-weight:700;font-size:21px;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
 `;
-fs.writeFileSync(require("path").join(__dirname, "../out/market-wrap.html"), page("MARKET WRAP", "NRL · WEEK OF 7 – 14 DEC", "<b>16 deals this week,</b> all confirmed by the clubs", "", body, "Seasons each deal covers; for re-signings, the seasons added. Full tracker at fullset.au/signings.", css));
+fs.writeFileSync(require("path").join(__dirname, "../out/market-wrap.html"), page("MARKET WRAP", "NRL · WEEK OF 15 – 20 DEC", "<b>11 deals this week,</b> 9 confirmed by the clubs", "", body, "Seasons each deal covers; for re-signings, the seasons added. * Reported, not yet announced by the club (Bostock is in the cooling-off period). Full tracker at fullset.au/signings.", css));
