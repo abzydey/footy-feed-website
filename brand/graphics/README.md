@@ -44,6 +44,13 @@ node brand/graphics/hyperframes/launch-stadium.cjs launch
 cd launch && npx -y hyperframes@0.10.37 check && npx -y hyperframes@0.10.37 render -o ../out/app-launch-ad.mp4
 ```
 
+Weekly market wrap, animated (`hyperframes/market-wrap-video.cjs`, 14 s,
+1080x1350, same data as `templates/market-wrap.cjs`, "Sponsored by House
+Money" in the footer): `npx -y hyperframes@0.10.37 init wrap --non-interactive
+--skip-skills`, then `node brand/graphics/hyperframes/market-wrap-video.cjs wrap
+<fonts-dir>` (Archivo variable + Saira italic 900 woff2 from Google Fonts),
+then check and render as above.
+
 "Set of six" ad (`hyperframes/set-of-six.cjs`, 16 s, 1080x1920 or 1080x1350):
 six tackles, one app feature each, broadcast HUD, payoff THAT'S THE FULL SET.
 Sound: `python3 sfx/set_of_six_audio.py assets/sound.wav` (120 BPM, cuts on

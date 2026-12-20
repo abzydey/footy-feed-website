@@ -15,6 +15,7 @@ const C = [
   ["Jethro Rinakama", "", "Bulldogs", [2028, 2029], "R"],
   ["Toby Rudolf", "", "Sharks", [2027, 2027], "R"],
 ];
+const KICKER = "NRL · WEEK OF 15 – 20 DEC";
 const R = [
   ["Jacob Saifiti", "Knights", "Storm", [2028, 2030], "S"],
   ["Jack Bostock", "Dolphins", "Knights", [2028, 2030], "S"],
@@ -38,4 +39,6 @@ h1{font-size:92px}
 .ar{color:#A855F7;font-weight:800}
 .until{width:140px;text-align:right;font-weight:700;font-size:21px;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
 `;
-fs.writeFileSync(require("path").join(__dirname, "../out/market-wrap.html"), page("MARKET WRAP", "NRL · WEEK OF 15 – 20 DEC", "<b>11 deals this week,</b> 9 confirmed by the clubs", "", body, "Seasons each deal covers; for re-signings, the seasons added. * Reported, not yet announced by the club (Bostock is in the cooling-off period). Full tracker at fullset.au/signings.", css));
+// The animated version (hyperframes/market-wrap-video.cjs) reads the same data.
+module.exports = { C, R, KICKER };
+if (require.main === module) fs.writeFileSync(require("path").join(__dirname, "../out/market-wrap.html"), page("MARKET WRAP", KICKER, "<b>11 deals this week,</b> 9 confirmed by the clubs", "", body, "Seasons each deal covers; for re-signings, the seasons added. * Reported, not yet announced by the club (Bostock is in the cooling-off period). Full tracker at fullset.au/signings.", css));
