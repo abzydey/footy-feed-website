@@ -903,8 +903,13 @@
     "season": 2027,
     "team": "raiders",
     "list": "TOP_30",
-    "salary": 950000,
-    "note": "Player options for 2028 and 2029"
+    "salary": 950000
+   },
+   {
+    "season": 2028,
+    "team": "raiders",
+    "list": "TOP_30",
+    "note": "Player option for 2029"
    }
   ]
  },

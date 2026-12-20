@@ -89,9 +89,11 @@ for n, last, note in [("Tino Fa'asuamaleaui", 2030, "Player option for 2031"), (
 # counts as off contract at the end of 2027 and is on the free agency list.
 drop_after("Dallin Watene-Zelezniak", 2027)
 player("Dallin Watene-Zelezniak")["seasons"][2027]["note"] = "Player option for 2028"
-# Joseph Tapine: player options for 2028 and 2029 (his own interview, March 2026,
-# per the owner, 14 Dec). Options aren't counted as contracted, so he stays a free agent.
-player("Joseph Tapine")["seasons"][2027]["note"] = "Player options for 2028 and 2029"
+# Joseph Tapine: re-signed in March 2026 to the end of 2028 with a player option
+# for 2029 (News Corp via Zero Tackle, 26 Mar 2026; owner, 21 Dec 2026, replacing
+# the 14 Dec ruling of options for 2028 and 2029). Contracted for 2028, so he is
+# not a free agent. An old deal, so no story or tracker entry.
+put("Joseph Tapine", 2028, "raiders", "TOP_30", note="Player option for 2029")
 player("Matthew Timoko")["seasons"][2027]["note"] = "Player option for 2028"
 # Deine Mariner: Broncos to the end of 2027, Chiefs for 2029 and 2030, nothing for
 # 2028 yet (CODE, 16 Dec 2026: the Broncos may offer him a one-year extension).
