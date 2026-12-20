@@ -41,4 +41,6 @@ h1{font-size:92px}
 `;
 // The animated version (hyperframes/market-wrap-video.cjs) reads the same data.
 module.exports = { C, R, KICKER };
-if (require.main === module) fs.writeFileSync(require("path").join(__dirname, "../out/market-wrap.html"), page("MARKET WRAP", KICKER, "<b>11 deals this week,</b> 9 confirmed by the clubs", "", body, "Seasons each deal covers; for re-signings, the seasons added. * Reported, not yet announced by the club (Bostock is in the cooling-off period). Full tracker at fullset.au/signings.", css));
+// Sponsor (owner, 20 Dec 2026): "Sponsored by House Money" in place of fullset.au.
+const SPONSOR = `<div class="spon"><span>SPONSORED BY</span><img src="../../../apps/web/public/partners/house-money-wordmark.png" alt="House Money"></div>`;
+if (require.main === module) fs.writeFileSync(require("path").join(__dirname, "../out/market-wrap.html"), page("MARKET WRAP", KICKER, "<b>11 deals this week,</b> 9 confirmed by the clubs", "", body, "Seasons each deal covers; for re-signings, the seasons added. * Reported, not yet announced by the club (Bostock is in the cooling-off period). Full tracker at fullset.au/signings.", css + ".spon{display:flex;flex-direction:column;align-items:flex-end;gap:9px}.spon span{font-weight:800;font-size:15px;letter-spacing:2.5px;color:rgba(255,255,255,.62)}.foot .spon img{height:46px}").replace("<span>fullset.au</span>", SPONSOR));

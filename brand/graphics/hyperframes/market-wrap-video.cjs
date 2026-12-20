@@ -6,6 +6,8 @@
 //   node brand/graphics/hyperframes/market-wrap-video.cjs wrap <fonts-dir>
 //   cd wrap && npx -y hyperframes@0.10.37 check && npx -y hyperframes@0.10.37 render -o ../out/market-wrap.mp4
 //
+// Sound: python3 brand/graphics/sfx/market_wrap_audio.py <project>/assets/sound.wav <confirmed> <reported>
+// (row counts, so the ticks land on the rows); this script runs it for you.
 // <fonts-dir> holds archivo.woff2 (the Archivo variable font) and
 // saira-900i.woff2 (Saira italic 900), the latin files from Google Fonts.
 const fs = require("fs");
@@ -23,6 +25,7 @@ fs.copyFileSync(path.join(__dirname, "../../fullset-header-lockup.svg"), path.jo
 fs.copyFileSync(path.join(__dirname, "../../../apps/web/public/partners/house-money-wordmark.png"), path.join(A, "house-money.png"));
 
 const DUR = 14;
+require("child_process").execFileSync("python3", [path.join(__dirname, "../sfx/market_wrap_audio.py"), path.join(A, "sound.wav"), String(C.length), String(R.length)], { stdio: "inherit" });
 const name = (s) => (s === "Tigers" ? "Wests Tigers" : s);
 const seasons = (u) => (!u ? "TBC" : u[1] == null ? `From ${u[0]}` : u[0] === u[1] ? `${u[0]} only` : `${u[0]}–${String(u[1]).slice(2)}`);
 const row = ([p, f, t, u, k], i, rep) => `<div class="row" id="r${i}"><span class="bar" style="background:${accent(t)}"></span><span class="name">${p}${rep ? `<i class="ast">*</i>` : ""}</span><span class="move">${k === "R" ? `<em>Re-signed</em> ${name(t)}` : `${f ? `${name(f)} <span class="ar">→</span> ` : `<span class="ar">→</span> `}<b>${name(t)}</b>`}</span><span class="until">${seasons(u)}</span></div>`;
@@ -90,6 +93,7 @@ h1 span{display:inline-block}
     <div id="note">Seasons each deal covers; for re-signings, the seasons added.${R.length ? " * Reported, not yet announced by the club (Bostock is in the cooling-off period)." : ""} Full tracker at fullset.au/signings.</div>
     <div id="foot"><i id="footline"></i><img id="fslock" src="assets/lockup.svg"><div id="spon"><span id="sponby">SPONSORED BY</span><img id="hm" src="assets/house-money.png" alt="House Money"></div></div>
   </div>
+  <audio id="sound" class="clip" src="assets/sound.wav" data-start="0" data-duration="${DUR}" data-track-index="1" data-volume="1"></audio>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
