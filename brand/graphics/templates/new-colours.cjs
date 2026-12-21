@@ -18,7 +18,7 @@ const rows = [
   [720, 620, [["haas", 165], ["munster", 915], ["grant", 540]]],
 ];
 const imgs = rows.map(([top, h, ps], r) => ps.map(([f, x, ph]) =>
-  `<img class="p" style="top:${top}px;height:${ph || h}px;left:${x}px;z-index:${r * 10 + 1}" src="moves/c-${f}.png"${f === "metcalf" ? ' data-f="m"' : f === "pole" ? ' data-f="p"' : ""}>`).join("")).join("");
+  `<img class="p" style="top:${top}px;height:${ph || h}px;left:${x}px;z-index:${r * 10 + 1}" src="moves/c-${f}.png"${f === "metcalf" ? ' data-f="m"' : f === "pole" ? ' data-f="p"' : r === 0 ? ' data-f="b"' : ""}>`).join("")).join("");
 const html = `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Saira:ital,wght@0,700;1,700;1,900&display=swap" rel="stylesheet">
 <style>
@@ -30,6 +30,7 @@ body{width:1080px;height:1350px;background:#0B1533;font-family:Archivo,sans-seri
 .p[data-f=m]{-webkit-mask-image:linear-gradient(to right,transparent,#000 22%),linear-gradient(to bottom,#000 72%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 22%),linear-gradient(to bottom,#000 72%,transparent);mask-composite:intersect}
 .p[data-f=p]{-webkit-mask-image:linear-gradient(to right,transparent,#000 7%),linear-gradient(to bottom,#000 72%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 7%),linear-gradient(to bottom,#000 72%,transparent);mask-composite:intersect}
 .p[data-f=s]{-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,#000 60%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,#000 60%,transparent);mask-composite:intersect}
+.p[data-f=b]{filter:brightness(.9);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 92%);mask-image:linear-gradient(to bottom,#000 55%,transparent 92%)}
 .kick{position:absolute;left:56px;top:50px;z-index:90;font-weight:800;font-size:22px;letter-spacing:5px;color:#A855F7}
 .kick b{display:block;font-family:Saira,sans-serif;font-style:italic;font-weight:900;font-size:58px;letter-spacing:0;color:#fff;line-height:1;margin-top:6px}
 .icon{position:absolute;right:56px;top:50px;height:64px;z-index:90}
