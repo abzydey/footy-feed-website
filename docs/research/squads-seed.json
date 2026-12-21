@@ -8272,8 +8272,8 @@
    {
     "season": 2027,
     "team": "roosters",
-    "list": "DEVELOPMENT",
-    "note": "One-year development deal"
+    "list": "TOP_30",
+    "note": "One-year deal"
    }
   ]
  },
@@ -9603,6 +9603,20 @@
     "season": 2027,
     "team": "dragons",
     "list": "TOP_30"
+   }
+  ]
+ },
+ {
+  "name": "Reece Foley",
+  "slug": "reece-foley",
+  "aliases": [],
+  "position": "Five-eighth",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "roosters",
+    "list": "TOP_30",
+    "note": "Contract length not known"
    }
   ]
  },

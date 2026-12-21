@@ -68,7 +68,7 @@ put("Cody Walker", 2027, "rabbitohs", "TOP_30", note="Club option for 2028")
 for y in (2028, 2029): put("Salesi Foketi", y, "roosters", "TOP_30")
 put("Hugo Hart", 2027, "sea-eagles", "DEVELOPMENT"); put("Hugo Hart", 2028, "sea-eagles", "TOP_30"); drop_after("Hugo Hart", 2028)
 put("Itula Seve", 2027, "roosters", "TOP_30"); put("Itula Seve", 2028, "roosters", "TOP_30"); drop_after("Itula Seve", 2028)
-put("Sam Verrills", 2027, "roosters", "DEVELOPMENT", note="One-year development deal"); drop_after("Sam Verrills", 2027)
+put("Sam Verrills", 2027, "roosters", "DEVELOPMENT", note="One-year deal"); drop_after("Sam Verrills", 2027)
 put("Christopher Petrus", 2027, "eels", "DEVELOPMENT"); put("Christopher Petrus", 2028, "eels", None)
 put("Ryda Talagi", 2027, "eels", "DEVELOPMENT")
 for y in (2028, 2029): put("Ryda Talagi", y, "eels", None)
@@ -143,6 +143,13 @@ put("Oliver Burton", 2027, "dragons", "TOP_30")
 # Winter is on it (development in the source lists). The graphic's
 # "Manulelelua" is Francis Manuleleua and "Matthew Arthur" is Matt Arthur.
 put("Toby Winter", 2027, "knights", "TOP_30")
+# Roosters: the NRL's official 2027 top 30 (as of 21 Dec 2026, 26 names). Sam
+# Verrills is on it (development by the owner's earlier ruling) and so is Reece
+# Foley (five-eighth, played for the Roosters in 2026, missing from the source
+# lists; contract length not known). The graphic's "Bassingthwaite" is Rex
+# Bassingthwaighte.
+put("Sam Verrills", 2027, "roosters", "TOP_30")
+put("Reece Foley", 2027, "roosters", "TOP_30", note="Contract length not known")
 
 # C. Bears 2027 (club squad page + signing reports + follower answers)
 BEARS_27 = "Tyran Wishart,Toby Sexton,Sean Russell,Niwhai Puru,Nick Meaney,Mason Barber,Luke Laulilii,Jonathan Sua,Jack Cole,Harry Newman,Gehamat Shibasaki,Chris Vea'ila,Blake Wilson,Apa Twidle,Tyson Smoothy,Siosifa Talakai,Scott Sorensen,Morgan Smithies,Mikolaj Oledzki,Mavrik Geyer,Luke Smith,Liam Henry,Kit Laulilii,Josh Curran,James McDonnell,Iszac Fa'asuamaleaui,Corey Horsburgh".split(",")
