@@ -17,7 +17,7 @@ const F = {
   gagai: [[.40], 0, .36], garrick: [[.60], .01, .29], gilbert: [[.45], 0, .21],
   grant: [[.23], 0, .29], haas: [[.52], .04, .37], healey: [[.44], 0, .19],
   hiroti: [[.48], 0, .34], isaako: [[.51], 0, .37], koloamatangi: [[.47], .01, .30],
-  luai: [[.52], .02, .42], mann: [[.30], 0, .45], martin: [[.50], 0, .35],
+  luai: [[.39], 0, .46], mann: [[.30], 0, .45], martin: [[.50], 0, .35],
   metcalf: [[.52], 0, .41], munster: [[.32], 0, .27], nikorima: [[.40], 0, .34],
   niukore: [[.42], 0, .29], pezet: [[.44], 0, .34], pole: [[.23], 0, .35],
   "ramien-katoa": [[.39, .72], 0, .27], saifiti: [[.73], .075, .45], talagi: [[.48], 0, .35],
@@ -40,8 +40,8 @@ const imgs = rows.map(([top, hh, m, ps], r) => {
     const [cxs, ht, chin] = F[f], n = cxs.length, [w0, h0] = size(f);
     const h = hh / (chin - ht), w = h * w0 / h0, cx = cxs.reduce((t, c) => t + c, 0) / n;
     const x = m + (u + n / 2) * step - cx * w, y = top - ht * h; u += n;
-    const tag = f === "metcalf" ? ' data-f="m"' : f === "pole" ? ' data-f="p"' : ["warbrick", "nikorima", "hiroti", "garrick"].includes(f) ? ' data-f="s"' : "";
-    return `<img class="p" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;height:${h.toFixed(1)}px;z-index:${r * 10 + 1}" src="moves/c-${f}.png"${tag}>`;
+    const tag = f === "metcalf" ? ' data-f="m"' : ["pole", "luai"].includes(f) ? ' data-f="p"' : ["warbrick", "nikorima", "hiroti", "garrick"].includes(f) ? ' data-f="s"' : "";
+    return `<img class="p" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;height:${h.toFixed(1)}px;z-index:${r * 10 + (f === "luai" ? 0 : 1)}" src="moves/c-${f}.png"${tag}>`;
   }).join("");
 }).join("");
 const html = `<!doctype html><html><head><meta charset="utf-8">
