@@ -6,8 +6,8 @@
 const fs = require("fs"), path = require("path");
 // Rows from the back to the front: [top px, height px, [[file, centre x px], ...]]
 const rows = [
-  [205, 290, [["metcalf", 90], ["healey", 255], ["knights2", 420], ["flegler", 770], ["saifiti", 600], ["cowboys2", 960]]],
-  [300, 350, [["burton", 115], ["drinkwater", 320], ["cowboysduo", 555], ["storm4", 790], ["utoikamanu", 975]]],
+  [205, 290, [["metcalf", 90], ["healey", 255], ["niukore", 420], ["flegler", 770], ["saifiti", 600], ["chan", 960]]],
+  [300, 350, [["burton", 115], ["drinkwater", 320], ["ramien-katoa", 555], ["isaako", 790], ["utoikamanu", 975]]],
   [405, 410, [["gagai", 120], ["gilbert", 330], ["bostock", 540], ["xerri", 760], ["talagi", 960]]],
   [520, 480, [["martin", 640], ["luai", 115], ["eels", 380], ["addo-carr", 840], ["barnett", 1010]]],
   [720, 620, [["haas", 165], ["munster", 915], ["grant", 540]]],
