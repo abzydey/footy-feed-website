@@ -2361,6 +2361,12 @@
     "season": 2028,
     "team": "dolphins",
     "list": "TOP_30"
+   },
+   {
+    "season": 2029,
+    "team": "cowboys",
+    "list": "TOP_30",
+    "reported": true
    }
   ]
  },
