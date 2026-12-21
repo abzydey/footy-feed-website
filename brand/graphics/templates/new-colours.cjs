@@ -11,17 +11,17 @@ const fs = require("fs"), path = require("path");
 // hair top y, chin y]. Group photos list every head's centre x.
 const F = {
   "addo-carr": [[.52], .01, .37], averillo: [[.48], .01, .30], barnett: [[.55], 0, .22],
-  blore: [[.40], 0, .35], bostock: [[.55], .02, .25], brailey: [[.48], 0, .72],
+  blore: [[.40], 0, .35], bostock: [[.55], .02, .25], brailey: [[.52], 0, .20],
   burton: [[.38], 0, .25], chan: [[.47], .01, .35], drinkwater: [[.22], .01, .27],
-  eels: [[.2, .53, .78], 0, .26], flegler: [[.45], 0, .25], frizell: [[.57], 0, .25],
-  gagai: [[.40], 0, .36], garrick: [[.60], .01, .29], gilbert: [[.45], 0, .21],
-  grant: [[.23], 0, .29], haas: [[.52], .04, .37], healey: [[.44], 0, .19],
-  hiroti: [[.48], 0, .34], isaako: [[.51], 0, .37], koloamatangi: [[.47], .01, .30],
-  luai: [[.39], 0, .46], mann: [[.30], 0, .45], martin: [[.50], 0, .35],
-  metcalf: [[.52], 0, .41], munster: [[.32], 0, .27], nikorima: [[.40], 0, .34],
-  niukore: [[.42], 0, .29], pezet: [[.44], 0, .34], pole: [[.23], 0, .35],
-  "ramien-katoa": [[.39, .72], 0, .27], saifiti: [[.73], .075, .45], talagi: [[.48], 0, .35],
-  utoikamanu: [[.63], .01, .29], warbrick: [[.38], 0, .27], xerri: [[.50], .01, .40],
+  eels: [[.2, .53, .78], 0, .26], flegler: [[.45], 0, .25], frizell: [[.67], 0, .29],
+  gagai: [[.52], 0, .24], garrick: [[.60], .01, .29], gilbert: [[.45], 0, .21],
+  grant: [[.23], 0, .29], haas: [[.52], .04, .37], healey: [[.28], .02, .22],
+  hiroti: [[.57], 0, .21], isaako: [[.51], 0, .37], koloamatangi: [[.47], .01, .30],
+  luai: [[.39], 0, .46], mann: [[.37], 0, .22], martin: [[.50], 0, .35],
+  metcalf: [[.52], 0, .41], munster: [[.32], 0, .27], nikorima: [[.50], 0, .36],
+  niukore: [[.42], 0, .29], pezet: [[.73], 0, .31], pole: [[.48], 0, .24],
+  "ramien-katoa": [[.39, .72], 0, .27], saifiti: [[.27], .01, .29], talagi: [[.48], 0, .35],
+  utoikamanu: [[.65], 0, .41], warbrick: [[.33], 0, .38], xerri: [[.50], .01, .40],
 };
 // Rows from the back to the front: [hair-top y, head height, side margin, players].
 // Each row's heads start below the chins of the row behind, so no face is covered.
@@ -40,7 +40,7 @@ const imgs = rows.map(([top, hh, m, ps], r) => {
     const [cxs, ht, chin] = F[f], n = cxs.length, [w0, h0] = size(f);
     const h = hh / (chin - ht), w = h * w0 / h0, cx = cxs.reduce((t, c) => t + c, 0) / n;
     const x = m + (u + n / 2) * step - cx * w, y = top - ht * h; u += n;
-    const tag = f === "metcalf" ? ' data-f="m"' : ["pole", "luai"].includes(f) ? ' data-f="p"' : ["warbrick", "nikorima", "hiroti", "garrick"].includes(f) ? ' data-f="s"' : "";
+    const tag = f === "metcalf" ? ' data-f="m"' : f === "luai" ? ' data-f="p"' : ["garrick"].includes(f) ? ' data-f="s"' : "";
     return `<img class="p" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;height:${h.toFixed(1)}px;z-index:${r * 10 + (f === "luai" ? 0 : 1)}" src="moves/c-${f}.png"${tag}>`;
   }).join("");
 }).join("");
