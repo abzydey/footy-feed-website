@@ -13,7 +13,7 @@ const rows = [
   [205, 290, [["metcalf", 80], ["healey", 235], ["niukore", 390], ["flegler", 735], ["saifiti", 560], ["averillo", 880], ["chan", 1000]]],
   [300, 350, [["burton", 100], ["drinkwater", 290], ["ramien-katoa", 450], ["pole", 690], ["isaako", 850], ["utoikamanu", 1000]]],
   [405, 410, [["gagai", 95], ["gilbert", 280], ["garrick", 440], ["bostock", 600], ["xerri", 790], ["talagi", 980]]],
-  [520, 480, [["martin", 640], ["luai", 115], ["eels", 380], ["pezet", 770], ["addo-carr", 915], ["barnett", 1035]]],
+  [520, 480, [["martin", 640], ["eels", 380], ["luai", 92, 450], ["pezet", 770], ["addo-carr", 915], ["barnett", 1035]]],
   [640, 430, [["koloamatangi", 955]]],
   [720, 620, [["haas", 165], ["munster", 915], ["grant", 540]]],
 ];
