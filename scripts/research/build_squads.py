@@ -174,7 +174,11 @@ for t in db["tr"]:
     p = player(n); seasons = p["seasons"]
     # Deals that start later than the next free season: Mariner joins the Chiefs in 2029 (CODE, 5 Dec).
     LATER_START = {"Deine Mariner": 2029}
+    # Immediate releases: the new deal starts in 2027, replacing the rest of the old one.
+    # Tom Gilbert, Dolphins to Cowboys, three years (CODE, 21 Dec 2026, reported).
+    IMMEDIATE = {"Tom Gilbert"}
     if n in LATER_START: start = LATER_START[n]
+    elif n in IMMEDIATE: start = 2027
     elif to == "png-chiefs" or (to=="perth-bears" and n=="Matt Burton"): start = 2028
     elif t["kind"]=="RE_SIGNED" or t["from"]==to:
         start = 2027 if seasons.get(2027,{}).get("team")==to else 2028
