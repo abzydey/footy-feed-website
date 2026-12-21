@@ -2,19 +2,23 @@
 // a packed crowd shot (back rows smaller and higher, front row biggest).
 // Players are cut-outs in out/moves/c-<name>.png. The jersey edits are RLF's
 // (used with their permission, credited on the image and tagged in the post); the
-// Fonua Pole edit is Big Lez's League's (permission given 21 Dec 2026).
+// Fonua Pole edit is Big Lez's League's; Koloamatangi, Garrick, Pezet, Nikorima, Blore,
+// Frizell, Warbrick, Brailey, Averillo, Hiroti and Mann images used with their
+// creators' permission (21 Dec 2026).
 // node brand/graphics/templates/new-colours.cjs && node brand/graphics/shot.cjs new-colours
 const fs = require("fs"), path = require("path");
 // Rows from the back to the front: [top px, height px, [[file, centre x px], ...]]
 const rows = [
-  [205, 290, [["metcalf", 90], ["healey", 255], ["niukore", 420], ["flegler", 770], ["saifiti", 600], ["chan", 960]]],
+  [150, 0, [["mann", 95, 115], ["brailey", 245, 100], ["warbrick", 395, 140], ["nikorima", 555, 125], ["frizell", 720, 165], ["hiroti", 870, 165], ["blore", 1005, 140]]],
+  [205, 290, [["metcalf", 80], ["healey", 235], ["niukore", 390], ["flegler", 735], ["saifiti", 560], ["averillo", 880], ["chan", 1000]]],
   [300, 350, [["burton", 100], ["drinkwater", 290], ["ramien-katoa", 450], ["pole", 690], ["isaako", 850], ["utoikamanu", 1000]]],
-  [405, 410, [["gagai", 120], ["gilbert", 330], ["bostock", 540], ["xerri", 760], ["talagi", 960]]],
-  [520, 480, [["martin", 640], ["luai", 115], ["eels", 380], ["addo-carr", 840], ["barnett", 1010]]],
+  [405, 410, [["gagai", 95], ["gilbert", 280], ["garrick", 440], ["bostock", 600], ["xerri", 790], ["talagi", 980]]],
+  [520, 480, [["martin", 640], ["luai", 115], ["eels", 380], ["pezet", 770], ["addo-carr", 915], ["barnett", 1035]]],
+  [640, 430, [["koloamatangi", 955]]],
   [720, 620, [["haas", 165], ["munster", 915], ["grant", 540]]],
 ];
-const imgs = rows.map(([top, h, ps], r) => ps.map(([f, x]) =>
-  `<img class="p" style="top:${top}px;height:${h}px;left:${x}px;z-index:${r * 10 + 1}" src="moves/c-${f}.png"${f === "metcalf" ? ' data-f="m"' : f === "pole" ? ' data-f="p"' : ""}>`).join("")).join("");
+const imgs = rows.map(([top, h, ps], r) => ps.map(([f, x, ph]) =>
+  `<img class="p" style="top:${top}px;height:${ph || h}px;left:${x}px;z-index:${r * 10 + 1}" src="moves/c-${f}.png"${f === "metcalf" ? ' data-f="m"' : f === "pole" ? ' data-f="p"' : r === 0 ? ' data-f="s"' : ""}>`).join("")).join("");
 const html = `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Saira:ital,wght@0,700;1,700;1,900&display=swap" rel="stylesheet">
 <style>
@@ -25,6 +29,7 @@ body{width:1080px;height:1350px;background:#0B1533;font-family:Archivo,sans-seri
 .p{position:absolute;transform:translateX(-50%);-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);filter:drop-shadow(0 14px 24px rgba(0,0,0,.55))}
 .p[data-f=m]{-webkit-mask-image:linear-gradient(to right,transparent,#000 22%),linear-gradient(to bottom,#000 72%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 22%),linear-gradient(to bottom,#000 72%,transparent);mask-composite:intersect}
 .p[data-f=p]{-webkit-mask-image:linear-gradient(to right,transparent,#000 7%),linear-gradient(to bottom,#000 72%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 7%),linear-gradient(to bottom,#000 72%,transparent);mask-composite:intersect}
+.p[data-f=s]{-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,#000 60%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,#000 60%,transparent);mask-composite:intersect}
 .kick{position:absolute;left:56px;top:50px;z-index:90;font-weight:800;font-size:22px;letter-spacing:5px;color:#A855F7}
 .kick b{display:block;font-family:Saira,sans-serif;font-style:italic;font-weight:900;font-size:58px;letter-spacing:0;color:#fff;line-height:1;margin-top:6px}
 .icon{position:absolute;right:56px;top:50px;height:64px;z-index:90}
@@ -36,6 +41,6 @@ body{width:1080px;height:1350px;background:#0B1533;font-family:Archivo,sans-seri
 ${imgs}
 <div class="kick">NRL 2027–28<b>NEW COLOURS</b></div><img class="icon" src="../../fullset-appicon.svg">
 <div class="fade"></div>
-<div class="foot"><img src="../../fullset-header-lockup.svg"><span>Edited images: jersey edits by @RLF &amp; Big Lez's League<br>fullset.au</span></div>
+<div class="foot"><img src="../../fullset-header-lockup.svg"><span>Edited images: jersey edits by @RLF, Big Lez's League &amp; others<br>fullset.au</span></div>
 </body></html>`;
 fs.writeFileSync(path.join(__dirname, "../out/new-colours.html"), html);
