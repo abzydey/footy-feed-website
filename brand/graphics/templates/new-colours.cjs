@@ -2,7 +2,7 @@
 // a packed crowd shot (back rows smaller and higher, front row biggest).
 // Players are cut-outs in out/moves/c-<name>.png. The jersey edits are RLF's
 // (used with their permission, credited on the image and tagged in the post); the
-// Fonua Pole edit is Big Lez's League's; Koloamatangi, Garrick, Pezet, Nikorima, Blore,
+// Fonua Pole edit is Big Lez's League's; Koloamatangi, Pezet, Nikorima, Blore,
 // Frizell, Warbrick, Brailey, Averillo, Hiroti and Mann images used with their
 // creators' permission (21 Dec 2026).
 // node brand/graphics/templates/new-colours.cjs && node brand/graphics/shot.cjs new-colours
@@ -14,7 +14,7 @@ const F = {
   blore: [[.40], 0, .35], bostock: [[.55], .02, .25], brailey: [[.52], 0, .20],
   burton: [[.38], 0, .25], chan: [[.47], .01, .35], drinkwater: [[.22], .01, .27],
   "eels-a": [[.50], 0, .29], "eels-b": [[.50], 0, .18], "eels-c": [[.39], 0, .38], flegler: [[.45], 0, .25], frizell: [[.67], 0, .29],
-  gagai: [[.52], 0, .24], garrick: [[.60], .01, .29], gilbert: [[.45], 0, .21],
+  gagai: [[.55], 0, .27], gilbert: [[.45], 0, .21],
   grant: [[.23], 0, .29], haas: [[.52], .04, .37], healey: [[.28], .02, .22],
   hiroti: [[.57], 0, .21], isaako: [[.51], 0, .37], koloamatangi: [[.47], .01, .30],
   luai: [[.51], 0, .39], mann: [[.37], 0, .22], martin: [[.50], 0, .35],
@@ -28,7 +28,7 @@ const F = {
 const rows = [
   [178, 74, 45, ["mann", "brailey", "warbrick", "nikorima", "metcalf", "frizell", "averillo", "hiroti", "blore"]],
   [259, 88, 15, ["burton", "healey", "drinkwater", "ramien-katoa", "chan", "flegler", "saifiti", "niukore", "gagai"]],
-  [354, 106, 45, ["pole", "gilbert", "garrick", "talagi", "pezet", "bostock", "xerri", "isaako"]],
+  [354, 106, 45, ["pole", "gilbert", "talagi", "pezet", "bostock", "xerri", "isaako"]],
   [468, 132, 15, ["martin", "eels-a", "eels-b", "eels-c", "koloamatangi", "addo-carr", "utoikamanu", "barnett"]],
   [612, 205, 55, ["haas", "luai", "grant", "munster"]],
 ];
@@ -40,7 +40,7 @@ const imgs = rows.map(([top, hh, m, ps], r) => {
     const [cxs, ht, chin] = F[f], n = cxs.length, [w0, h0] = size(f);
     const h = hh / (chin - ht), w = h * w0 / h0, cx = cxs.reduce((t, c) => t + c, 0) / n;
     const x = m + (u + n / 2) * step - cx * w, y = top - ht * h; u += n;
-    const tag = f === "metcalf" ? ' data-f="m"' : ["garrick"].includes(f) ? ' data-f="s"' : "";
+    const tag = f === "metcalf" ? ' data-f="m"' : "";
     return `<img class="p" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;height:${h.toFixed(1)}px;z-index:${r * 10 + (f === "luai" ? 0 : 1)}" src="moves/c-${f}.png"${tag}>`;
   }).join("");
 }).join("");
