@@ -303,6 +303,13 @@ for y in (2028, 2029, 2030):
 put("Cooper Bai", 2027, "storm", note="Released early by the Titans to join the Storm for 2027")
 player("Cooper Bai")["seasons"][2027]["list"] = None
 
+# Harry Grant: Titans 2028-2031, about $5m over four years (CODE Sports, Peter
+# Badel and David Riccio, 21 Dec 2026), about $1.25m a season. Club-confirmed
+# signing; the figure is a media report.
+for y in (2028, 2029, 2030, 2031):
+    s = player("Harry Grant")["seasons"].get(y)
+    if s and s.get("team") == "titans": s["salary"] = 1250000
+
 # H. Output
 out = []; slugs = collections.Counter()
 def slugify(s): return re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKD",s.lower()).encode("ascii","ignore").decode()).strip("-")

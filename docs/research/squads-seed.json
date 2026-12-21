@@ -4026,22 +4026,26 @@
    {
     "season": 2028,
     "team": "titans",
-    "list": "TOP_30"
+    "list": "TOP_30",
+    "salary": 1250000
    },
    {
     "season": 2029,
     "team": "titans",
-    "list": "TOP_30"
+    "list": "TOP_30",
+    "salary": 1250000
    },
    {
     "season": 2030,
     "team": "titans",
-    "list": "TOP_30"
+    "list": "TOP_30",
+    "salary": 1250000
    },
    {
     "season": 2031,
     "team": "titans",
-    "list": "TOP_30"
+    "list": "TOP_30",
+    "salary": 1250000
    }
   ]
  },
