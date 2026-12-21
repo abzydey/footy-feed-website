@@ -9,7 +9,7 @@
 const fs = require("fs"), path = require("path");
 // Rows from the back to the front: [top px, height px, [[file, centre x px], ...]]
 const rows = [
-  [150, 0, [["mann", 95, 115], ["brailey", 245, 100], ["warbrick", 395, 140], ["nikorima", 555, 125], ["frizell", 720, 165], ["hiroti", 870, 165], ["blore", 1005, 140]]],
+  [128, 0, [["mann", 160, 150], ["brailey", 318, 120], ["warbrick", 478, 165], ["nikorima", 648, 150], ["frizell", 812, 150], ["hiroti", 925, 175], ["blore", 1022, 140]]],
   [205, 290, [["metcalf", 80], ["healey", 235], ["niukore", 390], ["flegler", 735], ["saifiti", 560], ["averillo", 880], ["chan", 1000]]],
   [300, 350, [["burton", 100], ["drinkwater", 290], ["ramien-katoa", 450], ["pole", 690], ["isaako", 850], ["utoikamanu", 1000]]],
   [405, 410, [["gagai", 95], ["gilbert", 280], ["garrick", 440], ["bostock", 600], ["xerri", 790], ["talagi", 980]]],
@@ -18,7 +18,7 @@ const rows = [
   [720, 620, [["haas", 165], ["munster", 915], ["grant", 540]]],
 ];
 const imgs = rows.map(([top, h, ps], r) => ps.map(([f, x, ph]) =>
-  `<img class="p" style="top:${top}px;height:${ph || h}px;left:${x}px;z-index:${r * 10 + 1}" src="moves/c-${f}.png"${f === "metcalf" ? ' data-f="m"' : f === "pole" ? ' data-f="p"' : r === 0 ? ' data-f="s"' : ""}>`).join("")).join("");
+  `<img class="p" style="top:${top}px;height:${ph || h}px;left:${x}px;z-index:${r * 10 + 1}" src="moves/c-${f}.png"${f === "metcalf" ? ' data-f="m"' : f === "pole" ? ' data-f="p"' : ""}>`).join("")).join("");
 const html = `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Saira:ital,wght@0,700;1,700;1,900&display=swap" rel="stylesheet">
 <style>
