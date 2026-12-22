@@ -278,6 +278,10 @@ for n in ("Ethan Alaia", "Vena Patuki-Case"): put(n, 2027, "raiders", "TOP_30")
 # Raiders' 2027 squad tracker (raiders.com.au, 8 Dec 2026): development players.
 for n in ("Sam Hyne", "Saxon Innes", "Shaun Packer", "Roman Tuaimau"): put(n, 2027, "raiders", "DEVELOPMENT")
 if key("Myles Martin") in P: P[key("Myles Martin")]["seasons"].pop(2027, None)
+# Owner (22 Dec 2026): Myles Martin is still with the Raiders for 2027, but whether
+# it's a development or NSW Cup deal isn't known, so his 2027 list is left unknown.
+put("Myles Martin", 2027, "raiders", note="Still with the Raiders; development or NSW Cup deal not known")
+player("Myles Martin")["seasons"][2027]["list"] = None
 
 # Bunty Afoa: re-signed by the Wests Tigers for 2027 (club, 9 Dec 2026); was on a
 # 2026 development deal and missing from the 2027 source lists. List not stated.
