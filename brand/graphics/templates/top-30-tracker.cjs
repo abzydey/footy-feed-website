@@ -1,7 +1,7 @@
 // 2027 top 30 tracker: which clubs have released their official top 30, and how many names each.
 const fs = require("fs"), path = require("path");
 const { page, accent } = require("../common.cjs");
-const rows = [["Bears",27],["Broncos",28],["Bulldogs",27],["Cowboys",25],["Dolphins",29],["Dragons",27],["Eels"],["Knights",28],["Panthers",27],["Rabbitohs",29],["Raiders",28],["Roosters", 26],["Sea Eagles",27],["Sharks"],["Storm",26],["Titans",28],["Warriors",28],["Tigers",30]];
+const rows = [["Bears",27],["Broncos",28],["Bulldogs",27],["Cowboys",25],["Dolphins",29],["Dragons",27],["Eels"],["Knights",28],["Panthers",27],["Rabbitohs",29],["Raiders",28],["Roosters", 26],["Sea Eagles",26],["Sharks"],["Storm",26],["Titans",28],["Warriors",28],["Tigers",30]];
 const done = rows.filter((r) => r[1]).length;
 const row = ([name, n]) => n ? `
   <div class="row">

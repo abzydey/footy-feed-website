@@ -150,11 +150,10 @@ put("Toby Winter", 2027, "knights", "TOP_30")
 # Bassingthwaighte.
 put("Sam Verrills", 2027, "roosters", "TOP_30")
 put("Reece Foley", 2027, "roosters", "TOP_30", note="Contract length not known")
-# Sea Eagles: the NRL's official 2027 top 30 (as of 22 Dec 2026, 27 names). Jordan
-# Samrani is on it (the source lists have him at the Eels; contract length not
-# known); Josh Feledy is contracted but not on it, so his 2027 list is left
-# unknown (cleared at the end). "Tolu Koula" is Tolutau Koula.
-put("Jordan Samrani", 2027, "sea-eagles", "TOP_30", note="Contract length not known")
+# Sea Eagles: the NRL's official 2027 top 30 (as of 22 Dec 2026, 27 names). It
+# also lists Jordan Samrani, which the owner says is wrong: he stays at the Eels.
+# Josh Feledy is contracted but not on it, so his 2027 list is left unknown
+# (cleared at the end). "Tolu Koula" is Tolutau Koula.
 
 # C. Bears 2027 (club squad page + signing reports + follower answers)
 BEARS_27 = "Tyran Wishart,Toby Sexton,Sean Russell,Niwhai Puru,Nick Meaney,Mason Barber,Luke Laulilii,Jonathan Sua,Jack Cole,Harry Newman,Gehamat Shibasaki,Chris Vea'ila,Blake Wilson,Apa Twidle,Tyson Smoothy,Siosifa Talakai,Scott Sorensen,Morgan Smithies,Mikolaj Oledzki,Mavrik Geyer,Luke Smith,Liam Henry,Kit Laulilii,Josh Curran,James McDonnell,Iszac Fa'asuamaleaui,Corey Horsburgh".split(",")
