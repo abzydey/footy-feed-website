@@ -152,7 +152,7 @@ put("Sam Verrills", 2027, "roosters", "TOP_30")
 put("Reece Foley", 2027, "roosters", "TOP_30", note="Contract length not known")
 # Sea Eagles: the NRL's official 2027 top 30 (as of 22 Dec 2026, 26 names; the
 # first version wrongly listed Jordan Samrani and was corrected). Josh Feledy is
-# contracted but not on it, so his 2027 list is left unknown (cleared at the end).
+# contracted but not on it: development in 2027 by the owner's ruling (see the end).
 # "Tolu Koula" is Tolutau Koula.
 
 # C. Bears 2027 (club squad page + signing reports + follower answers)
@@ -307,8 +307,10 @@ for y in (2028, 2029, 2030):
 put("Cooper Bai", 2027, "storm", note="Released early by the Titans to join the Storm for 2027")
 player("Cooper Bai")["seasons"][2027]["list"] = None
 
-# Sea Eagles: Josh Feledy is contracted for 2027 but off the official top 30 (see B).
-player("Josh Feledy")["seasons"][2027]["list"] = None
+# Sea Eagles: Josh Feledy is off the official 2027 top 30 (see B). Owner's ruling
+# (22 Dec 2026): development in 2027, top 30 in 2028 (extended to 2028 in July).
+put("Josh Feledy", 2027, "sea-eagles", "DEVELOPMENT")
+put("Josh Feledy", 2028, "sea-eagles", "TOP_30")
 
 # Harry Grant: Titans 2028-2031, about $5m over four years (CODE Sports, Peter
 # Badel and David Riccio, 21 Dec 2026), about $1.25m a season. Club-confirmed
