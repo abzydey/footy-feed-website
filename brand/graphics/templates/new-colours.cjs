@@ -13,7 +13,7 @@ const F = {
   "addo-carr": [[.52], .01, .37], averillo: [[.48], .01, .30], barnett: [[.55], 0, .22],
   blore: [[.40], 0, .35], bostock: [[.55], .02, .25], brailey: [[.52], 0, .20],
   burton: [[.38], 0, .25], chan: [[.47], .01, .35], drinkwater: [[.22], .01, .27],
-  "eels-a": [[.50], 0, .29], "eels-b": [[.50], 0, .18], "eels-c": [[.39], 0, .38], flegler: [[.45], 0, .25], frizell: [[.67], 0, .29],
+  best: [[.50], 0, .29], sua: [[.50], 0, .18], leniu: [[.39], 0, .38], flegler: [[.45], 0, .25], frizell: [[.67], 0, .29],
   gagai: [[.55], 0, .27], gilbert: [[.45], 0, .21],
   grant: [[.23], 0, .29], haas: [[.52], .04, .37], healey: [[.28], .02, .22],
   hiroti: [[.57], 0, .21], isaako: [[.51], 0, .37], koloamatangi: [[.47], .01, .30],
@@ -29,7 +29,7 @@ const rows = [
   [178, 74, 45, ["mann", "brailey", "warbrick", "nikorima", "metcalf", "frizell", "averillo", "hiroti", "blore"]],
   [259, 88, 15, ["burton", "healey", "drinkwater", "ramien-katoa", "chan", "flegler", "saifiti", "niukore", "gagai"]],
   [354, 106, 45, ["pole", "gilbert", "talagi", "pezet", "bostock", "xerri", "isaako"]],
-  [468, 132, 15, ["martin", "eels-a", "eels-b", "eels-c", "koloamatangi", "addo-carr", "utoikamanu", "barnett"]],
+  [468, 132, 15, ["martin", "best", "sua", "leniu", "koloamatangi", "addo-carr", "utoikamanu", "barnett"]],
   [612, 205, 55, ["haas", "luai", "grant", "munster"]],
 ];
 const size = (f) => { const b = fs.readFileSync(path.join(__dirname, `../out/moves/c-${f}.png`)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
