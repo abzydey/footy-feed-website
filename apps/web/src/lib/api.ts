@@ -101,7 +101,7 @@ export interface TweetMedia {
 }
 
 // One move in the signings tracker (see the API's Transfer model).
-export type TransferKind = "SIGNED" | "RE_SIGNED" | "RELEASED" | "RETIRED";
+export type TransferKind = "SIGNED" | "RE_SIGNED" | "UPGRADED" | "RELEASED" | "RETIRED";
 export type TransferTeam = Pick<Team, "id" | "name" | "shortName" | "slug" | "primaryColor">;
 export interface Transfer {
   id: string;

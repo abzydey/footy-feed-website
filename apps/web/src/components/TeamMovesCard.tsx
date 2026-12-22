@@ -22,8 +22,8 @@ export default function TeamMovesCard({ teamId, teamSlug, teamName }: { teamId: 
   if (!moves) return null;
 
   const groups: { title: string; list: Transfer[] }[] = [
-    { title: "Gains", list: moves.filter((m) => m.kind === "SIGNED" && m.toTeam?.id === teamId) },
-    { title: "Losses", list: moves.filter((m) => m.kind !== "RE_SIGNED" && m.fromTeam?.id === teamId) },
+    { title: "Gains", list: moves.filter((m) => (m.kind === "SIGNED" || m.kind === "UPGRADED") && m.toTeam?.id === teamId) },
+    { title: "Losses", list: moves.filter((m) => m.kind !== "RE_SIGNED" && m.kind !== "UPGRADED" && m.fromTeam?.id === teamId) },
     { title: "Re-signed", list: moves.filter((m) => m.kind === "RE_SIGNED" && m.toTeam?.id === teamId) },
   ].filter((g) => g.list.length > 0);
 

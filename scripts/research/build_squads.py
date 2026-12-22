@@ -175,7 +175,7 @@ CHIEFS_SAL = {"Sam Walker":1250000,"Jarome Luai":1200000,"Hudson Young":1000000,
 NRL = set(ART_CLUB.values())
 for t in db["tr"]:
     n = clean(t["player"]); to = t["to"]
-    if n in JUNIORS or t["kind"] not in ("SIGNED","RE_SIGNED") or to not in NRL: 
+    if n in JUNIORS or t["kind"] not in ("SIGNED","RE_SIGNED","UPGRADED") or to not in NRL: 
         if t["kind"] in ("RETIRED","RELEASED") or (t["kind"]=="SIGNED" and to not in NRL and t["from"] in NRL):
             p = player(n); last_nrl = 2026 if t["kind"]!="SIGNED" else 2026
             if n not in ("Sean O'Sullivan",): 
@@ -265,6 +265,9 @@ for k, p in P.items():
 # G3. Contract lengths from later reports
 # Luai: two-year Chiefs deal (2028–29) with a player option for 2030 (CODE Sports, 28 Aug 2026).
 put("Jarome Luai", 2029, "png-chiefs", "TOP_30", 1200000, note="Player option for 2030")
+# PNG Chiefs' 2028 development players (nrlpng.co squad page, 22 Dec 2026).
+for n, pos in (("Finley Glare", "Hooker"), ("Morea Morea", "Fullback"), ("Nixon Putt", "Second-row")):
+    put(n, 2028, "png-chiefs", "DEVELOPMENT"); player(n)["position"] = player(n)["position"] or pos
 player("Jarome Luai")["seasons"][2028].pop("note", None)
 
 # Munster: two-year Souths deal from 2028 (club option 2030), confirmed by the Rabbitohs 10 Dec 2026;

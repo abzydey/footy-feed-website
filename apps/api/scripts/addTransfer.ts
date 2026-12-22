@@ -6,7 +6,8 @@
 //   [{ "player": "Joe Chan", "kind": "SIGNED", "from": "storm", "to": "cowboys",
 //      "until": 2028, "headline": "Cowboys sign Storm backrower Joe Chan on two-year deal" }]
 //
-// kind: SIGNED | RE_SIGNED | RELEASED | RETIRED. from/to are Team slugs;
+// kind: SIGNED | RE_SIGNED | UPGRADED | RELEASED | RETIRED (UPGRADED: a feeder or
+// development player moved up to the club's NRL squad, e.g. PNG Hunters to Chiefs). from/to are Team slugs;
 // fromLabel/toLabel cover anywhere that isn't an NRL club ("St Helens",
 // "Rugby union"). until is the last season of the deal, only if the story
 // says it. headline links the move to its Signings story (the newest
@@ -61,6 +62,7 @@ async function main() {
       throw new Error(`Bad move: ${JSON.stringify(m)}`);
     }
     if (m.kind === "SIGNED" && !m.to && !m.toLabel) throw new Error(`SIGNED needs "to" (or "toLabel" for a club outside the NRL): ${m.player}`);
+    if (m.kind === "UPGRADED" && !m.to) throw new Error(`UPGRADED needs "to" (the club that upgraded him): ${m.player}`);
     if (m.kind === "RE_SIGNED" && !m.to) throw new Error(`RE_SIGNED needs "to" (the club they stayed at): ${m.player}`);
     if ((m.kind === "RELEASED" || m.kind === "RETIRED") && !m.from) throw new Error(`${m.kind} needs "from": ${m.player}`);
 

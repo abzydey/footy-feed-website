@@ -7,6 +7,7 @@ import TeamBadge from "./TeamBadge";
 const KIND_LABEL: Record<Transfer["kind"], string> = {
   SIGNED: "Signed",
   RE_SIGNED: "Re-signed",
+  UPGRADED: "Upgraded",
   RELEASED: "Released",
   RETIRED: "Retired",
 };
@@ -16,6 +17,7 @@ const KIND_LABEL: Record<Transfer["kind"], string> = {
 const KIND_CLASS: Record<Transfer["kind"], string> = {
   SIGNED: "text-white bg-white/[.08]",
   RE_SIGNED: "text-brand-violet bg-brand-violet/[.12]",
+  UPGRADED: "text-white bg-white/[.08]",
   RELEASED: "text-white/55 bg-white/[.05]",
   RETIRED: "text-white/55 bg-white/[.05]",
 };
@@ -28,6 +30,7 @@ function routeText(t: Transfer): string {
   const to = name(t.toTeam, t.toLabel);
   if (t.kind === "RE_SIGNED") return `Stays at ${to ?? "club"}`;
   if (t.kind === "SIGNED") return from ? `${from} → ${to}` : `Joins ${to}`;
+  if (t.kind === "UPGRADED") return from && from !== to ? `${from} → ${to}` : `Upgraded by the ${to ?? "club"}`;
   if (t.kind === "RETIRED") return `Retires from ${from}`;
   return to ? `${from} → ${to}` : `Leaves ${from}`;
 }

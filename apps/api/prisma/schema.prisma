@@ -801,6 +801,7 @@ model Transfer {
 enum TransferKind {
   SIGNED
   RE_SIGNED
+  UPGRADED
   RELEASED
   RETIRED
 }

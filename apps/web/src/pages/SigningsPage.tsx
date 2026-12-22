@@ -63,8 +63,8 @@ export default function SigningsPage() {
   const split = useMemo(() => {
     if (!moves || !team) return null;
     return {
-      gains: moves.filter((m) => m.kind === "SIGNED" && m.toTeam?.id === team.id),
-      losses: moves.filter((m) => m.kind !== "RE_SIGNED" && m.fromTeam?.id === team.id),
+      gains: moves.filter((m) => (m.kind === "SIGNED" || m.kind === "UPGRADED") && m.toTeam?.id === team.id),
+      losses: moves.filter((m) => m.kind !== "RE_SIGNED" && m.kind !== "UPGRADED" && m.fromTeam?.id === team.id),
       stayed: moves.filter((m) => m.kind === "RE_SIGNED" && m.toTeam?.id === team.id),
     };
   }, [moves, team]);

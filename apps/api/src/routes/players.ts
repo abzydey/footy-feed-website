@@ -252,8 +252,8 @@ squadsRouter.get("/:teamSlug/summary", async (req, res) => {
     // Same groups as the Off-season moves card below it on the club page
     // (components/TeamMovesCard.tsx), reported deals included and counted.
     moves: {
-      gains: moves.filter((m) => m.kind === "SIGNED" && m.toTeamId === team.id).length,
-      losses: moves.filter((m) => m.kind !== "RE_SIGNED" && m.fromTeamId === team.id).length,
+      gains: moves.filter((m) => (m.kind === "SIGNED" || m.kind === "UPGRADED") && m.toTeamId === team.id).length,
+      losses: moves.filter((m) => m.kind !== "RE_SIGNED" && m.kind !== "UPGRADED" && m.fromTeamId === team.id).length,
       reSigned: moves.filter((m) => m.kind === "RE_SIGNED" && m.toTeamId === team.id).length,
       reported: moves.filter((m) => m.reported).length,
     },

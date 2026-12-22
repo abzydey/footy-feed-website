@@ -23,7 +23,7 @@ export const playerSlug = (name: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 
-const MOVE: Record<Transfer["kind"], string> = { SIGNED: "Signed", RE_SIGNED: "Re-signed", RELEASED: "Released", RETIRED: "Retired" };
+const MOVE: Record<Transfer["kind"], string> = { SIGNED: "Signed", RE_SIGNED: "Re-signed", UPGRADED: "Upgraded", RELEASED: "Released", RETIRED: "Retired" };
 
 export default function PlayersPage() {
   const [agents, setAgents] = useState<FreeAgent[] | null>(null);

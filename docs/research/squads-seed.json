@@ -10482,6 +10482,45 @@
   ]
  },
  {
+  "name": "Finley Glare",
+  "slug": "finley-glare",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Morea Morea",
+  "slug": "morea-morea",
+  "aliases": [],
+  "position": "Fullback",
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Nixon Putt",
+  "slug": "nixon-putt",
+  "aliases": [],
+  "position": "Second-row",
+  "seasons": [
+   {
+    "season": 2028,
+    "team": "png-chiefs",
+    "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
   "name": "Ethan Alaia",
   "slug": "ethan-alaia",
   "aliases": [],

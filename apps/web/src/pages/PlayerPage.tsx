@@ -147,7 +147,7 @@ export default function PlayerPage() {
             {player.transfers.map((t) => (
               <div key={t.id} className="px-4 py-2.5">
                 <div className="text-white text-[14px] font-semibold">
-                  {t.kind === "RE_SIGNED" ? `Re-signed with the ${t.toTeam?.shortName ?? t.toLabel}` : t.kind === "SIGNED" ? `${t.fromTeam?.shortName ?? t.fromLabel ?? "Signed"} → ${t.toTeam?.shortName ?? t.toLabel}` : t.kind === "RETIRED" ? "Retired" : `Released by the ${t.fromTeam?.shortName ?? t.fromLabel}`}
+                  {t.kind === "RE_SIGNED" ? `Re-signed with the ${t.toTeam?.shortName ?? t.toLabel}` : t.kind === "UPGRADED" ? `Upgraded: ${t.fromTeam?.shortName ?? t.fromLabel ? `${t.fromTeam?.shortName ?? t.fromLabel} → ` : ""}${t.toTeam?.shortName ?? t.toLabel}` : t.kind === "SIGNED" ? `${t.fromTeam?.shortName ?? t.fromLabel ?? "Signed"} → ${t.toTeam?.shortName ?? t.toLabel}` : t.kind === "RETIRED" ? "Retired" : `Released by the ${t.fromTeam?.shortName ?? t.fromLabel}`}
                   {t.contractUntil ? `, to ${t.contractUntil}` : ""}
                   {t.reported && <span className="text-brand-violet">*</span>}
                 </div>
