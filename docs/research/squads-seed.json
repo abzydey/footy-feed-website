@@ -3395,7 +3395,7 @@
    {
     "season": 2027,
     "team": "sea-eagles",
-    "list": "TOP_30"
+    "list": null
    },
    {
     "season": 2028,
@@ -6076,8 +6076,9 @@
   "seasons": [
    {
     "season": 2027,
-    "team": "eels",
-    "list": "TOP_30"
+    "team": "sea-eagles",
+    "list": "TOP_30",
+    "note": "Contract length not known"
    }
   ]
  },
