@@ -55,8 +55,8 @@ export default function ClubSnapshot({ teamSlug, onOpenSquad }: { teamSlug: stri
       sub: freeAgents.available ? `${freeAgents.available} still on the market` : "None left on the market",
     });
   tiles.push({
-    label: "Off-season moves",
-    value: `+${moves.gains} / −${moves.losses}`,
+    label: s.seasonMoves ? `${s.seasonMoves.season} ins and outs` : "Off-season moves",
+    value: s.seasonMoves ? `+${s.seasonMoves.ins} / −${s.seasonMoves.outs}` : `+${moves.gains} / −${moves.losses}`,
     sub: [moves.reSigned ? `${moves.reSigned} re-signed` : null, moves.reported ? `${moves.reported} reported` : null].filter(Boolean).join(" · ") || "Gains / losses",
   });
 

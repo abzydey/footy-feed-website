@@ -197,7 +197,7 @@ function ClubCard({ team, leadHeadline }: { team: MyTeam; leadHeadline?: string 
     ? [
         hasSquad ? { value: `${summary.squad.top30}/30`, label: `${summary.season} squad` } : null,
         { value: `${summary.nextSeason.signed}/30`, label: `Signed for ${summary.nextSeason.season}` },
-        { value: `+${summary.moves.gains} −${summary.moves.losses}`, label: "Ins and outs" },
+        summary.seasonMoves ? { value: `+${summary.seasonMoves.ins} −${summary.seasonMoves.outs}`, label: `${summary.seasonMoves.season} ins and outs` } : null,
       ].filter((s): s is { value: string; label: string } => s !== null)
     : null;
   const listed: CardItem[] | undefined = stories

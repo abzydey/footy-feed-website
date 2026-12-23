@@ -246,7 +246,7 @@ squadsRouter.get("/:teamSlug/summary", async (req, res) => {
     prisma.squadSeason.findMany({ where: { teamId: team.id, season: next }, select: { list: true, reported: true } }),
     prisma.transfer.findMany({
       where: { OR: [{ toTeamId: team.id }, { fromTeamId: team.id }] },
-      select: { kind: true, toTeamId: true, fromTeamId: true, reported: true, updatedAt: true },
+      select: { player: true, kind: true, toTeamId: true, fromTeamId: true, reported: true, updatedAt: true },
     }),
     loadFreeAgents(),
     prisma.squadSeason.findFirst({ where: { teamId: team.id }, orderBy: { updatedAt: "desc" }, select: { updatedAt: true } }),
@@ -268,6 +268,25 @@ squadsRouter.get("/:teamSlug/summary", async (req, res) => {
       })
     ).map((r) => r.player.slug)
   );
+  // Confirmed ins and outs for one season (the Chiefs' first is `next`). The
+  // squads say when a move takes effect: a deal from 2028 isn't in or out in 2027.
+  const movesSeason = rows.length ? season : next;
+  const done = moves.filter((m) => !m.reported);
+  const there = new Set(
+    (
+      await prisma.squadPlayer.findMany({
+        where: { seasons: { some: { season: movesSeason, teamId: team.id, reported: false } } },
+        select: { name: true, aliases: true },
+      })
+    ).flatMap((p) => [p.name, ...p.aliases].map((n) => n.toLowerCase()))
+  );
+  const count = (list: typeof done, here: boolean) =>
+    new Set(list.map((m) => m.player.toLowerCase()).filter((n) => there.has(n) === here)).size;
+  const seasonMoves = {
+    season: movesSeason,
+    ins: count(done.filter((m) => m.kind === "SIGNED" && m.toTeamId === team.id), true),
+    outs: count(done.filter((m) => ["SIGNED", "RELEASED", "RETIRED"].includes(m.kind) && m.fromTeamId === team.id), false),
+  };
   const times = [lastSquad?.updatedAt, ...moves.map((m) => m.updatedAt), ...own.map((a) => a.decidedAt)].filter(Boolean) as Date[];
 
   res.json({
@@ -285,6 +304,7 @@ squadsRouter.get("/:teamSlug/summary", async (req, res) => {
       signed: nextRows.filter((r) => !r.reported && r.list !== "DEVELOPMENT").length,
       reported: nextRows.filter((r) => r.reported).length,
     },
+    seasonMoves,
     // Same groups as the Off-season moves card below it on the club page
     // (components/TeamMovesCard.tsx), reported deals included and counted.
     moves: {

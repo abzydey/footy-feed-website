@@ -196,6 +196,7 @@ export interface ClubSummary {
   squad: { top30: number; open: number; development: number; unknownList: number; offContract: number };
   nextSeason: { season: number; signed: number; reported: number };
   moves: { gains: number; losses: number; reSigned: number; reported: number };
+  seasonMoves?: { season: number; ins: number; outs: number }; // confirmed, that season only
   freeAgents: { total: number; available: number; top: { player: string; playerSlug: string | null; reported: boolean }[] };
   updatedAt: string | null;
 }
