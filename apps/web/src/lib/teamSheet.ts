@@ -101,23 +101,3 @@ export function computeChangedNames(initialBody: string | undefined, finalBody: 
   }
   return changed;
 }
-
-// The team as it stands: the newest list that names everyone, minus anyone a
-// later update left out. `later` is that update's text, when it isn't a full
-// list itself (so the field can say it's not the last word).
-export function currentSheet(stages: TeamListStages): { sheet: TeamSheet; stage: "INITIAL" | "TWENTY_FOUR_HOUR" | "FINAL"; changed: Set<string>; out: Set<string>; later: string | null } | null {
-  const order = ["FINAL", "TWENTY_FOUR_HOUR", "INITIAL"] as const;
-  const at = order.findIndex((k) => stages[k] && parseTeamList(stages[k]!.body));
-  if (at < 0) return null;
-  const stage = order[at];
-  const sheet = parseTeamList(stages[stage]!.body)!;
-  if (sheet.starters.length !== 13) return null;
-  const newer = order.slice(0, at).map((k) => stages[k]?.body).filter((b): b is string => Boolean(b));
-  return {
-    sheet,
-    stage,
-    changed: stage === "INITIAL" ? new Set() : computeChangedNames(stages.INITIAL?.body, stages[stage]!.body),
-    out: new Set(newer.flatMap(parseOmittedNames).map((n) => n.toLowerCase())),
-    later: newer[0] ?? null,
-  };
-}
