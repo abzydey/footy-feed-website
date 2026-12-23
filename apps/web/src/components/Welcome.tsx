@@ -5,6 +5,7 @@ import { ALERT_KINDS } from "../lib/alerts";
 import { api, Team } from "../lib/api";
 import { useFollow } from "../lib/follows";
 import { markWelcomed, MyTeam, setMyTeam, useMyTeam } from "../lib/myTeam";
+import { clubIconName, currentAppIcon, setAppIcon } from "../lib/nativeExtras";
 import { tapHaptic } from "../lib/platform";
 import { getStoredFcmToken, needsIosHomeScreenInstall } from "../lib/push";
 import { APP_STORE_URL } from "./AppStoreBadge";
@@ -99,12 +100,19 @@ export default function Welcome({ start, onDone }: { start?: MyTeam; onDone: () 
   );
 }
 
-function ClubReveal({ team, from, onDone }: { team: MyTeam; from: Spot; onDone: () => void }) {
+function ClubReveal({ team, from, onDone: close }: { team: MyTeam; from: Spot; onDone: () => void }) {
   const alerts = useFollow("TEAM", team.id);
   const [had] = useState(alerts.following); // on before they got here
   const [muted, setMuted] = useState<string[]>([]);
   const [finishing, setFinishing] = useState(false);
   const needsApp = needsIosHomeScreenInstall();
+  // iPhone app, last step: the club's app icon too, unless it's already on.
+  const [offerIcon, setOfferIcon] = useState(false);
+  const [step, setStep] = useState<"alerts" | "icon">("alerts");
+  useEffect(() => {
+    currentAppIcon().then((c) => setOfferIcon(c.supported && c.name !== clubIconName(team.slug)));
+  }, [team.slug]);
+  const onDone = () => (offerIcon ? setStep("icon") : close());
   const nameRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => nameRef.current?.focus({ preventScroll: true }), []);
 
@@ -130,7 +138,9 @@ function ClubReveal({ team, from, onDone }: { team: MyTeam; from: Spot; onDone: 
             {team.shortName}
           </h2>
           <div className="reveal-rest mt-auto pt-10">
-            {had ? (
+            {step === "icon" ? (
+              <IconOffer team={team} onDone={close} />
+            ) : had ? (
               <>
                 <p className="mb-5 text-[17px] font-semibold">Your {team.shortName} alerts are on.</p>
                 <button type="button" onClick={onDone} className={WHITE_BUTTON}>
@@ -178,6 +188,42 @@ function ClubReveal({ team, from, onDone }: { team: MyTeam; from: Spot; onDone: 
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function IconOffer({ team, onDone }: { team: MyTeam; onDone: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => headingRef.current?.focus({ preventScroll: true }), []);
+
+  const use = async () => {
+    tapHaptic();
+    setBusy(true);
+    setError(false);
+    try {
+      await setAppIcon(clubIconName(team.slug));
+      onDone();
+    } catch {
+      setError(true);
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="animate-fade-in">
+      <img src={`/app-icons/${team.slug}.webp`} alt="" width={104} height={104} className="rounded-[24px] shadow-[0_14px_34px_rgb(4_9_27/.55)]" />
+      <h3 ref={headingRef} tabIndex={-1} className="mt-6 text-[22px] font-bold leading-tight tracking-[-.01em] outline-none">
+        Want the {team.shortName} icon too?
+      </h3>
+      <p className="mt-1.5 text-[15px] leading-snug text-white/80">It replaces the Full Set icon on your Home Screen. Change it any time under More.</p>
+      {error && <p role="alert" className="mt-3 text-[14px]">That didn't work. You can try again under More.</p>}
+      <button type="button" onClick={use} disabled={busy} className={`${WHITE_BUTTON} mt-6`}>
+        Use this icon
+      </button>
+      <button type="button" onClick={onDone} className="mt-2 w-full py-3 text-[15px] font-bold text-white/80">
+        No thanks
+      </button>
     </div>
   );
 }

@@ -61,4 +61,6 @@ export async function currentAppIcon(): Promise<{ supported: boolean; name: stri
   if (!has("FullSetAppIcon")) return { supported: false, name: null };
   return AppIcon.get().catch(() => ({ supported: false, name: null }));
 }
+// A club's icon, as scripts/app-icon-choices.mjs names it.
+export const clubIconName = (slug: string) => `Icon${slug.replace(/-/g, "")}`;
 export const setAppIcon = (name: string | null) => AppIcon.set({ name });

@@ -295,9 +295,12 @@ the pages stay under More as a record. The notes below are for reference.
   `apps/api/src/lib/liveActivities.ts` (called by the live score poller).
 - Club colours (owner, 23 Dec 2026): with a club picked, links, buttons and
   glows take its colour (`lib/clubTheme.ts`), so `brand-violet` means "the
-  accent", not always purple. The logo stays purple. After changing a club's
+  accent", not always purple. The top bar's logo gets the club's colours behind
+  its FS square (`ClubLogo`; owner asked, 23 Dec 2026): the logo file itself is
+  never changed, and posts, pictures and sharing keep the plain logo. After changing a club's
   accent run `npx tsx scripts/check-club-theme.mjs` (contrast).
-- `/welcome` picks the club; the app opens on it once. `/signings/:id` is a
+- `/welcome` picks the club; the app opens on it once, and on iPhone its last
+  step offers the club's app icon (Apple requires the fan to choose it). `/signings/:id` is a
   confirmed deal's poster: tapping a confirmed deal opens it (reported deals
   and departures still open the player page).
 - Match day (`MatchDay.tsx`): Home leads with your club's game that day. Team

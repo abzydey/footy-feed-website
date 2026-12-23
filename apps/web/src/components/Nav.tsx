@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 
-import BrandLogo from "./BrandLogo";
+import { ClubLogo } from "./BrandLogo";
 import { FooterContent } from "./Footer";
 import ThemePicker from "./ThemePicker";
 import ThemeToggle from "./ThemeToggle";
@@ -140,7 +140,7 @@ export default function Nav() {
             <ThemeToggle className="w-11 h-11" />
           )}
           <Link to="/" aria-label="Full Set home">
-            <BrandLogo className="h-[30px] w-auto" />
+            <ClubLogo className="h-[30px] w-auto" />
           </Link>
           <Link
             to="/search"
@@ -155,7 +155,7 @@ export default function Nav() {
         {/* Computers: logo left, menu, search pill right. */}
         <div className="hidden lg:flex max-w-6xl mx-auto items-center gap-9 px-5 h-[68px]">
           <Link to="/" aria-label="Full Set home" className="shrink-0">
-            <BrandLogo className="h-[32px] w-auto" />
+            <ClubLogo className="h-[32px] w-auto" />
           </Link>
           <nav aria-label="Main" className="flex-1 flex items-center gap-6 h-full">
             {DESKTOP_LINKS.map((link) => (

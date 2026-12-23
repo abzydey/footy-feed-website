@@ -43,7 +43,7 @@ for (const [name, preview, svg] of icons) {
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, "icon.png"), png);
   await writeFile(path.join(dir, "Contents.json"), JSON.stringify({ images: [{ filename: "icon.png", idiom: "universal", platform: "ios", size: "1024x1024" }], info }, null, 2) + "\n");
-  await sharp(png).resize(132, 132).webp({ quality: 86 }).toFile(path.join(PREVIEWS, `${preview}.webp`));
+  await sharp(png).resize(264, 264).webp({ quality: 86 }).toFile(path.join(PREVIEWS, `${preview}.webp`));
 }
-await sharp(path.join(ROOT, "apps/web/public/icon-512.png")).resize(132, 132).webp({ quality: 86 }).toFile(path.join(PREVIEWS, "standard.webp"));
+await sharp(path.join(ROOT, "apps/web/public/icon-512.png")).resize(264, 264).webp({ quality: 86 }).toFile(path.join(PREVIEWS, "standard.webp"));
 console.log(`${icons.length} icons`);

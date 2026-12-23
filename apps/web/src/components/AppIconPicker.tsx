@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 import { api, Team } from "../lib/api";
 import { useMyTeam } from "../lib/myTeam";
-import { currentAppIcon, setAppIcon } from "../lib/nativeExtras";
+import { clubIconName, currentAppIcon, setAppIcon } from "../lib/nativeExtras";
 import { tapHaptic } from "../lib/platform";
 
 // iPhone app only: which icon sits on the Home Screen. The icons and their
@@ -23,7 +23,7 @@ export default function AppIconPicker() {
   const icons = [
     { name: null, image: "standard", label: "Full Set" },
     { name: "IconBlack", image: "black", label: "Black" },
-    ...clubs.map((t) => ({ name: `Icon${t.slug.replace(/-/g, "")}`, image: t.slug, label: t.shortName })),
+    ...clubs.map((t) => ({ name: clubIconName(t.slug), image: t.slug, label: t.shortName })),
   ];
   const pick = async (name: string | null) => {
     tapHaptic();

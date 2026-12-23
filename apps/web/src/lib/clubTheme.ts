@@ -1,4 +1,6 @@
-import { getMyTeam } from "./myTeam";
+import { useEffect, useState } from "react";
+
+import { getMyTeam, MyTeam, useMyTeam } from "./myTeam";
 
 // The site in your club's colours: once a club is picked, links, buttons and
 // highlights take its accent colour and the glow at the top of every page
@@ -77,6 +79,21 @@ export function setClubThemeOn(on: boolean): void {
     // Storage blocked: lasts for this visit.
   }
   applyClubTheme(on ? getMyTeam()?.slug : null);
+  window.dispatchEvent(new CustomEvent(SWITCHED, { detail: on }));
+}
+
+const SWITCHED = "fullset:club-theme";
+
+// The club whose colours are on right now, if any.
+export function useClubTheme(): MyTeam | null {
+  const team = useMyTeam();
+  const [on, setOn] = useState(clubThemeOn);
+  useEffect(() => {
+    const change = (e: Event) => setOn((e as CustomEvent<boolean>).detail);
+    window.addEventListener(SWITCHED, change);
+    return () => window.removeEventListener(SWITCHED, change);
+  }, []);
+  return on ? team : null;
 }
 
 export function applyClubTheme(slug: string | null | undefined): void {
