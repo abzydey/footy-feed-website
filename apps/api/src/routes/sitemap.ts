@@ -25,6 +25,7 @@ const STATIC_PATHS = [
   "/free-agents",
   "/players",
   "/compare",
+  "/best-19",
   "/world-cup",
   "/world-cup/teams",
   "/finals",
@@ -75,6 +76,7 @@ router.get("/", async (_req, res) => {
   const entries = [
     ...STATIC_PATHS.map((p) => urlEntry(p)),
     ...teams.map((t) => urlEntry(`/teams/${t.slug}`, t.updatedAt)),
+    ...teams.map((t) => urlEntry(`/best-19/${t.slug}`)),
     ...games.map((g) => urlEntry(`/games/${g.id}`, g.kickoffAt)),
     ...worldCupMatches.map((m) => urlEntry(`/world-cup/${m.id}`, m.kickoffAt)),
     ...squads.map((s) => urlEntry(`/world-cup/teams/${s.abbr}`, s.updatedAt)),

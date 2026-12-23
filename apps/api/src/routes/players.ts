@@ -61,6 +61,24 @@ router.get("/slugs", async (_req, res) => {
   res.json(await allPlayerSlugs());
 });
 
+// GET /api/players/list — everyone with a contract, just enough to pick a
+// team from (/best-19): his club next season and the one after.
+router.get("/list", async (_req, res) => {
+  const rows = await prisma.squadSeason.findMany({
+    where: { season: { in: [DEFAULT_SQUAD_SEASON, DEFAULT_SQUAD_SEASON + 1] } },
+    select: { season: true, player: { select: { name: true, slug: true, position: true } }, team: { select: { slug: true } } },
+  });
+  const players = new Map<string, { name: string; slug: string; position: string | null; club: string | null; nextClub: string | null }>();
+  for (const r of rows) {
+    const p = players.get(r.player.slug) ?? { ...r.player, club: null, nextClub: null };
+    if (r.season === DEFAULT_SQUAD_SEASON) p.club = r.team.slug;
+    else p.nextClub = r.team.slug;
+    players.set(p.slug, p);
+  }
+  res.set("Cache-Control", "public, max-age=600");
+  res.json({ season: DEFAULT_SQUAD_SEASON, players: [...players.values()].sort((a, b) => a.name.localeCompare(b.name)) });
+});
+
 // GET /api/players/:slug — everything we know about one player.
 router.get("/:slug", async (req, res) => {
   const player = await prisma.squadPlayer.findUnique({
