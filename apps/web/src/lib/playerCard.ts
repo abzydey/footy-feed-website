@@ -1,0 +1,249 @@
+import { PlayerProfile } from "./api";
+import { body, display, fitText, loadImage } from "./canvas";
+import { formatSalary } from "./contracts";
+import { teamColors } from "./teamBadge";
+
+// Pictures of one player, or two side by side, for fans to post: 1080×1350,
+// in the club's colours, the same look as his page. Always the dark look,
+// whatever theme the person uses.
+const W = 1080;
+const H = 1350;
+const PAD = 72;
+const WHITE = "#FFFFFF";
+const SOFT = "rgba(255,255,255,0.78)";
+const LINE = "rgba(255,255,255,0.18)";
+const navy = (alpha: number) => `rgba(11,21,51,${alpha})`;
+const RAKE = Math.tan((16 * Math.PI) / 180);
+
+type Season = PlayerProfile["seasons"][number];
+const currentOf = (p: PlayerProfile): Season | undefined => p.seasons.find((s) => s.season >= 2027) ?? p.seasons[p.seasons.length - 1];
+const colorsOf = (s?: Season) => {
+  const c = s ? teamColors(s.team) : [];
+  return c.length ? c : ["#142048"];
+};
+const split = (name: string) => {
+  const at = name.indexOf(" ");
+  return at < 0 ? ["", name] : [name.slice(0, at), name.slice(at + 1)];
+};
+
+// "Signed to 2031", "Off contract after 2027", with an asterisk while the
+// last season is only a report.
+function headlineFact(p: PlayerProfile): string {
+  const last = p.seasons[p.seasons.length - 1];
+  if (!last) return "No contract on record";
+  return `Signed to the end of ${last.season}${last.reported ? "*" : ""}`;
+}
+
+function nextClub(p: PlayerProfile): Season | undefined {
+  const now = currentOf(p);
+  return p.seasons.find((s) => now && s.season > now.season && s.team.slug !== now.team.slug);
+}
+
+// Club colour, two raked bands fading downwards, navy shade: ClubCanvas.
+function paintClub(ctx: CanvasRenderingContext2D, s: Season | undefined, x: number, y: number, w: number, h: number, shade = 0.82) {
+  const [c1, c2 = WHITE, c3 = c2] = colorsOf(s);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+  ctx.fillStyle = c1;
+  ctx.fillRect(x, y, w, h);
+  const band = (right: number, width: number, color: string) => {
+    const g = ctx.createLinearGradient(0, y, 0, y + h * 0.6);
+    g.addColorStop(0.15, color);
+    g.addColorStop(1, `${color.slice(0, 7)}00`);
+    ctx.fillStyle = g;
+    const left = x + w * right;
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(left + w * width, y);
+    ctx.lineTo(left + w * width - h * RAKE, y + h);
+    ctx.lineTo(left - h * RAKE, y + h);
+    ctx.fill();
+  };
+  band(0.9, 0.12, c2);
+  band(1.06, 0.028, c3);
+  const across = ctx.createLinearGradient(x, 0, x + w, 0);
+  across.addColorStop(0, navy(0.72));
+  across.addColorStop(0.55, navy(0.4));
+  across.addColorStop(1, navy(0.05));
+  ctx.fillStyle = across;
+  ctx.fillRect(x, y, w, h);
+  const up = ctx.createLinearGradient(0, y + h, 0, y);
+  up.addColorStop(0, navy(0.97));
+  up.addColorStop(0.45, navy(shade));
+  up.addColorStop(0.85, navy(0));
+  ctx.fillStyle = up;
+  ctx.fillRect(x, y, w, h);
+  ctx.restore();
+}
+
+async function start(canvas: HTMLCanvasElement) {
+  canvas.width = W;
+  canvas.height = H;
+  await Promise.all([document.fonts.load(display(80)), document.fonts.load(body(600)(30)), document.fonts.load(body(700)(30))]).catch(() => {});
+  const ctx = canvas.getContext("2d")!;
+  ctx.textBaseline = "alphabetic";
+  return ctx;
+}
+
+async function footer(ctx: CanvasRenderingContext2D, note: string | null) {
+  if (note) {
+    ctx.textAlign = "left";
+    ctx.font = body(600)(23);
+    ctx.fillStyle = SOFT;
+    ctx.fillText(note, PAD, H - 158);
+  }
+  ctx.fillStyle = LINE;
+  ctx.fillRect(PAD, H - 128, W - PAD * 2, 2);
+  try {
+    const logo = await loadImage("/brand/fullset-header-lockup.svg");
+    const h = 54;
+    ctx.drawImage(logo, PAD, H - 94, (logo.naturalWidth / logo.naturalHeight) * h, h);
+  } catch {
+    /* the address alone still credits us */
+  }
+  ctx.textAlign = "right";
+  ctx.font = body(700)(27);
+  ctx.fillStyle = SOFT;
+  ctx.fillText("fullset.au", W - PAD, H - 57);
+  ctx.textAlign = "left";
+}
+
+function noteFor(seasons: Season[]): string | null {
+  return (
+    [seasons.some((s) => s.reported) && "* Reported, not yet announced by the club.", seasons.some((s) => s.salary != null) && "Salaries are media reports."]
+      .filter(Boolean)
+      .join(" ") || null
+  );
+}
+
+// The contract bar: a block a season in that club's colours, then "Open".
+function contractBar(ctx: CanvasRenderingContext2D, seasons: Season[], y: number, h: number) {
+  const gap = 12;
+  const n = seasons.length + 1;
+  const w = (W - PAD * 2 - gap * (n - 1)) / n;
+  for (let i = 0; i < n; i++) {
+    const s = seasons[i];
+    const x = PAD + i * (w + gap);
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 18);
+    if (s) {
+      const [c1, c2 = c1] = colorsOf(s);
+      ctx.globalAlpha = s.reported ? 0.5 : 1;
+      ctx.save();
+      ctx.clip();
+      ctx.fillStyle = c1;
+      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = c2;
+      ctx.beginPath();
+      ctx.moveTo(x + w * 0.8, y);
+      ctx.lineTo(x + w, y);
+      ctx.lineTo(x + w, y + h);
+      ctx.lineTo(x + w * 0.8 - h * RAKE, y + h);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 18);
+    if (!s || s.reported) ctx.setLineDash([9, 8]);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = s && !s.reported ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.5)";
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = s ? WHITE : SOFT;
+    ctx.font = display(Math.min(38, w * 0.3));
+    ctx.fillText(String(s ? s.season : seasons[seasons.length - 1].season + 1), x + 2, y + h + 46);
+    ctx.fillStyle = SOFT;
+    ctx.fillText(fitText(ctx, s ? s.team.shortName + (s.reported ? "*" : "") : "Open", w, body(600), 25, 17), x + 2, y + h + 80);
+  }
+}
+
+export async function drawPlayerCard(canvas: HTMLCanvasElement, p: PlayerProfile): Promise<void> {
+  const ctx = await start(canvas);
+  const now = currentOf(p);
+  paintClub(ctx, now, 0, 0, W, H);
+  const [first, last] = split(p.name);
+
+  ctx.fillStyle = SOFT;
+  ctx.fillText(fitText(ctx, [p.position, now?.team.name].filter(Boolean).join(" · "), W - PAD * 2, body(600), 34, 24), PAD, 128);
+  ctx.font = display(68);
+  ctx.fillText(first.toUpperCase(), PAD, 474);
+  ctx.fillStyle = WHITE;
+  ctx.fillText(fitText(ctx, last.toUpperCase(), W - PAD * 2, display, 190, 70), PAD - 4, 634);
+
+  ctx.fillStyle = WHITE;
+  ctx.fillText(fitText(ctx, headlineFact(p), W - PAD * 2, body(700), 50, 34), PAD, 734);
+  const next = nextClub(p);
+  const paid = p.seasons.find((s) => s.salary != null);
+  const facts = [
+    next && `Joins the ${next.team.shortName}${next.reported ? "*" : ""} in ${next.season}`,
+    paid && `${formatSalary(paid.salary!)} in ${paid.season}, as reported`,
+  ].filter((f): f is string => Boolean(f));
+  if (facts.length) {
+    ctx.fillStyle = SOFT;
+    ctx.fillText(fitText(ctx, facts.join(" · "), W - PAD * 2, body(600), 34, 22), PAD, 788);
+  }
+  if (p.seasons.length) contractBar(ctx, p.seasons, 868, 148);
+  await footer(ctx, noteFor(p.seasons));
+}
+
+export async function drawCompareCard(canvas: HTMLCanvasElement, a: PlayerProfile, b: PlayerProfile): Promise<void> {
+  const ctx = await start(canvas);
+  ctx.fillStyle = "#0B1533";
+  ctx.fillRect(0, 0, W, H);
+  const half = W / 2;
+  const top = 560;
+  const sides = [a, b].map((p, i) => ({ p, now: currentOf(p), x: i * half }));
+  for (const { p, now, x } of sides) {
+    paintClub(ctx, now, x, 0, half, top, 0.5);
+    const [first, last] = split(p.name);
+    const left = x + (x ? 40 : PAD);
+    const w = half - PAD - 40;
+    ctx.fillStyle = SOFT;
+    ctx.font = display(38);
+    ctx.fillText(first.toUpperCase(), left, top - 138);
+    ctx.fillStyle = WHITE;
+    ctx.fillText(fitText(ctx, last.toUpperCase(), w, display, 84, 34), left, top - 62);
+  }
+  ctx.fillStyle = "#0B1533";
+  ctx.fillRect(half - 4, 0, 8, top);
+
+  const contracted = (p: PlayerProfile) => {
+    const l = p.seasons[p.seasons.length - 1];
+    return l ? `${l.season}${l.reported ? "*" : ""}` : "–";
+  };
+  const next = (p: PlayerProfile) => {
+    const n = nextClub(p);
+    return n ? `${n.team.shortName}${n.reported ? "*" : ""}, ${n.season}` : "None signed";
+  };
+  // Pay only when both have a figure: one alone isn't a comparison.
+  const paid = (p: PlayerProfile) => p.seasons.find((s) => s.salary != null);
+  const rows: [string, string, string][] = [
+    ["Club", sides[0].now?.team.shortName ?? "–", sides[1].now?.team.shortName ?? "–"],
+    ["Position", a.position ?? "–", b.position ?? "–"],
+    ["Contracted to", contracted(a), contracted(b)],
+    ["Next club", next(a), next(b)],
+  ];
+  const [pa, pb] = [paid(a), paid(b)];
+  if (pa && pb) rows.push(["Reported salary", `${formatSalary(pa.salary!)}, ${pa.season}`, `${formatSalary(pb.salary!)}, ${pb.season}`]);
+  const rowH = Math.min(140, (H - 200 - top) / rows.length);
+  rows.forEach(([label, l, r], i) => {
+    const mid = top + rowH * (i + 0.5) + 8;
+    if (i > 0) {
+      ctx.fillStyle = LINE;
+      ctx.fillRect(PAD, top + rowH * i + 8, W - PAD * 2, 2);
+    }
+    ctx.textAlign = "center";
+    ctx.font = body(600)(26);
+    ctx.fillStyle = SOFT;
+    ctx.fillText(label, half, mid + 9);
+    ctx.fillStyle = WHITE;
+    ctx.textAlign = "left";
+    ctx.fillText(fitText(ctx, l, 330, body(700), 38, 24), PAD, mid + 13);
+    ctx.textAlign = "right";
+    ctx.fillText(fitText(ctx, r, 330, body(700), 38, 24), W - PAD, mid + 13);
+  });
+  await footer(ctx, noteFor([...a.seasons, ...b.seasons].filter((s) => s.reported || (pa && pb && s.salary != null))));
+}

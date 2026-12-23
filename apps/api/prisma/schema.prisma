@@ -437,6 +437,9 @@ model Subscriber {
   email      String? // optional, only if a fan later chooses to add one
   createdAt  DateTime @default(now())
   lastSeenAt DateTime @default(now())
+  // Kinds of alert this fan has switched off (see lib/alertKinds.ts). Empty
+  // = everything, so a kind added later is on for everyone.
+  mutedAlerts String[] @default([]) @map("muted_alerts")
 
   follows       Follow[]
   notifications NotificationLog[]

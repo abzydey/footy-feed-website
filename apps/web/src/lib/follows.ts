@@ -52,6 +52,19 @@ function checkWithServer() {
     .catch(() => (checked = false));
 }
 
+// Everything this device follows, for the Alerts page.
+export function useFollows(): Follows {
+  const [all, setAll] = useState(follows);
+  useEffect(() => {
+    const sync = () => setAll(follows);
+    sync();
+    window.addEventListener(CHANGED, sync);
+    checkWithServer();
+    return () => window.removeEventListener(CHANGED, sync);
+  }, []);
+  return all;
+}
+
 export function useFollow(targetType: TargetType, targetId: string) {
   const key = `${targetType}:${targetId}`;
   const [following, setFollowing] = useState(() => key in follows);

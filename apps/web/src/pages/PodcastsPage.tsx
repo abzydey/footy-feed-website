@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { api, Episode } from "../lib/api";
-import { EpisodeCard, EpisodeCardSkeleton } from "../components/EpisodeCard";
+import PageHero from "../components/ui/PageHero";
+import { EpisodeList } from "../components/EpisodeCard";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
 // NRL Highlights has its own dedicated page (HighlightsPage) — excluded
@@ -48,43 +49,30 @@ export default function PodcastsPage() {
   }, [episodes, channelFilter]);
 
   return (
-    <div className="max-w-3xl mx-auto p-4 space-y-6">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="shrink-0 font-display italic font-black text-[32px] lg:text-[40px] leading-tight tracking-tight text-white">Podcasts</h1>
-        {channels.length > 1 && (
-          <select
-            value={channelFilter}
-            onChange={(e) => setChannelFilter(e.target.value)}
-            className="min-w-0 max-w-[58%] sm:max-w-xs truncate bg-surface border border-white/15 rounded-lg text-[13px] font-semibold text-white pl-3 pr-8 py-2 focus:outline-none focus:border-brand-violet transition-colors duration-150"
-          >
-            <option value="all">All shows</option>
-            {channels.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        )}
-      </div>
-      {error && <p className="text-red-400 text-sm">{error}</p>}
-      {!episodes && !error && (
-        <div className="space-y-2">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <EpisodeCardSkeleton key={i} />
+    <div className="max-w-3xl mx-auto p-4 space-y-5">
+      <PageHero title="Podcasts" subtitle="The latest NRL shows, interviews and analysis." />
+      {!episodes && <div className="h-[44px] rounded-full bg-surface animate-pulse" aria-hidden="true" />}
+      {channels.length > 1 && (
+        <select
+          value={channelFilter}
+          onChange={(e) => setChannelFilter(e.target.value)}
+          aria-label="Choose a show"
+          className="block h-[44px] w-full rounded-full border border-white/[.14] bg-surface pl-4 pr-9 text-[14.5px] font-semibold text-white focus:border-brand-violet focus:outline-none"
+        >
+          <option value="all">All shows</option>
+          {channels.map((c) => (
+            <option key={c.slug} value={c.slug}>
+              {c.name}
+            </option>
           ))}
-        </div>
+        </select>
       )}
+      {error && <p className="text-red-400 text-sm">{error}</p>}
       {filteredEpisodes && filteredEpisodes.length === 0 && (
         <p className="text-slate-500 text-sm">No episodes {channelFilter === "all" ? "yet" : "from this show yet"}.</p>
       )}
 
-      {filteredEpisodes && filteredEpisodes.length > 0 && (
-        <div className="space-y-2">
-          {filteredEpisodes.map((episode) => (
-            <EpisodeCard key={episode.id} episode={episode} />
-          ))}
-        </div>
-      )}
+      {!error && <EpisodeList episodes={filteredEpisodes} />}
     </div>
   );
 }

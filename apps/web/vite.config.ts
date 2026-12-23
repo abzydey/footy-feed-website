@@ -3,6 +3,8 @@ import { createRequire } from "node:module";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
+import { routePreload } from "./vite-route-preload";
+
 const require = createRequire(import.meta.url);
 
 // @capacitor-firebase/messaging marks `firebase` as an optional peer dep
@@ -19,7 +21,7 @@ const require = createRequire(import.meta.url);
 // export. An explicit alias to the real resolved file bypasses Vite's
 // optional-peer-dep interception entirely (alias resolution happens first).
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), routePreload()],
   resolve: {
     alias: {
       "firebase/messaging": require.resolve("firebase/messaging"),

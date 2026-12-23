@@ -14,6 +14,7 @@ export function updatedLabel(iso: string): string {
   return `Updated ${date}, ${time}`;
 }
 
+// Holds its line while loading, so the page below doesn't jump.
 // The line under a data page's title: signings tracker, free agency list.
 export default function LastUpdated({ kind, className = "" }: { kind: keyof DataUpdated; className?: string }) {
   const [iso, setIso] = useState<string | null>(null);
@@ -23,6 +24,5 @@ export default function LastUpdated({ kind, className = "" }: { kind: keyof Data
       .then((d) => setIso(d[kind]))
       .catch(() => {});
   }, [kind]);
-  if (!iso) return null;
-  return <p className={`text-[12px] text-slate-500 ${className}`}>{updatedLabel(iso)}</p>;
+  return <p className={`text-[12px] text-slate-500 ${className}`}>{iso ? updatedLabel(iso) : "\u00a0"}</p>;
 }

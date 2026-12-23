@@ -27,17 +27,18 @@ function PlayIcon({ size = 22 }: { size?: number }) {
 // before were also ~150KB each, a lot for a page of thirty on mobile data.
 // If the video has no thumbnail at all, a branded placeholder shows instead
 // of a black box.
-const THUMB_QUALITIES = ["mqdefault", "hqdefault"] as const;
+const THUMB_QUALITIES = ["mqdefault", "hqdefault"];
+const LARGE_THUMBS = ["maxresdefault", "mqdefault"];
 
-function VideoThumbnail({ url }: { url: string }) {
+function VideoThumbnail({ url, qualities = THUMB_QUALITIES }: { url: string; qualities?: string[] }) {
   const [qualityIndex, setQualityIndex] = useState(0);
   const videoId = getYouTubeVideoId(url);
-  if (!videoId || qualityIndex >= THUMB_QUALITIES.length) {
+  if (!videoId || qualityIndex >= qualities.length) {
     return <span className="absolute inset-0 bg-gradient-to-br from-brand-violet/45 to-surface-alt" />;
   }
   return (
     <img
-      src={`${SITE_URL}/yt/${videoId}/${THUMB_QUALITIES[qualityIndex]}.jpg`}
+      src={`${SITE_URL}/yt/${videoId}/${qualities[qualityIndex]}.jpg`}
       alt=""
       loading="lazy"
       decoding="async"
@@ -52,7 +53,9 @@ function VideoThumbnail({ url }: { url: string }) {
 // tapping one expands it in place to a full-width player, rather than every
 // episode mounting a live YouTube player (or a large always-visible
 // thumbnail) up front.
-export function EpisodeCard({ episode }: { episode: Episode }) {
+// `large`: the newest episode at the top of Podcasts and Highlights, as a
+// full-width picture.
+export function EpisodeCard({ episode, large = false }: { episode: Episode; large?: boolean }) {
   const [playing, setPlaying] = useState(false);
   const embedUrl = getYouTubeEmbedUrl(episode.audioUrl);
   // In the app, play through fullset.au/yt-embed.html: YouTube won't play
@@ -63,7 +66,7 @@ export function EpisodeCard({ episode }: { episode: Episode }) {
 
   if (playing && embedUrl) {
     return (
-      <article className="rounded-xl bg-surface border border-white/10 shadow-card overflow-hidden">
+      <article className="rounded-[22px] bg-surface border border-white/[.07] overflow-hidden">
         <div className="aspect-video bg-black">
           <iframe
             src={playerSrc}
@@ -73,19 +76,45 @@ export function EpisodeCard({ episode }: { episode: Episode }) {
             className="w-full h-full"
           />
         </div>
-        <div className="px-3 py-2.5">
-          <div className="text-[11px] text-slate-500 mb-0.5">
+        <div className="px-4 py-3.5">
+          <div className="text-[12.5px] text-slate-400 mb-1">
             {episode.podcast.name} · {formatDate(episode.publishedAt)}
           </div>
-          <h3 className="font-display font-bold text-sm text-white leading-snug">{episode.title}</h3>
+          <h3 className="font-bold text-[16px] text-white leading-snug">{episode.title}</h3>
         </div>
       </article>
     );
   }
 
+  if (large && embedUrl) {
+    return (
+      <button
+        type="button"
+        onClick={() => setPlaying(true)}
+        aria-label={`Play ${episode.title}`}
+        className="block w-full overflow-hidden rounded-[26px] border border-white/[.07] bg-surface text-left"
+      >
+        <span className="relative block aspect-video bg-black">
+          <VideoThumbnail url={episode.audioUrl} qualities={LARGE_THUMBS} />
+          <span className="absolute inset-0 flex items-center justify-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-violet shadow-[0_6px_24px_rgb(0_0_0/.45)]">
+              <PlayIcon size={22} />
+            </span>
+          </span>
+        </span>
+        <span className="block px-4 pt-3.5 pb-4 lg:px-6 lg:pt-5 lg:pb-6">
+          <span className="block text-[12.5px] text-slate-400">
+            {episode.podcast.name} · {formatDate(episode.publishedAt)}
+          </span>
+          <span className="mt-1 block text-[18px] lg:text-[23px] font-bold leading-snug text-white">{episode.title}</span>
+        </span>
+      </button>
+    );
+  }
+
   const content = (
     <>
-      <div className="relative w-[104px] h-[59px] shrink-0 rounded-lg overflow-hidden bg-black">
+      <div className="relative w-[120px] h-[68px] shrink-0 rounded-xl overflow-hidden bg-black">
         {embedUrl && <VideoThumbnail url={episode.audioUrl} />}
         {embedUrl && (
           <span className="absolute inset-0 flex items-center justify-center bg-black/20">
@@ -96,10 +125,10 @@ export function EpisodeCard({ episode }: { episode: Episode }) {
         )}
       </div>
       <div className="min-w-0 flex-1 py-0.5">
-        <div className="text-[10.5px] text-slate-500 mb-1 truncate">
+        <div className="text-[12px] text-slate-400 mb-1 truncate">
           {episode.podcast.name} · {formatDate(episode.publishedAt)}
         </div>
-        <h3 className="font-display font-bold text-[13px] leading-snug text-white [text-wrap:pretty] line-clamp-2">
+        <h3 className="font-bold text-[14.5px] leading-snug text-white [text-wrap:pretty] line-clamp-2">
           {episode.title}
         </h3>
       </div>
@@ -107,7 +136,7 @@ export function EpisodeCard({ episode }: { episode: Episode }) {
   );
 
   const rowClass =
-    "flex items-start gap-3 w-full text-left rounded-xl bg-surface border border-white/10 shadow-card p-2.5 hover:border-white/20 transition-colors duration-150";
+    "flex items-start gap-3 w-full text-left rounded-[20px] bg-surface border border-white/[.07] p-3 hover:border-white/20 transition-colors duration-150";
 
   if (!embedUrl) {
     return (
@@ -126,13 +155,33 @@ export function EpisodeCard({ episode }: { episode: Episode }) {
 
 export function EpisodeCardSkeleton() {
   return (
-    <div className="flex items-start gap-3 rounded-xl bg-surface border border-white/10 shadow-card p-2.5">
-      <Skeleton className="w-[104px] h-[59px] shrink-0 rounded-lg" />
+    <div className="flex items-start gap-3 rounded-[20px] bg-surface border border-white/[.07] p-3">
+      <Skeleton className="w-[120px] h-[68px] shrink-0 rounded-xl" />
       <div className="flex-1 py-0.5 space-y-1.5">
         <Skeleton className="h-2.5 w-16" />
         <Skeleton className="h-3.5 w-full" />
         <Skeleton className="h-3.5 w-2/3" />
       </div>
+    </div>
+  );
+}
+
+/** Podcasts and Highlights: the newest episode large, the rest as rows. */
+export function EpisodeList({ episodes }: { episodes: Episode[] | null }) {
+  if (!episodes)
+    return (
+      <div className="space-y-3" aria-hidden="true">
+        <Skeleton className="aspect-video w-full !rounded-[26px]" />
+        {Array.from({ length: 5 }).map((_, i) => (
+          <EpisodeCardSkeleton key={i} />
+        ))}
+      </div>
+    );
+  return (
+    <div className="space-y-3">
+      {episodes.map((episode, i) => (
+        <EpisodeCard key={episode.id} episode={episode} large={i === 0} />
+      ))}
     </div>
   );
 }

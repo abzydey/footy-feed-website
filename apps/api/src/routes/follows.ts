@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 
 import { prisma } from "../lib/prisma";
+import { ALERT_KINDS } from "../lib/alertKinds";
 import { GENERAL_NEWS_TARGET_ID } from "../lib/constants";
 
 const router = Router();
@@ -49,6 +50,30 @@ router.post("/", async (req, res) => {
   });
 
   res.status(201).json(follow);
+});
+
+const alertsSchema = z.object({
+  fcmToken: z.string().min(1),
+  muted: z.array(z.enum(ALERT_KINDS)).optional(),
+});
+
+// POST /api/follows/alerts — the kinds of alert this device has switched
+// off; send `muted` to change them. A POST so the token stays out of URLs.
+router.post("/alerts", async (req, res) => {
+  const parsed = alertsSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: parsed.error.flatten() });
+  const { fcmToken, muted } = parsed.data;
+  if (muted === undefined) {
+    const subscriber = await prisma.subscriber.findUnique({ where: { fcmToken } });
+    return res.json({ muted: subscriber?.mutedAlerts ?? [] });
+  }
+  const mutedAlerts = [...new Set(muted)];
+  const subscriber = await prisma.subscriber.upsert({
+    where: { fcmToken },
+    create: { fcmToken, mutedAlerts },
+    update: { mutedAlerts },
+  });
+  res.json({ muted: subscriber.mutedAlerts });
 });
 
 // GET /api/follows/:fcmToken — list what this browser currently follows,

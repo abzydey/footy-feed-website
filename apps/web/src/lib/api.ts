@@ -26,6 +26,21 @@ const CACHEABLE = /^\/(feed|teams|transfers|free-agents|players|squads|injuries|
 const cache = new Map<string, { at: number; data: unknown }>();
 const inflight = new Map<string, Promise<unknown>>();
 
+// The page's own data, written into the HTML by the website's server
+// (middleware.ts), so a first visit opens without waiting for the API. The
+// time check ignores a copy the browser saved from an earlier visit.
+(function readPageData() {
+  try {
+    const el = document.getElementById("fs-data");
+    if (!el?.textContent) return;
+    const { at, data } = JSON.parse(el.textContent) as { at: number; data: Record<string, unknown> };
+    if (Math.abs(Date.now() - at) > 5 * 60 * 1000) return;
+    for (const [path, value] of Object.entries(data)) cache.set(path, { at: Date.now(), data: value });
+  } catch {
+    // Not there or unreadable: the page fetches as usual.
+  }
+})();
+
 export function clearApiCache(): void {
   cache.clear();
 }
@@ -66,7 +81,7 @@ function hasLiveGame(data: unknown): boolean {
 // Fetches in the background what the bottom tabs open with, a few seconds
 // after the app starts, so even the first tap on a tab is instant.
 export function warmTabs(): void {
-  for (const path of ["/feed", "/feed/pinned", "/games", "/teams", "/transfers"]) {
+  for (const path of ["/feed", "/feed/pinned", "/games", "/teams", "/transfers?limit=30"]) {
     fetchAndRemember(path).catch(() => {});
   }
 }
@@ -580,6 +595,9 @@ export const api = {
     request(`/follows`, { method: "POST", body: JSON.stringify({ fcmToken, targetType, targetId }) }),
   unfollow: (id: string) => request(`/follows/${id}`, { method: "DELETE" }),
   myFollows: (fcmToken: string) => request<{ id: string; targetType: string; targetId: string }[]>(`/follows/${fcmToken}`),
+  // Kinds of alert this device has off; pass `muted` to change them.
+  alertChoices: (fcmToken: string, muted?: string[]) =>
+    request<{ muted: string[] }>(`/follows/alerts`, { method: "POST", body: JSON.stringify({ fcmToken, muted }) }),
   adminLogin: (email: string, password: string) =>
     request<{ token: string }>(`/admin/auth/login`, { method: "POST", body: JSON.stringify({ email, password }) }),
   adminListEvents: (token: string) =>

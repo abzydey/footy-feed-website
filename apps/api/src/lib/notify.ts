@@ -1,3 +1,4 @@
+import { kindsOf, wantsAlert } from "./alertKinds";
 import { callBridge } from "./dbBridgeClient";
 import { prisma } from "./prisma";
 import { GENERAL_NEWS_TARGET_ID } from "./constants";
@@ -110,6 +111,7 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
   // updated story (the top 30 hub, renamed and re-alerted as clubs are added)
   // keeps its original createdAt, and a createdAt window sent every fan one
   // alert per club copy (owner, 15 Dec 2026).
+  let isSigning = false;
   if (event.type === "GENERAL_NEWS" || event.type === "TRANSFER") {
     const siblings = await prisma.event.findMany({
       where: {
@@ -118,8 +120,9 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
         headline: event.headline,
         sourceUrl: event.sourceUrl,
       },
-      select: { id: true },
+      select: { id: true, type: true },
     });
+    isSigning = siblings.some((e) => e.type === "TRANSFER");
     if (siblings.length > 0) {
       const alreadySent = await prisma.notificationLog.findMany({
         where: {
@@ -133,7 +136,9 @@ export async function notifyFollowersOfEvent(eventId: string): Promise<void> {
     }
   }
 
-  const subscribers = [...uniqueSubscribers.values()];
+  // Only the kinds of alert each fan has on (the Alerts page).
+  const kinds = kindsOf(event as any, isSigning);
+  const subscribers = [...uniqueSubscribers.values()].filter((s) => wantsAlert(s.mutedAlerts, kinds));
   if (subscribers.length === 0) return;
   const messaging = getFirebaseMessaging();
 

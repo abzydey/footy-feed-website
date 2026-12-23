@@ -43,7 +43,25 @@ interface PageMeta {
   status?: number;
   jsonLd?: object;
   bodyHtml?: string; // pre-rendered content for inside #root
+  // API answers this page already fetched, keyed by path. Written into the
+  // page so the app opens with them instead of asking the API again
+  // (lib/api.ts reads them), which halves a first visit's wait.
+  data?: Record<string, unknown>;
 }
+
+// What each page asks the API for first: the browser starts these while the
+// app is still loading. Must match the app's request paths exactly.
+const PRELOAD: [RegExp, (m: RegExpMatchArray) => string[]][] = [
+  [/^\/$/, () => ["/feed"]],
+  [/^\/news$/, () => ["/feed", "/teams"]],
+  [/^\/signings$/, () => ["/transfers?limit=30", "/teams"]],
+  [/^\/games$/, () => ["/games/current-round", "/games/rounds"]],
+  [/^\/teams$/, () => ["/teams"]],
+  [/^\/free-agents$/, () => ["/free-agents"]],
+  [/^\/ladder$/, () => ["/ladder"]],
+  [/^\/injuries$/, () => ["/injuries"]],
+  [/^\/teams\/([^/]+)$/, (m) => [`/squads/${m[1]}/summary`]],
+];
 
 const STATIC_META: Record<string, Omit<PageMeta, "path">> = {
   "/": {
@@ -64,6 +82,7 @@ const STATIC_META: Record<string, Omit<PageMeta, "path">> = {
   "/injuries": { title: "Injuries", description: "Every NRL club's current injury and availability list in one place — player, status, and details." },
   "/signings": { title: "NRL Signings Tracker", description: "Every confirmed NRL signing, re-signing and departure, club by club." },
   "/players": { title: "NRL Players and Contracts", description: "Find any NRL player's contract, club and reported salary, the biggest names off contract for 2028, and the latest signings." },
+  "/alerts": { title: "Your alerts", description: "Choose your clubs and the kinds of NRL news you want alerts for." },
   "/compare": { title: "Compare NRL Players", description: "Put any two NRL players side by side: club, contract length, reported salary and where they're headed next." },
   "/free-agents": { title: "NRL Free Agency Tracker 2028", description: "Every NRL player off contract at the end of 2027, crossed off as they re-sign or move. Free agency opens November 1." },
   "/world-cup": { title: "Rugby League World Cup 2026", description: "Men's Rugby League World Cup 2026 fixtures, results, pool tables and news." },
@@ -165,6 +184,7 @@ async function metaFor(path: string): Promise<PageMeta> {
         author: { "@type": "Organization", name: "Full Set", url: SITE_URL },
         publisher,
       },
+      data: { [`/articles/${m[1]}`]: a },
       bodyHtml: articleShell(`<h1>${escapeHtml(a.headline)}</h1>${markdownToHtml(a.articleBody ?? a.body)}`),
     };
   }
@@ -190,6 +210,7 @@ async function metaFor(path: string): Promise<PageMeta> {
         ...(s.sourceAuthor ? { author: s.sourceAuthor.split(/,\s*/).map((name) => ({ "@type": "Person", name })) } : {}),
         ...(s.sourceUrl ? { isBasedOn: s.sourceUrl } : {}),
       },
+      data: { [`/feed/${m[1]}`]: s },
       bodyHtml: articleShell(
         `<h1>${escapeHtml(s.headline)}</h1><p>${escapeHtml(s.body)}</p>` +
           (credit ? `<p>By ${escapeHtml(credit)}${s.sourceUrl ? ` — <a href="${escapeHtml(s.sourceUrl)}" rel="nofollow">read the full story</a>` : ""}</p>` : "")
@@ -204,6 +225,7 @@ async function metaFor(path: string): Promise<PageMeta> {
       title: t.team.name,
       description: `${t.team.name} on Full Set — team lists, injury news, fixtures, and ladder position, updated in real time.`,
       path: `/teams/${t.team.slug}`,
+      data: { [`/teams/${m[1]}`]: t },
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "SportsTeam",
@@ -224,6 +246,7 @@ async function metaFor(path: string): Promise<PageMeta> {
       title: `${pl.name} contract`,
       description: `${pl.name}${cur ? ` (${cur.team.name})` : ""}${last ? `: signed to the end of ${last.season}` : ""}. Club by season, reported salary and the latest news on Full Set.`,
       path: `/players/${pl.slug}`,
+      data: { [`/players/${m[1]}`]: pl },
       jsonLd: { "@context": "https://schema.org", "@type": "Person", name: pl.name, ...(cur ? { memberOf: { "@type": "SportsTeam", name: cur.team.name } } : {}), url: `${SITE_URL}/players/${pl.slug}` },
     };
   }
@@ -300,7 +323,7 @@ async function metaFor(path: string): Promise<PageMeta> {
   return notFound(path);
 }
 
-function injectMeta(html: string, meta: PageMeta): string {
+function injectMeta(html: string, meta: PageMeta, reqPath: string): string {
   const title = escapeHtml(`${meta.title} | Full Set`);
   const description = escapeHtml(meta.description);
   const url = escapeHtml(`${SITE_URL}${meta.path}`);
@@ -316,12 +339,19 @@ function injectMeta(html: string, meta: PageMeta): string {
     .replace(/<meta\s+name="twitter:title"[\s\S]*?\/>/, `<meta name="twitter:title" content="${title}" />`)
     .replace(/<meta\s+name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${description}" />`);
 
+  const preload = PRELOAD.flatMap(([re, paths]) => {
+    const m = reqPath.match(re);
+    return m ? paths(m) : [];
+  }).map((p) => `<link rel="preload" as="fetch" href="${escapeHtml(API_URL + p)}" crossorigin="anonymous" />\n`);
   const extra =
+    preload.join("") +
+    (meta.data ? `<script type="application/json" id="fs-data">${JSON.stringify({ at: Date.now(), data: meta.data }).replace(/</g, "\\u003c")}</script>\n` : "") +
     `<link rel="canonical" href="${url}" />\n<meta name="robots" content="${robots}" />\n` +
     (meta.jsonLd ? `<script type="application/ld+json" id="ssr-jsonld">${JSON.stringify(meta.jsonLd).replace(/</g, "\\u003c")}</script>\n` : "");
-  out = out.replace("</head>", `${extra}</head>`);
+  // Functions, not strings: a "$" in a story ("$10 million") is special there.
+  out = out.replace("</head>", () => `${extra}</head>`);
 
-  if (meta.bodyHtml) out = out.replace(/<div id="root"><\/div>/, `<div id="root">${meta.bodyHtml}</div>`);
+  if (meta.bodyHtml) out = out.replace(/<div id="root"><\/div>/, () => `<div id="root">${meta.bodyHtml}</div>`);
   return out;
 }
 
@@ -342,7 +372,7 @@ export default async function middleware(request: Request) {
         return r.text();
       }),
     ]);
-    return new Response(injectMeta(shell, meta), {
+    return new Response(injectMeta(shell, meta, path), {
       status: meta.status ?? 200,
       headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=0, must-revalidate" },
     });

@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { api, Game } from "../lib/api";
-import { RowListSkeleton } from "../components/ui/Skeleton";
+import { CardListSkeleton } from "../components/ui/Skeleton";
 import TeamBadge from "../components/TeamBadge";
+import RoundSwitcher from "../components/ui/RoundSwitcher";
+import PageHero from "../components/ui/PageHero";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { needsLivePolling, usePolling } from "../lib/liveGamePolling";
 import { kickoffTimeTbc } from "../lib/sydneyTime";
@@ -49,17 +51,6 @@ function GameRow({ game }: { game: Game }) {
     </Link>
   );
 }
-
-const ChevronLeft = () => (
-  <svg width="7" height="11" viewBox="0 0 7 11" fill="none" className="shrink-0">
-    <path d="M6 1L1.5 5.5L6 10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const ChevronRight = () => (
-  <svg width="7" height="11" viewBox="0 0 7 11" fill="none" className="shrink-0">
-    <path d="M1 1L5.5 5.5L1 10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
 
 // Defaults to the current round — same definition as Home's next-game card
 // and the Team Lists page (GET /games/current-round: the round of the next
@@ -113,40 +104,14 @@ export default function GamesPage() {
     }
   }, LIVE_POLL_MS);
 
-  const roundIndex = rounds && round ? rounds.indexOf(round) : -1;
-  const hasPrev = roundIndex > 0;
-  const hasNext = rounds !== null && roundIndex >= 0 && roundIndex < rounds.length - 1;
-
   return (
     <div className="max-w-3xl mx-auto p-4 space-y-5">
-      <h1 className="font-display italic font-black text-[32px] lg:text-[40px] leading-tight tracking-tight text-white">Games</h1>
+      <PageHero title="Games" subtitle="Every fixture and result, round by round." />
 
-      {rounds && round && (
-        <div className="flex items-center justify-between gap-2 rounded-full bg-surface border border-white/[.07] px-2 py-1.5">
-          <button
-            type="button"
-            disabled={!hasPrev}
-            onClick={() => hasPrev && setRound(rounds[roundIndex - 1])}
-            className="flex items-center justify-center h-10 w-10 rounded-full text-white/60 hover:text-white hover:bg-white/5 disabled:opacity-30 disabled:hover:bg-transparent transition-colors duration-150"
-            aria-label="Previous round"
-          >
-            <ChevronLeft />
-          </button>
-          <span className="text-[15px] font-bold text-white">{round}</span>
-          <button
-            type="button"
-            disabled={!hasNext}
-            onClick={() => hasNext && setRound(rounds[roundIndex + 1])}
-            className="flex items-center justify-center h-10 w-10 rounded-full text-white/60 hover:text-white hover:bg-white/5 disabled:opacity-30 disabled:hover:bg-transparent transition-colors duration-150"
-            aria-label="Next round"
-          >
-            <ChevronRight />
-          </button>
-        </div>
-      )}
+      <RoundSwitcher rounds={rounds} round={round} onChange={setRound} />
 
       {error && <p className="text-red-400 text-sm">{error}</p>}
-      {!games && !error && <RowListSkeleton count={5} />}
+      {!games && !error && <CardListSkeleton count={8} height="h-[112px]" />}
       {games && games.length === 0 && <p className="text-slate-500 text-sm">No games scheduled yet.</p>}
       <div className="space-y-3">
         {games?.map((game) => (

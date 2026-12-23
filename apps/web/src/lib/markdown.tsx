@@ -36,7 +36,7 @@ export function renderArticleMarkdown(markdown: string): ReactNode {
         const trimmed = block.trim();
         if (trimmed.startsWith("## ")) {
           return (
-            <h2 key={i} className="font-display font-black text-xl sm:text-2xl text-white tracking-tight mt-8 mb-3 first:mt-0">
+            <h2 key={i} className="section-title !text-[22px] sm:!text-[25px] mt-9 mb-3 first:mt-0">
               {renderInline(trimmed.slice(3), `h-${i}`)}
             </h2>
           );
@@ -49,7 +49,7 @@ export function renderArticleMarkdown(markdown: string): ReactNode {
           );
         }
         return (
-          <p key={i} className="text-white/80 text-[15.5px] leading-[1.7] mt-4 first:mt-0 [text-wrap:pretty]">
+          <p key={i} className="text-white/85 text-[17px] leading-[1.65] mt-4 first:mt-0 [text-wrap:pretty]">
             {renderInline(trimmed, `p-${i}`)}
           </p>
         );

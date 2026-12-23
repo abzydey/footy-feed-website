@@ -279,6 +279,15 @@ the pages stay under More as a record. The notes below are for reference.
   for links and actions, not labels. The phone tab bar floats: leave
   `--tab-space` free at the bottom. New loading states hold their space.
 - "My club" on Home is saved on the device only (`lib/myTeam.ts`).
+- Speed (23 Dec 2026): `middleware.ts` writes the page's own data into the
+  HTML (`data`) and preloads its other API calls (`PRELOAD`), and
+  `vite-route-preload.ts` starts the page's files early. A new page that
+  people land on from search or links belongs in both lists.
+- Header logo: the website's copies in `apps/web/public/brand/` are made by
+  `node scripts/web-lockup.mjs` from the master in `brand/`.
+- Alerts: fans switch kinds off at /alerts (`apps/api/src/lib/alertKinds.ts`,
+  same names in `apps/web/src/lib/alerts.ts`). Player and comparison pictures:
+  `apps/web/src/lib/playerCard.ts`.
 - New page? Add it to `apps/web/middleware.ts` (STATIC_META or a pattern)
   too, or search engines are told it doesn't exist.
 - Season switches in `apps/web/src/lib/season.ts` (IN_SEASON,

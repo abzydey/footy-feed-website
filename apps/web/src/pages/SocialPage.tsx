@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { api, EventItem, Team } from "../lib/api";
+import PageHero from "../components/ui/PageHero";
 import EventCard from "../components/EventCard";
 import { FeedSkeleton } from "../components/ui/Skeleton";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
@@ -68,8 +69,9 @@ export default function SocialPage() {
 
   return (
     <div className="max-w-3xl mx-auto p-4 space-y-5">
-      <h1 className="font-display italic font-black text-[32px] lg:text-[40px] leading-tight tracking-tight text-white">Social</h1>
+      <PageHero title="Social" subtitle="The best NRL reactions and chatter from X." />
 
+      {teams.length === 0 && <div className="h-[42px]" aria-hidden="true" />}
       {teams.length > 0 && <TeamChips teams={teams} selectedId={selectedTeamId} onSelect={setSelectedTeamId} />}
 
       {error && <p className="text-red-400 text-sm">{error}</p>}

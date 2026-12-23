@@ -112,9 +112,11 @@ export default function TeamPage() {
   // Whole-season game list for the Fixtures tab — same data source as the
   // Games page/admin, just filtered client-side to this team rather than a
   // dedicated per-team endpoint (the full list is already small enough).
+  // Fetched when that tab is opened: it's the biggest list on the site.
   useEffect(() => {
+    if (teamTab !== "Fixtures" || allGames) return;
     api.listGames().then(setAllGames).catch(() => setAllGames([]));
-  }, []);
+  }, [teamTab, allGames]);
 
   useEffect(() => {
     if (!data) return;
@@ -219,7 +221,7 @@ export default function TeamPage() {
     return { gameId: lastGame.id, letter, ownScore, oppScore, opponentShortName: lastOpponent.shortName };
   })();
   // Brand rule: wins/losses are typographic, never colour-coded.
-  const LAST_RESULT_COLOR: Record<string, string> = { W: "text-white", L: "text-white/60", D: "text-white/60" };
+  const LAST_RESULT_COLOR: Record<string, string> = { W: "text-white", L: "text-white", D: "text-white" };
 
   return (
     <div>
@@ -252,20 +254,20 @@ export default function TeamPage() {
             </h1>
             {!ladderLoaded && <div className="h-4 mt-1.5" aria-hidden="true" />}
             {ladderRow && (
-              <div className="flex items-center gap-2 text-xs font-bold text-white/50 mt-1.5">
+              <div className="flex items-center gap-2 text-[13px] font-semibold text-white/80 mt-1.5">
                 <span>{ordinal(ladderRow.rank)}</span>
-                <span className="w-[3px] h-[3px] rounded-full bg-white/22" />
+                <span className="w-[3px] h-[3px] rounded-full bg-white/40" />
                 <span>
                   {ladderRow.wins}W-{ladderRow.losses}L
                 </span>
-                <span className="w-[3px] h-[3px] rounded-full bg-white/22" />
+                <span className="w-[3px] h-[3px] rounded-full bg-white/40" />
                 <span>{ladderRow.pointsDifferential > 0 ? `+${ladderRow.pointsDifferential}` : ladderRow.pointsDifferential}</span>
               </div>
             )}
             {lastResult && (
               <Link
                 to={`/games/${lastResult.gameId}`}
-                className="block text-xs font-semibold text-white/50 hover:text-white mt-1 transition-colors duration-150"
+                className="block text-[13px] font-semibold text-white/80 hover:text-white mt-1 transition-colors duration-150"
               >
                 Last:{" "}
                 <span className={`font-bold ${LAST_RESULT_COLOR[lastResult.letter]}`}>

@@ -54,6 +54,10 @@ Tag every team genuinely relevant to the story. A player leaving one club
 for another gets both clubs tagged — two Event rows, since an Event only
 carries one team each.
 
+For a signing, run the `TRANSFER` copy before the `GENERAL_NEWS` one: that's
+how alerts know it's a signing, so fans who switched signings off don't get
+it as news.
+
 ## Byline
 
 Format as `By: [Name], [Publication]`. Use the publication alone (no

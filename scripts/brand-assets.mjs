@@ -109,9 +109,8 @@ async function main() {
   await write(path.join(PUBLIC, "icon-512.png"), await render(SVG.appicon, 512, { opaque: true }));
   // Nav drawer icon — shown at 28px, so the seam version
   await write(path.join(PUBLIC, "nav-icon.png"), await render(SVG.appiconSeam, 120, { opaque: true }));
-  // Header logo (BrandLogo.tsx) — the vector header lockup, served as-is
-  await mkdir(path.join(PUBLIC, "brand"), { recursive: true });
-  await copyFile(SVG.headerLockup, path.join(PUBLIC, "brand/fullset-header-lockup.svg"));
+  // Header logo (BrandLogo.tsx): made by scripts/web-lockup.mjs from the
+  // vector header lockup (a smaller download of the same drawing).
   // Large renders for banners / brand pack, from the same vector
   for (const w of [1500, 3000]) {
     await write(path.join(OUT, `header/header-lockup-transparent-${w}.png`), await render(SVG.headerLockup, w));

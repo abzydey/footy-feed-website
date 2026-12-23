@@ -72,6 +72,7 @@ const MORE_LINKS: (NavItem & { group: MoreGroup })[] = [
   { to: "/injuries", label: "Injuries", group: "Match day" },
   { to: "/judiciary", label: "Judiciary", group: "Match day" },
   { to: "/world-cup", label: "World Cup 2026", group: "Match day" },
+  { to: "/alerts", label: "Your alerts", group: "News and shows" },
   { to: "/feed/my-teams", label: "My teams", group: "News and shows" },
   { to: "/feed/top", label: "Top stories", group: "News and shows" },
   { to: "/social", label: "Social", group: "News and shows" },

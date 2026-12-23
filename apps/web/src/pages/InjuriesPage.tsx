@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { api, InjuredPlayer } from "../lib/api";
-import { RowListSkeleton } from "../components/ui/Skeleton";
+import { CardListSkeleton } from "../components/ui/Skeleton";
+import PageHero from "../components/ui/PageHero";
 import TeamBadge from "../components/TeamBadge";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
@@ -49,49 +50,39 @@ export default function InjuriesPage() {
 
   return (
     <div className="max-w-3xl mx-auto p-4 space-y-5">
-      <div>
-        <h1 className="font-display italic font-black text-[32px] lg:text-[40px] leading-tight tracking-tight text-white">Injuries</h1>
-        <p className="text-xs text-slate-500 mt-0.5">Current availability across every club.</p>
-      </div>
+      <PageHero title="Injuries" subtitle="Who's out at every club, and when they're due back." />
 
       {error && <p className="text-red-400 text-sm">{error}</p>}
-      {!players && !error && <RowListSkeleton count={6} />}
+      {!players && !error && <CardListSkeleton count={5} height="h-[190px]" />}
       {players && players.length === 0 && <p className="text-slate-500 text-sm">No injuries reported.</p>}
 
       {grouped.length > 0 && (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {grouped.map(({ teamId, team, rows }) => (
-            <div key={teamId} className="rounded-xl bg-surface border border-white/10 shadow-card p-3">
-              <Link to={`/teams/${team.slug}`} className="flex items-center gap-2 mb-2 w-fit">
+            <section key={teamId} className="rounded-[22px] bg-surface border border-white/[.07] px-4 pt-4 pb-1.5">
+              <Link to={`/teams/${team.slug}`} className="flex items-center gap-3 pb-3">
                 <TeamBadge team={team} size="sm" />
-                <span className="font-display font-bold text-sm text-white hover:text-brand-hover transition-colors duration-150">
-                  {team.shortName}
-                </span>
+                <h2 className="card-title flex-1">{team.shortName}</h2>
+                <span className="text-[13px] font-semibold text-slate-400 tabular-nums">{rows.length}</span>
               </Link>
-              <div className="space-y-1.5">
-                {rows.map((p) => (
-                  <div key={p.id} className="flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      {p.playerSlug ? (
-                        <Link to={`/players/${p.playerSlug}`} className="text-[13px] font-bold text-white hover:text-brand-hover">
-                          {p.name}
-                        </Link>
-                      ) : (
-                        <span className="text-[13px] font-bold text-white">{p.name}</span>
-                      )}
-                      {p.currentStatusNote && (
-                        <span className="text-[12px] text-slate-500"> — {p.currentStatusNote}</span>
-                      )}
-                    </div>
-                    <span
-                      className={`shrink-0 text-[11px] font-extrabold tracking-[.04em] uppercase whitespace-nowrap ${STATUS_COLOR[p.currentStatus] ?? "text-white/50"}`}
-                    >
-                      {p.currentStatus}
-                    </span>
+              {rows.map((p) => (
+                <div key={p.id} className="flex items-center justify-between gap-3 border-t border-white/[.06] py-2.5">
+                  <div className="min-w-0">
+                    {p.playerSlug ? (
+                      <Link to={`/players/${p.playerSlug}`} className="text-[14.5px] font-bold text-white hover:text-brand-hover">
+                        {p.name}
+                      </Link>
+                    ) : (
+                      <span className="text-[14.5px] font-bold text-white">{p.name}</span>
+                    )}
+                    {p.currentStatusNote && <div className="mt-0.5 text-[13px] leading-snug text-slate-400">{p.currentStatusNote}</div>}
                   </div>
-                ))}
-              </div>
-            </div>
+                  <span className={`shrink-0 text-[13px] font-bold whitespace-nowrap ${STATUS_COLOR[p.currentStatus] ?? "text-white/50"}`}>
+                    {p.currentStatus.charAt(0) + p.currentStatus.slice(1).toLowerCase()}
+                  </span>
+                </div>
+              ))}
+            </section>
           ))}
         </div>
       )}

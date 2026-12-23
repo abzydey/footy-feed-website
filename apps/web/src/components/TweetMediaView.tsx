@@ -32,6 +32,8 @@ export default function TweetMediaView({ media }: { media: TweetMedia[] }) {
           src={p.url}
           alt=""
           loading="lazy"
+          // The photo's own shape, so the page doesn't move when it arrives.
+          style={one && p.width && p.height ? { aspectRatio: `${p.width} / ${p.height}` } : undefined}
           className={`block w-full object-cover bg-white/[.04] ${one ? "max-h-[520px]" : "aspect-square"} ${photos.length === 3 && p === photos[0] ? "row-span-2 h-full" : ""}`}
         />
       ))}

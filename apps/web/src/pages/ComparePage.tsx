@@ -3,9 +3,11 @@ import { Link, useSearchParams } from "react-router-dom";
 
 import { api, PlayerProfile } from "../lib/api";
 import { formatSalary } from "../lib/contracts";
+import { drawCompareCard } from "../lib/playerCard";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import ClubCanvas from "../components/ClubCanvas";
 import PlayerSearch from "../components/PlayerSearch";
+import SharePicture from "../components/SharePicture";
 import TeamBadge from "../components/TeamBadge";
 import PageHero from "../components/ui/PageHero";
 
@@ -151,6 +153,9 @@ export default function ComparePage() {
 
       {pa && pb && (
         <>
+          <SharePicture key={`${pa.slug}-${pb.slug}`} name={`fullset-${pa.slug}-v-${pb.slug}`} draw={(c) => drawCompareCard(c, pa, pb)}>
+            Share this comparison
+          </SharePicture>
           <div className="rounded-[22px] bg-surface border border-white/[.07] px-5 divide-y divide-white/[.06]">
             {rows.map((r) => (
               <div key={r.label} className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">

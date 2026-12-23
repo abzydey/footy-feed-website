@@ -3,9 +3,11 @@ import { Link, useParams } from "react-router-dom";
 
 import { api, PlayerProfile, SearchResult } from "../lib/api";
 import { formatSalary, LIST_LABEL } from "../lib/contracts";
+import { drawPlayerCard } from "../lib/playerCard";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import ClubCanvas from "../components/ClubCanvas";
 import ContractTimeline from "../components/ContractTimeline";
+import SharePicture from "../components/SharePicture";
 import TeamBadge from "../components/TeamBadge";
 import { RowListSkeleton } from "../components/ui/Skeleton";
 import NotFoundPage from "./NotFoundPage";
@@ -103,10 +105,15 @@ export default function PlayerPage() {
         </div>
       </div>
       <div className="max-w-3xl mx-auto p-4">
-        <Link to={`/compare?a=${player.slug}`} className="mb-4 flex items-center justify-between rounded-[18px] border border-white/[.07] bg-surface px-4 py-3 text-[14.5px] font-bold text-white">
+        <Link to={`/compare?a=${player.slug}`} className="mb-3 flex items-center justify-between rounded-[18px] border border-white/[.07] bg-surface px-4 py-3 text-[14.5px] font-bold text-white">
           Compare with another player
           <span className="text-brand-violet" aria-hidden="true">→</span>
         </Link>
+        <div className="mb-5">
+          <SharePicture name={`fullset-${player.slug}`} draw={(c) => drawPlayerCard(c, player)}>
+            Share as a picture
+          </SharePicture>
+        </div>
 
       <div className="rounded-2xl bg-surface border border-white/[.07] px-4 py-3.5 mb-5">
         <div className="text-[13px] font-semibold text-slate-400">Contract</div>

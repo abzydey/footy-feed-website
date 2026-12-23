@@ -1,6 +1,6 @@
 import { teamColors } from "../lib/teamBadge";
 
-type CanvasTeam = { slug: string; primaryColor: string | null };
+type CanvasTeam = { slug: string; primaryColor?: string | null };
 
 // Full Set Purple for anything that isn't about one club.
 const LEAGUE = ["#A855F7", "#FFFFFF"];
@@ -8,7 +8,7 @@ const SKEW = "skewX(-16deg)";
 // The bands fade out before the lower half, where the text sits.
 const FADE = "linear-gradient(to bottom, black 20%, transparent 62%)";
 
-const colorsOf = (team?: CanvasTeam | null) => (team?.primaryColor ? teamColors(team) : LEAGUE);
+const colorsOf = (team?: CanvasTeam | null) => (team?.primaryColor ? teamColors({ slug: team.slug, primaryColor: team.primaryColor }) : LEAGUE);
 
 // The app's signature background: a club's colours as two raked bands under a
 // navy shade, so white text always reads on it. With `away`, the two clubs

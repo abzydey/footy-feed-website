@@ -14,7 +14,7 @@ const router = Router();
 router.get("/:slug", async (req, res) => {
   const article = await prisma.event.findUnique({
     where: { slug: req.params.slug },
-    include: { team: { select: { id: true, name: true, shortName: true, slug: true } } },
+    include: { team: { select: { id: true, name: true, shortName: true, slug: true, primaryColor: true } } },
   });
 
   // Also 404 for a real-but-not-an-article event (isOriginalArticle: false

@@ -78,7 +78,7 @@ function nextGameLine(game: Game, team: MyTeam): { title: string; when: string }
   };
 }
 
-// Offered until the club's alerts are on; the club's own page turns them off.
+// Offered until the club's alerts are on; then it links to the Alerts page.
 // iPhone browsers can't get alerts, so there it points to the app.
 function AlertsRow({ team, busy, error, onTap }: { team: MyTeam; busy: boolean; error: string | null; onTap: () => void }) {
   const button = "shrink-0 rounded-full bg-[#fff] px-4 py-2 text-[13px] font-bold text-[#0B1533] disabled:opacity-60";
@@ -145,7 +145,7 @@ function ClubCard({ team, leadHeadline, onChange }: { team: MyTeam; leadHeadline
           <Link to={`/teams/${team.slug}`} className="flex min-w-0 items-center gap-3.5">
             <TeamBadge team={team} size="lg" />
             <span className="min-w-0">
-              <span className="block text-[12.5px] font-semibold text-white/75">{alerts.following ? "My club, alerts on" : "My club"}</span>
+              <span className="block text-[12.5px] font-semibold text-white/75">My club</span>
               <span className={`block font-display italic font-black ${team.shortName.length > 7 ? "text-[25px]" : "text-[32px]"} lg:text-[40px] leading-[1.1] uppercase whitespace-nowrap`}>
                 {team.shortName}
               </span>
@@ -187,7 +187,14 @@ function ClubCard({ team, leadHeadline, onChange }: { team: MyTeam; leadHeadline
           ))}
           {shown?.length === 0 && <p className="py-3 text-[13.5px] text-white/70">No other news from the {team.shortName} right now.</p>}
         </div>
-        {!alerts.following && <AlertsRow team={team} busy={alerts.busy} error={alerts.error} onTap={alerts.toggle} />}
+        {alerts.following ? (
+          <Link to="/alerts" className="flex items-center justify-between border-t border-white/15 py-3.5 text-[13.5px] text-white/80">
+            Alerts are on
+            <span className="font-bold text-white">Choose what you get</span>
+          </Link>
+        ) : (
+          <AlertsRow team={team} busy={alerts.busy} error={alerts.error} onTap={alerts.toggle} />
+        )}
       </div>
     </section>
   );

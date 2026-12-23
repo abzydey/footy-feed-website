@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { api, EventItem } from "../lib/api";
 import { renderArticleMarkdown } from "../lib/markdown";
 import { SITE_URL, useDocumentMeta, useJsonLd } from "../lib/useDocumentMeta";
+import ClubCanvas from "../components/ClubCanvas";
 import ShareButton from "../components/ShareButton";
 import { storyPath } from "../lib/share";
 import { FeedSkeleton } from "../components/ui/Skeleton";
@@ -11,12 +12,6 @@ import { FeedSkeleton } from "../components/ui/Skeleton";
 function formatPublishDate(iso: string) {
   return new Date(iso).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 }
-
-const TYPE_LABEL: Record<string, string> = {
-  NEWS: "News",
-  GENERAL_NEWS: "General NRL News",
-  TRANSFER: "Signings",
-};
 
 // The in-app reading page for a Full Set original article (isOriginalArticle:
 // true, see schema.prisma) — EventCard.tsx routes "Read more" here instead of
@@ -83,55 +78,47 @@ export default function NewsArticlePage() {
 
   if (!article) {
     return (
-      <div className="max-w-2xl mx-auto p-4 pt-6 space-y-4">
-        <div className="h-3 w-24 bg-white/10 rounded animate-pulse" />
-        <div className="h-9 w-full bg-white/10 rounded animate-pulse" />
-        <div className="h-9 w-2/3 bg-white/10 rounded animate-pulse" />
-        <FeedSkeleton count={3} />
+      <div key="loading" className="min-h-screen">
+        <div className="h-[236px] bg-surface animate-pulse" />
+        <div className="max-w-2xl mx-auto px-4 pt-4">
+          <FeedSkeleton count={3} />
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-app">
-      <div className="max-w-2xl mx-auto px-4 pt-8 pb-16">
-        <div className="flex items-center gap-2 mb-4">
-          <span className="card-title">
-            {TYPE_LABEL[article.type] ?? "News"}
+    <article>
+      {/* The headline as a poster in the club's colours (Full Set's purple for
+          a league story), then a plain page made for reading. */}
+      <header className="force-dark relative overflow-hidden pt-12 pb-8 lg:pt-20 lg:pb-12 text-white">
+        <ClubCanvas team={article.team} />
+        <div className="relative max-w-2xl mx-auto px-4">
+          <p className="text-[13.5px] font-semibold text-white/80">
+            Full Set original
+            {article.team && (
+              <>
+                {" · "}
+                <Link to={`/teams/${article.team.slug}`} className="hover:text-white">
+                  {article.team.name}
+                </Link>
+              </>
+            )}
+          </p>
+          <h1 className="mt-3 font-display italic font-black text-[32px] sm:text-[44px] leading-[1.04] tracking-tight text-white [text-wrap:balance]">
+            {article.headline}
+          </h1>
+        </div>
+      </header>
+      <div className="max-w-2xl mx-auto px-4 pt-4 pb-16">
+        <div className="flex items-center justify-between gap-3 border-b border-white/[.08] pb-4 text-[13.5px] text-slate-400">
+          <span>
+            By Full Set, <time dateTime={article.createdAt}>{formatPublishDate(article.createdAt)}</time>
           </span>
-          <span className="w-[3px] h-[3px] rounded-full bg-white/25 shrink-0" />
-          <span className="inline-flex items-center gap-1 text-[9.5px] font-extrabold uppercase tracking-wider text-brand-violet border border-brand-violet/40 bg-brand-violet/10 rounded px-1.5 py-[3px]">
-            Full Set Original
-          </span>
+          <ShareButton path={storyPath(article)} title={article.headline} label className="text-[13.5px]" />
         </div>
 
-        <h1 className="font-display italic font-black text-[28px] sm:text-4xl leading-[1.08] tracking-tight text-white [text-wrap:pretty]">
-          {article.headline}
-        </h1>
-
-        <div className="flex items-center gap-2 mt-4 text-[13px] text-white/50">
-          <span className="font-bold text-white/70">By Full Set</span>
-          <span className="w-[3px] h-[3px] rounded-full bg-white/25 shrink-0" />
-          <time dateTime={article.createdAt}>{formatPublishDate(article.createdAt)}</time>
-          <ShareButton path={storyPath(article)} title={article.headline} label className="ml-auto text-[13px]" />
-        </div>
-
-        {article.team && (
-          <Link
-            to={`/teams/${article.team.slug}`}
-            className="inline-block mt-3 text-xs font-bold text-brand-heliotrope hover:text-white transition-colors duration-150"
-          >
-            {article.team.name}
-          </Link>
-        )}
-
-        {/* Comfortable line length on wide screens comes from the shared
-            max-w-2xl container above, not a second inner width here — this
-            article body is the only thing on the page, so it can just use
-            the full container. */}
-        <div className="mt-8 border-t border-white/[.08] pt-8">
-          {renderArticleMarkdown(article.articleBody ?? "")}
-        </div>
+        <div className="mt-6">{renderArticleMarkdown(article.articleBody ?? "")}</div>
 
         {/* Photos attached to the story (addNews.ts "media"), e.g. our own
             social graphics: shown whole here, one under another, since the
@@ -155,6 +142,6 @@ export default function NewsArticlePage() {
           </div>
         )}
       </div>
-    </div>
+    </article>
   );
 }

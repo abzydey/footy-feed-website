@@ -12,22 +12,22 @@ function formatPenalty(charge: JudiciaryCharge): string {
 // filter, so the two never drift apart in what a charge card looks like.
 export default function JudiciaryChargeCard({ charge: c }: { charge: JudiciaryCharge }) {
   return (
-    <div className="rounded-xl bg-surface border border-white/10 shadow-card p-3">
-      <div className="flex items-center gap-2.5">
+    <div className="rounded-[22px] bg-surface border border-white/[.07] p-4">
+      <div className="flex items-start gap-3">
         <TeamBadge team={c.team} size="sm" />
         <div className="min-w-0 flex-1">
-          <div className="font-display font-bold text-sm text-white truncate">{c.player}</div>
-          <div className="text-[11px] text-slate-500">{c.team.shortName}</div>
+          <div className="text-[16px] font-bold leading-tight text-white">{c.player}</div>
+          <div className="mt-0.5 text-[12.5px] text-slate-400">{c.team.shortName}</div>
         </div>
-        <span className="shrink-0 text-[11px] font-bold text-brand-heliotrope uppercase tracking-wider">
-          {c.grade}
-        </span>
+        <div className="shrink-0 text-right">
+          <div className="font-display italic font-black text-[17px] leading-tight text-white">{formatPenalty(c)}</div>
+          <div className="mt-0.5 text-[12.5px] text-slate-400">{c.grade}</div>
+        </div>
       </div>
-      <p className="text-sm text-slate-300 mt-2">{c.charge}</p>
-      <div className="flex items-center justify-between gap-2 mt-2 text-xs">
-        <span className="text-slate-400">{c.result}</span>
-        <span className="font-bold text-white">{formatPenalty(c)}</span>
-      </div>
+      <p className="mt-3 border-t border-white/[.06] pt-3 text-[14px] leading-snug text-slate-300">
+        {c.charge}
+        {c.result && <span className="text-slate-400"> · {c.result}</span>}
+      </p>
     </div>
   );
 }

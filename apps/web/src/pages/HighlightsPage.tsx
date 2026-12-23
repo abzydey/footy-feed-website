@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 
 import { api, Episode } from "../lib/api";
-import { EpisodeCard, EpisodeCardSkeleton } from "../components/EpisodeCard";
+import PageHero from "../components/ui/PageHero";
+import { EpisodeList } from "../components/EpisodeCard";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
 // The one podcast bucket episodeAutoPoller.ts feeds for match highlights
@@ -28,24 +29,11 @@ export default function HighlightsPage() {
   }, []);
 
   return (
-    <div className="max-w-3xl mx-auto p-4 space-y-6">
-      <h1 className="font-display italic font-black text-[32px] lg:text-[40px] leading-tight tracking-tight text-white">Highlights</h1>
+    <div className="max-w-3xl mx-auto p-4 space-y-5">
+      <PageHero title="Highlights" subtitle="Match highlights, as they're posted." />
       {error && <p className="text-red-400 text-sm">{error}</p>}
-      {!episodes && !error && (
-        <div className="space-y-2">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <EpisodeCardSkeleton key={i} />
-          ))}
-        </div>
-      )}
       {episodes && episodes.length === 0 && <p className="text-slate-500 text-sm">No highlights yet.</p>}
-      {episodes && episodes.length > 0 && (
-        <div className="space-y-2">
-          {episodes.map((episode) => (
-            <EpisodeCard key={episode.id} episode={episode} />
-          ))}
-        </div>
-      )}
+      {!error && <EpisodeList episodes={episodes} />}
     </div>
   );
 }

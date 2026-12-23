@@ -1,5 +1,6 @@
 import { FreeAgent, FreeAgentTier, TransferTeam } from "./api";
 import { teamColors } from "./teamBadge";
+import { body, display, fitText, loadImage, spaced } from "./canvas";
 
 // Free agency: players off contract at the end of 2027 can talk to rival
 // clubs from this moment (1 Nov 2026, Sydney time).
@@ -90,35 +91,6 @@ const PURPLE = "#A855F7";
 const WHITE = "#FFFFFF";
 const MUTED = "rgba(255,255,255,0.42)";
 const SOFT = "rgba(255,255,255,0.62)";
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = reject;
-    img.src = src;
-  });
-}
-
-// Shrinks the font until the text fits, then cuts it with an ellipsis.
-function fitText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, font: (size: number) => string, size: number, min: number) {
-  let s = size;
-  ctx.font = font(s);
-  while (s > min && ctx.measureText(text).width > maxWidth) {
-    s -= 1;
-    ctx.font = font(s);
-  }
-  let t = text;
-  while (t.length > 1 && ctx.measureText(t).width > maxWidth) t = t.slice(0, -2) + "…";
-  return t;
-}
-
-function spaced(ctx: CanvasRenderingContext2D, px: number) {
-  if ("letterSpacing" in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${px}px`;
-}
-
-const display = (size: number) => `italic 900 ${size}px Saira, sans-serif`;
-const body = (weight: number) => (size: number) => `${weight} ${size}px Archivo, sans-serif`;
 
 // "→ BEARS", "RE-SIGNED", "RETIRED" — the short label next to a crossed-off name.
 // compact (the three-column grid) keeps it short so the name still fits.

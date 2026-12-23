@@ -130,6 +130,7 @@ export default function GeneralNewsPage() {
         <FollowButton targetType="LEAGUE" targetId={GENERAL_NEWS_TARGET_ID} />
       </PageHero>
 
+      {teams.length === 0 && <div className="h-[42px]" aria-hidden="true" />}
       {teams.length > 0 && <TeamChips teams={sortedTeams} selectedId={selectedTeamId} onSelect={setSelectedTeamId} />}
 
       <section>

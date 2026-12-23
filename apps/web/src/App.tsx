@@ -46,6 +46,7 @@ const AboutPage = lazy(() => import("./pages/AboutPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 const TermsPage = lazy(() => import("./pages/TermsPage"));
 const ContractsExplainedPage = lazy(() => import("./pages/ContractsExplainedPage"));
+const AlertsPage = lazy(() => import("./pages/AlertsPage"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
 
 // Maps a route to one of the fixed page labels the backend tracks (see
@@ -142,8 +143,9 @@ export default function App() {
         <Nav />
         <PullToRefresh />
         <OfflineNotice />
-        {/* Keyed on the path so each page animates in like an app screen. */}
-        <main key={location.pathname} className={entrance}>
+        {/* At least a screen tall, so the footer never jumps up while a page loads.
+            Keyed on the path so each page animates in like an app screen. */}
+        <main key={location.pathname} className={`min-h-[calc(100svh-52px)] ${entrance}`}>
           <Suspense fallback={<div className="min-h-screen" />}>
           {/* New page? Add it to middleware.ts too (STATIC_META or a pattern),
               or search engines are told it doesn't exist (404). */}
@@ -156,6 +158,7 @@ export default function App() {
             <Route path="/teams" element={<TeamsPage />} />
             <Route path="/teams/:slug" element={<TeamPage />} />
             <Route path="/compare" element={<ComparePage />} />
+            <Route path="/alerts" element={<AlertsPage />} />
             <Route path="/players" element={<PlayersPage />} />
             <Route path="/players/:slug" element={<PlayerPage />} />
             <Route path="/games" element={<GamesPage />} />
