@@ -254,6 +254,8 @@ model Game {
 
   liveActivities LiveActivity[]
 
+  scoreAlertsSent ScoreAlertSent[]
+
   @@index([kickoffAt])
   @@map("games")
 }
@@ -442,6 +444,10 @@ model Subscriber {
   // Kinds of alert this fan has switched off (see lib/alertKinds.ts). Empty
   // = everything, so a kind added later is on for everyone.
   mutedAlerts String[] @default([]) @map("muted_alerts")
+  // Live score alerts this fan has asked for (lib/scoreAlerts.ts). The other
+  // way round to mutedAlerts: a score can spoil a game, so none are sent
+  // until they say so.
+  scoreAlerts String[] @default([]) @map("score_alerts")
 
   follows       Follow[]
   notifications NotificationLog[]
@@ -972,4 +978,17 @@ model LiveActivity {
 
   @@index([gameId])
   @@map("live_activities")
+}
+
+// A score alert that has gone out ("KICK_OFF", "TRY|team|scorer|minute"…):
+// claimed before sending, so a restart or a second server can't send it twice.
+model ScoreAlertSent {
+  id     String   @id @default(cuid())
+  gameId String   @map("game_id")
+  game   Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  key    String
+  sentAt DateTime @default(now()) @map("sent_at")
+
+  @@unique([gameId, key])
+  @@map("score_alerts_sent")
 }

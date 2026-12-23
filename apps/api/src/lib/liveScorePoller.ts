@@ -1,6 +1,7 @@
 import { prisma } from "./prisma";
 import { isTwitterConfigured, getTwitterClient } from "./twitter";
 import { buildMatchCentreUrl, fetchMatchCentre, parseTrySummaries, MatchCentreData } from "./matchCentreParser";
+import { sendScoreAlerts } from "./scoreAlerts";
 import { updateLiveActivities } from "./liveActivities";
 import { HANDLE_TO_TEAM_SLUG } from "./teamTwitterHandles";
 
@@ -13,7 +14,13 @@ const LIVE_SCORE_USERNAMES = (process.env.LIVE_SCORE_TWITTER_USERNAMES ?? "Leagu
   .map((u) => u.trim())
   .filter(Boolean);
 
-const POLL_INTERVAL_MS = 2.5 * 60 * 1000;
+// Every 30 seconds while a game is on, so scores, the Lock Screen and score
+// alerts feel live; otherwise just a look at the clock every 2.5 minutes.
+const LIVE_INTERVAL_MS = 30 * 1000;
+const IDLE_INTERVAL_MS = 2.5 * 60 * 1000;
+// The tweet fallback keeps its old pace: X counts every request.
+const TWEET_INTERVAL_MS = 2.5 * 60 * 1000;
+let lastTweetPoll = 0;
 
 // A game only needs live-score polling within roughly its own playing
 // window — checking every account's tweets on every tick regardless of
@@ -124,7 +131,13 @@ function formatLiveClock(mc: MatchCentreData): string {
 // deleted here rather than surviving forever. Deduped by (team, scorer,
 // minute) since the same summaries array gets re-sent on every tick until
 // the next try actually happens.
-async function syncTries(game: Candidate, mc: MatchCentreData): Promise<void> {
+interface TryChange {
+  teamId: string;
+  scorer: string;
+  minute: number;
+}
+
+async function syncTries(game: Candidate, mc: MatchCentreData): Promise<{ added: TryChange[]; removed: TryChange[] }> {
   const homeTries = parseTrySummaries(mc.homeTries).map((t) => ({ ...t, teamId: game.homeTeamId }));
   const awayTries = parseTrySummaries(mc.awayTries).map((t) => ({ ...t, teamId: game.awayTeamId }));
   const currentTries = [...homeTries, ...awayTries];
@@ -144,13 +157,14 @@ async function syncTries(game: Candidate, mc: MatchCentreData): Promise<void> {
 
   const existingKeys = new Set(existing.map((t) => key(t.teamId, t.scorer, t.minute)));
   const newTries = currentTries.filter((t) => !existingKeys.has(key(t.teamId, t.scorer, t.minute)));
-  if (newTries.length === 0) return;
+  if (newTries.length === 0) return { added: [], removed: stale };
 
   await prisma.try.createMany({ data: newTries.map((t) => ({ gameId: game.id, teamId: t.teamId, scorer: t.scorer, minute: t.minute })) });
   for (const t of newTries) {
     const teamName = t.teamId === game.homeTeamId ? game.homeTeam.shortName : game.awayTeam.shortName;
     console.log(`[matchCentre] TRY: ${t.scorer} (${teamName}, ${t.minute}')`);
   }
+  return { added: newTries, removed: stale };
 }
 
 // Tries NRL.com's official match-centre page first (see
@@ -192,7 +206,7 @@ async function tryMatchCentre(game: Candidate): Promise<boolean> {
   // exactly as before: that form replaces the whole try list with whatever's
   // typed into it, regardless of what match-centre has synced.
   if (mc.matchMode === "Post") {
-    await syncTries(game, mc);
+    const tries = await syncTries(game, mc);
     if (game.status === "FULL_TIME" && game.homeScore === mc.homeScore && game.awayScore === mc.awayScore) {
       return true; // already fully reflects this — shouldn't normally be reached, since a FULL_TIME game drops out of the poll query entirely, but harmless if it ever is
     }
@@ -201,6 +215,7 @@ async function tryMatchCentre(game: Candidate): Promise<boolean> {
       data: { homeScore: mc.homeScore, awayScore: mc.awayScore, status: "FULL_TIME", liveClock: null, liveScoreUpdatedAt: new Date() },
     });
     await updateLiveActivities(game.id, { status: "FULL_TIME", homeScore: mc.homeScore, awayScore: mc.awayScore, clock: "" }, true);
+    await sendScoreAlerts(game, { phase: "FULL_TIME", homeScore: mc.homeScore, awayScore: mc.awayScore, minute: null, ...tries });
     console.log(`[matchCentre] FULL TIME: ${game.homeTeam.shortName} ${mc.homeScore}-${mc.awayScore} ${game.awayTeam.shortName}`);
     return true;
   }
@@ -214,7 +229,7 @@ async function tryMatchCentre(game: Candidate): Promise<boolean> {
   // drives the score), so this only runs on genuine change ticks rather
   // than every single poll — cheap, but no need to pay it 40+ times over
   // a match when nothing new has happened.
-  await syncTries(game, mc);
+  const tries = await syncTries(game, mc);
 
   await prisma.game.update({
     where: { id: game.id },
@@ -225,11 +240,19 @@ async function tryMatchCentre(game: Candidate): Promise<boolean> {
     { status: "LIVE", homeScore: mc.homeScore, awayScore: mc.awayScore, clock: liveClock },
     game.homeScore !== mc.homeScore || game.awayScore !== mc.awayScore
   );
+  await sendScoreAlerts(game, {
+    phase: mc.matchState === "HalfTime" ? "HALF_TIME" : "LIVE",
+    homeScore: mc.homeScore,
+    awayScore: mc.awayScore,
+    minute: Math.floor(mc.gameSeconds / 60),
+    ...tries,
+  });
   console.log(`[matchCentre] ${game.homeTeam.shortName} ${mc.homeScore}-${mc.awayScore} ${game.awayTeam.shortName} (${liveClock})`);
   return true;
 }
 
-export async function pollLiveScores(): Promise<void> {
+// Returns whether any game is in its window, which sets how soon to look again.
+export async function pollLiveScores(): Promise<boolean> {
   const now = new Date();
   const candidates = await prisma.game.findMany({
     where: {
@@ -241,7 +264,7 @@ export async function pollLiveScores(): Promise<void> {
     },
     include: { homeTeam: true, awayTeam: true },
   });
-  if (candidates.length === 0) return; // nothing in-window — skip the API calls entirely
+  if (candidates.length === 0) return false; // nothing in-window — skip the API calls entirely
 
   // Match-centre first, for every candidate — only a game it couldn't
   // resolve (fetch failure, non-numeric round) falls through to the tweet
@@ -249,17 +272,20 @@ export async function pollLiveScores(): Promise<void> {
   // is skipped entirely for this poll cycle — a real quota saving on top
   // of being the better source.
   const unresolvedGames: Candidate[] = [];
-  for (const game of candidates) {
-    const resolved = await tryMatchCentre(game).catch((err) => {
-      console.error(`[liveScorePoller] unexpected error trying match-centre for ${game.homeTeam.shortName} vs ${game.awayTeam.shortName}:`, err);
-      return false;
-    });
-    if (!resolved) unresolvedGames.push(game);
-  }
-  if (unresolvedGames.length === 0) return;
+  await Promise.all(
+    candidates.map(async (game) => {
+      const resolved = await tryMatchCentre(game).catch((err) => {
+        console.error(`[liveScorePoller] unexpected error trying match-centre for ${game.homeTeam.shortName} vs ${game.awayTeam.shortName}:`, err);
+        return false;
+      });
+      if (!resolved) unresolvedGames.push(game);
+    })
+  );
+  if (unresolvedGames.length === 0) return true;
 
   const client = getTwitterClient();
-  if (!client) return;
+  if (!client || Date.now() - lastTweetPoll < TWEET_INTERVAL_MS) return true;
+  lastTweetPoll = Date.now();
 
   for (const username of LIVE_SCORE_USERNAMES) {
     try {
@@ -332,6 +358,7 @@ export async function pollLiveScores(): Promise<void> {
       console.error(`[liveScorePoller] failed to poll @${username}:`, err);
     }
   }
+  return true;
 }
 
 // Match-centre scraping needs no configuration and works standalone, so
@@ -341,13 +368,18 @@ export async function pollLiveScores(): Promise<void> {
 // null, pollLiveScores returns early after match-centre resolves what it
 // can) rather than disabling live-score polling entirely.
 export function startLiveScorePolling(): void {
-  pollLiveScores().catch((err) => console.error("[liveScorePoller] initial poll failed:", err));
-  setInterval(() => {
-    pollLiveScores().catch((err) => console.error("[liveScorePoller] poll failed:", err));
-  }, POLL_INTERVAL_MS);
+  // Each look is timed from the end of the last, so a slow one can't overlap.
+  const tick = async () => {
+    const on = await pollLiveScores().catch((err) => {
+      console.error("[liveScorePoller] poll failed:", err);
+      return true;
+    });
+    setTimeout(tick, on ? LIVE_INTERVAL_MS : IDLE_INTERVAL_MS);
+  };
+  void tick();
 
   const fallback = isTwitterConfigured
     ? `@${LIVE_SCORE_USERNAMES.join(", @")} tweets as fallback`
     : "no tweet fallback — TWITTER_BEARER_TOKEN not set";
-  console.log(`[liveScorePoller] NRL.com match-centre is the primary live-score source, ${fallback}, checking every ${POLL_INTERVAL_MS / 60000}min when a game is in-window`);
+  console.log(`[liveScorePoller] NRL.com match-centre is the primary live-score source, ${fallback}, checking every ${LIVE_INTERVAL_MS / 1000}s while a game is on`);
 }

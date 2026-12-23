@@ -3,6 +3,11 @@
 export const ALERT_KINDS = ["BREAKING", "SIGNINGS", "TEAM_LISTS", "INJURIES", "NEWS"] as const;
 export type AlertKind = (typeof ALERT_KINDS)[number];
 
+// Live score alerts. Off until a fan turns them on: a score can spoil a game
+// they're watching later (owner, 24 Dec 2026).
+export const SCORE_ALERT_KINDS = ["KICK_OFF", "TRIES", "HALF_TIME", "FULL_TIME"] as const;
+export type ScoreAlertKind = (typeof SCORE_ALERT_KINDS)[number];
+
 // The kinds one event counts as. `isSigning`: a news story that also has a
 // Signings copy, so someone with signings off doesn't get it as news. A
 // breaking story reaches anyone with breaking news on or its own kind on.

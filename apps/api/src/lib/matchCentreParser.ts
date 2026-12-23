@@ -90,7 +90,7 @@ export function buildMatchCentreUrl(game: {
 // Mail's cheerio work), just decode the HTML entities in that one
 // attribute and JSON.parse it.
 export async function fetchMatchCentre(url: string): Promise<MatchCentreData> {
-  const res = await fetch(url, { headers: { "User-Agent": BROWSER_USER_AGENT } });
+  const res = await fetch(url, { headers: { "User-Agent": BROWSER_USER_AGENT }, signal: AbortSignal.timeout(12_000) });
   if (!res.ok) throw new Error(`Fetch failed (${res.status}) for ${url}`);
   const html = await res.text();
 
