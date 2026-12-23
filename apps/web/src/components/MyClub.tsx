@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { api, ClubSummary, EventItem, Game, Team } from "../lib/api";
 import { dedupeStories } from "../lib/feed";
@@ -7,7 +7,7 @@ import { timeAgo } from "../lib/format";
 import { useFollow } from "../lib/follows";
 import { needsIosHomeScreenInstall } from "../lib/push";
 import { APP_STORE_URL } from "./AppStoreBadge";
-import { MyTeam, setMyTeam, useMyTeam } from "../lib/myTeam";
+import { MyTeam, useMyTeam } from "../lib/myTeam";
 import { tapHaptic } from "../lib/platform";
 import { useRefreshTick } from "../lib/refresh";
 import { kickoffTimeTbc } from "../lib/sydneyTime";
@@ -19,44 +19,33 @@ import TeamBadge from "./TeamBadge";
 // news in its colours. Until a club is picked, a row of shields to choose from.
 export default function MyClub({ leadHeadline }: { leadHeadline?: string }) {
   const team = useMyTeam();
-  const [choosing, setChoosing] = useState(false);
-  if (!team || choosing) return <ClubPicker current={team} onDone={() => setChoosing(false)} />;
-  return <ClubCard key={team.slug} team={team} leadHeadline={leadHeadline} onChange={() => setChoosing(true)} />;
+  if (!team) return <ClubPicker />;
+  return <ClubCard key={team.slug} team={team} leadHeadline={leadHeadline} />;
 }
 
-function ClubPicker({ current, onDone }: { current: MyTeam | null; onDone: () => void }) {
+// Tapping a shield opens the club's welcome (its colours, then alerts).
+function ClubPicker() {
   const [teams, setTeams] = useState<Team[] | null>(null);
+  const navigate = useNavigate();
   useEffect(() => {
     api.listTeams().then(setTeams).catch(() => setTeams([]));
   }, []);
   if (teams?.length === 0) return null;
 
-  const pick = (t: Team | null) => {
-    tapHaptic();
-    setMyTeam(t);
-    onDone();
-  };
-
   return (
     <section className="rounded-[26px] bg-surface border border-white/[.07] pt-4 pb-3.5 overflow-hidden">
-      <div className="flex items-baseline justify-between gap-3 px-5">
-        <h2 className="text-[17px] font-bold tracking-[-.01em] text-white">{current ? "Change your club" : "Who do you support?"}</h2>
-        {current && (
-          <span className="flex gap-4 text-[13px] font-bold text-brand-violet">
-            <button type="button" onClick={() => pick(null)}>Remove</button>
-            <button type="button" onClick={onDone}>Cancel</button>
-          </span>
-        )}
-      </div>
-      {!current && <p className="px-5 mt-0.5 text-[13px] text-slate-400">Pick your club and Home opens with it.</p>}
+      <h2 className="px-5 text-[17px] font-bold tracking-[-.01em] text-white">Who's your team?</h2>
+      <p className="px-5 mt-0.5 text-[13px] text-slate-400">Full Set opens in their colours, with their news first.</p>
       <div className="mt-3 flex min-h-[70px] gap-1 overflow-x-auto scrollbar-hide px-3">
         {teams?.map((t) => (
           <button
             key={t.id}
             type="button"
-            onClick={() => pick(t)}
-            aria-pressed={current?.slug === t.slug}
-            className={`flex w-[74px] shrink-0 flex-col items-center gap-1.5 rounded-2xl py-1.5 ${current?.slug === t.slug ? "bg-white/[.07]" : ""}`}
+            onClick={() => {
+              tapHaptic();
+              navigate("/welcome", { state: { team: t } });
+            }}
+            className="flex w-[74px] shrink-0 flex-col items-center gap-1.5 rounded-2xl py-1.5"
           >
             <TeamBadge team={t} size="md" />
             <span className="text-[11.5px] font-semibold text-slate-300 whitespace-nowrap">{t.shortName}</span>
@@ -104,7 +93,7 @@ function AlertsRow({ team, busy, error, onTap }: { team: MyTeam; busy: boolean; 
   );
 }
 
-function ClubCard({ team, leadHeadline, onChange }: { team: MyTeam; leadHeadline?: string; onChange: () => void }) {
+function ClubCard({ team, leadHeadline }: { team: MyTeam; leadHeadline?: string }) {
   const [summary, setSummary] = useState<ClubSummary | null>(null);
   const [next, setNext] = useState<Game | null | undefined>(undefined);
   const [stories, setStories] = useState<EventItem[] | null>(null);
@@ -151,9 +140,9 @@ function ClubCard({ team, leadHeadline, onChange }: { team: MyTeam; leadHeadline
               </span>
             </span>
           </Link>
-          <button type="button" onClick={onChange} className="glass shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-bold">
+          <Link to="/welcome" className="glass shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-bold">
             Change
-          </button>
+          </Link>
         </div>
 
         <div className="mt-5 min-h-[42px]">
@@ -178,7 +167,7 @@ function ClubCard({ team, leadHeadline, onChange }: { team: MyTeam; leadHeadline
           ))}
         </div>
 
-        <div className="mt-4 min-h-[104px] border-t border-white/15">
+        <div className="mt-4 min-h-[128px] border-t border-white/15">
           {shown?.map((s, i) => (
             <Link key={s.id} to={hrefFor(s)} className={`flex items-baseline gap-3 py-3 ${i > 0 ? "border-t border-white/10" : ""}`}>
               <span className="min-w-0 flex-1 text-[14.5px] font-semibold leading-[1.35] line-clamp-2">{s.headline}</span>

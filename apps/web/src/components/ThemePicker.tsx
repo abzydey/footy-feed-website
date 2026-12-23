@@ -1,6 +1,9 @@
 import { useState } from "react";
 
+import { clubThemeOn, setClubThemeOn } from "../lib/clubTheme";
+import { useMyTeam } from "../lib/myTeam";
 import { getThemePref, setThemePref, ThemePref } from "../lib/theme";
+import Switch from "./ui/Switch";
 
 const OPTIONS: { value: ThemePref; label: string }[] = [
   { value: "dark", label: "Dark" },
@@ -12,10 +15,13 @@ const OPTIONS: { value: ThemePref; label: string }[] = [
 // More sheet. The top-bar sun/moon (ThemeToggle) is the quick dark/light flip.
 export default function ThemePicker() {
   const [pref, setPref] = useState<ThemePref>(getThemePref);
+  const [clubOn, setClubOn] = useState(clubThemeOn);
+  const team = useMyTeam();
 
   return (
+    <div className="flex flex-col items-center gap-3">
     <div className="flex items-center gap-3">
-      <span className="font-display font-extrabold text-[9.5px] tracking-[.24em] text-white/42 uppercase">Appearance</span>
+      <span className="text-[12.5px] font-semibold text-slate-400">Appearance</span>
       <div role="radiogroup" aria-label="Appearance" className="flex rounded-full border border-white/[.09] bg-surface p-0.5">
         {OPTIONS.map((o) => (
           <button
@@ -35,6 +41,20 @@ export default function ThemePicker() {
           </button>
         ))}
       </div>
+    </div>
+      {team && (
+        <div className="flex items-center gap-3">
+          <span className="text-[13px] font-semibold text-slate-300">{team.shortName} colours</span>
+          <Switch
+            on={clubOn}
+            label={`${team.shortName} colours`}
+            onChange={() => {
+              setClubThemeOn(!clubOn);
+              setClubOn(!clubOn);
+            }}
+          />
+        </div>
+      )}
     </div>
   );
 }

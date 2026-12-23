@@ -17,6 +17,11 @@
       } catch (e) {
         document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       }
+      /* Your club's colours, saved ready-made by src/lib/clubTheme.ts. */
+      try {
+        var c = JSON.parse(localStorage.getItem("fs-club-vars") || "null");
+        for (var k in c) document.documentElement.style.setProperty(k, c[k]);
+      } catch (e) {}
     </script>
     <meta name="description" content="Real-time NRL news, official team lists, live scores, the ladder, judiciary charges, injury updates, and podcast coverage — every club, one page. Follow your team for instant alerts." />
     <title>Full Set — NRL News, Scores, Ladder &amp; Injury Alerts</title>

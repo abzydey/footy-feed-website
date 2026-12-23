@@ -9,6 +9,7 @@ import { lockZoom, openLinksInApp } from "./lib/nativeLinks";
 import { isNativeApp } from "./lib/platform";
 import { maybeAskForReview } from "./lib/appReview";
 import { warmTabs } from "./lib/api";
+import { watchClubTheme } from "./lib/clubTheme";
 import { watchSystemTheme } from "./lib/theme";
 
 // Lets index.css apply app-only touches (no long-press link previews etc.).
@@ -26,6 +27,7 @@ if (isNativeApp) {
 registerServiceWorker()?.catch((err) => console.error("[push] service worker registration failed:", err));
 
 watchSystemTheme();
+watchClubTheme();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

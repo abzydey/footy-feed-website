@@ -148,6 +148,13 @@ export interface Transfer {
 
 // Squads and player contracts (the API's SquadPlayer/SquadSeason).
 // Page labels the API counts (api/src/routes/pageviews.ts PAGES).
+// A confirmed deal, for its poster at /signings/:id.
+export interface Signing extends Transfer {
+  toTeam: TransferTeam;
+  position: string | null;
+  seasons: number[]; // seasons of the deal at the new club; empty when not known
+}
+
 export type PageLabel =
   | "home" | "news" | "teams" | "games" | "team-lists" | "ladder" | "social" | "podcasts" | "highlights" | "judiciary"
   | "story" | "article" | "players" | "squad" | "signings" | "free-agents" | "search" | "injuries" | "finals" | "world-cup";
@@ -228,6 +235,8 @@ export interface PlayerProfile {
     note: string | null;
   } | null;
   transfers: Transfer[];
+  // The number he was last named in, and for which game.
+  jersey?: { number: number; round: string; season: number; team: TransferTeam | null } | null;
   stories: { id: string; headline: string; createdAt: string; sourceName: string | null; sourceUrl: string | null; slug: string | null; isOriginalArticle: boolean; type: string }[];
 }
 
@@ -303,6 +312,8 @@ export interface Team {
 }
 
 export interface EventItem {
+  // Single stories only: the poster of the confirmed deal this story is about.
+  signing?: { id: string; player: string; toTeam: Pick<Team, "slug" | "shortName" | "name" | "primaryColor"> } | null;
   id: string;
   type: "INJURY" | "LINEUP_CHANGE" | "NEWS" | "TRANSFER" | "GENERAL_NEWS" | "SOCIAL_POST";
   headline: string;
@@ -565,6 +576,7 @@ export const api = {
   listWorldCupSquads: () => request<WorldCupSquad[]>("/world-cup/squads"),
   getWorldCupMatch: (id: string) =>
     request<{ match: WorldCupMatch; home: TeamListStages; away: TeamListStages }>(`/world-cup/matches/${id}`),
+  getSigning: (id: string) => request<Signing>(`/transfers/${id}`),
   listTransfers: (opts: { team?: string; limit?: number } = {}) => {
     const q = new URLSearchParams();
     if (opts.team) q.set("team", opts.team);

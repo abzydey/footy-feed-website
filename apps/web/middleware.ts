@@ -82,6 +82,7 @@ const STATIC_META: Record<string, Omit<PageMeta, "path">> = {
   "/injuries": { title: "Injuries", description: "Every NRL club's current injury and availability list in one place — player, status, and details." },
   "/signings": { title: "NRL Signings Tracker", description: "Every confirmed NRL signing, re-signing and departure, club by club." },
   "/players": { title: "NRL Players and Contracts", description: "Find any NRL player's contract, club and reported salary, the biggest names off contract for 2028, and the latest signings." },
+  "/welcome": { title: "Choose your club", description: "Pick your NRL club and Full Set opens in its colours, with its news first.", noindex: true },
   "/alerts": { title: "Your alerts", description: "Choose your clubs and the kinds of NRL news you want alerts for." },
   "/compare": { title: "Compare NRL Players", description: "Put any two NRL players side by side: club, contract length, reported salary and where they're headed next." },
   "/free-agents": { title: "NRL Free Agency Tracker 2028", description: "Every NRL player off contract at the end of 2027, crossed off as they re-sign or move. Free agency opens November 1." },
@@ -248,6 +249,18 @@ async function metaFor(path: string): Promise<PageMeta> {
       path: `/players/${pl.slug}`,
       data: { [`/players/${m[1]}`]: pl },
       jsonLd: { "@context": "https://schema.org", "@type": "Person", name: pl.name, ...(cur ? { memberOf: { "@type": "SportsTeam", name: cur.team.name } } : {}), url: `${SITE_URL}/players/${pl.slug}` },
+    };
+  }
+
+  if ((m = path.match(/^\/signings\/([^/]+)$/))) {
+    const s = await api<{ id: string; player: string; kind: string; contractUntil: number | null; toTeam: { name: string; shortName: string } }>(`/transfers/${encodeURIComponent(m[1])}`);
+    if (!s) return notFound(path);
+    const verb = s.kind === "RE_SIGNED" ? "re-signs with" : s.kind === "UPGRADED" ? "upgraded by" : "joins";
+    return {
+      title: `${s.player} ${verb} the ${s.toTeam.shortName}`,
+      description: `${s.player} ${verb} the ${s.toTeam.name.replace(/^The /, "")}${s.contractUntil ? `, to the end of ${s.contractUntil}` : ""}. Every confirmed NRL signing on Full Set.`,
+      path: `/signings/${s.id}`,
+      data: { [`/transfers/${m[1]}`]: s },
     };
   }
 

@@ -19,6 +19,7 @@ const ROUTES: Record<string, string> = {
   "/team-lists": "TeamListsPage",
   "/ladder": "LadderPage",
   "/signings": "SigningsPage",
+  "/signings/": "SigningPage",
   "/free-agents": "FreeAgentsPage",
   "/injuries": "InjuriesPage",
   "/podcasts": "PodcastsPage",

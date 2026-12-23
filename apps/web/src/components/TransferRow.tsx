@@ -39,9 +39,10 @@ function shortDate(iso: string): string {
   return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" });
 }
 
-// One player move. The badge is the club the move is "for" (the new or
-// staying club; the old club for a release/retirement). Tapping opens the
-// player's page (owner, 12 Dec 2026: every player should be tappable), which
+// One player move. A deal the club has announced opens its poster
+// (/signings/:id), which links to his page and the story. The badge is the club the move is "for" (the new or
+// staying club; the old club for a release/retirement). Anything else opens
+// the player's page (owner, 12 Dec 2026: every player should be tappable), which
 // lists the move and its story; a player without a page opens the story it
 // came from: a Full Set article in-app, anything else on the outlet's site.
 export default function TransferRow({ transfer: t, divider = true }: { transfer: Transfer; divider?: boolean }) {
@@ -85,6 +86,13 @@ export default function TransferRow({ transfer: t, divider = true }: { transfer:
   );
 
   const cls = `flex items-center gap-3 py-[11px] ${divider ? "border-t border-white/[.05]" : ""}`;
+  if (!t.reported && t.toTeam && (t.kind === "SIGNED" || t.kind === "RE_SIGNED" || t.kind === "UPGRADED")) {
+    return (
+      <Link to={`/signings/${t.id}`} className={`${cls} hover:opacity-80`}>
+        {content}
+      </Link>
+    );
+  }
   if (t.playerSlug) {
     return (
       <Link to={`/players/${t.playerSlug}`} className={`${cls} hover:opacity-80`}>

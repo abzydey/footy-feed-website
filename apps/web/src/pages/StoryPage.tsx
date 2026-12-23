@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { api, EventItem } from "../lib/api";
 import { SITE_URL, useDocumentMeta, useJsonLd } from "../lib/useDocumentMeta";
 import EventCard from "../components/EventCard";
+import SigningLink from "../components/SigningLink";
 import ShareButton from "../components/ShareButton";
 import { storyPath } from "../lib/share";
 import { FeedSkeleton } from "../components/ui/Skeleton";
@@ -60,6 +61,7 @@ export default function StoryPage() {
       {error && <p className="text-slate-400 text-sm">That story isn't available any more.</p>}
       {!story && !error && <FeedSkeleton count={1} />}
       {story && <EventCard event={story} headingLevel="h1" />}
+      <SigningLink signing={story?.signing} />
     </div>
   );
 }

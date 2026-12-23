@@ -1,6 +1,7 @@
-import { PlayerProfile } from "./api";
+import { PlayerProfile, Signing } from "./api";
 import { body, display, fitText, loadImage } from "./canvas";
 import { formatSalary } from "./contracts";
+import { dealLine } from "./signings";
 import { teamColors } from "./teamBadge";
 
 // Pictures of one player, or two side by side, for fans to post: 1080×1350,
@@ -17,7 +18,7 @@ const RAKE = Math.tan((16 * Math.PI) / 180);
 
 type Season = PlayerProfile["seasons"][number];
 const currentOf = (p: PlayerProfile): Season | undefined => p.seasons.find((s) => s.season >= 2027) ?? p.seasons[p.seasons.length - 1];
-const colorsOf = (s?: Season) => {
+const colorsOf = (s?: Pick<Season, "team">) => {
   const c = s ? teamColors(s.team) : [];
   return c.length ? c : ["#142048"];
 };
@@ -40,7 +41,7 @@ function nextClub(p: PlayerProfile): Season | undefined {
 }
 
 // Club colour, two raked bands fading downwards, navy shade: ClubCanvas.
-function paintClub(ctx: CanvasRenderingContext2D, s: Season | undefined, x: number, y: number, w: number, h: number, shade = 0.82) {
+function paintClub(ctx: CanvasRenderingContext2D, s: Pick<Season, "team"> | undefined, x: number, y: number, w: number, h: number, shade = 0.82) {
   const [c1, c2 = WHITE, c3 = c2] = colorsOf(s);
   ctx.save();
   ctx.beginPath();
@@ -158,6 +159,48 @@ function contractBar(ctx: CanvasRenderingContext2D, seasons: Season[], y: number
     ctx.fillStyle = SOFT;
     ctx.fillText(fitText(ctx, s ? s.team.shortName + (s.reported ? "*" : "") : "Open", w, body(600), 25, 17), x + 2, y + h + 80);
   }
+}
+
+// A confirmed deal: the poster at /signings/:id as a picture.
+export async function drawSigningCard(canvas: HTMLCanvasElement, s: Signing): Promise<void> {
+  const ctx = await start(canvas);
+  paintClub(ctx, { team: s.toTeam }, 0, 0, W, H, 0.62);
+  const [first, last] = split(s.player);
+
+  ctx.fillStyle = WHITE;
+  ctx.font = body(700)(42);
+  ctx.fillText(s.kind === "RE_SIGNED" ? "Staying" : s.kind === "UPGRADED" ? "Upgraded to the top 30" : "Signed", PAD, 520);
+  ctx.fillStyle = SOFT;
+  ctx.font = display(74);
+  ctx.fillText(first.toUpperCase(), PAD, 614);
+  ctx.fillStyle = WHITE;
+  ctx.fillText(fitText(ctx, last.toUpperCase(), W - PAD * 2, display, 214, 70), PAD - 4, 790);
+
+  const old = s.fromTeam?.shortName ?? s.fromLabel;
+  const route = s.kind === "SIGNED" && old ? `${old}  →  ${s.toTeam.name}` : s.toTeam.name;
+  ctx.fillText(fitText(ctx, route, W - PAD * 2, body(700), 52, 32), PAD, 890);
+  ctx.fillStyle = SOFT;
+  ctx.fillText(fitText(ctx, [s.position, dealLine(s)].filter(Boolean).join(" · "), W - PAD * 2, body(600), 36, 24), PAD, 948);
+
+  if (s.seasons.length > 1) {
+    const gap = 14;
+    const w = (W - PAD * 2 - gap * (s.seasons.length - 1)) / s.seasons.length;
+    const [c1, c2 = c1] = colorsOf({ team: s.toTeam });
+    s.seasons.forEach((y, i) => {
+      const x = PAD + i * (w + gap);
+      ctx.fillStyle = c2;
+      ctx.beginPath();
+      ctx.moveTo(x + 5, 1018);
+      ctx.lineTo(x + w, 1018);
+      ctx.lineTo(x + w - 5, 1034);
+      ctx.lineTo(x, 1034);
+      ctx.fill();
+      ctx.fillStyle = WHITE;
+      ctx.font = display(Math.min(52, w * 0.34));
+      ctx.fillText(String(y), x, 1092);
+    });
+  }
+  await footer(ctx, null);
 }
 
 export async function drawPlayerCard(canvas: HTMLCanvasElement, p: PlayerProfile): Promise<void> {

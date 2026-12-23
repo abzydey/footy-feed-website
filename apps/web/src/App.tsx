@@ -9,6 +9,7 @@ import { isNativeApp } from "./lib/platform";
 import { PullToRefresh, RefreshProvider } from "./lib/refresh";
 import OfflineNotice from "./components/OfflineNotice";
 import { useScrollRestoration } from "./lib/scrollRestoration";
+import { getMyTeam, wasWelcomed } from "./lib/myTeam";
 import { api, type PageLabel } from "./lib/api";
 import HomePage from "./pages/HomePage";
 
@@ -34,6 +35,9 @@ const SocialPage = lazy(() => import("./pages/SocialPage"));
 const PodcastsPage = lazy(() => import("./pages/PodcastsPage"));
 const HighlightsPage = lazy(() => import("./pages/HighlightsPage"));
 const SearchPage = lazy(() => import("./pages/SearchPage"));
+const SigningPage = lazy(() => import("./pages/SigningPage"));
+const WelcomePage = lazy(() => import("./pages/WelcomePage"));
+const Welcome = lazy(() => import("./components/Welcome"));
 const SigningsPage = lazy(() => import("./pages/SigningsPage"));
 const FreeAgentsPage = lazy(() => import("./pages/FreeAgentsPage"));
 const StoryPage = lazy(() => import("./pages/StoryPage"));
@@ -135,8 +139,17 @@ export default function App() {
   useEffect(() => onNotificationTap((path) => navigate(path)), [navigate]);
   useEffect(() => (isNativeApp ? onOwnLinkOpen((path) => navigate(path)) : undefined), [navigate]);
 
+  // The first time the app is opened: "Who's your team?". Only there: over a
+  // website page someone came to read, it would just be in the way.
+  const [welcome, setWelcome] = useState(() => isNativeApp && location.pathname === "/" && !getMyTeam() && !wasWelcomed());
+
   return (
     <RefreshProvider>
+      {welcome && (
+        <Suspense fallback={<div className="fixed inset-0 z-[70] bg-[#0B1533]" />}>
+          <Welcome onDone={() => setWelcome(false)} />
+        </Suspense>
+      )}
       {/* Bottom padding keeps the phone tab bar (Nav.tsx) from covering the
           end of every page; computers have no tab bar. */}
       <div className="overflow-x-clip pb-[var(--tab-space)] lg:pb-0">
@@ -173,6 +186,8 @@ export default function App() {
             <Route path="/injuries" element={<InjuriesPage />} />
             <Route path="/search" element={<SearchPage />} />
           <Route path="/signings" element={<SigningsPage />} />
+          <Route path="/signings/:id" element={<SigningPage />} />
+          <Route path="/welcome" element={<WelcomePage />} />
           <Route path="/free-agents" element={<FreeAgentsPage />} />
           <Route path="/world-cup" element={<WorldCupPage />} />
           <Route path="/world-cup/teams" element={<WorldCupTeamsPage />} />

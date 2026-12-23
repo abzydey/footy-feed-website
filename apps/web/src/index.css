@@ -80,9 +80,12 @@
   --c-slate-600: 71 85 105;
   --c-slate-700: 51 65 85;
   --c-slate-800: 30 41 59;
-  --c-violet: 168 85 247; /* #A855F7 Full Set Purple */
-  --c-violet-hover: 174 107 255;
-  --glow: rgba(168, 85, 247, 0.22);
+  /* Full Set Purple (#A855F7), or your club's accent: lib/clubTheme.ts. */
+  --c-violet: var(--accent-dark, 168 85 247);
+  --c-violet-hover: var(--accent-dark-hover, 174 107 255);
+  --c-on-violet: var(--on-accent-dark, 255 255 255);
+  --glow: rgb(var(--glow-1, 168 85 247) / var(--glow-strength, 0.22));
+  --glow-side: rgb(var(--glow-2, 168 85 247) / calc(var(--glow-2-on, 0) * 0.13));
 }
 
 /* Light: white cards on a cool off-white page, navy text, and a deeper
@@ -103,14 +106,24 @@
   --c-slate-600: 140 150 170;
   --c-slate-700: 180 188 204;
   --c-slate-800: 213 218 228;
-  --c-violet: 139 63 224; /* #8B3FE0 */
-  --c-violet-hover: 124 45 210;
-  --glow: rgba(168, 85, 247, 0.12);
+  --c-violet: var(--accent-light, 139 63 224); /* #8B3FE0 */
+  --c-violet-hover: var(--accent-light-hover, 124 45 210);
+  --c-on-violet: var(--on-accent-light, 255 255 255);
+  --glow: rgb(var(--glow-1, 168 85 247) / calc(var(--glow-strength, 0.24) * 0.5));
+  --glow-side: rgb(var(--glow-2, 168 85 247) / calc(var(--glow-2-on, 0) * 0.16));
 }
 
-/* Text on a solid purple/orange fill stays real white in both themes. */
+/* Text on a solid purple/orange fill stays real white in both themes; on a
+   club's accent it's whichever of white or navy reads best. */
 .bg-brand-violet,
-.bg-brand-hover,
+.bg-brand-hover {
+  --c-fg: var(--c-on-violet);
+}
+@media (hover: hover) {
+  .hover\:bg-brand-hover:hover {
+    --c-fg: var(--c-on-violet);
+  }
+}
 .bg-brand-siren {
   --c-fg: 255 255 255;
 }
@@ -141,7 +154,9 @@ body {
   @apply bg-app text-slate-100 font-sans;
   /* A soft Full Set Purple glow behind the top of every page, fading into
      the navy — scrolls away with the content. */
-  background-image: radial-gradient(ellipse 140% 420px at 50% -120px, var(--glow), transparent 75%);
+  background-image:
+    radial-gradient(ellipse 60% 360px at 100% -60px, var(--glow-side), transparent 75%),
+    radial-gradient(ellipse 140% 420px at 50% -120px, var(--glow), transparent 75%);
   background-repeat: no-repeat;
   /* Heavy condensed weights (extrabold/black) on a pure black background
      otherwise show a ghosted/doubled-stroke look in Chromium on Windows —
@@ -337,4 +352,50 @@ a.bg-surface:active, a.poster:active { transform: scale(0.98); opacity: 1; }
   .bg-surface.animate-pulse, .bg-white\/10.animate-pulse, .bg-surface\/60.animate-pulse { animation: none; }
   a.bg-surface:active, a.poster:active { transform: none; }
   .tab-marker { transition: none; }
+}
+
+/* ---- Big moments: choosing your club, and a signing's poster. ---- */
+
+/* The club's colours open out from the shield that was tapped. */
+@keyframes club-open {
+  from { clip-path: circle(0 at var(--x) var(--y)); }
+  to { clip-path: circle(150vmax at var(--x) var(--y)); }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-34px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes badge-in {
+  from { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes light-sweep {
+  from { transform: translateX(-60vmax) skewX(-16deg); }
+  to { transform: translateX(150vmax) skewX(-16deg); }
+}
+@keyframes rake-wipe {
+  from { clip-path: polygon(130% 0, 130% 0, 100% 100%, 100% 100%); }
+  to { clip-path: polygon(-30% 0, 130% 0, 100% 100%, -60% 100%); }
+}
+.welcome-badge { animation: rise-in 420ms var(--ease-out) calc(var(--i) * 22ms) both; }
+.club-reveal { animation: club-open 900ms cubic-bezier(0.65, 0, 0.25, 1) both; }
+.reveal-badge { animation: badge-in 620ms var(--ease-out) 420ms both; }
+.reveal-name { animation: slide-in 620ms var(--ease-out) 540ms both; }
+.reveal-rest { animation: rise-in 560ms var(--ease-out) 900ms both; }
+.reveal-sweep {
+  position: absolute;
+  inset: -10% auto -10% 0;
+  width: 26vmax;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.2), transparent);
+  animation: light-sweep 1100ms cubic-bezier(0.4, 0, 0.2, 1) 350ms both;
+}
+.signing-wipe { animation: rake-wipe 800ms cubic-bezier(0.65, 0, 0.25, 1) 250ms both; }
+.signing-in { animation: rise-in 560ms var(--ease-out) var(--d) both; }
+@media (prefers-reduced-motion: reduce) {
+  .welcome-badge, .club-reveal, .reveal-badge, .reveal-name, .reveal-rest, .signing-wipe, .signing-in { animation: none; }
+  .reveal-sweep { display: none; }
 }

@@ -118,7 +118,7 @@ function SeasonCountdown({ opener }: { opener: Game }) {
   return (
     <Link
       to={`/games/${opener.id}`}
-      className="block rounded-[18px] bg-surface border border-brand-violet/30 px-4 py-3.5 hover:border-brand-violet/60 transition-colors duration-150 shadow-[0_0_28px_-10px_rgb(168_85_247/.55)]"
+      className="block rounded-[18px] bg-surface border border-brand-violet/30 px-4 py-3.5 hover:border-brand-violet/60 transition-colors duration-150 shadow-[0_0_28px_-10px_rgb(var(--c-violet)/.55)]"
     >
       <div className="flex items-baseline justify-between gap-3">
         <div className="card-title">{opener.round} kicks off</div>

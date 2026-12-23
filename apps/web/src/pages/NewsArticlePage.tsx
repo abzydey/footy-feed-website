@@ -5,6 +5,7 @@ import { api, EventItem } from "../lib/api";
 import { renderArticleMarkdown } from "../lib/markdown";
 import { SITE_URL, useDocumentMeta, useJsonLd } from "../lib/useDocumentMeta";
 import ClubCanvas from "../components/ClubCanvas";
+import SigningLink from "../components/SigningLink";
 import ShareButton from "../components/ShareButton";
 import { storyPath } from "../lib/share";
 import { FeedSkeleton } from "../components/ui/Skeleton";
@@ -119,6 +120,7 @@ export default function NewsArticlePage() {
         </div>
 
         <div className="mt-6">{renderArticleMarkdown(article.articleBody ?? "")}</div>
+        {article.signing && <div className="mt-8"><SigningLink signing={article.signing} /></div>}
 
         {/* Photos attached to the story (addNews.ts "media"), e.g. our own
             social graphics: shown whole here, one under another, since the

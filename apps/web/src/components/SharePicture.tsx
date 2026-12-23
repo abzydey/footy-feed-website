@@ -7,7 +7,7 @@ import { tapHaptic } from "../lib/platform";
 // hands it to the phone's share sheet (computers download it). It's drawn
 // before the Share button appears because phones only open the sheet
 // straight after a tap.
-export default function SharePicture({ draw, name, children }: { draw: (canvas: HTMLCanvasElement) => Promise<void>; name: string; children: string }) {
+export default function SharePicture({ draw, name, children, variant = "card" }: { draw: (canvas: HTMLCanvasElement) => Promise<void>; name: string; children: string; variant?: "card" | "solid" }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -17,10 +17,10 @@ export default function SharePicture({ draw, name, children }: { draw: (canvas: 
           tapHaptic();
           setOpen(true);
         }}
-        className="flex w-full items-center justify-between rounded-[18px] border border-white/[.07] bg-surface px-4 py-3 text-left text-[14.5px] font-bold text-white"
+        className={variant === "solid" ? "flex w-full items-center justify-center gap-2.5 rounded-full bg-[#fff] py-3.5 text-[16px] font-bold text-[#0B1533]" : "flex w-full items-center justify-between rounded-[18px] border border-white/[.07] bg-surface px-4 py-3 text-left text-[14.5px] font-bold text-white"}
       >
         {children}
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="text-brand-violet" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={variant === "solid" ? "" : "text-brand-violet"} aria-hidden="true">
           <path d="M12 3v12" />
           <path d="M7.5 7.5 12 3l4.5 4.5" />
           <path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8" />

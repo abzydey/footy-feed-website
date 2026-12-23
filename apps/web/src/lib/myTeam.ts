@@ -39,3 +39,20 @@ export function useMyTeam(): MyTeam | null {
   }, []);
   return team;
 }
+
+// Whether "Who's your team?" has been shown on this device.
+const SEEN = "fs-welcomed";
+export const markWelcomed = () => {
+  try {
+    localStorage.setItem(SEEN, "1");
+  } catch {
+    // Storage blocked: it may show again next time.
+  }
+};
+export const wasWelcomed = () => {
+  try {
+    return localStorage.getItem(SEEN) !== null;
+  } catch {
+    return true;
+  }
+};
