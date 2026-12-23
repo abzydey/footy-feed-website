@@ -296,7 +296,7 @@ the pages stay under More as a record. The notes below are for reference.
 - Club colours (owner, 23 Dec 2026): with a club picked, links, buttons and
   glows take its colour (`lib/clubTheme.ts`), so `brand-violet` means "the
   accent", not always purple. The logo stays purple. After changing a club's
-  accent run `npx tsx scripts/check-club-theme.mjs` from `apps/web` (contrast).
+  accent run `npx tsx scripts/check-club-theme.mjs` (contrast).
 - `/welcome` picks the club; the app opens on it once. `/signings/:id` is a
   confirmed deal's poster: tapping a confirmed deal opens it (reported deals
   and departures still open the player page).
