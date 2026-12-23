@@ -74,7 +74,7 @@ function Preview({ draw, name, onClose }: { draw: (canvas: HTMLCanvasElement) =>
   const canShare = touch && picture && typeof navigator.canShare === "function" && navigator.canShare({ files: [picture.file] });
   const button = "flex-1 rounded-full py-3 text-center text-base font-bold";
   return (
-    <div role="dialog" aria-modal="true" aria-label="Share as a picture" className="force-dark fixed inset-0 z-[80] flex flex-col items-center justify-center gap-4 bg-[rgb(5_10_26/.92)] p-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.25rem+env(safe-area-inset-bottom))]" onClick={(e) => e.target === e.currentTarget && onClose()}>
+    <div role="dialog" aria-modal="true" aria-label="Share as a picture" className="force-dark fixed inset-0 z-[80] flex flex-col items-center justify-center gap-4 bg-[rgb(5_10_26/.985)] p-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.25rem+env(safe-area-inset-bottom))]" onClick={(e) => e.target === e.currentTarget && onClose()}>
       {picture ? (
         <img src={picture.url} alt="The picture to share" className="min-h-0 max-w-full rounded-[20px] object-contain" style={{ maxHeight: "calc(100% - 96px)", aspectRatio: "4 / 5" }} />
       ) : (
