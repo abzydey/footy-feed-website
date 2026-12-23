@@ -96,7 +96,7 @@ export default function NewsArticlePage() {
     <div className="bg-app">
       <div className="max-w-2xl mx-auto px-4 pt-8 pb-16">
         <div className="flex items-center gap-2 mb-4">
-          <span className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">
+          <span className="card-title">
             {TYPE_LABEL[article.type] ?? "News"}
           </span>
           <span className="w-[3px] h-[3px] rounded-full bg-white/25 shrink-0" />

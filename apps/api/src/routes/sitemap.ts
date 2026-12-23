@@ -24,6 +24,7 @@ const STATIC_PATHS = [
   "/signings",
   "/free-agents",
   "/players",
+  "/compare",
   "/world-cup",
   "/world-cup/teams",
   "/finals",

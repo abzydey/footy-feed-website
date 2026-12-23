@@ -9,6 +9,8 @@ interface FollowButtonProps {
   followingLabel?: string;
   /** Tighter padding/text for use inside a grid tile (e.g. a squad card). */
   compact?: boolean;
+  /** On a club-colour background: frosted white instead of purple. */
+  glass?: boolean;
 }
 
 export default function FollowButton({
@@ -17,6 +19,7 @@ export default function FollowButton({
   label = "Follow for alerts",
   followingLabel = "✓ Following",
   compact = false,
+  glass = false,
 }: FollowButtonProps) {
   const [state, setState] = useState<"idle" | "loading" | "following" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -37,7 +40,7 @@ export default function FollowButton({
 
   if (state === "following") {
     return (
-      <span className={`inline-flex items-center gap-1 rounded-full bg-brand-violet text-white font-bold ${sizeClasses}`}>
+      <span className={`inline-flex items-center gap-1 rounded-full ${glass ? "glass text-white" : "bg-brand-violet text-white"} font-bold ${sizeClasses}`}>
         {followingLabel}
       </span>
     );
@@ -48,7 +51,9 @@ export default function FollowButton({
       <button
         onClick={handleClick}
         disabled={state === "loading"}
-        className={`rounded-full border-2 border-brand-violet text-brand-violet font-bold hover:bg-brand-hover hover:border-brand-hover hover:text-white disabled:opacity-60 transition-all duration-150 active:scale-95 ${sizeClasses}`}
+        className={`rounded-full font-bold ${
+          glass ? "glass text-white" : "border-2 border-brand-violet text-brand-violet hover:bg-brand-hover hover:border-brand-hover hover:text-white"
+        } disabled:opacity-60 transition-all duration-150 active:scale-95 ${sizeClasses}`}
       >
         {state === "loading" ? "Following…" : label}
       </button>

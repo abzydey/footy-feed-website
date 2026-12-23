@@ -145,7 +145,7 @@ export default function EventCard({ event, compact = false, headingLevel = "h3" 
   // Full-Set-authored types (INJURY/LINEUP_CHANGE/NEWS/TRANSFER) it's
   // "Full Set" unless an explicit source was given. These are two
   // different things the old single "byline" conflated.
-  const kicker = (TYPE_LABEL[event.type] ?? event.type).toUpperCase();
+  const kicker = TYPE_LABEL[event.type] ?? event.type;
   const source =
     event.sourceAuthor && event.sourceName
       ? `${event.sourceAuthor} · ${event.sourceName}`
@@ -153,9 +153,9 @@ export default function EventCard({ event, compact = false, headingLevel = "h3" 
   const monogram = monogramFor(event.sourceName ?? "Full Set");
 
   return (
-    <article className="bg-surface border border-white/[.07] rounded-[14px] px-[15px] pt-[15px] pb-[13px] mb-3 last:mb-0 hover:border-brand-violet/45 transition-colors duration-150">
+    <article className="bg-surface border border-white/[.07] rounded-[22px] px-[18px] pt-[17px] pb-[14px] mb-3.5 last:mb-0 hover:border-brand-violet/45 transition-colors duration-150">
       <div className="flex items-center gap-2 mb-[9px]">
-        <span className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">{kicker}</span>
+        <span className="text-[12px] font-semibold text-slate-400">{kicker}</span>
         <span className="w-[3px] h-[3px] rounded-full bg-white/25 shrink-0" />
         <span className="text-[11px] font-semibold text-white/38">{timeAgo(event.createdAt)}</span>
         {event.isOriginalArticle && (

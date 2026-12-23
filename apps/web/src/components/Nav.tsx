@@ -59,29 +59,35 @@ const DESKTOP_LINKS: NavItem[] = IN_SEASON
 // Everything else. The phone More sheet lists all of these; the computer
 // dropdown skips the ones already in its menu bar. My Teams / Signing News /
 // Top Stories used to be the pills on Home — this is their home now.
-const MORE_LINKS: NavItem[] = [
-  { to: "/players", label: "Players" },
-  { to: "/games", label: "Games" },
-  { to: "/team-lists", label: "Team Lists" },
-  { to: "/injuries", label: "Injuries" },
-  { to: "/judiciary", label: "Judiciary" },
-  { to: "/signings", label: "Signings Tracker" },
-  { to: "/free-agents", label: "Free Agents" },
-  { to: "/feed/my-teams", label: "My Teams" },
-  { to: "/feed/signings", label: "Signing News" },
-  { to: "/feed/top", label: "Top Stories" },
-  { to: "/social", label: "Social" },
-  { to: "/podcasts", label: "Podcasts" },
-  { to: "/highlights", label: "Highlights" },
-  { to: "/world-cup", label: "World Cup 2026" },
-  { to: "/search", label: "What's Been Said" },
-  { to: "/ladder", label: "Ladder" },
+type MoreGroup = "Clubs and players" | "Match day" | "News and shows";
+const MORE_LINKS: (NavItem & { group: MoreGroup })[] = [
+  { to: "/players", label: "Players", group: "Clubs and players" },
+  { to: "/compare", label: "Compare players", group: "Clubs and players" },
+  { to: "/signings", label: "Signings tracker", group: "Clubs and players" },
+  { to: "/free-agents", label: "Free agents", group: "Clubs and players" },
+  { to: "/feed/signings", label: "Signing news", group: "Clubs and players" },
+  { to: "/ladder", label: "Ladder", group: "Match day" },
+  { to: "/games", label: "Games", group: "Match day" },
+  { to: "/team-lists", label: "Team lists", group: "Match day" },
+  { to: "/injuries", label: "Injuries", group: "Match day" },
+  { to: "/judiciary", label: "Judiciary", group: "Match day" },
+  { to: "/world-cup", label: "World Cup 2026", group: "Match day" },
+  { to: "/feed/my-teams", label: "My teams", group: "News and shows" },
+  { to: "/feed/top", label: "Top stories", group: "News and shows" },
+  { to: "/social", label: "Social", group: "News and shows" },
+  { to: "/podcasts", label: "Podcasts", group: "News and shows" },
+  { to: "/highlights", label: "Highlights", group: "News and shows" },
+  { to: "/search", label: "What's been said", group: "News and shows" },
 ];
+const MORE_GROUPS: MoreGroup[] = ["Clubs and players", "Match day", "News and shows"];
 const DESKTOP_MORE = MORE_LINKS.filter((m) => !DESKTOP_LINKS.some((d) => d.to === m.to));
 
 function matches(pathname: string, item: NavItem) {
   return item.end ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`);
 }
+
+// The bottom tabs' own pages: switching between them fades rather than slides.
+export const isTabPath = (pathname: string) => TABS.some((t) => t.to === pathname);
 
 export default function Nav() {
   const { pathname } = useLocation();
@@ -105,6 +111,11 @@ export default function Nav() {
   useEffect(() => setSheetOpen(false), [pathname]);
 
   const moreActive = !TABS.some((t) => matches(pathname, t)) && MORE_LINKS.some((m) => matches(pathname, m));
+
+  // Which slot the highlight sits behind: a tab, or More.
+  const tabIndex = TABS.findIndex((t) => matches(pathname, t));
+  const activeSlot = sheetOpen || (tabIndex < 0 && moreActive) ? TABS.length : tabIndex;
+  const slots = TABS.length + 1;
 
   return (
     <>
@@ -178,11 +189,16 @@ export default function Nav() {
       {/* Siblings of <header>, not inside it: the header's backdrop-blur
           makes it the containing block for position:fixed children, which
           would size these against the header instead of the screen. */}
-      <nav
-        aria-label="Main"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-alt/95 backdrop-blur-md border-t border-white/[.08] pb-[env(safe-area-inset-bottom)]"
-      >
-        <div className={`grid ${TABS.length === 5 ? "grid-cols-6" : "grid-cols-5"} h-14`}>
+      <div className="tab-scrim lg:hidden fixed inset-x-0 bottom-0 z-10 pointer-events-none" aria-hidden="true" />
+      <nav aria-label="Main" className="tab-bar lg:hidden fixed inset-x-3 z-30 mx-auto max-w-md rounded-[31px]">
+        <div className="relative grid h-[62px] px-1.5" style={{ gridTemplateColumns: `repeat(${slots}, minmax(0, 1fr))` }}>
+          {activeSlot >= 0 && (
+            <span
+              className="tab-marker absolute inset-y-1.5 left-1.5 rounded-[25px] bg-white/[.09] transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)]"
+              style={{ width: `calc((100% - 12px) / ${slots})`, transform: `translateX(${activeSlot * 100}%)` }}
+              aria-hidden="true"
+            />
+          )}
           {TABS.map((tab) => (
             <NavLink
               key={tab.to}
@@ -190,7 +206,7 @@ export default function Nav() {
               end={tab.end}
               onClick={tapHaptic}
               className={({ isActive }) =>
-                `flex flex-col items-center justify-center gap-[3px] text-[10.5px] transition-colors duration-150 ${
+                `relative flex flex-col items-center justify-center gap-[3px] text-[10.5px] transition-colors duration-150 ${
                   isActive && !sheetOpen ? "text-brand-violet font-bold" : "text-slate-400 font-semibold"
                 }`
               }
@@ -206,7 +222,7 @@ export default function Nav() {
               setSheetOpen((o) => !o);
             }}
             aria-expanded={sheetOpen}
-            className={`flex flex-col items-center justify-center gap-[3px] text-[10.5px] transition-colors duration-150 ${
+            className={`relative flex flex-col items-center justify-center gap-[3px] text-[10.5px] transition-colors duration-150 ${
               sheetOpen || moreActive ? "text-brand-violet font-bold" : "text-slate-400 font-semibold"
             }`}
           >
@@ -243,29 +259,34 @@ function MoreSheet({ open, onClose, pathname }: { open: boolean; onClose: () => 
       <div
         role="dialog"
         aria-label="More pages"
-        className={`absolute inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] max-h-[75vh] overflow-y-auto rounded-t-[22px] bg-surface-hover border-t border-white/10 px-4 pt-3 pb-5 transition-transform duration-200 ease-out ${
-          open ? "translate-y-0" : "translate-y-[110%]"
+        className={`absolute inset-x-3 bottom-[var(--tab-space)] mx-auto max-h-[70vh] max-w-md overflow-y-auto rounded-[28px] bg-surface-alt border border-white/10 px-4 pt-3 pb-5 transition-[transform,opacity] duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
+          open ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0"
         }`}
       >
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" aria-hidden="true" />
-        <div className="grid grid-cols-2 gap-2">
-          {MORE_LINKS.filter((link) => !TABS.some((t) => t.to === link.to)).map((link) => {
-            const active = matches(pathname, link);
-            return (
-              <Link
-                key={link.to}
-                to={link.to}
-                onClick={tapHaptic}
-                className={`rounded-xl px-4 py-3.5 text-[14.5px] font-bold border transition-colors duration-150 ${
-                  active
-                    ? "border-brand-violet/60 bg-brand-violet/15 text-white"
-                    : "border-white/[.07] bg-surface text-slate-200 active:bg-white/[.06]"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+        <div className="space-y-4">
+          {MORE_GROUPS.map((group) => (
+            <div key={group}>
+              <h2 className="mb-1.5 px-1 text-[12.5px] font-semibold text-slate-400">{group}</h2>
+              <div className="grid grid-cols-2 gap-1.5">
+                {MORE_LINKS.filter((l) => l.group === group && !TABS.some((t) => t.to === l.to)).map((link) => {
+                  const active = matches(pathname, link);
+                  return (
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      onClick={tapHaptic}
+                      className={`rounded-[14px] border px-3.5 py-3 text-[14.5px] font-semibold ${
+                        active ? "border-brand-violet/60 bg-brand-violet/15 text-white" : "border-white/[.07] bg-surface text-white"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
         {/* The app hides the site footer, so the whole footer (with the
             Appearance switch) lives here; on the phone website the footer

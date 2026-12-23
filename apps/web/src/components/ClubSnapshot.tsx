@@ -63,7 +63,7 @@ export default function ClubSnapshot({ teamSlug, onOpenSquad }: { teamSlug: stri
   return (
     <section className="mb-[26px]">
       <div className="flex items-baseline justify-between mb-2.5">
-        <h2 className="font-display font-bold text-[19px] tracking-[.06em] text-white uppercase">Where they stand</h2>
+        <h2 className="section-title">Where they stand</h2>
         <button type="button" onClick={onOpenSquad} className="text-[12.5px] font-bold text-brand-violet hover:text-brand-hover">
           Contract grid →
         </button>
@@ -72,7 +72,7 @@ export default function ClubSnapshot({ teamSlug, onOpenSquad }: { teamSlug: stri
         <div className="grid grid-cols-2 gap-px bg-white/[.055]">
           {tiles.map((t) => (
             <div key={t.label} className="bg-surface px-4 py-3">
-              <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">{t.label}</div>
+              <div className="text-[12.5px] font-semibold text-slate-400">{t.label}</div>
               <div className={`font-display italic font-black text-[28px] leading-none mt-1.5 ${t.accent ? "text-brand-violet" : "text-white"}`}>{t.value}</div>
               <div className="text-[12px] text-slate-400 mt-1">{t.sub}</div>
             </div>
@@ -80,7 +80,7 @@ export default function ClubSnapshot({ teamSlug, onOpenSquad }: { teamSlug: stri
         </div>
         {freeAgents.top.length > 0 && (
           <Link to={`/free-agents?team=${teamSlug}`} className="block px-4 py-3 border-t border-white/[.055] hover:bg-white/[.03] transition-colors duration-150">
-            <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Biggest names on the market</div>
+            <div className="text-[12.5px] font-semibold text-slate-400">Biggest names on the market</div>
             <div className="text-[13.5px] text-white font-bold mt-1">
               {freeAgents.top.map((f) => f.player + (f.reported ? "*" : "")).join(", ")}
               <span className="text-brand-violet"> →</span>

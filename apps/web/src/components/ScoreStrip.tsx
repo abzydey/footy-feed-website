@@ -71,10 +71,10 @@ function GameCard({ g }: { g: StripGame }) {
     <Link
       to={g.href}
       data-game-card
-      className="snap-start shrink-0 w-[152px] rounded-[14px] bg-surface border border-white/[.07] px-3 py-2.5 hover:border-brand-violet/45 transition-colors duration-150"
+      className="snap-start shrink-0 w-[152px] rounded-[18px] bg-surface border border-white/[.07] px-3 py-2.5 hover:border-brand-violet/45 transition-colors duration-150"
     >
-      <div className="font-display font-bold text-[10px] tracking-[.12em] uppercase text-brand-violet truncate">{g.label}</div>
-      <div className={`mt-0.5 text-[10.5px] font-extrabold tracking-[.04em] uppercase truncate ${live ? "text-brand-siren" : "text-slate-400"}`}>
+      <div className="text-[13.5px] font-bold text-white truncate">{g.label}</div>
+      <div className={`mt-0.5 text-[11.5px] font-semibold truncate ${live ? "text-brand-siren" : "text-slate-400"}`}>
         {live && "● "}
         {statusText(g)}
       </div>
@@ -118,10 +118,10 @@ function SeasonCountdown({ opener }: { opener: Game }) {
   return (
     <Link
       to={`/games/${opener.id}`}
-      className="block rounded-[14px] bg-surface border border-brand-violet/30 px-4 py-3.5 hover:border-brand-violet/60 transition-colors duration-150 shadow-[0_0_28px_-10px_rgb(168_85_247/.55)]"
+      className="block rounded-[18px] bg-surface border border-brand-violet/30 px-4 py-3.5 hover:border-brand-violet/60 transition-colors duration-150 shadow-[0_0_28px_-10px_rgb(168_85_247/.55)]"
     >
       <div className="flex items-baseline justify-between gap-3">
-        <div className="font-display font-bold text-[11px] tracking-[.14em] uppercase text-brand-violet">{opener.round} kicks off</div>
+        <div className="card-title">{opener.round} kicks off</div>
         <div className="text-[11px] font-bold text-slate-400 truncate">
           {when.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })},{" "}
           {kickoffTimeTbc(opener.kickoffAt) ? "time TBC" : when.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}
@@ -131,7 +131,7 @@ function SeasonCountdown({ opener }: { opener: Game }) {
         {units.map((u) => (
           <div key={u.label} className="rounded-lg bg-white/[.05] py-2 text-center">
             <div className="font-display italic font-black text-[26px] leading-none tabular-nums text-white">{String(u.value).padStart(2, "0")}</div>
-            <div className="mt-1 text-[10px] font-extrabold tracking-[.1em] uppercase text-slate-400">{u.label}</div>
+            <div className="mt-1 text-[11.5px] font-semibold text-slate-400">{u.label}</div>
           </div>
         ))}
       </div>
@@ -202,10 +202,10 @@ export default function ScoreStrip() {
   if (!games) {
     return (
       <div className="space-y-2.5" aria-hidden="true">
-        {!IN_SEASON && <div className="h-[145px] rounded-[14px] bg-surface border border-white/[.07] animate-pulse" />}
+        {!IN_SEASON && <div className="h-[150px] rounded-[18px] bg-surface border border-white/[.07] animate-pulse" />}
         <div className="flex gap-2 overflow-hidden -mr-4 lg:mr-0">
           {[0, 1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-[126px] w-[152px] shrink-0 rounded-[14px] bg-surface border border-white/[.07] animate-pulse" />
+            <div key={i} className="h-[131px] w-[152px] shrink-0 rounded-[18px] bg-surface border border-white/[.07] animate-pulse" />
           ))}
         </div>
       </div>

@@ -35,7 +35,7 @@ export default function FreeAgencyHomeCard() {
   return (
     <section className="bg-surface border border-white/[.07] rounded-[18px] px-4 pt-3.5 pb-3">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">Free agency · 2028</h2>
+        <h2 className="card-title">Free agency · 2028</h2>
         <Link to="/free-agents" className="text-[12.5px] font-bold text-brand-violet hover:text-brand-hover">
           See all →
         </Link>

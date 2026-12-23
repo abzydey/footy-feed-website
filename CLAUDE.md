@@ -269,6 +269,13 @@ the pages stay under More as a record. The notes below are for reference.
   stays navy in both themes (`force-dark`). Colours come from CSS variables:
   use `text-white`, `text-slate-*`, `bg-surface*`, `bg-app`, `brand-violet`
   — never hardcoded neutral hex. Check new UI in both themes.
+- The look (owner, 23 Dec 2026: "very luxurious"): club-colour posters
+  (`ClubCanvas`, always inside `force-dark relative overflow-hidden`) for the
+  one or two things that matter on a page, quiet `bg-surface` cards for the
+  rest. Headings use `section-title` / `card-title`, sentence case; purple is
+  for links and actions, not labels. The phone tab bar floats: leave
+  `--tab-space` free at the bottom. New loading states hold their space.
+- "My club" on Home is saved on the device only (`lib/myTeam.ts`).
 - New page? Add it to `apps/web/middleware.ts` (STATIC_META or a pattern)
   too, or search engines are told it doesn't exist.
 - Season switches in `apps/web/src/lib/season.ts` (IN_SEASON,

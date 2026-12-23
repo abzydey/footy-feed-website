@@ -48,16 +48,20 @@ export default function PlayersPage() {
     <div className="max-w-3xl lg:max-w-5xl mx-auto p-4 lg:px-5 space-y-6">
       <PageHero title="Players" subtitle="Every NRL player's contract, club and reported salary." />
       <PlayerSearch />
+      <Link to="/compare" className="flex items-center justify-between rounded-[18px] border border-white/[.07] bg-surface px-4 py-3 text-[14.5px] font-bold text-white">
+        Compare two players
+        <span className="text-brand-violet" aria-hidden="true">→</span>
+      </Link>
 
       <section>
         <div className="flex items-baseline justify-between mb-2">
-          <SectionLabel>Biggest names off contract for 2028</SectionLabel>
-          <Link to="/free-agents" className="text-[13px] font-bold text-brand-violet hover:text-brand-hover">
+          <SectionLabel>Biggest names off contract</SectionLabel>
+          <Link to="/free-agents" className="shrink-0 text-[13px] font-bold text-brand-violet hover:text-brand-hover">
             See all →
           </Link>
         </div>
         <div className="rounded-2xl bg-surface border border-white/[.07] divide-y divide-white/[.06] overflow-hidden">
-          {!agents && <div className="px-4 py-3 text-[13px] text-slate-500">Loading…</div>}
+          {!agents && <div className="h-[590px]" />}
           {available.map((p) => (
             <Link key={p.id} to={`/players/${playerSlug(p.player)}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-surface-hover">
               {p.team ? <TeamBadge team={p.team} size="sm" /> : <span className="w-6 shrink-0" />}
@@ -80,12 +84,12 @@ export default function PlayersPage() {
       <section>
         <div className="flex items-baseline justify-between mb-2">
           <SectionLabel>Latest moves</SectionLabel>
-          <Link to="/signings" className="text-[13px] font-bold text-brand-violet hover:text-brand-hover">
+          <Link to="/signings" className="shrink-0 text-[13px] font-bold text-brand-violet hover:text-brand-hover">
             See all →
           </Link>
         </div>
         <div className="rounded-2xl bg-surface border border-white/[.07] divide-y divide-white/[.06] overflow-hidden">
-          {!moves && <div className="px-4 py-3 text-[13px] text-slate-500">Loading…</div>}
+          {!moves && <div className="h-[472px]" />}
           {(moves ?? []).map((m) => {
             const club = m.kind === "RELEASED" || m.kind === "RETIRED" ? m.fromTeam : m.toTeam;
             const where = m.kind === "SIGNED" ? `→ ${m.toTeam?.shortName ?? m.toLabel ?? ""}` : (club?.shortName ?? m.fromLabel ?? "");

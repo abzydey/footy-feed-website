@@ -5,9 +5,11 @@ import { api, GameDetail, Team, TryScorer } from "../lib/api";
 import EventCard from "../components/EventCard";
 import TeamListCard from "../components/TeamListCard";
 import MatchHero from "../components/MatchHero";
+import MatchupCard from "../components/MatchupCard";
 import SectionLabel from "../components/ui/SectionLabel";
 import { FeedSkeleton } from "../components/ui/Skeleton";
 import { useDocumentMeta, useJsonLd } from "../lib/useDocumentMeta";
+import { LISTS_DUE_MS } from "../lib/season";
 import { needsLivePolling, usePolling } from "../lib/liveGamePolling";
 
 const LIVE_POLL_MS = 20_000;
@@ -15,15 +17,15 @@ const LIVE_POLL_MS = 20_000;
 function TryList({ team, tries }: { team: Team; tries: TryScorer[] }) {
   return (
     <div className="flex-1 min-w-0">
-      <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">{team.shortName}</div>
+      <div className="text-[11px] font-bold uppercase tracking-wider text-white/75 mb-1.5">{team.shortName}</div>
       {tries.length === 0 ? (
-        <p className="text-slate-600 text-xs">No tries logged.</p>
+        <p className="text-white/60 text-xs">No tries logged.</p>
       ) : (
         <ul className="space-y-1">
           {tries.map((t) => (
-            <li key={t.id} className="text-sm text-slate-300 flex gap-1.5">
+            <li key={t.id} className="text-sm text-white flex gap-1.5">
               <span className="truncate">{t.scorer}</span>
-              <span className="shrink-0 text-slate-500">{t.minute}'</span>
+              <span className="shrink-0 text-white/65">{t.minute}'</span>
             </li>
           ))}
         </ul>
@@ -95,12 +97,8 @@ export default function GamePage() {
 
   if (!data) {
     return (
-      <div className="max-w-3xl mx-auto p-4 space-y-6">
-        <div className="space-y-2">
-          <div className="h-1.5 w-16 bg-white/10 rounded-full animate-pulse" />
-          <div className="h-3 w-20 bg-white/10 rounded animate-pulse" />
-          <div className="h-9 w-64 bg-white/10 rounded animate-pulse" />
-        </div>
+      <div key="loading" className="min-h-screen max-w-3xl lg:max-w-5xl mx-auto p-4 lg:px-5 lg:pt-7 space-y-6">
+        <div className="h-[222px] lg:h-[250px] rounded-[26px] bg-surface animate-pulse" />
         <FeedSkeleton count={3} />
       </div>
     );
@@ -109,24 +107,35 @@ export default function GamePage() {
   const { game, homeTeamLineup, awayTeamLineup, recentEvents, socialPosts } = data;
   const finished = game.status === "FULL_TIME";
   const live = game.status === "LIVE";
+  const listsLater =
+    new Date(game.kickoffAt).getTime() - Date.now() > LISTS_DUE_MS &&
+    [homeTeamLineup, awayTeamLineup].every((l) => !l.INITIAL && !l.TWENTY_FOUR_HOUR && !l.FINAL);
 
   return (
     <div className="max-w-3xl lg:max-w-5xl mx-auto p-4 lg:px-5 lg:pt-7 space-y-6">
       <MatchHero game={game}>
         {(live || finished) && (data.homeTries.length > 0 || data.awayTries.length > 0) && (
-          <div className="flex gap-4 pt-4 border-t border-white/[.07]">
+          <div className="flex gap-4 pt-4 border-t border-white/15">
             <TryList team={game.homeTeam} tries={data.homeTries} />
             <TryList team={game.awayTeam} tries={data.awayTries} />
           </div>
         )}
       </MatchHero>
 
+      {game.status === "SCHEDULED" && <MatchupCard game={game} />}
+
       <section>
         <SectionLabel>Team lists</SectionLabel>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <TeamListCard team={game.homeTeam} stages={homeTeamLineup} kickoffAt={game.kickoffAt} />
-          <TeamListCard team={game.awayTeam} stages={awayTeamLineup} kickoffAt={game.kickoffAt} />
-        </div>
+        {listsLater ? (
+          <p className="rounded-[22px] bg-surface border border-white/[.07] px-5 py-4 text-[14px] text-slate-300">
+            Both teams are usually named on the Tuesday of game week. They'll show here as soon as they're out.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <TeamListCard team={game.homeTeam} stages={homeTeamLineup} kickoffAt={game.kickoffAt} />
+            <TeamListCard team={game.awayTeam} stages={awayTeamLineup} kickoffAt={game.kickoffAt} />
+          </div>
+        )}
       </section>
 
       <section>

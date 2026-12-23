@@ -29,7 +29,7 @@ export default function HighlightsPage() {
 
   return (
     <div className="max-w-3xl mx-auto p-4 space-y-6">
-      <h1 className="font-display italic font-black text-[28px] lg:text-[34px] leading-tight tracking-tight text-white">Highlights</h1>
+      <h1 className="font-display italic font-black text-[32px] lg:text-[40px] leading-tight tracking-tight text-white">Highlights</h1>
       {error && <p className="text-red-400 text-sm">{error}</p>}
       {!episodes && !error && (
         <div className="space-y-2">

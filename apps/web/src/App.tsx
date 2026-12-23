@@ -1,7 +1,7 @@
-import { lazy, Suspense, useEffect } from "react";
-import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Route, Routes, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 
-import Nav from "./components/Nav";
+import Nav, { isTabPath } from "./components/Nav";
 import Footer from "./components/Footer";
 import { onForegroundMessage, onNotificationTap } from "./lib/push";
 import { onOwnLinkOpen } from "./lib/nativeLinks";
@@ -21,6 +21,7 @@ const NewsArticlePage = lazy(() => import("./pages/NewsArticlePage"));
 const TeamsPage = lazy(() => import("./pages/TeamsPage"));
 const TeamPage = lazy(() => import("./pages/TeamPage"));
 const PlayerPage = lazy(() => import("./pages/PlayerPage"));
+const ComparePage = lazy(() => import("./pages/ComparePage"));
 const PlayersPage = lazy(() => import("./pages/PlayersPage"));
 const GamesPage = lazy(() => import("./pages/GamesPage"));
 const GamePage = lazy(() => import("./pages/GamePage"));
@@ -58,6 +59,7 @@ const PAGE_BY_PATH_PREFIX: [prefix: string, page: PageLabel][] = [
   ["/news", "news"],
   ["/story/", "story"],
   ["/players", "players"],
+  ["/compare", "players"],
   ["/teams", "teams"],
   ["/team-lists", "team-lists"],
   ["/games", "games"],
@@ -96,6 +98,21 @@ export default function App() {
   usePageViewTracking();
   useScrollRestoration();
   const location = useLocation();
+  // How the page arrives: nothing on first load (it would only delay it), a
+  // slide in when you open something, from the left going back, a fade
+  // between tabs.
+  const navType = useNavigationType();
+  const [firstKey] = useState(location.key);
+  const moved = useRef(false);
+  if (location.key !== firstKey) moved.current = true;
+  const entrance =
+    !moved.current
+      ? ""
+      : navType === "POP"
+        ? "animate-page-back"
+        : navType === "PUSH" && !isTabPath(location.pathname)
+          ? "animate-page-push"
+          : "animate-page-in";
 
   // FCM only auto-shows a system notification when the tab isn't focused
   // (handled by the service worker) — a foreground/open tab has to be
@@ -121,13 +138,12 @@ export default function App() {
     <RefreshProvider>
       {/* Bottom padding keeps the phone tab bar (Nav.tsx) from covering the
           end of every page; computers have no tab bar. */}
-      <div className="pb-[calc(3.5rem+env(safe-area-inset-bottom))] lg:pb-0">
+      <div className="overflow-x-clip pb-[var(--tab-space)] lg:pb-0">
         <Nav />
         <PullToRefresh />
         <OfflineNotice />
-        {/* Keyed on the path so each page fades in, the way app screens do,
-            instead of swapping instantly like web pages. */}
-        <main key={location.pathname} className="animate-page-in">
+        {/* Keyed on the path so each page animates in like an app screen. */}
+        <main key={location.pathname} className={entrance}>
           <Suspense fallback={<div className="min-h-screen" />}>
           {/* New page? Add it to middleware.ts too (STATIC_META or a pattern),
               or search engines are told it doesn't exist (404). */}
@@ -139,6 +155,7 @@ export default function App() {
           <Route path="/story/:id" element={<StoryPage />} />
             <Route path="/teams" element={<TeamsPage />} />
             <Route path="/teams/:slug" element={<TeamPage />} />
+            <Route path="/compare" element={<ComparePage />} />
             <Route path="/players" element={<PlayersPage />} />
             <Route path="/players/:slug" element={<PlayerPage />} />
             <Route path="/games" element={<GamesPage />} />

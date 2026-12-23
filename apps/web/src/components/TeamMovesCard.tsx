@@ -30,7 +30,7 @@ export default function TeamMovesCard({ teamId, teamSlug, teamName }: { teamId: 
   return (
     <section className="mb-[26px]">
       <div className="flex items-baseline justify-between mb-2.5">
-        <h2 className="font-display font-bold text-[19px] tracking-[.06em] text-white uppercase">Off-season moves</h2>
+        <h2 className="section-title">Off-season moves</h2>
         <Link to={`/signings?team=${teamSlug}`} className="text-[12.5px] font-bold text-brand-violet hover:text-brand-hover">
           Signings tracker →
         </Link>
@@ -42,7 +42,7 @@ export default function TeamMovesCard({ teamId, teamSlug, teamName }: { teamId: 
           {groups.map((g) => (
             <div key={g.title} className="rounded-[18px] bg-surface border border-white/[.07] px-4 pt-3 pb-1.5">
               <div className="flex items-center justify-between mb-0.5">
-                <h3 className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">{g.title}</h3>
+                <h3 className="card-title">{g.title}</h3>
                 <span className="text-[12px] font-bold text-slate-500">{g.list.length}</span>
               </div>
               {g.list.map((t, i) => (

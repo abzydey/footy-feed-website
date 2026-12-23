@@ -3,15 +3,11 @@ import { Link } from "react-router-dom";
 
 import { api, LadderRow } from "../lib/api";
 import TeamBadge from "../components/TeamBadge";
-import { IN_SEASON } from "../lib/season";
+import { IN_SEASON, LADDER_SEASON } from "../lib/season";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
 // Must match exactly between the column header and every row — see the
 // design handoff's Ladder section: "# TEAM P W L D F A DIFF PTS".
-// Between seasons the final ladder is still last season's, including after
-// New Year.
-const LADDER_SEASON = new Date().getFullYear() - (!IN_SEASON && new Date().getMonth() < 8 ? 1 : 0);
-
 const GRID_COLS = "27px 1fr 21px 21px 21px 18px 31px 31px 37px 29px";
 const FINALS_CUTOFF_RANK = 8;
 
@@ -31,7 +27,8 @@ export default function LadderPage() {
     api
       .getLadder()
       .then((ladder) => {
-        setRows(ladder.rows);
+        // A club still to play its first season isn't on last season's ladder.
+        setRows(IN_SEASON ? ladder.rows : ladder.rows.filter((r) => r.played > 0));
         setAsOfRound(ladder.asOfRound);
         setRoundInProgress(ladder.roundInProgress);
       })

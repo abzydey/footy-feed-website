@@ -8,6 +8,7 @@ import PageHero from "../components/ui/PageHero";
 import SectionLabel from "../components/ui/SectionLabel";
 import { FeedSkeleton } from "../components/ui/Skeleton";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
+import { LISTS_DUE_MS } from "../lib/season";
 import { kickoffTimeTbc } from "../lib/sydneyTime";
 
 function formatKickoff(iso: string) {
@@ -22,9 +23,6 @@ function formatKickoff(iso: string) {
     minute: "2-digit",
   });
 }
-
-// Lists come out in game week; before that there's nothing to show.
-const LISTS_DUE_MS = 7 * 24 * 60 * 60 * 1000;
 
 // Every game in the current round, all in one scrollable page — same
 // per-team INITIAL/24HR/FINAL stage tracker as an individual game page (see

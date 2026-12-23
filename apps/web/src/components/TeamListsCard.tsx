@@ -61,7 +61,7 @@ export default function TeamListsCard() {
               <span className="relative rounded-full h-[7px] w-[7px] bg-brand-violet" />
             </span>
           )}
-          <span className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">
+          <span className="card-title">
             Team lists{updatedCount > 0 ? " · Updated" : ""}
           </span>
         </span>

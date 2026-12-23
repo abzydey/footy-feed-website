@@ -72,7 +72,7 @@ export default function FinalsInjuryHomeCard() {
       className="block bg-surface border border-white/[.07] rounded-[18px] px-4 pt-3.5 pb-1.5 hover:border-brand-violet/45 transition-colors duration-150"
     >
       <div className="flex items-center justify-between gap-3 mb-1">
-        <span className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">
+        <span className="card-title">
           Finals Injury Watch
         </span>
         <span className="text-[12.5px] font-bold text-brand-violet">See all {relevant.length} →</span>

@@ -19,7 +19,7 @@ function PoolCard({ matches, pool }: { matches: WorldCupMatch[]; pool: "A" | "B"
   const rows = poolTable(matches, pool);
   return (
     <section className="rounded-[18px] bg-surface border border-white/[.07] px-4 pt-3.5 pb-2">
-      <h3 className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase mb-1">{poolLabel(pool)}</h3>
+      <h3 className="card-title mb-1">{poolLabel(pool)}</h3>
       <p className="text-[12px] text-slate-400 mb-2">{POOL_NOTE[pool]}</p>
       <table className="w-full text-[13px] tabular-nums">
         <thead>
@@ -154,7 +154,7 @@ export default function WorldCupPage() {
             <h2 className="font-display font-bold text-xl tracking-[.06em] text-white uppercase">Fixtures &amp; results</h2>
             {rounds.map(([round, ms]) => (
               <section key={round} className="rounded-[18px] bg-surface border border-white/[.07] px-4 pt-3.5 pb-1">
-                <h3 className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">{round}</h3>
+                <h3 className="card-title">{round}</h3>
                 <div>
                   {ms.map((m) => (
                     <MatchRow key={m.id} m={m} />

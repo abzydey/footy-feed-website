@@ -5,7 +5,14 @@ import { api, PlayerSearchResult } from "../lib/api";
 
 // "Find a player" box: type a name, get matching players with club and
 // contract, tap through to the player's page.
-export default function PlayerSearch({ placeholder = "Find a player, e.g. Harry Grant" }: { placeholder?: string }) {
+export default function PlayerSearch({
+  placeholder = "Find a player, e.g. Harry Grant",
+  onPick,
+}: {
+  placeholder?: string;
+  /** Choose a player instead of opening his page (Compare). */
+  onPick?: (slug: string) => void;
+}) {
   const [q, setQ] = useState("");
   const [results, setResults] = useState<PlayerSearchResult[] | null>(null);
   const seq = useRef(0);
@@ -41,7 +48,13 @@ export default function PlayerSearch({ placeholder = "Find a player, e.g. Harry 
               <Link
                 key={r.slug}
                 to={`/players/${r.slug}`}
-                onClick={() => setQ("")}
+                onClick={(e) => {
+                  setQ("");
+                  if (onPick) {
+                    e.preventDefault();
+                    onPick(r.slug);
+                  }
+                }}
                 className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-white/[.04] border-b border-white/[.05] last:border-0"
               >
                 <span className="min-w-0">

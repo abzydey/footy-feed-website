@@ -8,6 +8,7 @@ import { ordinal } from "../lib/format";
 import { isNativeApp, isStandalone, tapHaptic } from "../lib/platform";
 import { teamColors } from "../lib/teamBadge";
 import EventCard from "../components/EventCard";
+import ClubCanvas from "../components/ClubCanvas";
 import FollowButton from "../components/FollowButton";
 import TeamBadge from "../components/TeamBadge";
 import TeamListCard from "../components/TeamListCard";
@@ -222,19 +223,9 @@ export default function TeamPage() {
 
   return (
     <div>
-      {/* Tinted in the club's own colour, with its colour stripe on top —
-          the same stripe as the club's tile on Teams and its match cards. */}
-      <div className="flex h-1" aria-hidden="true">
-        {teamColors(team).map((c, i) => (
-          <div key={i} className="flex-1" style={{ background: c }} />
-        ))}
-      </div>
-      <div
-        className="px-5 pt-5 pb-4"
-        style={{
-          background: `linear-gradient(165deg, ${team.primaryColor ?? "#241A52"}66 0%, rgb(var(--c-surface-hover)) 50%, rgb(var(--c-app)) 100%)`,
-        }}
-      >
+      <div className="force-dark relative overflow-hidden px-5 pt-5 pb-6 text-white">
+        <ClubCanvas team={team} />
+        <div className="relative">
         <div className="max-w-3xl mx-auto flex items-center justify-between mb-4">
           {/* In the app the top bar already has a Back arrow. */}
           {isNativeApp || isStandalone ? <span /> : (
@@ -244,13 +235,13 @@ export default function TeamPage() {
             </svg>
           </button>
           )}
-          <FollowButton targetType="TEAM" targetId={team.id} label="FOLLOW" followingLabel="FOLLOWING" />
+          <FollowButton targetType="TEAM" targetId={team.id} label="Follow" followingLabel="Following" glass />
         </div>
 
         <div className="max-w-3xl mx-auto flex items-center gap-3.5">
-          <TeamBadge team={team} size="lg" />
+          <TeamBadge team={team} size="xl" />
           <div className="min-w-0">
-            <h1 className="font-display italic font-black text-[32px] leading-[.95] tracking-[.01em] text-white uppercase">
+            <h1 className="font-display italic font-black text-[36px] lg:text-[46px] leading-[.95] tracking-[.01em] text-white uppercase">
               {line1 && (
                 <>
                   {line1}
@@ -311,6 +302,7 @@ export default function TeamPage() {
             <span className="ml-auto text-[11.5px] font-semibold text-white/42">last {form.length}</span>
           </div>
         )}
+        </div>
       </div>
 
       {/* An iOS-style segmented control rather than three boxed buttons. */}
@@ -386,7 +378,7 @@ export default function TeamPage() {
             )}
             {upcomingGames.length > 0 && (
               <>
-                <h2 className="font-display font-bold text-[19px] tracking-[.06em] text-white uppercase mb-2.5">
+                <h2 className="section-title mb-2.5">
                   Upcoming
                 </h2>
                 <div>
@@ -398,7 +390,7 @@ export default function TeamPage() {
             )}
             {pastGames.length > 0 && (
               <>
-                <h2 className="font-display font-bold text-[19px] tracking-[.06em] text-white uppercase mt-[26px] mb-2.5">
+                <h2 className="section-title mt-[26px] mb-2.5">
                   Past results
                 </h2>
                 <div>
@@ -446,7 +438,7 @@ export default function TeamPage() {
                   </div>
                 )}
                 <div className="mb-2.5">
-                  <h2 className="font-display font-bold text-[19px] tracking-[.06em] text-white uppercase">
+                  <h2 className="section-title">
                     {currentGame && opponent ? `Team list for ${team.shortName} vs ${opponent.shortName}` : "Team list"}
                   </h2>
                   {currentGame && opponent && (
@@ -472,7 +464,7 @@ export default function TeamPage() {
               </>
             )}
 
-            <h2 className="font-display font-bold text-[19px] tracking-[.06em] text-white uppercase mt-[26px] mb-2.5">
+            <h2 className="section-title mt-[26px] mb-2.5">
               Injury list
             </h2>
             {injured.length === 0 ? (
@@ -506,7 +498,7 @@ export default function TeamPage() {
 
             {recentEvents.length > 0 && (
               <>
-                <h2 className="font-display font-bold text-[19px] tracking-[.06em] text-white uppercase mt-[26px] mb-2.5">
+                <h2 className="section-title mt-[26px] mb-2.5">
                   {team.shortName} news
                 </h2>
                 <div>
@@ -519,7 +511,7 @@ export default function TeamPage() {
 
             {socialPosts.length > 0 && (
               <>
-                <h2 className="font-display font-bold text-[19px] tracking-[.06em] text-white uppercase mt-[26px] mb-2.5">
+                <h2 className="section-title mt-[26px] mb-2.5">
                   Social
                 </h2>
                 <div>

@@ -48,7 +48,7 @@ export default function LatestEpisodeTeaser() {
       className="block bg-surface border border-white/[.07] rounded-[14px] px-[15px] pt-[15px] pb-[13px] hover:border-brand-violet/45 transition-colors duration-150"
     >
       <div className="flex items-center gap-2 mb-[9px]">
-        <span className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">
+        <span className="card-title shrink-0">
           Latest Episode
         </span>
         {episode && (

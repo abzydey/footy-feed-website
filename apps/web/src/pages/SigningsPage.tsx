@@ -21,7 +21,7 @@ function Section({ title, moves, empty }: { title: string; moves: Transfer[]; em
   return (
     <section className="rounded-[18px] bg-surface border border-white/[.07] px-4 pt-3.5 pb-1.5">
       <div className="flex items-center justify-between mb-1">
-        <h2 className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">{title}</h2>
+        <h2 className="card-title">{title}</h2>
         <span className="text-[12px] font-bold text-slate-500">{moves.length}</span>
       </div>
       {moves.length === 0 ? (
@@ -122,7 +122,7 @@ export default function SigningsPage() {
       {moves && !team && (
         <section className="rounded-[18px] bg-surface border border-white/[.07] px-4 pt-3.5 pb-1.5">
           <div className="flex items-center justify-between mb-1">
-            <h2 className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">Latest moves</h2>
+            <h2 className="card-title">Latest moves</h2>
             <span className="text-[12px] font-bold text-slate-500">{moves.length}</span>
           </div>
           {moves.length === 0 ? (

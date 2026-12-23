@@ -51,7 +51,7 @@ export default function PrivacyPage() {
               the alerts sent to it. We use these only to send the alerts you asked for.
             </li>
             <li>
-              <b className="text-white">Settings on your device.</b> Your theme choice, a few display preferences,
+              <b className="text-white">Settings on your device.</b> Your theme choice, the club you pick for Home, a few display preferences,
               your finals predictor picks and a copy of the latest news (so pages load quickly) are kept on your
               device only.
             </li>

@@ -115,7 +115,7 @@ function Group({ title, blurb, players }: { title: string; blurb?: string; playe
   return (
     <section className="rounded-[18px] bg-surface border border-white/[.07] px-4 pt-3.5 pb-1.5">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">{title}</h2>
+        <h2 className="card-title">{title}</h2>
         <span className="text-[12px] font-bold text-slate-500">
           {done} of {players.length} signed
         </span>
@@ -168,7 +168,7 @@ function GraphicMaker({ players, season, club, onClose }: { players: FreeAgent[]
   return (
     <section className="rounded-[18px] bg-surface border border-brand-violet/30 p-4 space-y-3">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">Make a post</h2>
+        <h2 className="card-title">Make a post</h2>
         <button type="button" onClick={onClose} className="text-[12.5px] font-bold text-slate-400 hover:text-white">
           Close
         </button>

@@ -48,7 +48,7 @@ export default function WorldCupNationPage() {
           <div className="flex items-center gap-4">
             <Flag abbr={nation.abbr} className="w-16 h-12 shrink-0" />
             <div>
-              <div className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">
+              <div className="card-title">
                 Rugby League World Cup · {nationPoolLabel(nation.abbr, nation.pool)}
               </div>
               <h1 className="font-display italic font-black text-[30px] leading-tight text-white">{nation.name}</h1>
@@ -57,7 +57,7 @@ export default function WorldCupNationPage() {
 
           <section className="rounded-[18px] bg-surface border border-white/[.07] px-4 pt-3.5 pb-2">
             <div className="flex items-center justify-between mb-1">
-              <h2 className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase">Squad</h2>
+              <h2 className="card-title">Squad</h2>
               {squad && <span className="text-[12px] font-bold text-slate-500">{squad.players.length}</span>}
             </div>
             {!squad ? (
@@ -92,7 +92,7 @@ export default function WorldCupNationPage() {
           </section>
 
           <section className="rounded-[18px] bg-surface border border-white/[.07] px-4 pt-3.5 pb-1">
-            <h2 className="font-display font-bold text-[11px] tracking-[.14em] text-brand-violet uppercase mb-1">Games</h2>
+            <h2 className="card-title mb-1">Games</h2>
             {games.map((m) => {
               const home = m.homeAbbr === nation.abbr;
               const oppName = home ? m.awayName : m.homeName;

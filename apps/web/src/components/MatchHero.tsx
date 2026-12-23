@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { Game } from "../lib/api";
-import { teamColors } from "../lib/teamBadge";
+import ClubCanvas from "./ClubCanvas";
 import TeamBadge from "./TeamBadge";
 import { kickoffTimeTbc } from "../lib/sydneyTime";
 
@@ -35,7 +35,7 @@ function kickoffLabel(iso: string): string {
 
 function HeroTeam({ team, align, linkTeam }: { team: Game["homeTeam"]; align: "start" | "end"; linkTeam: boolean }) {
   const name = (
-    <span className="font-extrabold text-[15px] text-white truncate max-w-full lg:font-display lg:italic lg:font-black lg:text-[24px] lg:uppercase">
+    <span className="font-display italic font-black text-[19px] leading-tight text-white truncate max-w-full lg:text-[32px] uppercase">
       {team.shortName}
     </span>
   );
@@ -67,13 +67,12 @@ interface MatchHeroProps {
 }
 
 // One match card for every state: a countdown before kickoff, the live
-// score and clock during the game, the final score after. A stripe in both
-// clubs' colours across the top. Used on Home, the game page and Finals.
+// score and clock during the game, the final score after. The two clubs'
+// colours clash behind it. Used on Home, the game page and Finals.
 export default function MatchHero({ game, linkTo, children }: MatchHeroProps) {
   const live = game.status === "LIVE";
   const finished = game.status === "FULL_TIME";
   const now = useNow(30_000);
-  const stripe = [...teamColors(game.homeTeam), ...teamColors(game.awayTeam)];
 
   const status = live
     ? { text: `● Live${game.liveClock ? ` · ${game.liveClock}` : ""}`, cls: "text-brand-siren" }
@@ -84,20 +83,16 @@ export default function MatchHero({ game, linkTo, children }: MatchHeroProps) {
             /grand final/i.test(game.round) && game.homeScore != null && game.awayScore != null && game.homeScore !== game.awayScore
               ? `🏆 ${(game.homeScore > game.awayScore ? game.homeTeam : game.awayTeam).shortName} · Premiers`
               : "Full time",
-          cls: "text-slate-300",
+          cls: "text-white/80",
         }
-      : { text: kickoffLabel(game.kickoffAt), cls: "text-slate-400" };
+      : { text: kickoffLabel(game.kickoffAt), cls: "text-white/80" };
 
   const body = (
     <>
-      <div className="flex h-1 lg:h-[5px]" aria-hidden="true">
-        {stripe.map((c, i) => (
-          <div key={i} className="flex-1" style={{ background: c }} />
-        ))}
-      </div>
-      <div className="px-[18px] pt-4 pb-[18px] lg:px-7 lg:pt-[22px] lg:pb-6 flex flex-col gap-4 lg:gap-5">
+      <ClubCanvas team={game.homeTeam} away={game.awayTeam} />
+      <div className="relative px-5 pt-5 pb-5 lg:px-7 lg:pt-[22px] lg:pb-6 flex flex-col gap-4 lg:gap-5">
         <div className="flex items-center justify-between gap-3">
-          <span className="font-display italic font-black text-[13px] lg:text-[15px] tracking-[.14em] text-brand-violet uppercase">
+          <span className="text-[14px] lg:text-[16px] font-bold text-white">
             {game.round}
           </span>
           <span className={`text-[12.5px] lg:text-[14px] font-semibold ${status.cls}`}>{status.text}</span>
@@ -106,11 +101,11 @@ export default function MatchHero({ game, linkTo, children }: MatchHeroProps) {
         <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-3 items-center">
           <HeroTeam team={game.homeTeam} align="start" linkTeam={!linkTo} />
           <div className="flex flex-col items-center gap-0.5">
-            <span className="font-display italic font-black text-[28px] lg:text-[40px] leading-none text-white tabular-nums whitespace-nowrap">
+            <span className="font-display italic font-black text-[34px] lg:text-[56px] leading-none text-white tabular-nums whitespace-nowrap">
               {live || finished ? `${game.homeScore ?? 0}–${game.awayScore ?? 0}` : countdownTo(game.kickoffAt, now)}
             </span>
-            <span className="text-[11px] lg:text-[12px] font-bold tracking-[.12em] text-slate-400 uppercase">
-              {live ? "Score" : finished ? "Final" : "To kick-off"}
+            <span className="text-[12px] lg:text-[13px] font-semibold text-white/75">
+              {live ? "Score" : finished ? "Final" : "to kick-off"}
             </span>
           </div>
           <HeroTeam team={game.awayTeam} align="end" linkTeam={!linkTo} />
@@ -118,20 +113,20 @@ export default function MatchHero({ game, linkTo, children }: MatchHeroProps) {
 
         {children}
 
-        <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/[.07]">
-          <span className="text-[12.5px] lg:text-[13.5px] text-slate-400 truncate">
+        <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/15">
+          <span className="text-[12.5px] lg:text-[13.5px] text-white/75 truncate">
             {game.venue}
             {game.weatherFlag && <span title={game.weatherNote ?? "Weather-affected fixture"}> · ☔ {game.weatherNote ?? ""}</span>}
           </span>
-          {linkTo && <span className="shrink-0 text-[12.5px] lg:text-[14px] font-bold text-brand-violet">Match centre →</span>}
+          {linkTo && <span className="shrink-0 text-[12.5px] lg:text-[14px] font-bold text-white">Match centre →</span>}
         </div>
       </div>
     </>
   );
 
-  const shell = "block rounded-[22px] overflow-hidden border border-brand-violet/35 bg-surface";
+  const shell = "force-dark poster relative block rounded-[26px] overflow-hidden text-white";
   return linkTo ? (
-    <Link to={linkTo} className={`${shell} hover:border-brand-violet/60 transition-colors duration-150`}>
+    <Link to={linkTo} className={`${shell}`}>
       {body}
     </Link>
   ) : (

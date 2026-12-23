@@ -4,9 +4,9 @@ import { Link, useParams } from "react-router-dom";
 import { api, PlayerProfile, SearchResult } from "../lib/api";
 import { formatSalary, LIST_LABEL } from "../lib/contracts";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
+import ClubCanvas from "../components/ClubCanvas";
 import ContractTimeline from "../components/ContractTimeline";
 import TeamBadge from "../components/TeamBadge";
-import { teamColors } from "../lib/teamBadge";
 import { RowListSkeleton } from "../components/ui/Skeleton";
 import NotFoundPage from "./NotFoundPage";
 
@@ -69,7 +69,7 @@ export default function PlayerPage() {
   if (missing) return <NotFoundPage />;
   if (!player) return (
     <div key="loading" className="min-h-screen">
-      <div className="h-[172px] bg-surface animate-pulse" />
+      <div className="h-[186px] bg-surface animate-pulse" />
       <div className="max-w-3xl mx-auto p-4"><RowListSkeleton count={6} /></div>
     </div>
   );
@@ -82,28 +82,16 @@ export default function PlayerPage() {
 
   return (
     <div>
-      {/* Tinted in his club's colours with its stripe on top, like the club's
-          own page. First name small, surname big. */}
-      {current && (
-        <div className="flex h-1" aria-hidden="true">
-          {teamColors(current.team).map((c, i) => (
-            <div key={i} className="flex-1" style={{ background: c }} />
-          ))}
-        </div>
-      )}
-      <div
-        className="pt-7 pb-6"
-        style={{
-          background: `linear-gradient(165deg, ${current?.team.primaryColor ?? "#241A52"}66 0%, rgb(var(--c-surface-hover)) 50%, rgb(var(--c-app)) 100%)`,
-        }}
-      >
-        <div className="max-w-3xl mx-auto px-4 flex items-center justify-between gap-4">
+      {/* First name small, surname big, on his club's colours. */}
+      <div className="force-dark relative overflow-hidden pt-9 pb-7 text-white">
+        <ClubCanvas team={current?.team} badgeRight />
+        <div className="relative max-w-3xl mx-auto px-4 flex items-center justify-between gap-4">
           <div className="min-w-0">
             <h1 className="font-display italic font-black text-white uppercase">
               <span className="block text-[17px] leading-tight tracking-[.02em] text-white/75">{firstName}</span>
-              <span className="block text-[38px] lg:text-[46px] leading-[.98] tracking-tight [overflow-wrap:anywhere]">{surname}</span>
+              <span className="block text-[42px] lg:text-[56px] leading-[.98] tracking-tight [overflow-wrap:anywhere]">{surname}</span>
             </h1>
-            <p className="mt-2 text-[13.5px] font-semibold text-slate-300">
+            <p className="mt-2 text-[13.5px] font-semibold text-white/80">
               {[player.position, current?.team.name].filter(Boolean).join(" · ")}
             </p>
           </div>
@@ -115,9 +103,13 @@ export default function PlayerPage() {
         </div>
       </div>
       <div className="max-w-3xl mx-auto p-4">
+        <Link to={`/compare?a=${player.slug}`} className="mb-4 flex items-center justify-between rounded-[18px] border border-white/[.07] bg-surface px-4 py-3 text-[14.5px] font-bold text-white">
+          Compare with another player
+          <span className="text-brand-violet" aria-hidden="true">→</span>
+        </Link>
 
       <div className="rounded-2xl bg-surface border border-white/[.07] px-4 py-3.5 mb-5">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Contract</div>
+        <div className="text-[13px] font-semibold text-slate-400">Contract</div>
         <div className="text-white font-bold text-[16px] mt-0.5">
           {last ? `Signed to the end of ${last.season}${last.team.slug !== current?.team.slug ? ` (${last.team.shortName})` : ""}` : "No contract on record"}
         </div>
@@ -150,7 +142,7 @@ export default function PlayerPage() {
         )}
       </div>
 
-      <h2 className="font-display font-bold text-[17px] tracking-[.06em] text-white uppercase mb-2">Season by season</h2>
+      <h2 className="section-title mb-2">Season by season</h2>
       <div className="bg-surface border border-white/[.07] rounded-2xl overflow-hidden divide-y divide-white/[.055] mb-2">
         {player.seasons.map((s) => (
           <div key={s.season} className="flex items-center gap-3 px-4 py-2.5">
@@ -177,7 +169,7 @@ export default function PlayerPage() {
 
       {player.transfers.length > 0 && (
         <>
-          <h2 className="font-display font-bold text-[17px] tracking-[.06em] text-white uppercase mb-2">Moves</h2>
+          <h2 className="section-title mb-2">Moves</h2>
           <div className="bg-surface border border-white/[.07] rounded-2xl overflow-hidden divide-y divide-white/[.055] mb-6">
             {player.transfers.map((t) => (
               <div key={t.id} className="px-4 py-2.5">
@@ -195,7 +187,7 @@ export default function PlayerPage() {
 
       {player.stories.length > 0 && (
         <>
-          <h2 className="font-display font-bold text-[17px] tracking-[.06em] text-white uppercase mb-2">Latest news</h2>
+          <h2 className="section-title mb-2">Latest news</h2>
           <div className="bg-surface border border-white/[.07] rounded-2xl overflow-hidden divide-y divide-white/[.055]">
             {player.stories.map((s) => (
               <Link key={s.id} to={s.isOriginalArticle && s.slug ? `/news/${s.slug}` : `/story/${s.id}`} className="block px-4 py-2.5 hover:bg-white/[.03]">
@@ -212,7 +204,7 @@ export default function PlayerPage() {
       {said && said.length > 0 && (
         <>
           <div className="flex items-baseline justify-between mt-6 mb-2">
-            <h2 className="font-display font-bold text-[17px] tracking-[.06em] text-white uppercase">What's been said</h2>
+            <h2 className="section-title">What's been said</h2>
             {said.length > SAID_SHOWN && (
               <Link to={`/search?q=${encodeURIComponent(player.name)}`} className="text-[12.5px] font-bold text-brand-violet hover:text-brand-hover">
                 See all {said.length} →
