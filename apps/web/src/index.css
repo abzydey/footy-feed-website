@@ -422,3 +422,10 @@ html.morphing header.sticky { view-transition-name: morph-bar; }
 ::view-transition-group(morph-hero) { overflow: clip; border-radius: 18px; }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 260ms; }
+
+/* ---- Pick your best 19 (pages/Best19Page.tsx) ---- */
+@keyframes pick-in { from { transform: scale(.55); opacity: 0; } }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+.pick-in { animation: pick-in 320ms var(--ease-out); }
+.sheet-up { animation: sheet-up 340ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .pick-in, .sheet-up { animation: none; } }

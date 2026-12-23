@@ -204,15 +204,21 @@ export async function drawSigningCard(canvas: HTMLCanvasElement, s: Signing): Pr
   await footer(ctx, null);
 }
 
-// The 13 on the field and the bench, for sharing a team list.
+// `shirt`: his own club's colours, when a side mixes clubs.
+type SheetPlayer = { number: number; name: string; shirt?: { fill: string; ring: string; text: string } };
+const STAGE_TITLE: Record<string, string> = { FINAL: "Final team", TWENTY_FOUR_HOUR: "24-hour team list" };
+
+// The 13 on the field and the bench, for sharing a team list or a fan's
+// best 19.
 export async function drawTeamSheet(
   canvas: HTMLCanvasElement,
   team: { slug: string; name: string; shortName: string; primaryColor: string | null },
-  current: { sheet: { starters: { number: number; name: string }[]; bench: { number: number; name: string }[] }; stage: string; out: Set<string> },
-  title: string
+  current: { sheet: { starters: SheetPlayer[]; bench: SheetPlayer[] }; stage: string; out: Set<string> },
+  title: string,
+  subtitle = STAGE_TITLE[current.stage] ?? "Team list"
 ): Promise<void> {
   const ctx = await start(canvas);
-  const { fill, ring, text, turf } = markerColors(team);
+  const { turf, ...kit } = markerColors(team);
   ctx.fillStyle = turf;
   ctx.fillRect(0, 0, W, H);
   const top = 170;
@@ -236,13 +242,14 @@ export async function drawTeamSheet(
   ctx.fillText(fitText(ctx, title, 420, body(700), 34, 22), W - PAD, 88);
   ctx.fillStyle = SOFT;
   ctx.font = body(600)(27);
-  ctx.fillText(current.stage === "FINAL" ? "Final team" : current.stage === "TWENTY_FOUR_HOUR" ? "24-hour team list" : "Team list", W - PAD, 126);
+  ctx.fillText(subtitle, W - PAD, 126);
 
   ctx.textAlign = "center";
   const named = (p: { name: string }) => !current.out.has(p.name.toLowerCase());
   current.sheet.starters.forEach((p, i) => {
     const x = (FIELD_SPOTS[i][0] / 100) * W;
     const y = top + (FIELD_SPOTS[i][1] / 100) * height - 14;
+    const { fill, ring, text } = p.shirt ?? kit;
     ctx.globalAlpha = named(p) ? 1 : 0.45;
     ctx.beginPath();
     ctx.arc(x, y, 46, 0, Math.PI * 2);

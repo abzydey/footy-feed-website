@@ -1,3 +1,4 @@
+import type { PickPlayer } from "./best19";
 import { needsLivePolling } from "./liveGamePolling";
 import { getVisitorId, isOwnDevice } from "./visitor";
 
@@ -588,6 +589,7 @@ export const api = {
   searchPlayers: (q: string) => request<PlayerSearchResult[]>(`/players/search?q=${encodeURIComponent(q)}`),
   playerSlugs: () => request<Record<string, string>>("/players/slugs"),
   getPlayer: (slug: string) => request<PlayerProfile>(`/players/${encodeURIComponent(slug)}`),
+  listPickPlayers: () => request<{ season: number; players: PickPlayer[] }>("/players/list"),
   getSquadGrid: (team: string) => request<SquadGrid>(`/squads/${team}/grid`),
   getClubSummary: (team: string) => request<ClubSummary>(`/squads/${team}/summary`),
   getDataUpdated: () => request<DataUpdated>(`/updated`),

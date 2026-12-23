@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import Best19Link from "../components/Best19Link";
 import ClubSnapshot from "../components/ClubSnapshot";
 import SquadView from "../components/SquadView";
 
@@ -429,6 +430,7 @@ export default function TeamPage() {
         {teamTab === "Overview" && (
           <>
             <ClubSnapshot teamSlug={team.slug} onOpenSquad={() => setTeamTab("Squad")} />
+            <Best19Link side={team} className="-mt-2 mb-[26px]" />
             {/* No games left this season: lead with the club's off-season
                 moves instead (the team list section below hides itself). */}
             {(!nextFixture || isOffSeason) && <TeamMovesCard teamId={team.id} teamSlug={team.slug} teamName={team.shortName} />}

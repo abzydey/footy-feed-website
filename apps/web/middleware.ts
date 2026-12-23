@@ -60,6 +60,8 @@ const PRELOAD: [RegExp, (m: RegExpMatchArray) => string[]][] = [
   [/^\/free-agents$/, () => ["/free-agents"]],
   [/^\/ladder$/, () => ["/ladder"]],
   [/^\/injuries$/, () => ["/injuries"]],
+  [/^\/best-19$/, () => ["/teams"]],
+  [/^\/best-19\/[^/]+$/, () => ["/players/list", "/teams"]],
   [/^\/teams\/([^/]+)$/, (m) => [`/squads/${m[1]}/summary`]],
 ];
 
@@ -85,6 +87,10 @@ const STATIC_META: Record<string, Omit<PageMeta, "path">> = {
   "/welcome": { title: "Choose your club", description: "Pick your NRL club and Full Set opens in its colours, with its news first.", noindex: true },
   "/alerts": { title: "Your alerts", description: "Choose your clubs and the kinds of NRL news you want alerts for." },
   "/compare": { title: "Compare NRL Players", description: "Put any two NRL players side by side: club, contract length, reported salary and where they're headed next." },
+  "/best-19": { title: "Pick Your Best 19", description: "Pick your club's best 19 for 2027, an all-NRL side, NSW or Queensland. Put them on the field and share it." },
+  "/best-19/nrl": { title: "Pick Your NRL Best 19", description: "Pick your best 19 from every NRL club, put them on the field and share it." },
+  "/best-19/nsw": { title: "Pick Your NSW Side", description: "Pick your NSW 19, put them on the field and share it." },
+  "/best-19/qld": { title: "Pick Your Queensland Side", description: "Pick your Queensland 19, put them on the field and share it." },
   "/free-agents": { title: "NRL Free Agency Tracker 2028", description: "Every NRL player off contract at the end of 2027, crossed off as they re-sign or move. Free agency opens November 1." },
   "/world-cup": { title: "Rugby League World Cup 2026", description: "Men's Rugby League World Cup 2026 fixtures, results, pool tables and news." },
   "/world-cup/teams": { title: "World Cup teams & squads", description: "Every men's Rugby League World Cup 2026 nation and its announced squad." },
@@ -235,6 +241,16 @@ async function metaFor(path: string): Promise<PageMeta> {
         memberOf: { "@type": "SportsOrganization", name: "National Rugby League" },
         url: `${SITE_URL}/teams/${t.team.slug}`,
       },
+    };
+  }
+
+  if ((m = path.match(/^\/best-19\/([^/]+)$/))) {
+    const t = await api<{ team: { name: string; shortName: string; slug: string } }>(`/teams/${encodeURIComponent(m[1])}`);
+    if (!t) return notFound(path);
+    return {
+      title: `Pick Your ${t.team.shortName} Best 19`,
+      description: `Pick your best ${t.team.name.replace(/^The /, "")} 19, put them on the field and share it with your mates.`,
+      path: `/best-19/${t.team.slug}`,
     };
   }
 

@@ -90,7 +90,7 @@ export default function TeamField({ team, sheet, stage, changed, out, later }: P
 }
 
 // Mown bands and the markings, try line at the top.
-function Pitch() {
+export function Pitch() {
   return (
     <svg viewBox="0 0 100 124" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
       {[0, 2, 4, 6].map((i) => (

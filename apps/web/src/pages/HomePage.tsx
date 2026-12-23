@@ -5,6 +5,8 @@ import { api, EventItem } from "../lib/api";
 import { dedupeStories, readCachedFeed, writeCachedFeed } from "../lib/feed";
 import HeadlineList from "../components/HeadlineList";
 import LeadStory from "../components/LeadStory";
+import Best19Link from "../components/Best19Link";
+import { useMyTeam } from "../lib/myTeam";
 import MyClub from "../components/MyClub";
 import FinalsInjuryHomeCard from "../components/FinalsInjuryHomeCard";
 import FreeAgencyHomeCard from "../components/FreeAgencyHomeCard";
@@ -22,6 +24,7 @@ import { useDocumentMeta } from "../lib/useDocumentMeta";
 const LATEST_COUNT = 8;
 
 export default function HomePage() {
+  const myTeam = useMyTeam();
   const [feed, setFeed] = useState<EventItem[] | null>(readCachedFeed);
   const [pinned, setPinned] = useState<EventItem | null>(null);
   const [lead, setLead] = useState<EventItem | null>(null);
@@ -70,6 +73,7 @@ export default function HomePage() {
         {lead && <LeadStory story={lead} />}
         <MyClub leadHeadline={lead?.headline} />
         <ScoreStrip />
+        <Best19Link side={myTeam ?? undefined} />
         {/* Free agency (until mid-December) leads Home — renders nothing after. */}
         <FreeAgencyHomeCard />
       </div>

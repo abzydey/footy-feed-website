@@ -62,6 +62,7 @@ const DESKTOP_LINKS: NavItem[] = IN_SEASON
 type MoreGroup = "Clubs and players" | "Match day" | "News and shows";
 const MORE_LINKS: (NavItem & { group: MoreGroup })[] = [
   { to: "/players", label: "Players", group: "Clubs and players" },
+  { to: "/best-19", label: "Pick your best 19", group: "Clubs and players" },
   { to: "/compare", label: "Compare players", group: "Clubs and players" },
   { to: "/signings", label: "Signings tracker", group: "Clubs and players" },
   { to: "/free-agents", label: "Free agents", group: "Clubs and players" },

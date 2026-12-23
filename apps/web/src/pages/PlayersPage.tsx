@@ -5,6 +5,7 @@ import { api, FreeAgent, Team, Transfer } from "../lib/api";
 import { byTier, isDone, isReported } from "../lib/freeAgents";
 import PageHero from "../components/ui/PageHero";
 import SectionLabel from "../components/ui/SectionLabel";
+import Best19Link from "../components/Best19Link";
 import PlayerSearch from "../components/PlayerSearch";
 import { MorphLink } from "../lib/morph";
 import TeamBadge from "../components/TeamBadge";
@@ -49,6 +50,7 @@ export default function PlayersPage() {
     <div className="max-w-3xl lg:max-w-5xl mx-auto p-4 lg:px-5 space-y-6">
       <PageHero title="Players" subtitle="Every NRL player's contract, club and reported salary." />
       <PlayerSearch />
+      <Best19Link />
       <Link to="/compare" className="flex items-center justify-between rounded-[18px] border border-white/[.07] bg-surface px-4 py-3 text-[14.5px] font-bold text-white">
         Compare two players
         <span className="text-brand-violet" aria-hidden="true">→</span>

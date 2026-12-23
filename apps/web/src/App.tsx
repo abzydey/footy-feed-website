@@ -24,6 +24,7 @@ const TeamsPage = lazy(() => import("./pages/TeamsPage"));
 const TeamPage = lazy(() => import("./pages/TeamPage"));
 const PlayerPage = lazy(() => import("./pages/PlayerPage"));
 const ComparePage = lazy(() => import("./pages/ComparePage"));
+const Best19Page = lazy(() => import("./pages/Best19Page"));
 const PlayersPage = lazy(() => import("./pages/PlayersPage"));
 const GamesPage = lazy(() => import("./pages/GamesPage"));
 const GamePage = lazy(() => import("./pages/GamePage"));
@@ -177,6 +178,8 @@ export default function App() {
             <Route path="/teams" element={<TeamsPage />} />
             <Route path="/teams/:slug" element={<TeamPage />} />
             <Route path="/compare" element={<ComparePage />} />
+            <Route path="/best-19" element={<Best19Page />} />
+            <Route path="/best-19/:side" element={<Best19Page />} />
             <Route path="/alerts" element={<AlertsPage />} />
             <Route path="/players" element={<PlayersPage />} />
             <Route path="/players/:slug" element={<PlayerPage />} />
