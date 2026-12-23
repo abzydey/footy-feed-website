@@ -8,7 +8,7 @@ const src = (n) => "file://" + path.join(dir, n + ".png");
 const out = (name, html) => (fs.writeFileSync(path.join(__dirname, "../out", name + ".html"), html), console.log("out/" + name + ".html"));
 
 const fan = [["munster", -9, 40, 70], ["best", 9, 516, 70], ["grant", 0, 246, 0]]; // name, tilt, left, top
-out("signing-posters-cover", page("THE BIGGEST SIGNINGS<br>SINCE NOVEMBER", "SIGNED", "<b>10 confirmed moves.</b> Swipe to see them all →", "",
+out("signing-posters-cover", page("10 BIGGEST SIGNINGS<br>SINCE NOVEMBER", "SIGNED", "<b>All confirmed.</b> Swipe to see them →", "",
   `<div class="fan">${fan.map(([n, r, x, y]) => `<img src="${src(n)}" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)">`).join("")}</div>`, "",
   `h1{font-size:84px}.fan{position:absolute;left:0;top:470px;width:1080px;height:640px}
 .fan img{position:absolute;width:500px;border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12)}
