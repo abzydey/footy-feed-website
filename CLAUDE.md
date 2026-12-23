@@ -261,6 +261,9 @@ the pages stay under More as a record. The notes below are for reference.
   graphics keep their divider above the footer), and the source line must fit
   beside the logo (the Post Maker drops "· fullset.au", then shrinks). Look at
   the footer of each render before sending it. Credit full bylines.
+- Moving signing poster (8 s video with sound) for any confirmed deal:
+  `brand/graphics/hyperframes/signing-video.cjs`, with the id from
+  `/api/transfers`. Offer one when a big signing is confirmed.
 - Weekly market wrap every Sunday (owner, 30 Nov 2026): that week's signings
   tracker moves, confirmed vs reported, with the seasons each deal covers
   (`brand/graphics/templates/market-wrap.cjs`).
@@ -305,6 +308,14 @@ the pages stay under More as a record. The notes below are for reference.
   and departures still open the player page).
 - Match day (`MatchDay.tsx`): Home leads with your club's game that day. Team
   lists show on a field (`TeamField.tsx`, spots in `lib/field.ts`).
+- Pick your best 19 (`/best-19`, `/best-19/<club|nrl|nsw|qld>`, `lib/best19.ts`):
+  picks are saved on the device; `?t=` in the link carries a side to a mate.
+  Players come from `/api/players/list` (the squads); the Chiefs' are 2028's.
+- Score alerts are off until a fan says yes (owner, 23 Dec 2026: don't spoil a
+  game they're watching later). `Subscriber.scoreAlerts`, sent by
+  `apps/api/src/lib/scoreAlerts.ts` from the live score poller (every 30
+  seconds while a game is on). Never put a score in any other alert, or in
+  "since you were last here" on Home. "Hide scores on Home" is in /alerts.
 - `MorphLink` (`lib/morph.tsx`): the tapped card grows into the page's
   `.morph-hero`. A `view-transition-name` may be on one element only, or the
   browser skips the animation.

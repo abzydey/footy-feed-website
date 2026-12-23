@@ -44,6 +44,10 @@ node brand/graphics/hyperframes/launch-stadium.cjs launch
 cd launch && npx -y hyperframes@0.10.37 check && npx -y hyperframes@0.10.37 render -o ../out/app-launch-ad.mp4
 ```
 
+Moving signing poster (`hyperframes/signing-video.cjs`, 8 s, 1080x1350, with
+sound): one confirmed deal, old club to new. The commands are at the top of the
+file.
+
 Weekly market wrap, animated (`hyperframes/market-wrap-video.cjs`, 14 s,
 1080x1350, same data as `templates/market-wrap.cjs`, "Sponsored by House
 Money" in the footer): `npx -y hyperframes@0.10.37 init wrap --non-interactive
