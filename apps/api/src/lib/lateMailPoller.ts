@@ -78,13 +78,13 @@ async function outReasons(teamId: string): Promise<Map<string, string>> {
     select: { name: true, currentStatus: true, currentStatusNote: true },
   });
   for (const p of players) {
-    const note = p.currentStatusNote?.split(/s[(—-]/)[0]?.trim();
+    const note = p.currentStatusNote?.split(/\s[(—-]/)[0]?.trim();
     const reason = p.currentStatus === "SUSPENDED" ? "Suspension" : note || null;
     if (reason) reasons.set(p.name.toLowerCase(), reason);
   }
   const fiw = await prisma.finalsInjuryEntry.findMany({ where: { teamId, status: "OUT" }, select: { player: true, injury: true } });
   for (const e of fiw) {
-    const reason = e.injury.split(/s[(—-]/)[0]?.trim();
+    const reason = e.injury.split(/\s[(—-]/)[0]?.trim();
     if (reason) reasons.set(e.player.toLowerCase(), reason);
   }
   return reasons;
