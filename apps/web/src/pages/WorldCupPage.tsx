@@ -146,12 +146,12 @@ export default function WorldCupPage() {
       {matches && matches.length > 0 && (
         <div className="lg:grid lg:grid-cols-2 lg:gap-6 space-y-6 lg:space-y-0 lg:items-start">
           <div className="space-y-4">
-            <h2 className="font-display font-bold text-xl tracking-[.06em] text-white uppercase">Pools</h2>
+            <h2 className="section-title">Pools</h2>
             <PoolCard matches={matches} pool="A" />
             <PoolCard matches={matches} pool="B" />
           </div>
           <div className="space-y-4">
-            <h2 className="font-display font-bold text-xl tracking-[.06em] text-white uppercase">Fixtures &amp; results</h2>
+            <h2 className="section-title">Fixtures &amp; results</h2>
             {rounds.map(([round, ms]) => (
               <section key={round} className="rounded-[18px] bg-surface border border-white/[.07] px-4 pt-3.5 pb-1">
                 <h3 className="card-title">{round}</h3>
@@ -168,7 +168,7 @@ export default function WorldCupPage() {
 
       <section>
         <div className="flex items-baseline justify-between mb-3">
-          <h2 className="font-display font-bold text-xl tracking-[.06em] text-white uppercase">World Cup news</h2>
+          <h2 className="section-title">World Cup news</h2>
           <Link to="/news?filter=world-cup" className="text-meta font-bold text-brand-violet hover:text-brand-hover">
             All World Cup news →
           </Link>

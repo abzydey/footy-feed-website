@@ -122,13 +122,13 @@ export default function FinalsPage() {
       )}
 
       <section>
-        <h2 className="font-display font-bold text-xl tracking-[.06em] text-white uppercase mb-3">Bracket</h2>
+        <h2 className="section-title mb-3">Bracket</h2>
         {loading ? <FeedSkeleton count={4} /> : <FinalsBracketView bracket={bracket} top8Ranks={top8Ranks} />}
       </section>
 
       {SHOW_PREDICTOR && (
       <section id="predictor">
-        <h2 className="font-display font-bold text-xl tracking-[.06em] text-white uppercase mb-1">Predictor</h2>
+        <h2 className="section-title mb-1">Predictor</h2>
         <p className="text-meta text-slate-500 mb-3">
           Pick a winner for each matchup — your picks carry through to the next round automatically.
         </p>
@@ -137,7 +137,7 @@ export default function FinalsPage() {
       )}
 
       <section id="injury-watch">
-        <h2 className="font-display font-bold text-xl tracking-[.06em] text-white uppercase mb-3">Injury watch</h2>
+        <h2 className="section-title mb-3">Injury watch</h2>
         {loading || !injuries ? (
           <FeedSkeleton count={3} />
         ) : (
