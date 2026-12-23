@@ -288,6 +288,8 @@ the pages stay under More as a record. The notes below are for reference.
 - Alerts: fans switch kinds off at /alerts (`apps/api/src/lib/alertKinds.ts`,
   same names in `apps/web/src/lib/alerts.ts`). Player and comparison pictures:
   `apps/web/src/lib/playerCard.ts`.
+- iPhone Home Screen widget: `apps/web/ios/App/FullSetWidget` (read its
+  README). It joins the build only once its own Apple profile is in Codemagic.
 - New page? Add it to `apps/web/middleware.ts` (STATIC_META or a pattern)
   too, or search engines are told it doesn't exist.
 - Season switches in `apps/web/src/lib/season.ts` (IN_SEASON,

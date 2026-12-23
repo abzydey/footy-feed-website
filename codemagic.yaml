@@ -136,6 +136,23 @@ workflows:
           fi
       - name: Sync the web build into the iOS shell
         script: cd apps/web && npx cap sync ios
+      # The Home Screen widget is its own signed bundle (au.fullset.app.widget)
+      # with its own App Store profile. Until that profile is in Codemagic the
+      # app builds without the widget. Before signing, so it gets a profile
+      # too. Steps: apps/web/ios/App/FullSetWidget/README.md
+      - name: Add the Home Screen widget if its profile is here
+        script: |
+          FOUND=""
+          for f in "$HOME/Library/MobileDevice/Provisioning Profiles/"*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"*.mobileprovision; do
+            [ -f "$f" ] || continue
+            if security cms -D -i "$f" 2>/dev/null | grep -q "\.au\.fullset\.app\.widget<"; then FOUND=1; fi
+          done
+          if [ -n "$FOUND" ]; then
+            gem list -i xcodeproj >/dev/null || gem install xcodeproj --no-document
+            ruby apps/web/ios/add-widget.rb
+          else
+            echo "WARNING: no profile for au.fullset.app.widget — building without the widget"
+          fi
       - name: Fetch signing files matching the bundle ID above
         # The real fix for "No matching profiles found" wasn't a flag here --
         # ios_signing only *references* a certificate/profile, it doesn't
@@ -221,3 +238,23 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+
+  # Compiles the Home Screen widget for the simulator, unsigned: proves the
+  # Swift builds without needing its Apple profile or touching TestFlight.
+  ios-widget-check:
+    name: iOS widget check
+    max_build_duration: 20
+    instance_type: mac_mini_m1
+    environment:
+      node: 22.11.0
+      xcode: latest
+    scripts:
+      - *npm_workspace_install
+      - name: Add the widget to the Xcode project
+        script: |
+          gem list -i xcodeproj >/dev/null || gem install xcodeproj --no-document
+          ruby apps/web/ios/add-widget.rb
+      - name: Compile the widget
+        script: |
+          xcodebuild build -project apps/web/ios/App/App.xcodeproj -target FullSetWidget \
+            -sdk iphonesimulator -configuration Release CODE_SIGNING_ALLOWED=NO
