@@ -801,7 +801,7 @@ model Transfer {
 enum TransferKind {
   SIGNED
   RE_SIGNED
-  UPGRADED
+  UPGRADED  // feeder or development player moved up to the NRL squad (e.g. PNG Hunters to Chiefs)
   RELEASED
   RETIRED
 }
