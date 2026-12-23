@@ -109,6 +109,9 @@ temp file first (avoids shell-quoting problems with apostrophes).
   that club's followers.
 - `addTransfer.ts` — signings tracker entry: `[{ player, kind: SIGNED |
   RE_SIGNED | RELEASED | RETIRED, from, to, until, headline }]`.
+- `setLead.ts "<exact headline>" [hours] [club]` — the big poster on Home, only when
+  the owner says "make this the lead" (23 Dec 2026). Comes down after 24
+  hours; `setLead.ts off` removes it now. For a move, pass the destination club.
 - `setFreeAgents.ts` — the free agency list at /free-agents (players off
   contract at the end of 2027): add players, set `tier`, `linked` clubs
   (from our own stories only), `freeAgentNow`. Players are crossed off

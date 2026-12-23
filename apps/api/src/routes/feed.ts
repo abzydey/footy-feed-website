@@ -1,6 +1,7 @@
 import { Router } from "express";
 
 import { canonicalPathFor } from "../lib/canonical";
+import { getHomeLead } from "../lib/homeLead";
 import { prisma } from "../lib/prisma";
 
 const router = Router();
@@ -67,6 +68,18 @@ router.get("/pinned", async (_req, res) => {
     include: { team: { select: { id: true, name: true, shortName: true, slug: true } } },
   });
   res.json(event);
+});
+
+// GET /api/feed/lead — the story on Home's big poster and when it comes down,
+// or null (the usual case). Set with scripts/setLead.ts.
+router.get("/lead", async (_req, res) => {
+  const lead = await getHomeLead();
+  if (!lead) return res.json(null);
+  const story = await prisma.event.findUnique({
+    where: { id: lead.id },
+    include: { team: { select: { id: true, name: true, shortName: true, slug: true, primaryColor: true } } },
+  });
+  res.json(story && { story, until: lead.until });
 });
 
 // GET /api/feed/:id — one news or signings story, for the in-app story page

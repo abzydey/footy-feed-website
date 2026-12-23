@@ -14,7 +14,6 @@ import SigningsHomeCard from "../components/SigningsHomeCard";
 import TeamListsCard from "../components/TeamListsCard";
 import WhatsBeenSaidTeaser from "../components/WhatsBeenSaidTeaser";
 import { FeedSkeleton } from "../components/ui/Skeleton";
-import { useMyTeam } from "../lib/myTeam";
 import { useRefreshTick } from "../lib/refresh";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
@@ -25,9 +24,9 @@ const LATEST_COUNT = 8;
 export default function HomePage() {
   const [feed, setFeed] = useState<EventItem[] | null>(readCachedFeed);
   const [pinned, setPinned] = useState<EventItem | null>(null);
+  const [lead, setLead] = useState<EventItem | null>(null);
   const [error, setError] = useState<string | null>(null);
   const refreshTick = useRefreshTick();
-  const myTeam = useMyTeam();
 
   useDocumentMeta({
     title: "NRL News, Team Lists & Ladder",
@@ -45,6 +44,10 @@ export default function HomePage() {
         writeCachedFeed(fresh);
       })
       .catch((err) => setError(err.message));
+    api
+      .getLeadStory()
+      .then((l) => setLead(l && new Date(l.until).getTime() > Date.now() ? l.story : null))
+      .catch(() => {});
     api.getPinnedStory().then(setPinned).catch(() => {});
   }, [refreshTick]);
 
@@ -52,16 +55,8 @@ export default function HomePage() {
   // navigate away now, so there's no "selected filter" left to drive this
   // section. Full "Top"/"My Teams"/"Signing News" browsing lives on
   // FeedPage; this is just a taste of it right on Home.
-  // The newest story leads as a poster; the pinned one keeps its own spot at
-  // the top of the list below.
   const stories = feed ? dedupeStories(feed) : null;
-  const lead = stories?.find((s) => !s.pinned && s.headline !== pinned?.headline) ?? null;
-  const articles = stories ? stories.filter((s) => s !== lead).slice(0, LATEST_COUNT) : null;
-  const leadCard = lead ? (
-    <LeadStory story={lead} />
-  ) : !stories && !error ? (
-    <div className="h-[272px] lg:h-[330px] rounded-[26px] bg-surface animate-pulse" aria-hidden="true" />
-  ) : null;
+  const articles = stories ? stories.filter((s) => s.headline !== lead?.headline).slice(0, LATEST_COUNT) : null;
 
   // One list of sections, two arrangements. Phones: a single column, in
   // this order — the score strip (which replaced the big match cards), the
@@ -70,11 +65,10 @@ export default function HomePage() {
   return (
     <div className="max-w-3xl lg:max-w-6xl mx-auto p-4 lg:px-5 lg:pt-7 space-y-5 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:items-start">
       <div className="lg:col-span-2 lg:row-start-1 space-y-5">
-        {/* Your club first once you've picked one; until then the lead story,
-            with the club picker under it. */}
-        {myTeam && <MyClub leadHeadline={lead?.headline} />}
-        {leadCard}
-        {!myTeam && <MyClub />}
+        {/* My club is Home's one poster. A lead story joins it only for a big
+            moment, when the owner asks. */}
+        {lead && <LeadStory story={lead} />}
+        <MyClub leadHeadline={lead?.headline} />
         <ScoreStrip />
         {/* Free agency (until mid-December) leads Home — renders nothing after. */}
         <FreeAgencyHomeCard />

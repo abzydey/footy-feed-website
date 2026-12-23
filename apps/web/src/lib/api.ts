@@ -543,6 +543,8 @@ export const api = {
   listSocialPosts: () => request<EventItem[]>(`/social`),
   getArticle: (slug: string) => request<EventItem>(`/articles/${slug}`),
   getStory: (id: string) => request<EventItem>(`/feed/${id}`),
+  // Home's big poster, only when the owner has asked for one.
+  getLeadStory: () => request<{ story: EventItem; until: string } | null>(`/feed/lead`),
   getPinnedStory: () => request<EventItem | null>(`/feed/pinned`),
   listWorldCupMatches: () => request<WorldCupMatch[]>("/world-cup/matches"),
   listWorldCupSquads: () => request<WorldCupSquad[]>("/world-cup/squads"),

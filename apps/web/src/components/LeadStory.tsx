@@ -6,7 +6,8 @@ import ClubCanvas from "./ClubCanvas";
 import { hrefFor, kicker } from "./HeadlineList";
 import TeamBadge from "./TeamBadge";
 
-// Home's newest story as a poster in its club's colours. No photo needed.
+// A story as a poster in its club's colours, no photo needed. Kept for big
+// moments: on Home only when the owner asks for it (API scripts/setLead.ts).
 export default function LeadStory({ story }: { story: EventItem }) {
   const team = story.worldCup ? null : story.team;
   return (
