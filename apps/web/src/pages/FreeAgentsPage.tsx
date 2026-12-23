@@ -28,7 +28,7 @@ type View = "top" | "all";
 type Show = "all" | "available" | "done";
 
 const chip = (active: boolean) =>
-  `shrink-0 flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12.5px] font-bold whitespace-nowrap transition-colors duration-150 ${
+  `shrink-0 flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-meta font-bold whitespace-nowrap transition-colors duration-150 ${
     active ? "bg-brand-violet text-white border-transparent" : "bg-white/[.04] text-white/60 border-white/[.14] hover:text-white"
   }`;
 
@@ -53,22 +53,22 @@ function PlayerRow({ p, divider }: { p: FreeAgent; divider: boolean }) {
       {p.team ? <TeamBadge team={p.team} size="sm" /> : <span className="w-8 h-8 shrink-0 rounded-lg bg-surface-inset" aria-hidden="true" />}
       <span className="min-w-0 flex-1 flex flex-col gap-[1px]">
         <span
-          className={`font-bold text-[14px] ${done ? "text-slate-400 line-through decoration-brand-violet decoration-2" : "text-white"}`}
+          className={`font-bold text-sm ${done ? "text-slate-400 line-through decoration-brand-violet decoration-2" : "text-white"}`}
         >
           {p.player}
         </span>
-        <span className="text-[12.5px] text-slate-400 truncate">
+        <span className="text-meta text-slate-400 truncate">
           {details}
           {!done && p.linked.length > 0 && <span className="text-slate-500"> · Linked: {p.linked.map((t) => t.shortName).join(", ")}</span>}
         </span>
-        {!done && p.note && <span className="text-[12px] italic text-slate-500">{p.note}</span>}
+        {!done && p.note && <span className="text-xs italic text-slate-500">{p.note}</span>}
       </span>
       {done ? (
         <span className="shrink-0 flex items-center gap-1.5">
           {p.status === "SIGNED" && p.newTeam && <TeamBadge team={p.newTeam} size="sm" className="!w-5 !h-5" />}
           <span
-            className={`rounded-full px-2 py-[2px] text-[10px] font-extrabold uppercase tracking-wider ${
-              p.status === "RE_SIGNED" ? "text-brand-violet bg-brand-violet/[.12]" : p.status === "SIGNED" ? "text-white bg-white/[.08]" : "text-white/55 bg-white/[.05]"
+            className={`rounded-full px-2 py-[2px] text-tag font-extrabold uppercase tracking-wider ${
+              p.status === "RE_SIGNED" ? "text-brand-violet bg-brand-violet/[.12]" : p.status === "SIGNED" ? "text-white bg-white/[.08]" : "text-slate-400 bg-white/[.05]"
             }`}
           >
             {outcomeChip(p)}
@@ -78,14 +78,14 @@ function PlayerRow({ p, divider }: { p: FreeAgent; divider: boolean }) {
         <span className="shrink-0 flex items-center gap-1.5">
           {p.reported!.kind === "SIGNED" && p.reported!.team && <TeamBadge team={p.reported!.team} size="sm" className="!w-5 !h-5 opacity-70" />}
           <span
-            className={`${p.reported!.coolingOff ? "rounded-lg py-[3px] text-center leading-tight whitespace-pre-line" : "rounded-full py-[2px]"} px-2 text-[10px] font-extrabold uppercase tracking-wider text-brand-violet border border-dashed border-brand-violet/60`}
+            className={`${p.reported!.coolingOff ? "rounded-lg py-[3px] text-center leading-tight whitespace-pre-line" : "rounded-full py-[2px]"} px-2 text-tag font-extrabold uppercase tracking-wider text-brand-violet border border-dashed border-brand-violet/60`}
           >
             {reportedText(p)}
           </span>
         </span>
       ) : (
         p.freeAgentNow && (
-          <span className="shrink-0 rounded-full px-2 py-[2px] text-[10px] font-extrabold uppercase tracking-wider text-brand-violet border border-brand-violet/40">
+          <span className="shrink-0 rounded-full px-2 py-[2px] text-tag font-extrabold uppercase tracking-wider text-brand-violet border border-brand-violet/40">
             On the market
           </span>
         )
@@ -116,11 +116,11 @@ function Group({ title, blurb, players }: { title: string; blurb?: string; playe
     <section className="rounded-[18px] bg-surface border border-white/[.07] px-4 pt-3.5 pb-1.5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="card-title">{title}</h2>
-        <span className="text-[12px] font-bold text-slate-500">
+        <span className="text-xs font-bold text-slate-500">
           {done} of {players.length} signed
         </span>
       </div>
-      {blurb && <p className="text-[12.5px] text-slate-500 mt-0.5">{blurb}</p>}
+      {blurb && <p className="text-meta text-slate-500 mt-0.5">{blurb}</p>}
       <div className="mt-1">
         {players.map((p, i) => (
           <PlayerRow key={p.id} p={p} divider={i > 0} />
@@ -169,7 +169,7 @@ function GraphicMaker({ players, season, club, onClose }: { players: FreeAgent[]
     <section className="rounded-[18px] bg-surface border border-brand-violet/30 p-4 space-y-3">
       <div className="flex items-center justify-between gap-3">
         <h2 className="card-title">Make a post</h2>
-        <button type="button" onClick={onClose} className="text-[12.5px] font-bold text-slate-400 hover:text-white">
+        <button type="button" onClick={onClose} className="text-meta font-bold text-slate-400 hover:text-white">
           Close
         </button>
       </div>
@@ -187,7 +187,7 @@ function GraphicMaker({ players, season, club, onClose }: { players: FreeAgent[]
           <select
             value={clubId}
             onChange={(e) => setClubId(e.target.value)}
-            className="rounded-full bg-white/[.04] border border-white/[.14] px-3 py-1.5 text-[12.5px] font-bold text-white"
+            className="rounded-full bg-white/[.04] border border-white/[.14] px-3 py-1.5 text-meta font-bold text-white"
           >
             {clubs.map((t) => (
               <option key={t.id} value={t.id}>
@@ -204,7 +204,7 @@ function GraphicMaker({ players, season, club, onClose }: { players: FreeAgent[]
       )}
       <div className="flex flex-wrap gap-2">
         {url && file && (
-          <a href={url} download={file.name} className="rounded-full bg-brand-violet px-4 py-2 text-[13px] font-bold text-white hover:bg-brand-hover">
+          <a href={url} download={file.name} className="rounded-full bg-brand-violet px-4 py-2 text-meta font-bold text-white hover:bg-brand-hover">
             Download
           </a>
         )}
@@ -212,7 +212,7 @@ function GraphicMaker({ players, season, club, onClose }: { players: FreeAgent[]
           <button
             type="button"
             onClick={() => navigator.share({ files: [file!] }).catch(() => {})}
-            className="rounded-full border border-white/[.14] px-4 py-2 text-[13px] font-bold text-white hover:border-brand-violet/50"
+            className="rounded-full border border-white/[.14] px-4 py-2 text-meta font-bold text-white hover:border-brand-violet/50"
           >
             Share
           </button>
@@ -308,7 +308,7 @@ export default function FreeAgentsPage() {
     <div className="max-w-3xl mx-auto p-4 space-y-5">
       <PageHero
         eyebrow={`Free agency · ${data?.season ?? 2028} season`}
-        title="Free Agent Tracker"
+        title="Free agent tracker"
         subtitle="Every player off contract at the end of 2027, crossed off as they re-sign or move."
       />
       <LastUpdated kind="freeAgents" className="-mt-3" />
@@ -321,17 +321,17 @@ export default function FreeAgentsPage() {
           <section className="rounded-[18px] bg-surface border border-white/[.07] p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="font-display italic font-black text-[34px] leading-none text-white tabular-nums">
+                <div className="font-display italic font-black text-4xl leading-none text-white tabular-nums">
                   {doneCount}
-                  <span className="text-slate-500 text-[22px]"> / {players.length}</span>
+                  <span className="text-slate-500 text-2xl"> / {players.length}</span>
                 </div>
-                <div className="text-[13px] font-bold text-slate-400 mt-1">off the market</div>
+                <div className="text-meta font-bold text-slate-400 mt-1">off the market</div>
               </div>
               <div className="text-right">
-                <div className="text-[13px] font-bold text-white">
+                <div className="text-meta font-bold text-white">
                   {topDone} of {top.length} top free agents signed
                 </div>
-                <div className="text-[12.5px] text-slate-500 mt-0.5">
+                <div className="text-meta text-slate-500 mt-0.5">
                   {daysToOpen > 1 ? `Talks with rival clubs open in ${daysToOpen} days` : daysToOpen === 1 ? "Talks with rival clubs open tomorrow" : "The market is open"}
                 </div>
               </div>
@@ -340,7 +340,7 @@ export default function FreeAgentsPage() {
               <div className="h-full bg-brand-violet rounded-full" style={{ width: `${players.length ? (doneCount / players.length) * 100 : 0}%` }} />
             </div>
             {!making && (
-              <button type="button" onClick={() => setMaking(true)} className="mt-3 text-[12.5px] font-bold text-brand-violet hover:text-brand-hover">
+              <button type="button" onClick={() => setMaking(true)} className="mt-3 text-meta font-bold text-brand-violet hover:text-brand-hover">
                 Make a post for social →
               </button>
             )}
@@ -354,7 +354,7 @@ export default function FreeAgentsPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={`Search all ${players.length} players`}
-              className="w-full rounded-full bg-white/[.04] border border-white/[.14] px-4 py-2 text-[14px] text-white placeholder:text-slate-500 focus:outline-none focus:border-brand-violet/60"
+              className="w-full rounded-full bg-white/[.04] border border-white/[.14] px-4 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-brand-violet/60"
             />
             <div className="flex gap-2 overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
               <button type="button" className={chip(view === "top")} onClick={() => setParams(new URLSearchParams(show !== "all" ? { show } : {}), { replace: true })}>
@@ -388,7 +388,7 @@ export default function FreeAgentsPage() {
           </div>
 
           {groups.length === 0 ? (
-            <p className="text-[13.5px] text-slate-500 text-center py-6">No players match.</p>
+            <p className="text-sm text-slate-500 text-center py-6">No players match.</p>
           ) : (
             <div className="space-y-4">
               {groups.map((g) => (
@@ -398,7 +398,7 @@ export default function FreeAgentsPage() {
                 <button
                   type="button"
                   onClick={() => set("view", "all")}
-                  className="w-full rounded-[14px] border border-white/[.1] py-3 text-[13.5px] font-bold text-brand-violet hover:border-brand-violet/50"
+                  className="w-full rounded-[14px] border border-white/[.1] py-3 text-sm font-bold text-brand-violet hover:border-brand-violet/50"
                 >
                   See all {players.length} players, club by club →
                 </button>
@@ -406,7 +406,7 @@ export default function FreeAgentsPage() {
             </div>
           )}
 
-          <p className="text-[12px] text-slate-500">
+          <p className="text-xs text-slate-500">
             A player is crossed off when his deal is confirmed — see every move on the{" "}
             <Link to="/signings" className="font-bold text-brand-violet hover:text-brand-hover">
               signings tracker

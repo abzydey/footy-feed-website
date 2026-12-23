@@ -14,13 +14,13 @@ export default function PageHero({ eyebrow, title, subtitle, children }: PageHer
   return (
     <div className="pt-1 lg:pt-3">
       {eyebrow && (
-        <div className="text-[13px] font-semibold text-slate-400 mb-0.5">{eyebrow}</div>
+        <div className="text-meta font-semibold text-slate-400 mb-0.5">{eyebrow}</div>
       )}
       <div className="flex items-center justify-between gap-3">
-        <h1 className="font-display italic font-black text-[32px] lg:text-[40px] leading-tight tracking-tight text-white">{title}</h1>
+        <h1 className="font-display italic font-black text-3xl lg:text-5xl leading-[1.1] tracking-tight text-white">{title}</h1>
         {children}
       </div>
-      {subtitle && <p className="text-slate-400 text-[14.5px] mt-1.5">{subtitle}</p>}
+      {subtitle && <p className="text-slate-400 text-base mt-1.5">{subtitle}</p>}
     </div>
   );
 }

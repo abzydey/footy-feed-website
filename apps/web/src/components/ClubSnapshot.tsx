@@ -64,7 +64,7 @@ export default function ClubSnapshot({ teamSlug, onOpenSquad }: { teamSlug: stri
     <section className="mb-[26px]">
       <div className="flex items-baseline justify-between mb-2.5">
         <h2 className="section-title">Where they stand</h2>
-        <button type="button" onClick={onOpenSquad} className="text-[12.5px] font-bold text-brand-violet hover:text-brand-hover">
+        <button type="button" onClick={onOpenSquad} className="text-meta font-bold text-brand-violet hover:text-brand-hover">
           Contract grid →
         </button>
       </div>
@@ -72,22 +72,22 @@ export default function ClubSnapshot({ teamSlug, onOpenSquad }: { teamSlug: stri
         <div className="grid grid-cols-2 gap-px bg-white/[.055]">
           {tiles.map((t) => (
             <div key={t.label} className="bg-surface px-4 py-3">
-              <div className="text-[12.5px] font-semibold text-slate-400">{t.label}</div>
-              <div className={`font-display italic font-black text-[28px] leading-none mt-1.5 ${t.accent ? "text-brand-violet" : "text-white"}`}>{t.value}</div>
-              <div className="text-[12px] text-slate-400 mt-1">{t.sub}</div>
+              <div className="text-meta font-semibold text-slate-400">{t.label}</div>
+              <div className={`font-display italic font-black text-3xl leading-none mt-1.5 ${t.accent ? "text-brand-violet" : "text-white"}`}>{t.value}</div>
+              <div className="text-xs text-slate-400 mt-1">{t.sub}</div>
             </div>
           ))}
         </div>
         {freeAgents.top.length > 0 && (
           <Link to={`/free-agents?team=${teamSlug}`} className="block px-4 py-3 border-t border-white/[.055] hover:bg-white/[.03] transition-colors duration-150">
-            <div className="text-[12.5px] font-semibold text-slate-400">Biggest names on the market</div>
-            <div className="text-[13.5px] text-white font-bold mt-1">
+            <div className="text-meta font-semibold text-slate-400">Biggest names on the market</div>
+            <div className="text-sm text-white font-bold mt-1">
               {freeAgents.top.map((f) => f.player + (f.reported ? "*" : "")).join(", ")}
               <span className="text-brand-violet"> →</span>
             </div>
           </Link>
         )}
-        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-white/[.055] text-[11.5px] text-slate-500">
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-white/[.055] text-xs text-slate-500">
           <span>{s.updatedAt ? updatedLabel(s.updatedAt) : "Confirmed deals only"}</span>
           <Link to="/contracts-explained" className="font-bold text-slate-400 hover:text-white">
             How NRL contracts work

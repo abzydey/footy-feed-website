@@ -16,10 +16,10 @@ const KIND_LABEL: Record<Transfer["kind"], string> = {
 // stay typographic per the brand rules, never red/green.
 const KIND_CLASS: Record<Transfer["kind"], string> = {
   SIGNED: "text-white bg-white/[.08]",
-  RE_SIGNED: "text-brand-violet bg-brand-violet/[.12]",
+  RE_SIGNED: "text-brand-violet bg-brand-violet/[.14]",
   UPGRADED: "text-white bg-white/[.08]",
-  RELEASED: "text-white/55 bg-white/[.05]",
-  RETIRED: "text-white/55 bg-white/[.05]",
+  RELEASED: "text-slate-400 bg-white/[.05]",
+  RETIRED: "text-slate-400 bg-white/[.05]",
 };
 
 const name = (team: TransferTeam | null, label: string | null) => team?.shortName ?? label ?? null;
@@ -61,27 +61,27 @@ export default function TransferRow({ transfer: t, divider = true }: { transfer:
             club hasn't announced shows Reported or Cooling-off in place of
             Signed (the line below already says where he's going). */}
         <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
-          <span className="font-bold text-[14px] text-white">{t.player}</span>
+          <span className="font-bold text-sm text-white">{t.player}</span>
           {!t.reported && (
-            <span className={`shrink-0 rounded-full px-2 py-[2px] text-[10px] font-extrabold uppercase tracking-wider ${KIND_CLASS[t.kind]}`}>
+            <span className={`shrink-0 rounded-full px-2 py-[2px] text-tag font-extrabold uppercase tracking-wider ${KIND_CLASS[t.kind]}`}>
               {KIND_LABEL[t.kind]}
             </span>
           )}
           {t.reported && (
             <span
-              className="shrink-0 rounded-full px-2 py-[1px] text-[10px] font-extrabold uppercase tracking-wider text-brand-violet border border-dashed border-brand-violet/60"
+              className="shrink-0 rounded-full px-2 py-[1px] text-tag font-extrabold uppercase tracking-wider text-brand-violet border border-dashed border-brand-violet/60"
               title={t.coolingOff ? "Signed, in the cooling-off period before the club can announce it" : "Reported, not yet confirmed by the club"}
             >
               {t.coolingOff ? "Cooling-off" : "Reported"}
             </span>
           )}
         </span>
-        <span className="text-[12.5px] text-slate-400 truncate">
+        <span className="text-meta text-slate-400 [text-wrap:pretty]">
           {routeText(t)}
           {t.contractUntil ? ` · until ${t.contractUntil}` : ""}
         </span>
       </span>
-      <span className="shrink-0 text-[11.5px] font-semibold text-slate-500">{shortDate(t.announcedAt)}</span>
+      <span className="shrink-0 text-xs font-semibold text-slate-500">{shortDate(t.announcedAt)}</span>
     </>
   );
 

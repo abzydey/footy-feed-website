@@ -75,7 +75,7 @@ export default function FinalsPage() {
   // page — this is an SPA route change (no full page load), so there's no
   // browser-native hash-scroll to rely on; this effect does it manually.
   // Waits on `!loading` (Bracket/Predictor's own data), not just `injuries` —
-  // those two sections sit *above* Injury Watch and each render a skeleton
+  // those two sections sit *above* Injury watch and each render a skeleton
   // until their own fetch resolves. Scrolling as soon as injuries alone
   // loaded (its fetch is a single request, so it often wins the race) meant
   // scrolling into position while the sections above were still short
@@ -95,7 +95,7 @@ export default function FinalsPage() {
     <div className="max-w-3xl mx-auto p-4 space-y-6">
       <PageHero
         eyebrow="Finals 2026"
-        title="Finals Hub"
+        title="Finals hub"
         subtitle={
           SHOW_PREDICTOR
             ? "The bracket, your predictions, and who's fit for finals — all in one place."
@@ -114,10 +114,10 @@ export default function FinalsPage() {
         className="w-full flex items-center justify-between gap-3 rounded-xl bg-surface border border-brand-violet/30 shadow-[0_0_28px_-6px_theme(colors.brand.violet/45%)] px-4 py-3 text-left hover:border-brand-violet/50 active:scale-[0.99] transition-all duration-150"
       >
         <div className="min-w-0">
-          <div className="text-[13.5px] font-extrabold text-white">🎯 Make your Finals predictions</div>
-          <div className="text-[12px] text-slate-500">Pick a winner for every matchup — see how you stack up as results land.</div>
+          <div className="text-sm font-extrabold text-white">🎯 Make your Finals predictions</div>
+          <div className="text-xs text-slate-500">Pick a winner for every matchup — see how you stack up as results land.</div>
         </div>
-        <span className="shrink-0 text-[11px] font-bold text-brand-heliotrope uppercase tracking-wider">Jump in →</span>
+        <span className="shrink-0 text-tag font-bold text-brand-heliotrope uppercase tracking-wider">Jump in →</span>
       </button>
       )}
 
@@ -129,7 +129,7 @@ export default function FinalsPage() {
       {SHOW_PREDICTOR && (
       <section id="predictor">
         <h2 className="font-display font-bold text-xl tracking-[.06em] text-white uppercase mb-1">Predictor</h2>
-        <p className="text-[12.5px] text-slate-500 mb-3">
+        <p className="text-meta text-slate-500 mb-3">
           Pick a winner for each matchup — your picks carry through to the next round automatically.
         </p>
         {loading ? <FeedSkeleton count={4} /> : <FinalsPredictor top8={top8} realBracket={bracket} />}
@@ -137,7 +137,7 @@ export default function FinalsPage() {
       )}
 
       <section id="injury-watch">
-        <h2 className="font-display font-bold text-xl tracking-[.06em] text-white uppercase mb-3">Injury Watch</h2>
+        <h2 className="font-display font-bold text-xl tracking-[.06em] text-white uppercase mb-3">Injury watch</h2>
         {loading || !injuries ? (
           <FeedSkeleton count={3} />
         ) : (

@@ -30,21 +30,21 @@ function TeamRow({
   return (
     <div className={`flex items-center justify-between gap-2 py-[5px] ${isDecided && !isWinner ? "opacity-45" : ""}`}>
       <div className="flex items-center gap-2 min-w-0">
-        {seed != null && <span className="w-4 shrink-0 text-[11px] font-bold text-white/35 tabular-nums">{seed}</span>}
+        {seed != null && <span className="w-4 shrink-0 text-tag font-bold text-slate-400 tabular-nums">{seed}</span>}
         {team ? (
           <>
             <TeamBadge team={team} size="sm" />
-            <span className="text-[13.5px] font-extrabold text-white truncate">{teamAbbreviation(team)}</span>
+            <span className="text-sm font-extrabold text-white truncate">{teamAbbreviation(team)}</span>
           </>
         ) : (
           <>
             <div className="w-8 h-8 shrink-0 rounded-full bg-white/[.05] border border-white/10" />
-            <span className="text-[13px] font-semibold text-white/35">TBD</span>
+            <span className="text-meta font-semibold text-slate-400">TBD</span>
           </>
         )}
       </div>
       {score != null && (
-        <span className={`text-[13.5px] tabular-nums shrink-0 ${isWinner ? "font-extrabold text-white" : "font-bold"}`}>
+        <span className={`text-sm tabular-nums shrink-0 ${isWinner ? "font-extrabold text-white" : "font-bold"}`}>
           {score}
         </span>
       )}
@@ -66,9 +66,9 @@ function MatchSlotCard({ slot, top8Ranks }: { slot: MatchSlot; top8Ranks: Map<st
   return (
     <div className="rounded-xl bg-surface border border-white/10 shadow-card px-3 py-2.5">
       <div className="flex items-center justify-between mb-1">
-        <span className="text-[10.5px] font-bold text-white/40 uppercase tracking-wider">{SLOT_LABEL[slot.id]}</span>
+        <span className="text-tag font-bold text-slate-400 uppercase tracking-wider">{SLOT_LABEL[slot.id]}</span>
         {isLive && (
-          <span className="shrink-0 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-brand-siren animate-pulse">
+          <span className="shrink-0 flex items-center gap-1 text-tag font-bold uppercase tracking-wider text-brand-siren animate-pulse">
             ● Live{slot.game?.liveClock ? ` ${slot.game.liveClock}` : ""}
           </span>
         )}
@@ -96,7 +96,7 @@ export default function FinalsBracketView({ bracket, top8Ranks }: { bracket: Bra
     <div className="space-y-5">
       {WEEKS.map((week) => (
         <div key={week.title}>
-          <h3 className="font-display font-bold text-[12px] tracking-[.08em] text-brand-heliotrope uppercase mb-2">
+          <h3 className="font-display font-bold text-xs tracking-[.08em] text-brand-heliotrope uppercase mb-2">
             {week.title}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

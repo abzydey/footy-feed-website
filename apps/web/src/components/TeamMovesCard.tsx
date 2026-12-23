@@ -31,7 +31,7 @@ export default function TeamMovesCard({ teamId, teamSlug, teamName }: { teamId: 
     <section className="mb-[26px]">
       <div className="flex items-baseline justify-between mb-2.5">
         <h2 className="section-title">Off-season moves</h2>
-        <Link to={`/signings?team=${teamSlug}`} className="text-[12.5px] font-bold text-brand-violet hover:text-brand-hover">
+        <Link to={`/signings?team=${teamSlug}`} className="text-meta font-bold text-brand-violet hover:text-brand-hover">
           Signings tracker →
         </Link>
       </div>
@@ -43,7 +43,7 @@ export default function TeamMovesCard({ teamId, teamSlug, teamName }: { teamId: 
             <div key={g.title} className="rounded-[18px] bg-surface border border-white/[.07] px-4 pt-3 pb-1.5">
               <div className="flex items-center justify-between mb-0.5">
                 <h3 className="card-title">{g.title}</h3>
-                <span className="text-[12px] font-bold text-slate-500">{g.list.length}</span>
+                <span className="text-xs font-bold text-slate-500">{g.list.length}</span>
               </div>
               {g.list.map((t, i) => (
                 <TransferRow key={t.id} transfer={t} divider={i > 0} />

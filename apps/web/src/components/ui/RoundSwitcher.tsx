@@ -17,7 +17,7 @@ export default function RoundSwitcher({ rounds, round, onChange }: { rounds: str
       <button type="button" disabled={!prev} onClick={() => prev && onChange(prev)} className={button} aria-label="Previous round">
         <Chevron d="M6 1L1.5 5.5L6 10" />
       </button>
-      <span className="text-[15px] font-bold text-white">{rounds ? round : null}</span>
+      <span className="text-base font-bold text-white">{rounds ? round : null}</span>
       <button type="button" disabled={!next} onClick={() => next && onChange(next)} className={button} aria-label="Next round">
         <Chevron d="M1 1L5.5 5.5L1 10" />
       </button>

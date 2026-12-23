@@ -114,17 +114,17 @@ function TeamSheetCard({ token, sheet }: { token: string; sheet: LateMailTeamShe
         </div>
       )}
 
-      <div className="text-[11px] text-slate-500 space-y-0.5">
+      <div className="text-tag text-slate-500 space-y-0.5">
         <div>
-          <span className="text-slate-600">Starters: </span>
+          <span className="text-slate-500">Starters: </span>
           {playerList(sheet.starters)}
         </div>
         <div>
-          <span className="text-slate-600">Interchange: </span>
+          <span className="text-slate-500">Interchange: </span>
           {playerList(sheet.interchange)}
         </div>
         <div>
-          <span className="text-slate-600">Reserves: </span>
+          <span className="text-slate-500">Reserves: </span>
           {sheet.reserves.length > 0 ? playerList(sheet.reserves) : <span className="italic">none listed</span>}
         </div>
       </div>

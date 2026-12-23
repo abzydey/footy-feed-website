@@ -26,7 +26,7 @@ export default function WorldCupHomeCard() {
       <WorldCupMatchCard
         match={m}
         kicker="World Cup"
-        footer={<span className="shrink-0 text-[12.5px] lg:text-[14px] font-bold text-brand-violet">World Cup →</span>}
+        footer={<span className="shrink-0 text-meta lg:text-sm font-bold text-brand-violet">World Cup →</span>}
       />
     </Link>
   );

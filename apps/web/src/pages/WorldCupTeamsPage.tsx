@@ -55,8 +55,8 @@ export default function WorldCupTeamsPage() {
                   >
                     <Flag abbr={n.abbr} className="w-10 h-[30px] shrink-0" />
                     <span className="min-w-0 flex-1 flex flex-col">
-                      <span className="font-extrabold text-[15px] text-white truncate">{n.name}</span>
-                      <span className={`text-[12px] ${squad ? "text-brand-violet font-bold" : "text-slate-500"}`}>
+                      <span className="font-extrabold text-base text-white truncate">{n.name}</span>
+                      <span className={`text-xs ${squad ? "text-brand-violet font-bold" : "text-slate-500"}`}>
                         {squad ? `Squad named · ${squad.players.length} players` : "Squad not announced yet"}
                       </span>
                     </span>

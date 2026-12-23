@@ -22,7 +22,7 @@ export default function ThemePicker() {
   return (
     <div className="flex w-full max-w-full min-w-0 flex-col items-center gap-3 sm:w-auto">
     <div className="flex items-center gap-3">
-      <span className="text-[12.5px] font-semibold text-slate-400">Appearance</span>
+      <span className="text-meta font-semibold text-slate-400">Appearance</span>
       <div role="radiogroup" aria-label="Appearance" className="flex rounded-full border border-white/[.09] bg-surface p-0.5">
         {OPTIONS.map((o) => (
           <button
@@ -34,7 +34,7 @@ export default function ThemePicker() {
               setThemePref(o.value);
               setPref(o.value);
             }}
-            className={`rounded-full px-3 py-1 text-[12px] font-bold transition-colors duration-150 ${
+            className={`rounded-full px-3 py-1 text-xs font-bold transition-colors duration-150 ${
               pref === o.value ? "bg-brand-violet/15 text-brand-violet" : "text-slate-400 hover:text-white"
             }`}
           >
@@ -45,7 +45,7 @@ export default function ThemePicker() {
     </div>
       {team && (
         <div className="flex items-center gap-3">
-          <span className="text-[13px] font-semibold text-slate-300">{team.shortName} colours</span>
+          <span className="text-meta font-semibold text-slate-300">{team.shortName} colours</span>
           <Switch
             on={clubOn}
             label={`${team.shortName} colours`}

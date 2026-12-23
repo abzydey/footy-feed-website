@@ -49,12 +49,12 @@ export default function LatestEpisodeTeaser() {
     >
       <div className="flex items-center gap-2 mb-[9px]">
         <span className="card-title shrink-0">
-          Latest Episode
+          Latest episode
         </span>
         {episode && (
           <>
             <span className="w-[3px] h-[3px] rounded-full bg-white/25 shrink-0" />
-            <span className="text-[11px] font-semibold text-white/38 truncate">
+            <span className="text-tag font-semibold text-slate-400 truncate">
               {episode.podcast.name}
               {episode.publishedAt ? ` · ${formatDate(episode.publishedAt)}` : ""}
             </span>
@@ -72,12 +72,12 @@ export default function LatestEpisodeTeaser() {
           <span className="shrink-0 flex items-center justify-center h-9 w-9 rounded-full bg-brand-violet/90">
             <PlayIcon />
           </span>
-          <p className="min-w-0 flex-1 text-[14.5px] font-bold leading-snug text-white truncate">{episode.title}</p>
+          <p className="min-w-0 flex-1 text-base font-bold leading-snug text-white truncate">{episode.title}</p>
         </div>
       )}
 
       <div className="flex items-center justify-between mt-2.5 pt-2.5 border-t border-white/[.06]">
-        <span className="text-[11.5px] font-semibold text-white/46">Listen on Podcasts</span>
+        <span className="text-xs font-semibold text-slate-400">Listen on Podcasts</span>
         <span className="shrink-0 flex items-center gap-[5px] text-xs font-extrabold tracking-[.02em] text-brand-violet">
           <ChevronRight />
         </span>

@@ -20,10 +20,10 @@ function PoolCard({ matches, pool }: { matches: WorldCupMatch[]; pool: "A" | "B"
   return (
     <section className="rounded-[18px] bg-surface border border-white/[.07] px-4 pt-3.5 pb-2">
       <h3 className="card-title mb-1">{poolLabel(pool)}</h3>
-      <p className="text-[12px] text-slate-400 mb-2">{POOL_NOTE[pool]}</p>
-      <table className="w-full text-[13px] tabular-nums">
+      <p className="text-xs text-slate-400 mb-2">{POOL_NOTE[pool]}</p>
+      <table className="w-full text-meta tabular-nums">
         <thead>
-          <tr className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+          <tr className="text-tag font-bold uppercase tracking-wider text-slate-500">
             <th className="text-left font-bold pb-1.5">Team</th>
             <th className="w-8 font-bold">P</th>
             <th className="w-8 font-bold">W</th>
@@ -41,7 +41,7 @@ function PoolCard({ matches, pool }: { matches: WorldCupMatch[]; pool: "A" | "B"
                   <span className="font-bold text-white truncate">{r.name}</span>
                   {pool === "B" && SUB_POOL[r.abbr] && (
                     <span
-                      className={`shrink-0 rounded px-1.5 text-[10px] font-extrabold ${
+                      className={`shrink-0 rounded px-1.5 text-tag font-extrabold ${
                         SUB_POOL[r.abbr] === "B" ? "text-brand-violet bg-brand-violet/[.14]" : "text-slate-300 bg-white/[.08]"
                       }`}
                       title={`Pool ${SUB_POOL[r.abbr]}`}
@@ -70,22 +70,22 @@ function MatchRow({ m }: { m: WorldCupMatch }) {
   const side = (name: string, abbr: string, score: number | null, alignEnd: boolean) => (
     <span className={`flex items-center gap-2 min-w-0 ${alignEnd ? "flex-row-reverse text-right" : ""}`}>
       {abbr !== "TBA" && <Flag abbr={abbr} className="w-5 h-[15px] shrink-0" />}
-      <span className={`font-bold text-[14px] truncate ${abbr === "TBA" ? "text-slate-400" : "text-white"}`}>{name}</span>
-      {(done || live) && <span className="font-extrabold text-[14px] text-white tabular-nums">{score ?? 0}</span>}
+      <span className={`font-bold text-sm truncate ${abbr === "TBA" ? "text-slate-400" : "text-white"}`}>{name}</span>
+      {(done || live) && <span className="font-extrabold text-sm text-white tabular-nums">{score ?? 0}</span>}
     </span>
   );
   const inner = (
     <>
-      <div className="flex items-center justify-between gap-3 text-[11.5px] font-semibold text-slate-500 mb-1">
+      <div className="flex items-center justify-between gap-3 text-xs font-semibold text-slate-500 mb-1">
         <span>{m.pool ? poolLabel(m.pool) : m.roundName}</span>
         <span className={live ? "text-brand-siren" : ""}>{live ? "● Live" : done ? "Full time" : kickoffLabel(m.kickoffAt)}</span>
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-3 items-center">
         {side(sideName(m, "home"), m.homeAbbr, m.homeScore, false)}
-        <span className="text-[12px] font-bold text-slate-600">v</span>
+        <span className="text-xs font-bold text-slate-500">v</span>
         {side(sideName(m, "away"), m.awayAbbr, m.awayScore, true)}
       </div>
-      <div className="text-[11.5px] text-slate-500 mt-1 truncate">
+      <div className="text-xs text-slate-500 mt-1 truncate">
         {m.venue}, {m.city}
       </div>
     </>
@@ -138,7 +138,7 @@ export default function WorldCupPage() {
         <Link to={`/world-cup/${featured.id}`} className="block hover:opacity-95">
           <WorldCupMatchCard
             match={featured}
-            footer={<span className="shrink-0 text-[12.5px] lg:text-[14px] font-bold text-brand-violet">Team lists →</span>}
+            footer={<span className="shrink-0 text-meta lg:text-sm font-bold text-brand-violet">Team lists →</span>}
           />
         </Link>
       )}
@@ -169,7 +169,7 @@ export default function WorldCupPage() {
       <section>
         <div className="flex items-baseline justify-between mb-3">
           <h2 className="font-display font-bold text-xl tracking-[.06em] text-white uppercase">World Cup news</h2>
-          <Link to="/news?filter=world-cup" className="text-[13px] font-bold text-brand-violet hover:text-brand-hover">
+          <Link to="/news?filter=world-cup" className="text-meta font-bold text-brand-violet hover:text-brand-hover">
             All World Cup news →
           </Link>
         </div>

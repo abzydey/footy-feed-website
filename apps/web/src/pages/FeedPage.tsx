@@ -95,7 +95,7 @@ export default function FeedPage() {
       <PageHero title={meta.title} subtitle={meta.subtitle} />
 
       {view === "my-teams" && followedTeamIds.length === 0 && (
-        <p className="text-[13px] font-semibold text-white/50">
+        <p className="text-meta font-semibold text-slate-400">
           You're not following any teams yet.{" "}
           <Link to="/teams" className="text-brand-violet hover:underline">
             Pick your teams
@@ -107,7 +107,7 @@ export default function FeedPage() {
       {error && <p className="text-red-400 text-sm">{error}</p>}
       {!feed && !error && <FeedSkeleton count={5} />}
       {items && items.length === 0 && (
-        <p className="text-[13.5px] font-semibold text-white/50 text-center mt-6">{meta.empty}</p>
+        <p className="text-sm font-semibold text-slate-400 text-center mt-6">{meta.empty}</p>
       )}
       <div>{items?.map((event) => <EventCard key={event.id} event={event} />)}</div>
     </div>

@@ -18,8 +18,8 @@ export default function Best19Link({ side, className = "" }: { side?: Pick<Side,
         ))}
       </svg>
       <span className="min-w-0 flex-1">
-        <span className="block text-[14.5px] font-bold">Pick your {side ? `${side.shortName} ` : ""}best 19</span>
-        <span className="block text-[13px] text-slate-400">Put them on the field and share it</span>
+        <span className="block text-base font-bold">Pick your {side ? `${side.shortName} ` : ""}best 19</span>
+        <span className="block text-meta text-slate-400">Put them on the field and share it</span>
       </span>
       <span className="text-brand-violet" aria-hidden="true">→</span>
     </Link>

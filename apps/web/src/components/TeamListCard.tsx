@@ -59,11 +59,11 @@ function StageRow({
     return (
       <div className="rounded-lg border border-dashed border-white/15 px-3 py-2.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <span className="text-tag font-bold uppercase tracking-wider text-slate-500">
             {stage === "FINAL" && "🚨 "}
             {STAGE_LABEL[stage]}
           </span>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 bg-white/5 border border-white/10 rounded px-1.5 py-0.5">
+          <span className="text-tag font-bold uppercase tracking-wider text-slate-500 bg-white/5 border border-white/10 rounded px-1.5 py-0.5">
             Pending
           </span>
         </div>
@@ -82,11 +82,11 @@ function StageRow({
       }`}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className={`text-[11px] font-bold uppercase tracking-wider border rounded px-1.5 py-0.5 ${STAGE_BADGE_CLASS[stage]}`}>
+        <span className={`text-tag font-bold uppercase tracking-wider border rounded px-1.5 py-0.5 ${STAGE_BADGE_CLASS[stage]}`}>
           {isFinal && "🚨 "}
           {STAGE_LABEL[stage]}
         </span>
-        <span className="text-[10px] text-slate-500">{timeAgo(event.createdAt)}</span>
+        <span className="text-tag text-slate-500">{timeAgo(event.createdAt)}</span>
       </div>
       <TeamListBody body={event.body} omittedNames={omittedNames} changedNames={changedNames} />
     </div>
@@ -108,12 +108,12 @@ function PlayerColumn({
   if (players.length === 0) return null;
   return (
     <div className="space-y-0.5">
-      <div className="text-[9.5px] font-bold uppercase tracking-wider text-slate-600 mb-0.5">{label}</div>
+      <div className="text-tag font-bold uppercase tracking-wider text-slate-500 mb-0.5">{label}</div>
       {players.map((p) => {
         const omitted = omittedNames.has(p.name.toLowerCase());
         const changed = changedNames.has(p.name.toLowerCase());
         return (
-          <div key={p.number} className="flex gap-1.5 text-[12.5px] leading-tight">
+          <div key={p.number} className="flex gap-1.5 text-meta leading-tight">
             <span className="shrink-0 w-4 text-slate-500 tabular-nums">{p.number}</span>
             {(() => {
               const cls = omitted
@@ -208,7 +208,7 @@ export default function TeamListCard({
         (team && (
           <Link
             to={`/teams/${team.slug}`}
-            className="flex items-center gap-2.5 text-[17px] font-bold text-white hover:text-brand-hover transition-colors duration-150"
+            className="flex items-center gap-2.5 text-lg font-bold text-white hover:text-brand-hover transition-colors duration-150"
           >
             <TeamBadge team={team} size="sm" />
             {team.shortName}

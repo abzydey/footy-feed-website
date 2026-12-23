@@ -40,7 +40,7 @@ function TeamChips({
             key={t.id ?? "all"}
             type="button"
             onClick={() => onSelect(t.id)}
-            className={`shrink-0 font-sans text-[12.5px] font-bold tracking-[.02em] px-3.5 py-2 rounded-full whitespace-nowrap transition-colors duration-150 border ${
+            className={`shrink-0 font-sans text-meta font-bold tracking-[.02em] px-3.5 py-2 rounded-full whitespace-nowrap transition-colors duration-150 border ${
               active
                 ? "bg-brand-violet text-white border-transparent"
                 : "bg-white/[.04] text-white/60 border-white/[.14] hover:text-white"
@@ -126,7 +126,7 @@ export default function GeneralNewsPage() {
 
   return (
     <div className="max-w-3xl mx-auto p-4 space-y-6">
-      <PageHero title="NRL News" subtitle="Breaking league-wide stories, not tied to one team.">
+      <PageHero title="NRL news" subtitle="Breaking league-wide stories, not tied to one team.">
         <FollowButton targetType="LEAGUE" targetId={GENERAL_NEWS_TARGET_ID} />
       </PageHero>
 

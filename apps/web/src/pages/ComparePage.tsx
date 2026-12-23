@@ -40,7 +40,7 @@ function Side({ slug, player, onPick, onClear }: { slug: string | null; player: 
   if (!slug)
     return (
       <div className="flex min-h-[190px] flex-col justify-center rounded-[22px] border border-dashed border-white/20 p-3.5">
-        <span className="mb-2 text-[13.5px] font-semibold text-slate-300">Choose a player</span>
+        <span className="mb-2 text-sm font-semibold text-slate-300">Choose a player</span>
         <PlayerSearch placeholder="Name" onPick={onPick} />
       </div>
     );
@@ -52,13 +52,13 @@ function Side({ slug, player, onPick, onClear }: { slug: string | null; player: 
       <ClubCanvas team={now?.team} />
       <div className="relative flex items-start justify-between">
         {now ? <TeamBadge team={now.team} size="md" /> : <span />}
-        <button type="button" onClick={onClear} className="glass rounded-full px-3 py-1 text-[12px] font-bold">
+        <button type="button" onClick={onClear} className="glass rounded-full px-3 py-1 text-xs font-bold">
           Change
         </button>
       </div>
       <Link to={`/players/${player.slug}`} className="relative mt-auto font-display italic font-black uppercase">
-        <span className="block text-[13px] leading-tight text-white/75">{space > 0 ? player.name.slice(0, space) : ""}</span>
-        <span className="block text-[23px] lg:text-[32px] leading-[1.02] [overflow-wrap:anywhere]">{player.name.slice(space + 1)}</span>
+        <span className="block text-meta leading-tight text-white/75">{space > 0 ? player.name.slice(0, space) : ""}</span>
+        <span className="block text-2xl lg:text-3xl leading-[1.02] [overflow-wrap:anywhere]">{player.name.slice(space + 1)}</span>
       </Link>
     </div>
   );
@@ -109,19 +109,19 @@ export default function ComparePage() {
   ];
   const seasons = pa && pb ? [...new Set([...pa.seasons, ...pb.seasons].map((s) => s.season))].sort() : [];
 
-  const cell = "py-3 text-[15px] font-bold text-white [overflow-wrap:anywhere]";
+  const cell = "py-3 text-base font-bold text-white [overflow-wrap:anywhere]";
   const year = (p: PlayerProfile, season: number, right: boolean) => {
     const s = p.seasons.find((x) => x.season === season);
-    if (!s) return <span className={`py-3 text-[14px] text-slate-500 ${right ? "text-right" : ""}`}>Open</span>;
+    if (!s) return <span className={`py-3 text-sm text-slate-500 ${right ? "text-right" : ""}`}>Open</span>;
     return (
       <span className={`flex min-w-0 items-center gap-2.5 py-3 ${right ? "flex-row-reverse text-right" : ""}`}>
         <TeamBadge team={s.team} size="sm" />
         <span className="min-w-0">
-          <span className="block text-[14px] font-bold text-white">
+          <span className="block text-sm font-bold text-white">
             {s.team.shortName}
             {s.reported && "*"}
           </span>
-          {s.salary != null && <span className="block text-[12px] text-slate-400 tabular-nums">{formatSalary(s.salary)}</span>}
+          {s.salary != null && <span className="block text-xs text-slate-400 tabular-nums">{formatSalary(s.salary)}</span>}
         </span>
       </span>
     );
@@ -137,13 +137,13 @@ export default function ComparePage() {
 
       {!a && !b && (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-[13px] text-slate-400">Or try</span>
+          <span className="mr-1 text-meta text-slate-400">Or try</span>
           {IDEAS.map(([x, y, label]) => (
             <button
               key={label}
               type="button"
               onClick={() => setParams({ a: x, b: y }, { replace: true })}
-              className="rounded-full border border-white/[.12] bg-surface px-3.5 py-2 text-[13px] font-bold text-white"
+              className="rounded-full border border-white/[.12] bg-surface px-3.5 py-2 text-meta font-bold text-white"
             >
               {label}
             </button>
@@ -160,7 +160,7 @@ export default function ComparePage() {
             {rows.map((r) => (
               <div key={r.label} className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
                 <span className={cell}>{r.get(pa)}</span>
-                <span className="text-[12.5px] text-slate-400">{r.label}</span>
+                <span className="text-meta text-slate-400">{r.label}</span>
                 <span className={`${cell} text-right`}>{r.get(pb)}</span>
               </div>
             ))}
@@ -171,12 +171,12 @@ export default function ComparePage() {
               {seasons.map((s) => (
                 <div key={s} className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
                   {year(pa, s, false)}
-                  <span className="font-display italic font-black text-[16px] text-slate-400 tabular-nums">{s}</span>
+                  <span className="font-display italic font-black text-lg text-slate-400 tabular-nums">{s}</span>
                   {year(pb, s, true)}
                 </div>
               ))}
             </div>
-            <p className="mt-2 text-[12px] text-slate-500">
+            <p className="mt-2 text-xs text-slate-500">
               * Reported, not yet announced by the club. Salaries are figures reported in the media, shown only where one exists.
             </p>
           </section>

@@ -83,6 +83,9 @@
   /* Full Set Purple (#A855F7), or your club's accent: lib/clubTheme.ts. */
   --c-violet: var(--accent-dark, 168 85 247);
   --c-violet-hover: var(--accent-dark-hover, 174 107 255);
+  --c-siren-text: 255 107 44;
+  --c-violet-text: var(--accent-dark, 181 121 255); /* #B579FF: text only */
+  --c-violet-text-hover: var(--accent-dark-hover, 203 163 255);
   --c-on-violet: var(--on-accent-dark, 255 255 255);
   --glow: rgb(var(--glow-1, 168 85 247) / var(--glow-strength, 0.22));
   --glow-side: rgb(var(--glow-2, 168 85 247) / calc(var(--glow-2-on, 0) * 0.13));
@@ -108,6 +111,9 @@
   --c-slate-800: 213 218 228;
   --c-violet: var(--accent-light, 139 63 224); /* #8B3FE0 */
   --c-violet-hover: var(--accent-light-hover, 124 45 210);
+  --c-siren-text: 196 64 10; /* deeper, to read on white */
+  --c-violet-text: var(--accent-light, 131 54 216);
+  --c-violet-text-hover: var(--accent-light-hover, 108 36 188);
   --c-on-violet: var(--on-accent-light, 255 255 255);
   --glow: rgb(var(--glow-1, 168 85 247) / calc(var(--glow-strength, 0.24) * 0.5));
   --glow-side: rgb(var(--glow-2, 168 85 247) / calc(var(--glow-2-on, 0) * 0.16));
@@ -252,6 +258,25 @@ html.native [role="link"] {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
 }
 
+/* Headings break into even lines; paragraphs don't leave a word on its own. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Under 16px, an iPhone zooms the page in when you tap a box to type. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: calc(1rem * var(--text-scale, 1)) !important;
+  }
+}
+
 /* Club shields: a soft lift in the dark theme; in the light theme also a fine
    outline, so a shield's white parts don't vanish into a white card. */
 .team-badge {
@@ -273,11 +298,11 @@ html.native [role="link"] {
 }
 
 .section-title {
-  @apply font-sans text-[20px] font-bold leading-tight text-white;
+  @apply font-sans text-xl font-bold leading-tight text-white;
   letter-spacing: -0.018em;
 }
 .card-title {
-  @apply font-sans text-[15px] font-bold text-white;
+  @apply font-sans text-base font-bold text-white;
   letter-spacing: -0.008em;
 }
 

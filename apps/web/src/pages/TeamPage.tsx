@@ -24,7 +24,7 @@ import { usePlayerSlugs } from "../lib/playerLinks";
 // upcoming match genuinely is. A pending "questionable" call isn't, so it
 // stays neutral/typographic like everything else.
 const INJURY_COLOR: Record<string, string> = {
-  QUESTIONABLE: "text-white/50",
+  QUESTIONABLE: "text-slate-400",
   OUT: "text-brand-siren",
   INJURED: "text-brand-siren",
   SUSPENDED: "text-brand-siren",
@@ -66,12 +66,12 @@ function FixtureRow({ team, game }: { team: Team; game: Game }) {
       <div className="font-display font-extrabold text-lg text-white tracking-tight">
         {isHome ? "vs" : "@"} {opponent.shortName}
         {hasScore && (
-          <span className="ml-2 text-slate-300 font-semibold text-base">
+          <span className="ml-2 text-slate-300 font-semibold text-lg">
             {ownScore}–{oppScore}
           </span>
         )}
         {game.status === "LIVE" && (
-          <span className="ml-2 text-[10px] font-bold uppercase tracking-wider text-brand-siren animate-pulse align-middle">
+          <span className="ml-2 text-tag font-bold uppercase tracking-wider text-brand-siren animate-pulse align-middle">
             ● Live{game.liveClock ? ` ${game.liveClock}` : ""}
           </span>
         )}
@@ -167,7 +167,7 @@ export default function TeamPage() {
             <ClubCanvas team={known} />
             <div className="relative max-w-3xl mx-auto flex items-center gap-3.5">
               <TeamBadge team={known} size="xl" />
-              <div className="font-display italic font-black text-[36px] lg:text-[46px] leading-[.95] tracking-[.01em] uppercase">
+              <div className="font-display italic font-black text-4xl lg:text-5xl leading-[.95] tracking-[.01em] uppercase">
                 {known.name.endsWith(known.shortName) && known.name !== known.shortName && (
                   <>
                     {known.name.slice(0, -known.shortName.length).trim()}
@@ -265,7 +265,7 @@ export default function TeamPage() {
         <div className="max-w-3xl mx-auto flex items-center gap-3.5">
           <TeamBadge team={team} size="xl" />
           <div className="min-w-0">
-            <h1 className="font-display italic font-black text-[36px] lg:text-[46px] leading-[.95] tracking-[.01em] text-white uppercase">
+            <h1 className="font-display italic font-black text-4xl lg:text-5xl leading-[.95] tracking-[.01em] text-white uppercase">
               {line1 && (
                 <>
                   {line1}
@@ -276,7 +276,7 @@ export default function TeamPage() {
             </h1>
             {!ladderLoaded && <div className="h-4 mt-1.5" aria-hidden="true" />}
             {ladderRow && (
-              <div className="flex items-center gap-2 text-[13px] font-semibold text-white/80 mt-1.5">
+              <div className="flex items-center gap-2 text-meta font-semibold text-white/80 mt-1.5">
                 <span>{ordinal(ladderRow.rank)}</span>
                 <span className="w-[3px] h-[3px] rounded-full bg-white/40" />
                 <span>
@@ -289,7 +289,7 @@ export default function TeamPage() {
             {lastResult && (
               <Link
                 to={`/games/${lastResult.gameId}`}
-                className="block text-[13px] font-semibold text-white/80 hover:text-white mt-1 transition-colors duration-150"
+                className="block text-meta font-semibold text-white/80 hover:text-white mt-1 transition-colors duration-150"
               >
                 Last:{" "}
                 <span className={`font-bold ${LAST_RESULT_COLOR[lastResult.letter]}`}>
@@ -303,7 +303,7 @@ export default function TeamPage() {
 
         {form.length > 0 && (
           <div className="max-w-3xl mx-auto flex items-center gap-2.5 mt-[18px]">
-            <span className="font-display font-bold text-[11px] tracking-[.14em] text-white/42">FORM</span>
+            <span className="font-display font-bold text-tag tracking-[.14em] text-slate-400">FORM</span>
             <div className="flex gap-1.5">
               {form.map((r, i) => (
                 <span
@@ -315,7 +315,7 @@ export default function TeamPage() {
                     r === "W"
                       ? "bg-white/10 border-white/[.26] text-white"
                       : r === "L"
-                        ? "bg-transparent border-white/[.12] text-white/42"
+                        ? "bg-transparent border-white/[.12] text-slate-400"
                         : "bg-white/10 border-white/20 text-white"
                   }`}
                 >
@@ -323,7 +323,7 @@ export default function TeamPage() {
                 </span>
               ))}
             </div>
-            <span className="ml-auto text-[11.5px] font-semibold text-white/42">last {form.length}</span>
+            <span className="ml-auto text-xs font-semibold text-slate-400">last {form.length}</span>
           </div>
         )}
         </div>
@@ -344,8 +344,8 @@ export default function TeamPage() {
                   tapHaptic();
                   setTeamTab(t);
                 }}
-                className={`flex-1 text-[13px] font-bold rounded-[9px] py-2 transition-colors duration-150 ${
-                  active ? "bg-surface-hover text-white shadow-[0_1px_4px_rgba(0,0,0,0.4)]" : "text-white/50 hover:text-white"
+                className={`flex-1 text-meta font-bold rounded-[9px] py-2 transition-colors duration-150 ${
+                  active ? "bg-surface-hover text-white shadow-[0_1px_4px_rgba(0,0,0,0.4)]" : "text-slate-400 hover:text-white"
                 }`}
               >
                 {t}
@@ -370,7 +370,7 @@ export default function TeamPage() {
                 ].map((s) => (
                   <div key={s.label} className="text-center py-3.5">
                     <div className="font-display font-black text-xl text-white">{s.value}</div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-white/42 mt-0.5">{s.label}</div>
+                    <div className="text-tag font-bold uppercase tracking-wider text-slate-400 mt-0.5">{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -385,7 +385,7 @@ export default function TeamPage() {
                 ].map((s) => (
                   <div key={s.label} className="text-center py-3.5">
                     <div className="font-display font-black text-xl text-white">{s.value}</div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-white/42 mt-0.5">{s.label}</div>
+                    <div className="text-tag font-bold uppercase tracking-wider text-slate-400 mt-0.5">{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -446,12 +446,12 @@ export default function TeamPage() {
               <>
                 {isStaleTeamList && nextFixture && nextOpponent && (
                   <div className="rounded-lg border border-dashed border-white/15 px-3.5 py-3 mb-3">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <p className="text-tag font-bold uppercase tracking-wider text-slate-500">
                       Last team list — {nextFixture.round} team list not yet released
                     </p>
                     <Link
                       to={`/games/${nextFixture.id}`}
-                      className="block text-[12.5px] font-semibold text-white/70 hover:text-white mt-1.5 transition-colors duration-150"
+                      className="block text-meta font-semibold text-white/70 hover:text-white mt-1.5 transition-colors duration-150"
                     >
                       Next: {team.shortName} vs {nextOpponent.shortName},{" "}
                       {new Date(nextFixture.kickoffAt).toLocaleDateString(undefined, {
@@ -469,7 +469,7 @@ export default function TeamPage() {
                   {currentGame && opponent && (
                     <Link
                       to={`/games/${currentGame.id}`}
-                      className="text-[11.5px] font-semibold text-white/42 hover:text-white transition-colors duration-150"
+                      className="text-xs font-semibold text-slate-400 hover:text-white transition-colors duration-150"
                     >
                       {currentGame.round} ·{" "}
                       {new Date(currentGame.kickoffAt).toLocaleDateString(undefined, {
@@ -503,17 +503,17 @@ export default function TeamPage() {
                   >
                     <span className="flex flex-col gap-0.5 min-w-0">
                       {slugFor(player.name) ? (
-                        <Link to={`/players/${slugFor(player.name)}`} className="text-[13.5px] font-bold text-white truncate hover:text-brand-hover">
+                        <Link to={`/players/${slugFor(player.name)}`} className="text-sm font-bold text-white truncate hover:text-brand-hover">
                           {player.name}
                         </Link>
                       ) : (
-                        <span className="text-[13.5px] font-bold text-white truncate">{player.name}</span>
+                        <span className="text-sm font-bold text-white truncate">{player.name}</span>
                       )}
-                      <span className="text-[11px] font-medium text-white/42 truncate">
+                      <span className="text-tag font-medium text-slate-400 truncate">
                         {player.currentStatusNote ?? "No details provided"}
                       </span>
                     </span>
-                    <span className={`shrink-0 text-[11px] font-extrabold tracking-[.04em] uppercase whitespace-nowrap ${INJURY_COLOR[player.currentStatus] ?? "text-white/50"}`}>
+                    <span className={`shrink-0 text-tag font-extrabold tracking-[.04em] uppercase whitespace-nowrap ${INJURY_COLOR[player.currentStatus] ?? "text-slate-400"}`}>
                       {player.currentStatus}
                     </span>
                   </div>

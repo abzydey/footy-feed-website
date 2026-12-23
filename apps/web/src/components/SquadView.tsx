@@ -80,15 +80,15 @@ export default function SquadView({ teamSlug }: { teamSlug: string; teamName: st
       {hasClub && (
         <div className="rounded-2xl bg-surface border border-white/[.07] px-4 py-3 mb-3 flex items-center justify-between gap-3">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{first} top 30</div>
-            <div className="text-white font-bold text-[15px] mt-0.5">
+            <div className="text-tag font-bold uppercase tracking-wider text-slate-500">{first} top 30</div>
+            <div className="text-white font-bold text-base mt-0.5">
               {top30} signed · {open ? `${open} open` : "Full"}
             </div>
-            <div className="text-[12.5px] text-slate-400 mt-0.5">
+            <div className="text-meta text-slate-400 mt-0.5">
               {offContract} off contract at the end of {first}
             </div>
           </div>
-          <div className="font-display italic font-black text-[34px] text-brand-violet leading-none">{open || "✓"}</div>
+          <div className="font-display italic font-black text-4xl text-brand-violet leading-none">{open || "✓"}</div>
         </div>
       )}
 
@@ -97,7 +97,7 @@ export default function SquadView({ teamSlug }: { teamSlug: string; teamName: st
       {hasClub && <Block title={`${first} squad (${current.length})`} rows={current} years={years} team={grid.team} />}
       {joining.length > 0 && <Block title={`Joining later (${joining.length})`} rows={joining} years={years} team={grid.team} />}
 
-      <p className="text-[12px] text-slate-500 leading-relaxed mt-4">
+      <p className="text-xs text-slate-500 leading-relaxed mt-4">
         Contracts as reported. Clubs don't release salaries: figures shown under a name are media reports, and players without one haven't had a salary reported. Clubs don't always say whether a young
         player is top 30 or development, so counts can change. Spot something wrong? Let us know.{" "}
         <Link to="/contracts-explained" className="font-bold text-slate-400 hover:text-white">
@@ -112,24 +112,24 @@ export default function SquadView({ teamSlug }: { teamSlug: string; teamName: st
 function Legend({ team }: { team: TransferTeam }) {
   const c = cellColor(team);
   return (
-    <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[11.5px] text-slate-400 mb-3">
+    <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs text-slate-400 mb-3">
       <span className="flex items-center gap-1.5">
-        <span className="w-3.5 h-3.5 rounded-[4px]" style={{ background: c }} /> Signed
+        <span className="w-4 h-4 rounded-[4px]" style={{ background: c }} /> Signed
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="w-3.5 h-3.5 rounded-[4px] grid place-items-center text-[8.5px] font-black" style={{ background: c, color: textOn(c) }}>D</span> Development
+        <span className="w-4 h-4 rounded-[4px] grid place-items-center text-tag font-black" style={{ background: c, color: textOn(c) }}>D</span> Development
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="w-3.5 h-3.5 rounded-[4px] border border-dashed" style={{ borderColor: c, background: `${c}40` }} /> Reported*
+        <span className="w-4 h-4 rounded-[4px] border border-dashed" style={{ borderColor: c, background: `${c}40` }} /> Reported*
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="h-3.5 px-1 rounded-[4px] border-[1.5px] grid place-items-center text-[8px] font-black" style={{ borderColor: c }}>PO</span> Player, club (CO) or mutual (MO) option
+        <span className="h-4 px-1 rounded-[4px] border-[1.5px] grid place-items-center text-tag font-black" style={{ borderColor: c }}>PO</span> Player, club (CO) or mutual (MO) option
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="w-3.5 h-3.5 rounded-[4px] border border-white/15" /> Not signed
+        <span className="w-4 h-4 rounded-[4px] border border-white/15" /> Not signed
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="w-3.5 h-3.5 rounded-[4px] border border-dashed border-white/25 grid place-items-center text-[9px] font-black">?</span> Length not reported
+        <span className="w-4 h-4 rounded-[4px] border border-dashed border-white/25 grid place-items-center text-tag font-black">?</span> Length not reported
       </span>
     </div>
   );
@@ -139,12 +139,12 @@ function Block({ title, rows, years, team }: { title: string; rows: Row[]; years
   const cols = { gridTemplateColumns: `minmax(0,1fr) repeat(${years.length}, 34px)` };
   return (
     <div className="mb-4">
-      <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">{title}</h3>
+      <h3 className="text-tag font-bold uppercase tracking-wider text-slate-500 mb-1.5">{title}</h3>
       <div className="bg-surface border border-white/[.07] rounded-2xl overflow-hidden">
         <div className="grid gap-[3px] items-center px-3 py-2 border-b border-white/[.055]" style={cols}>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Player</span>
+          <span className="text-tag font-bold uppercase tracking-wider text-slate-500">Player</span>
           {years.map((y) => (
-            <span key={y} className="text-center text-[11px] font-bold text-slate-500 tabular-nums">
+            <span key={y} className="text-center text-tag font-bold text-slate-500 tabular-nums">
               {String(y).slice(2)}
             </span>
           ))}
@@ -164,11 +164,11 @@ function Block({ title, rows, years, team }: { title: string; rows: Row[]; years
                 style={cols}
               >
                 <span className="min-w-0 pr-1.5">
-                  <span className="block text-white font-bold text-[14px] leading-tight truncate">
+                  <span className="block text-white font-bold text-sm leading-tight truncate">
                     {r.name}
                     {reported && <span className="text-brand-violet">*</span>}
                   </span>
-                  {sub && <span className="block text-[11.5px] text-slate-400 truncate">{sub}</span>}
+                  {sub && <span className="block text-xs text-slate-400 truncate">{sub}</span>}
                 </span>
                 {years.map((y) => (
                   <Cell
@@ -189,20 +189,20 @@ function Block({ title, rows, years, team }: { title: string; rows: Row[]; years
 }
 
 function Cell({ s, team, option, unknownLength }: { s: SquadSeasonCell | undefined; team: TransferTeam; option?: Option; unknownLength?: boolean }) {
-  const base = "h-7 rounded-[6px] grid place-items-center text-[10px] font-black tracking-tight";
+  const base = "h-7 rounded-[6px] grid place-items-center text-tag font-black tracking-tight";
   const teamId = team.id;
   // An option year: outlined in the club's colour, with who holds the option.
   if (option && (!s || s.team.id === teamId)) {
     const c = cellColor(team);
     return (
-      <span title={`${OPTION_NAME[option]}${s ? ` (${s.season})` : ""}`} className={`${base} border-[1.5px] text-[9px]`} style={{ borderColor: c, background: `${c}26` }}>
+      <span title={`${OPTION_NAME[option]}${s ? ` (${s.season})` : ""}`} className={`${base} border-[1.5px] text-tag`} style={{ borderColor: c, background: `${c}26` }}>
         <span className="text-white">{option}</span>
       </span>
     );
   }
   if (!s && unknownLength)
     return (
-      <span title="Contract length not reported" className={`${base} border border-dashed border-white/25 text-slate-400 text-[12px]`}>
+      <span title="Contract length not reported" className={`${base} border border-dashed border-white/25 text-slate-400 text-xs`}>
         ?
       </span>
     );

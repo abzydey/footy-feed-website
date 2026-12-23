@@ -13,11 +13,11 @@ export default function SigningLink({ signing }: { signing: EventItem["signing"]
       <span className="relative flex min-w-0 flex-1 items-center gap-3.5">
         <TeamBadge team={signing.toTeam} size="md" />
         <span className="min-w-0">
-          <span className="block font-display text-[21px] font-black italic uppercase leading-tight">{signing.player}</span>
-          <span className="block text-[13.5px] font-semibold text-white/80">See the signing poster</span>
+          <span className="block font-display text-xl font-black italic uppercase leading-tight">{signing.player}</span>
+          <span className="block text-sm font-semibold text-white/80">See the signing poster</span>
         </span>
       </span>
-      <span className="relative text-[19px]" aria-hidden="true">→</span>
+      <span className="relative text-xl" aria-hidden="true">→</span>
     </Link>
   );
 }

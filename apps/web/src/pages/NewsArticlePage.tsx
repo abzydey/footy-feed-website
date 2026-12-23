@@ -95,7 +95,7 @@ export default function NewsArticlePage() {
       <header className="force-dark relative overflow-hidden pt-12 pb-8 lg:pt-20 lg:pb-12 text-white">
         <ClubCanvas team={article.team} />
         <div className="relative max-w-2xl mx-auto px-4">
-          <p className="text-[13.5px] font-semibold text-white/80">
+          <p className="text-sm font-semibold text-white/80">
             Full Set original
             {article.team && (
               <>
@@ -106,17 +106,17 @@ export default function NewsArticlePage() {
               </>
             )}
           </p>
-          <h1 className="mt-3 font-display italic font-black text-[32px] sm:text-[44px] leading-[1.04] tracking-tight text-white [text-wrap:balance]">
+          <h1 className="mt-3 font-display italic font-black text-3xl sm:text-5xl leading-[1.04] tracking-tight text-white [text-wrap:balance]">
             {article.headline}
           </h1>
         </div>
       </header>
       <div className="max-w-2xl mx-auto px-4 pt-4 pb-16">
-        <div className="flex items-center justify-between gap-3 border-b border-white/[.08] pb-4 text-[13.5px] text-slate-400">
+        <div className="flex items-center justify-between gap-3 border-b border-white/[.08] pb-4 text-sm text-slate-400">
           <span>
             By Full Set, <time dateTime={article.createdAt}>{formatPublishDate(article.createdAt)}</time>
           </span>
-          <ShareButton path={storyPath(article)} title={article.headline} label className="text-[13.5px]" />
+          <ShareButton path={storyPath(article)} title={article.headline} label className="text-sm" />
         </div>
 
         <div className="mt-6">{renderArticleMarkdown(article.articleBody ?? "")}</div>

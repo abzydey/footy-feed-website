@@ -64,7 +64,7 @@ export default function FinalsInjuryHomeCard() {
       ? "text-brand-siren bg-brand-siren/[.12]"
       : st === "LIKELY"
         ? "text-brand-violet bg-brand-violet/[.12]"
-        : "text-white/50 bg-white/[.06]";
+        : "text-slate-400 bg-white/[.06]";
 
   return (
     <Link
@@ -73,20 +73,20 @@ export default function FinalsInjuryHomeCard() {
     >
       <div className="flex items-center justify-between gap-3 mb-1">
         <span className="card-title">
-          Finals Injury Watch
+          Finals injury watch
         </span>
-        <span className="text-[12.5px] font-bold text-brand-violet">See all {relevant.length} →</span>
+        <span className="text-meta font-bold text-brand-violet">See all {relevant.length} →</span>
       </div>
 
       {preview.map((e, i) => (
         <div key={e.id} className={`flex items-center gap-3 py-[11px] ${i > 0 ? "border-t border-white/[.05]" : ""}`}>
           <TeamBadge team={e.team} size="sm" />
           <div className="min-w-0 flex-1 flex flex-col">
-            <span className="text-[14px] font-bold text-white truncate">{e.player}</span>
-            <span className="text-[12px] text-slate-400 truncate">{e.injury}</span>
+            <span className="text-sm font-bold text-white truncate">{e.player}</span>
+            <span className="text-xs text-slate-400 truncate">{e.injury}</span>
           </div>
           <span
-            className={`shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wider ${statusClass(e.status)}`}
+            className={`shrink-0 rounded-full px-2.5 py-1 text-tag font-extrabold uppercase tracking-wider ${statusClass(e.status)}`}
           >
             {statusLabel(e.status)}
           </span>

@@ -123,7 +123,7 @@ export default function SearchPage() {
 
   return (
     <div className="max-w-3xl mx-auto p-4">
-      <h1 className="font-display italic font-black text-2xl sm:text-3xl tracking-tight text-white uppercase mb-1.5">
+      <h1 className="font-display italic font-black text-3xl lg:text-5xl leading-[1.1] tracking-tight text-white mb-1.5">
         Search
       </h1>
       <p className="text-slate-400 text-sm mb-4">
@@ -153,7 +153,7 @@ export default function SearchPage() {
       {loading && !typedSearch && <RowListSkeleton count={3} />}
       {clubs.length > 0 && (
         <div className="mb-5">
-          <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Clubs</h2>
+          <h2 className="text-tag font-bold uppercase tracking-wider text-slate-500 mb-1.5">Clubs</h2>
           <div className="border border-white/10 divide-y divide-white/10">
             {clubs.map((t) => (
               <Link key={t.id} to={`/teams/${t.slug}`} className="flex items-center gap-3 px-3 py-2.5 hover:bg-white/[.04]">
@@ -166,19 +166,19 @@ export default function SearchPage() {
       )}
       {players.length > 0 && (
         <div className="mb-5">
-          <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Players</h2>
+          <h2 className="text-tag font-bold uppercase tracking-wider text-slate-500 mb-1.5">Players</h2>
           <div className="border border-white/10 divide-y divide-white/10">
             {players.map((p) => (
               <Link key={p.slug} to={`/players/${p.slug}`} className="flex items-center justify-between gap-3 px-3 py-2.5 hover:bg-white/[.04]">
                 <span className="min-w-0">
                   <span className="block text-white font-bold truncate">{p.name}</span>
-                  <span className="block text-[12px] text-slate-400 truncate">
+                  <span className="block text-xs text-slate-400 truncate">
                     {[p.position, p.team?.name, p.next?.team && `${p.next.team.shortName} from ${p.next.from}${p.next.reported ? "*" : ""}`]
                       .filter(Boolean)
                       .join(" · ")}
                   </span>
                 </span>
-                {p.contractUntil && <span className="shrink-0 text-[12.5px] text-slate-300">Contract to {p.contractUntil}</span>}
+                {p.contractUntil && <span className="shrink-0 text-meta text-slate-300">Contract to {p.contractUntil}</span>}
               </Link>
             ))}
           </div>

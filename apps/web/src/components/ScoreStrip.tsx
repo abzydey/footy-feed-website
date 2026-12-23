@@ -80,8 +80,8 @@ function GameCard({ g }: { g: StripGame }) {
       state={{ game: g.game }}
       className="game-card snap-start shrink-0 w-[152px] rounded-[18px] bg-surface border border-white/[.07] px-3 py-2.5 hover:border-brand-violet/45 transition-colors duration-150"
     >
-      <div className="text-[13.5px] font-bold text-white truncate">{g.label}</div>
-      <div className={`mt-0.5 text-[11.5px] font-semibold truncate ${live ? "text-brand-siren" : "text-slate-400"}`}>
+      <div className="text-sm font-bold text-white truncate">{g.label}</div>
+      <div className={`mt-0.5 text-xs font-semibold truncate ${live ? "text-brand-siren" : "text-slate-400"}`}>
         {live && "● "}
         {statusText(g)}
       </div>
@@ -89,16 +89,16 @@ function GameCard({ g }: { g: StripGame }) {
         {g.sides.map((s, k) => (
           <div key={k} className="flex items-center gap-2">
             <span className="w-[4px] h-[15px] rounded-full shrink-0" style={{ background: s.color ?? "rgb(var(--c-surface-inset))" }} aria-hidden="true" />
-            <span className={`flex-1 min-w-0 truncate text-[13.5px] font-bold ${leader === -1 || leader === k ? "text-white" : "text-slate-400"}`}>{s.name}</span>
+            <span className={`flex-1 min-w-0 truncate text-sm font-bold ${leader === -1 || leader === k ? "text-white" : "text-slate-400"}`}>{s.name}</span>
             {showScores && (
-              <span className={`font-display italic font-black text-[16px] tabular-nums ${leader === -1 || leader === k ? "text-white" : "text-slate-400"}`}>
+              <span className={`font-display italic font-black text-lg tabular-nums ${leader === -1 || leader === k ? "text-white" : "text-slate-400"}`}>
                 {s.score ?? 0}
               </span>
             )}
           </div>
         ))}
       </div>
-      {g.venue && <div className="mt-1.5 text-[10.5px] text-slate-500 truncate">{g.venue}</div>}
+      {g.venue && <div className="mt-1.5 text-tag text-slate-500 truncate">{g.venue}</div>}
     </MorphLink>
   );
 }
@@ -129,7 +129,7 @@ function SeasonCountdown({ opener }: { opener: Game }) {
     >
       <div className="flex items-baseline justify-between gap-3">
         <div className="card-title">{opener.round} kicks off</div>
-        <div className="text-[11px] font-bold text-slate-400 truncate">
+        <div className="text-tag font-bold text-slate-400 truncate">
           {when.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })},{" "}
           {kickoffTimeTbc(opener.kickoffAt) ? "time TBC" : when.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}
         </div>
@@ -137,12 +137,12 @@ function SeasonCountdown({ opener }: { opener: Game }) {
       <div className="mt-2 grid grid-cols-4 gap-2" role="timer" aria-label={`${units[0].value} days until ${opener.round}`}>
         {units.map((u) => (
           <div key={u.label} className="rounded-lg bg-white/[.05] py-2 text-center">
-            <div className="font-display italic font-black text-[26px] leading-none tabular-nums text-white">{String(u.value).padStart(2, "0")}</div>
-            <div className="mt-1 text-[11.5px] font-semibold text-slate-400">{u.label}</div>
+            <div className="font-display italic font-black text-2xl leading-none tabular-nums text-white">{String(u.value).padStart(2, "0")}</div>
+            <div className="mt-1 text-xs font-semibold text-slate-400">{u.label}</div>
           </div>
         ))}
       </div>
-      <div className="mt-2.5 text-[12.5px] font-bold text-white truncate">
+      <div className="mt-2.5 text-meta font-bold text-white truncate">
         {opener.homeTeam.shortName} v {opener.awayTeam.shortName}
         {opener.venue && <span className="font-semibold text-slate-400"> · {opener.venue}</span>}
       </div>

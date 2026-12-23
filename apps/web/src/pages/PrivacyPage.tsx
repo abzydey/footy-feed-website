@@ -12,7 +12,7 @@ const UPDATED = "8 December 2026";
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-2">
-      <h2 className="font-bold text-[17px] text-white">{title}</h2>
+      <h2 className="font-bold text-lg text-white">{title}</h2>
       {children}
     </section>
   );
@@ -27,10 +27,10 @@ export default function PrivacyPage() {
 
   return (
     <div className="max-w-2xl mx-auto p-4 py-10">
-      <h1 className="font-display italic font-black text-3xl tracking-tight text-white uppercase mb-1">Privacy Policy</h1>
-      <p className="text-[13px] text-slate-500 mb-6">Last updated {UPDATED}</p>
+      <h1 className="font-display italic font-black text-3xl lg:text-5xl leading-[1.1] tracking-tight text-white mb-1">Privacy policy</h1>
+      <p className="text-meta text-slate-500 mb-6">Last updated {UPDATED}</p>
 
-      <div className="space-y-6 text-slate-300 text-[14.5px] leading-relaxed">
+      <div className="space-y-6 text-slate-300 text-base leading-relaxed">
         <p>
           Full Set (fullset.au and the Full Set apps for iPhone and Android) is an NRL news, team list and scores
           service. We keep what we collect to the minimum needed to run it. There are no accounts, no ads, and we

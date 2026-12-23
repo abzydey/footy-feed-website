@@ -57,7 +57,7 @@ export default function PodcastsPage() {
           value={channelFilter}
           onChange={(e) => setChannelFilter(e.target.value)}
           aria-label="Choose a show"
-          className="block h-[44px] w-full rounded-full border border-white/[.14] bg-surface pl-4 pr-9 text-[14.5px] font-semibold text-white focus:border-brand-violet focus:outline-none"
+          className="block h-[44px] w-full rounded-full border border-white/[.14] bg-surface pl-4 pr-9 text-base font-semibold text-white focus:border-brand-violet focus:outline-none"
         >
           <option value="all">All shows</option>
           {channels.map((c) => (

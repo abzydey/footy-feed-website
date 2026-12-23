@@ -20,7 +20,7 @@ const LIVE_POLL_MS = 20_000;
 function TryList({ team, tries }: { team: Team; tries: TryScorer[] }) {
   return (
     <div className="flex-1 min-w-0">
-      <div className="text-[11px] font-bold uppercase tracking-wider text-white/75 mb-1.5">{team.shortName}</div>
+      <div className="text-tag font-bold uppercase tracking-wider text-white/75 mb-1.5">{team.shortName}</div>
       {tries.length === 0 ? (
         <p className="text-white/60 text-xs">No tries logged.</p>
       ) : (
@@ -151,7 +151,7 @@ export default function GamePage() {
       <section>
         <SectionLabel>Team lists</SectionLabel>
         {listsLater ? (
-          <p className="rounded-[22px] bg-surface border border-white/[.07] px-5 py-4 text-[14px] text-slate-300">
+          <p className="rounded-[22px] bg-surface border border-white/[.07] px-5 py-4 text-sm text-slate-300">
             Both teams are usually named on the Tuesday of game week. They'll show here as soon as they're out.
           </p>
         ) : (

@@ -51,7 +51,7 @@ export default function PlayersPage() {
       <PageHero title="Players" subtitle="Every NRL player's contract, club and reported salary." />
       <PlayerSearch />
       <Best19Link />
-      <Link to="/compare" className="flex items-center justify-between rounded-[18px] border border-white/[.07] bg-surface px-4 py-3 text-[14.5px] font-bold text-white">
+      <Link to="/compare" className="flex items-center justify-between rounded-[18px] border border-white/[.07] bg-surface px-4 py-3 text-base font-bold text-white">
         Compare two players
         <span className="text-brand-violet" aria-hidden="true">→</span>
       </Link>
@@ -59,7 +59,7 @@ export default function PlayersPage() {
       <section>
         <div className="flex items-baseline justify-between mb-2">
           <SectionLabel>Biggest names off contract</SectionLabel>
-          <Link to="/free-agents" className="shrink-0 text-[13px] font-bold text-brand-violet hover:text-brand-hover">
+          <Link to="/free-agents" className="shrink-0 text-meta font-bold text-brand-violet hover:text-brand-hover">
             See all →
           </Link>
         </div>
@@ -69,13 +69,13 @@ export default function PlayersPage() {
             <MorphLink key={p.id} page="player" state={{ player: { name: p.player, position: p.position ?? null, team: p.team } }} to={`/players/${playerSlug(p.player)}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-surface-hover">
               {p.team ? <TeamBadge team={p.team} size="sm" /> : <span className="w-6 shrink-0" />}
               <span className="flex-1 min-w-0">
-                <span className="block font-bold text-[14.5px] text-white truncate">{p.player}</span>
-                <span className="block text-[12px] text-slate-500 truncate">
+                <span className="block font-bold text-base text-white truncate">{p.player}</span>
+                <span className="block text-xs text-slate-500 truncate">
                   {[p.position, p.team?.shortName].filter(Boolean).join(" · ")}
                 </span>
               </span>
               {p.linked.length > 0 && (
-                <span className="text-[11.5px] text-slate-500 shrink-0">
+                <span className="text-xs text-slate-500 shrink-0">
                   {p.linked.length} club{p.linked.length === 1 ? "" : "s"} linked
                 </span>
               )}
@@ -87,7 +87,7 @@ export default function PlayersPage() {
       <section>
         <div className="flex items-baseline justify-between mb-2">
           <SectionLabel>Latest moves</SectionLabel>
-          <Link to="/signings" className="shrink-0 text-[13px] font-bold text-brand-violet hover:text-brand-hover">
+          <Link to="/signings" className="shrink-0 text-meta font-bold text-brand-violet hover:text-brand-hover">
             See all →
           </Link>
         </div>
@@ -100,11 +100,11 @@ export default function PlayersPage() {
               <Link key={m.id} to={`/players/${playerSlug(m.player)}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-surface-hover">
                 {club ? <TeamBadge team={club} size="sm" /> : <span className="w-6 shrink-0" />}
                 <span className="flex-1 min-w-0">
-                  <span className="block font-bold text-[14.5px] text-white truncate">
+                  <span className="block font-bold text-base text-white truncate">
                     {m.player}
                     {m.reported && <span className="text-brand-violet">*</span>}
                   </span>
-                  <span className="block text-[12px] text-slate-500 truncate">
+                  <span className="block text-xs text-slate-500 truncate">
                     {MOVE[m.kind]} {where}
                     {m.fromSeason ? ` · from ${m.fromSeason}` : ""}
                     {m.contractUntil ? ` · to ${m.contractUntil}` : ""}
@@ -115,7 +115,7 @@ export default function PlayersPage() {
           })}
         </div>
         {(moves ?? []).some((m) => m.reported) && (
-          <p className="mt-1.5 text-[11.5px] text-slate-500">* Reported, not yet confirmed by the club.</p>
+          <p className="mt-1.5 text-xs text-slate-500">* Reported, not yet confirmed by the club.</p>
         )}
       </section>
 
@@ -129,7 +129,7 @@ export default function PlayersPage() {
               className="flex items-center gap-2.5 rounded-xl bg-surface border border-white/[.07] px-3 py-2.5 hover:border-brand-violet/45 transition-colors duration-150"
             >
               <TeamBadge team={t} size="sm" />
-              <span className="font-bold text-[13.5px] text-white truncate">{t.shortName}</span>
+              <span className="font-bold text-sm text-white truncate">{t.shortName}</span>
             </Link>
           ))}
         </div>

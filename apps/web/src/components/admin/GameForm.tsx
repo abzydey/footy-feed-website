@@ -259,8 +259,8 @@ function WeatherForm({ token, game, onSaved }: { token: string; game: Game; onSa
           />
         </>
       )}
-      {status === "saving" && <span className="text-[10px] text-slate-500">Saving…</span>}
-      {status === "error" && <span className="text-brand-siren text-[10px]">{error ?? "Failed to save."}</span>}
+      {status === "saving" && <span className="text-tag text-slate-500">Saving…</span>}
+      {status === "error" && <span className="text-brand-siren text-tag">{error ?? "Failed to save."}</span>}
     </div>
   );
 }
@@ -294,7 +294,7 @@ function GameRow({
             </span>
           )}
           {game.status === "LIVE" && (
-            <span className="ml-2 text-[10px] font-bold uppercase tracking-wider text-brand-siren animate-pulse align-middle">
+            <span className="ml-2 text-tag font-bold uppercase tracking-wider text-brand-siren animate-pulse align-middle">
               ● Live{game.liveClock ? ` ${game.liveClock}` : ""}
             </span>
           )}

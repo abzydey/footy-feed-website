@@ -10,6 +10,7 @@ import { isNativeApp } from "./lib/platform";
 import { maybeAskForReview } from "./lib/appReview";
 import { warmTabs } from "./lib/api";
 import { watchClubTheme } from "./lib/clubTheme";
+import { followTextSize } from "./lib/textSize";
 import { watchSystemTheme } from "./lib/theme";
 
 // Lets index.css apply app-only touches (no long-press link previews etc.).
@@ -27,6 +28,7 @@ if (isNativeApp) {
 registerServiceWorker()?.catch((err) => console.error("[push] service worker registration failed:", err));
 
 watchSystemTheme();
+followTextSize();
 watchClubTheme();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(

@@ -8,7 +8,7 @@ function Side({ name, abbr }: { name: string; abbr: string }) {
   return (
     <div className="flex flex-col items-center gap-1.5 min-w-0">
       <Flag abbr={abbr} className="w-[60px] h-[45px] lg:w-[76px] lg:h-[57px]" />
-      <span className="font-extrabold text-[15px] lg:text-[17px] leading-tight text-white text-center">{name}</span>
+      <span className="font-extrabold text-base lg:text-lg leading-tight text-white text-center">{name}</span>
     </div>
   );
 }
@@ -18,7 +18,7 @@ function TryList({ name, tries, align }: { name: string; tries: { scorer: string
   const sorted = [...tries].sort((a, b) => a.minute - b.minute);
   return (
     <div className={`min-w-0 ${align === "right" ? "text-right" : ""}`}>
-      <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5 truncate">{name}</div>
+      <div className="text-tag font-bold uppercase tracking-wider text-slate-500 mb-1.5 truncate">{name}</div>
       {sorted.length === 0 ? (
         <p className="text-slate-500 text-xs">No tries</p>
       ) : (
@@ -45,20 +45,20 @@ export default function WorldCupMatchCard({ match: m, kicker, footer }: { match:
   const body = (
     <div className="px-[18px] pt-4 pb-[18px] lg:px-7 lg:pt-[22px] lg:pb-6 flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <span className="font-display italic font-black text-[13px] lg:text-[15px] tracking-[.14em] text-brand-violet uppercase">
+        <span className="font-display italic font-black text-meta lg:text-base tracking-[.14em] text-brand-violet uppercase">
           {kicker ?? label}
         </span>
-        <span className={`text-[12.5px] lg:text-[14px] font-semibold ${live ? "text-brand-siren" : "text-slate-400"}`}>
+        <span className={`text-meta lg:text-sm font-semibold ${live ? "text-brand-siren" : "text-slate-400"}`}>
           {live ? `● Live${m.liveClock ? ` · ${m.liveClock}` : ""}` : done ? "Full time" : kickoffLabel(m.kickoffAt)}
         </span>
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-3 items-start">
         <Side name={sideName(m, "home")} abbr={m.homeAbbr} />
         <div className="flex flex-col items-center gap-0.5 self-center">
-          <span className="font-display italic font-black text-[28px] lg:text-[40px] leading-none text-white tabular-nums whitespace-nowrap">
+          <span className="font-display italic font-black text-3xl lg:text-5xl leading-none text-white tabular-nums whitespace-nowrap">
             {live || done ? `${m.homeScore ?? 0}–${m.awayScore ?? 0}` : "v"}
           </span>
-          {kicker && <span className="text-[11px] font-bold tracking-[.12em] text-slate-400 uppercase">{label}</span>}
+          {kicker && <span className="text-tag font-bold tracking-[.12em] text-slate-400 uppercase">{label}</span>}
         </div>
         <Side name={sideName(m, "away")} abbr={m.awayAbbr} />
       </div>
@@ -70,7 +70,7 @@ export default function WorldCupMatchCard({ match: m, kicker, footer }: { match:
         </div>
       )}
       <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/[.07]">
-        <span className="text-[12.5px] lg:text-[13.5px] text-slate-400 truncate">
+        <span className="text-meta lg:text-sm text-slate-400 truncate">
           {m.venue}, {m.city}
         </span>
         {footer}

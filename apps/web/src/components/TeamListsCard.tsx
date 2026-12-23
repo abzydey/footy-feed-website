@@ -65,10 +65,10 @@ export default function TeamListsCard() {
             Team lists{updatedCount > 0 ? " · Updated" : ""}
           </span>
         </span>
-        <span className="font-extrabold text-[15.5px] leading-tight text-white">
+        <span className="font-extrabold text-base leading-tight text-white">
           {data.round ? `${data.round} team lists` : "Team lists"}
         </span>
-        <span className="text-[12.5px] text-slate-400">
+        <span className="text-meta text-slate-400">
           {updatedCount} of {data.games.length} {data.games.length === 1 ? "game" : "games"} updated
         </span>
       </span>

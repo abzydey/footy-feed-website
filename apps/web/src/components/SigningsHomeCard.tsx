@@ -29,7 +29,7 @@ export default function SigningsHomeCard() {
     <section className="bg-surface border border-white/[.07] rounded-[18px] px-4 pt-3.5 pb-1.5">
       <div className="flex items-center justify-between gap-3 mb-1">
         <h2 className="card-title">Signings tracker</h2>
-        <Link to="/signings" className="text-[12.5px] font-bold text-brand-violet hover:text-brand-hover">
+        <Link to="/signings" className="text-meta font-bold text-brand-violet hover:text-brand-hover">
           See all →
         </Link>
       </div>

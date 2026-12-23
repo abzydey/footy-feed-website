@@ -28,9 +28,9 @@ function luminance(hex: string): number {
 // pieces even when tagged to every club, so they read as NRL News.
 export function kicker(e: EventItem): string {
   if (e.worldCup) return "World Cup";
-  if (e.isOriginalArticle) return "NRL News";
+  if (e.isOriginalArticle) return "NRL news";
   if (e.type === "TRANSFER") return "Signings";
-  return e.team?.name ?? "NRL News";
+  return e.team?.name ?? "NRL news";
 }
 
 // Where tapping a headline goes: a Full Set original opens its article page,
@@ -51,14 +51,14 @@ export default function HeadlineList({ items, pinned }: { items: EventItem[]; pi
           <Link to={hrefFor(e)} className="flex gap-3.5 py-3.5 group">
             <span className="w-[3px] shrink-0 rounded-full opacity-80 group-hover:opacity-100 transition-opacity duration-150" style={{ background: accent(e) }} aria-hidden="true" />
             <span className="min-w-0 flex-1 flex flex-col gap-1">
-              <span className="flex items-center gap-1.5 text-[12px] font-semibold text-slate-400">
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-400">
                 <span>{kicker(e)}</span>
                 <span className="text-slate-500">· {timeAgo(e.createdAt)}</span>
                 {e.isOriginalArticle && (
-                  <span className="rounded-full px-2 py-px text-[10.5px] font-bold text-brand-violet bg-brand-violet/[.12]">Full Set</span>
+                  <span className="rounded-full px-2 py-px text-tag font-bold text-brand-violet bg-brand-violet/[.12]">Full Set</span>
                 )}
               </span>
-              <span className="font-bold text-[15.5px] leading-[1.36] tracking-[-.008em] text-white group-hover:text-brand-hover transition-colors duration-150">
+              <span className="font-bold text-base leading-[1.36] tracking-[-.008em] text-white group-hover:text-brand-hover transition-colors duration-150">
                 {e.headline}
               </span>
             </span>

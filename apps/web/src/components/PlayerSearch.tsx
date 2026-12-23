@@ -37,12 +37,12 @@ export default function PlayerSearch({
         onChange={(e) => setQ(e.target.value)}
         placeholder={placeholder}
         aria-label="Find a player"
-        className="w-full bg-surface border border-white/[.1] rounded-xl px-3.5 py-2.5 text-white text-[14px] placeholder:text-slate-500 focus:outline-none focus:border-brand-violet"
+        className="w-full bg-surface border border-white/[.1] rounded-xl px-3.5 py-2.5 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-brand-violet"
       />
       {results && (
         <div className="absolute z-20 left-0 right-0 mt-1.5 bg-surface border border-white/[.1] rounded-xl overflow-hidden shadow-[0_12px_30px_rgba(0,0,0,0.45)] max-h-80 overflow-y-auto">
           {results.length === 0 ? (
-            <div className="px-3.5 py-3 text-[13px] text-slate-500">No players found.</div>
+            <div className="px-3.5 py-3 text-meta text-slate-500">No players found.</div>
           ) : (
             results.map((r) => (
               <Link
@@ -58,10 +58,10 @@ export default function PlayerSearch({
                 className="flex items-center justify-between gap-3 px-3.5 py-2.5 hover:bg-white/[.04] border-b border-white/[.05] last:border-0"
               >
                 <span className="min-w-0">
-                  <span className="block text-white font-bold text-[14px] truncate">{r.name}</span>
-                  <span className="block text-[12px] text-slate-400 truncate">{[r.position, r.team?.shortName].filter(Boolean).join(" · ")}</span>
+                  <span className="block text-white font-bold text-sm truncate">{r.name}</span>
+                  <span className="block text-xs text-slate-400 truncate">{[r.position, r.team?.shortName].filter(Boolean).join(" · ")}</span>
                 </span>
-                {r.contractUntil && <span className="shrink-0 text-[12.5px] text-slate-300 tabular-nums">to {r.contractUntil}</span>}
+                {r.contractUntil && <span className="shrink-0 text-meta text-slate-300 tabular-nums">to {r.contractUntil}</span>}
               </Link>
             ))
           )}

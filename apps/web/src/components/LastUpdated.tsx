@@ -24,5 +24,5 @@ export default function LastUpdated({ kind, className = "" }: { kind: keyof Data
       .then((d) => setIso(d[kind]))
       .catch(() => {});
   }, [kind]);
-  return <p className={`text-[12px] text-slate-500 ${className}`}>{iso ? updatedLabel(iso) : "\u00a0"}</p>;
+  return <p className={`text-xs text-slate-500 ${className}`}>{iso ? updatedLabel(iso) : "\u00a0"}</p>;
 }

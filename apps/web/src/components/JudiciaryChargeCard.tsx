@@ -16,15 +16,15 @@ export default function JudiciaryChargeCard({ charge: c }: { charge: JudiciaryCh
       <div className="flex items-start gap-3">
         <TeamBadge team={c.team} size="sm" />
         <div className="min-w-0 flex-1">
-          <div className="text-[16px] font-bold leading-tight text-white">{c.player}</div>
-          <div className="mt-0.5 text-[12.5px] text-slate-400">{c.team.shortName}</div>
+          <div className="text-lg font-bold leading-tight text-white">{c.player}</div>
+          <div className="mt-0.5 text-meta text-slate-400">{c.team.shortName}</div>
         </div>
         <div className="shrink-0 text-right">
-          <div className="font-display italic font-black text-[17px] leading-tight text-white">{formatPenalty(c)}</div>
-          <div className="mt-0.5 text-[12.5px] text-slate-400">{c.grade}</div>
+          <div className="font-display italic font-black text-lg leading-tight text-white">{formatPenalty(c)}</div>
+          <div className="mt-0.5 text-meta text-slate-400">{c.grade}</div>
         </div>
       </div>
-      <p className="mt-3 border-t border-white/[.06] pt-3 text-[14px] leading-snug text-slate-300">
+      <p className="mt-3 border-t border-white/[.06] pt-3 text-sm leading-snug text-slate-300">
         {c.charge}
         {c.result && <span className="text-slate-400"> · {c.result}</span>}
       </p>

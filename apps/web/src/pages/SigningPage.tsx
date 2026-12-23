@@ -86,12 +86,12 @@ export default function SigningPage() {
           {s && (
             <>
               <div className="signing-in mt-auto pt-16" style={{ "--d": "650ms" } as CSSProperties}>
-                <p className="text-[17px] font-bold text-white/85">{s.kind === "RE_SIGNED" ? "Staying" : s.kind === "UPGRADED" ? "Upgraded to the top 30" : "Signed"}</p>
+                <p className="text-lg font-bold text-white/85">{s.kind === "RE_SIGNED" ? "Staying" : s.kind === "UPGRADED" ? "Upgraded to the top 30" : "Signed"}</p>
                 <h1 className="mt-1 font-display font-black italic uppercase leading-[.92]">
-                  <span className="block text-[30px] text-white/80">{first}</span>
+                  <span className="block text-3xl text-white/80">{first}</span>
                   <span className="block whitespace-nowrap" style={{ fontSize: size }}>{last}</span>
                 </h1>
-                {s.position && <p className="mt-2 text-[15px] font-semibold text-white/80">{s.position}</p>}
+                {s.position && <p className="mt-2 text-base font-semibold text-white/80">{s.position}</p>}
               </div>
 
               <div className="signing-in mt-7 flex items-center gap-3.5" style={{ "--d": "850ms" } as CSSProperties}>
@@ -99,20 +99,20 @@ export default function SigningPage() {
                   <>
                     <Link to={`/teams/${s.fromTeam!.slug}`} className="flex items-center gap-2.5 text-white/80">
                       <TeamBadge team={s.fromTeam!} size="sm" />
-                      <span className="text-[17px] font-bold">{s.fromTeam!.shortName}</span>
+                      <span className="text-lg font-bold">{s.fromTeam!.shortName}</span>
                     </Link>
-                    <span className="text-[20px]" aria-label="to">→</span>
+                    <span className="text-xl" aria-label="to">→</span>
                   </>
                 )}
                 {!moving && s.kind === "SIGNED" && s.fromLabel && (
                   <>
-                    <span className="text-[17px] font-bold text-white/80">{s.fromLabel}</span>
-                    <span className="text-[20px]" aria-label="to">→</span>
+                    <span className="text-lg font-bold text-white/80">{s.fromLabel}</span>
+                    <span className="text-xl" aria-label="to">→</span>
                   </>
                 )}
                 <Link to={`/teams/${s.toTeam.slug}`} className="flex items-center gap-2.5">
                   <TeamBadge team={s.toTeam} size="md" />
-                  <span className="text-[21px] font-bold">{s.toTeam.shortName}</span>
+                  <span className="text-xl font-bold">{s.toTeam.shortName}</span>
                 </Link>
               </div>
 
@@ -126,12 +126,12 @@ export default function SigningPage() {
                 </SharePicture>
                 <div className="flex gap-2.5">
                   {story && (
-                    <Link to={story} className="glass flex-1 rounded-full py-3 text-center text-[14.5px] font-bold">
+                    <Link to={story} className="glass flex-1 rounded-full py-3 text-center text-base font-bold">
                       Read the story
                     </Link>
                   )}
                   {s.playerSlug && (
-                    <Link to={`/players/${s.playerSlug}`} className="glass flex-1 rounded-full py-3 text-center text-[14.5px] font-bold">
+                    <Link to={`/players/${s.playerSlug}`} className="glass flex-1 rounded-full py-3 text-center text-base font-bold">
                       Player page
                     </Link>
                   )}
@@ -151,13 +151,13 @@ function Years({ s }: { s: Signing }) {
   const [c1, c2 = c1] = teamColors(s.toTeam);
   return (
     <>
-      <p className="text-[16px] font-bold">{dealLine(s)}</p>
+      <p className="text-lg font-bold">{dealLine(s)}</p>
       {s.seasons.length > 1 && (
         <div className="mt-3 flex gap-1.5" aria-hidden="true">
           {s.seasons.map((y) => (
             <div key={y} className="min-w-0 flex-1">
               <div className="h-[7px] -skew-x-[16deg] rounded-[2px]" style={{ background: `linear-gradient(90deg, ${c2}, ${c2})`, boxShadow: "inset 0 0 0 1px rgb(255 255 255 / .15)" }} />
-              <div className="mt-2 font-display text-[19px] font-black italic tabular-nums">{y}</div>
+              <div className="mt-2 font-display text-xl font-black italic tabular-nums">{y}</div>
             </div>
           ))}
         </div>

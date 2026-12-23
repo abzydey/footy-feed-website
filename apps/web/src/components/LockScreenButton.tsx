@@ -39,10 +39,10 @@ export default function LockScreenButton({ game }: { game: Game }) {
   };
   return (
     <>
-      <button type="button" onClick={tap} disabled={busy} className="w-full rounded-full bg-[#fff] py-3 text-[15px] font-bold text-[#0B1533] disabled:opacity-60">
+      <button type="button" onClick={tap} disabled={busy} className="w-full rounded-full bg-[#fff] py-3 text-base font-bold text-[#0B1533] disabled:opacity-60">
         {state.active ? "Take it off my Lock Screen" : "Live score on my Lock Screen"}
       </button>
-      {error && <p role="alert" className="text-center text-[13px] leading-snug">{error}</p>}
+      {error && <p role="alert" className="text-center text-meta leading-snug">{error}</p>}
     </>
   );
 }

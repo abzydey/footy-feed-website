@@ -17,7 +17,7 @@ export default function SharePicture({ draw, name, children, variant = "card" }:
           tapHaptic();
           setOpen(true);
         }}
-        className={variant === "solid" ? "flex w-full items-center justify-center gap-2.5 rounded-full bg-[#fff] py-3.5 text-[16px] font-bold text-[#0B1533]" : "flex w-full items-center justify-between rounded-[18px] border border-white/[.07] bg-surface px-4 py-3 text-left text-[14.5px] font-bold text-white"}
+        className={variant === "solid" ? "flex w-full items-center justify-center gap-2.5 rounded-full bg-[#fff] py-3.5 text-lg font-bold text-[#0B1533]" : "flex w-full items-center justify-between rounded-[18px] border border-white/[.07] bg-surface px-4 py-3 text-left text-base font-bold text-white"}
       >
         {children}
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={variant === "solid" ? "" : "text-brand-violet"} aria-hidden="true">
@@ -72,13 +72,13 @@ function Preview({ draw, name, onClose }: { draw: (canvas: HTMLCanvasElement) =>
 
   const touch = matchMedia("(pointer: coarse)").matches;
   const canShare = touch && picture && typeof navigator.canShare === "function" && navigator.canShare({ files: [picture.file] });
-  const button = "flex-1 rounded-full py-3 text-center text-[15px] font-bold";
+  const button = "flex-1 rounded-full py-3 text-center text-base font-bold";
   return (
     <div role="dialog" aria-modal="true" aria-label="Share as a picture" className="force-dark fixed inset-0 z-[80] flex flex-col items-center justify-center gap-4 bg-[rgb(5_10_26/.92)] p-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.25rem+env(safe-area-inset-bottom))]" onClick={(e) => e.target === e.currentTarget && onClose()}>
       {picture ? (
         <img src={picture.url} alt="The picture to share" className="min-h-0 max-w-full rounded-[20px] object-contain" style={{ maxHeight: "calc(100% - 96px)", aspectRatio: "4 / 5" }} />
       ) : (
-        <div className={`w-full max-w-[420px] rounded-[20px] bg-white/10 ${failed ? "flex items-center justify-center p-6 text-center text-[15px] text-white" : "animate-pulse"}`} style={{ aspectRatio: "4 / 5" }}>
+        <div className={`w-full max-w-[420px] rounded-[20px] bg-white/10 ${failed ? "flex items-center justify-center p-6 text-center text-base text-white" : "animate-pulse"}`} style={{ aspectRatio: "4 / 5" }}>
           {failed && "Couldn't make the picture. Please try again."}
         </div>
       )}

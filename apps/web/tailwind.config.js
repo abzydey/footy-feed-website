@@ -10,7 +10,18 @@ export default {
   // otherwise keeps its hover colour after you come back to the page.
   future: { hoverOnlyWhenSupported: true },
   theme: {
+    // The only text sizes (Dec 2026: 44 had crept in). `tag` is the smallest
+    // anything goes. --text-scale is the iPhone's own Text Size setting
+    // (lib/textSize.ts); in rem so a browser's setting counts too.
+    fontSize: Object.fromEntries(
+      Object.entries({ tag: 11, xs: 12, meta: 13, sm: 14, base: 15, lg: 17, xl: 20, "2xl": 24, "3xl": 30, "4xl": 36, "5xl": 44, "6xl": 60 }).map(
+        ([name, px]) => [name, px < 24 ? `calc(${px / 16}rem * var(--text-scale, 1))` : `${px / 16}rem`] // big titles are big enough already
+      )
+    ),
     extend: {
+      // Accent-coloured text is a shade lighter than the fills on navy, so
+      // small labels and links stay easy to read.
+      textColor: { brand: { DEFAULT: v("violet-text"), violet: v("violet-text"), heliotrope: v("violet-text"), hover: v("violet-text-hover"), siren: v("siren-text") } },
       colors: {
         // "white" is the foreground colour: real white in dark mode, navy in
         // light mode. Solid purple/orange fills reset it to real white (see

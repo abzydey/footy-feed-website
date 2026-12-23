@@ -36,7 +36,7 @@ export default function WorldCupNationPage() {
 
   return (
     <div className="max-w-3xl mx-auto p-4 space-y-6">
-      <Link to="/world-cup/teams" className="inline-block text-[13px] font-bold text-brand-violet hover:text-brand-hover">
+      <Link to="/world-cup/teams" className="inline-block text-meta font-bold text-brand-violet hover:text-brand-hover">
         ← All teams
       </Link>
       {error && <p className="text-red-400 text-sm">{error}</p>}
@@ -51,28 +51,28 @@ export default function WorldCupNationPage() {
               <div className="card-title">
                 Rugby League World Cup · {nationPoolLabel(nation.abbr, nation.pool)}
               </div>
-              <h1 className="font-display italic font-black text-[30px] leading-tight text-white">{nation.name}</h1>
+              <h1 className="font-display italic font-black text-3xl leading-tight text-white">{nation.name}</h1>
             </div>
           </div>
 
           <section className="rounded-[18px] bg-surface border border-white/[.07] px-4 pt-3.5 pb-2">
             <div className="flex items-center justify-between mb-1">
               <h2 className="card-title">Squad</h2>
-              {squad && <span className="text-[12px] font-bold text-slate-500">{squad.players.length}</span>}
+              {squad && <span className="text-xs font-bold text-slate-500">{squad.players.length}</span>}
             </div>
             {!squad ? (
-              <p className="text-[13px] text-slate-500 py-3">Not announced yet — it'll appear here once it is.</p>
+              <p className="text-meta text-slate-500 py-3">Not announced yet — it'll appear here once it is.</p>
             ) : (
               <>
-                {squad.note && <p className="text-[12.5px] font-semibold text-slate-300 pb-2">{squad.note}</p>}
+                {squad.note && <p className="text-meta font-semibold text-slate-300 pb-2">{squad.note}</p>}
                 <ul className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6">
                   {squad.players.map((p) => (
-                    <li key={p.name} className="flex items-center gap-2 py-2 border-t border-white/[.05] text-[14px]">
+                    <li key={p.name} className="flex items-center gap-2 py-2 border-t border-white/[.05] text-sm">
                       <span className="font-bold text-white">{p.name}</span>
-                      {p.club && <span className="text-[12px] text-slate-400 truncate">{p.club}</span>}
-                      {p.captain && <span className="text-[11px] font-extrabold text-brand-violet">(c)</span>}
+                      {p.club && <span className="text-xs text-slate-400 truncate">{p.club}</span>}
+                      {p.captain && <span className="text-tag font-extrabold text-brand-violet">(c)</span>}
                       {p.debutant && (
-                        <span className="rounded-full px-2 py-[1px] text-[10px] font-extrabold uppercase tracking-wider text-brand-violet bg-brand-violet/[.12]">
+                        <span className="rounded-full px-2 py-[1px] text-tag font-extrabold uppercase tracking-wider text-brand-violet bg-brand-violet/[.12]">
                           Debut
                         </span>
                       )}
@@ -80,12 +80,12 @@ export default function WorldCupNationPage() {
                   ))}
                 </ul>
                 {squad.shadows && squad.shadows.length > 0 && (
-                  <p className="text-[12.5px] text-slate-400 pt-3 pb-1 border-t border-white/[.05] mt-1">
+                  <p className="text-meta text-slate-400 pt-3 pb-1 border-t border-white/[.05] mt-1">
                     <span className="font-bold text-slate-300">Shadow players:</span> {squad.shadows.join(", ")}
                   </p>
                 )}
                 {squad.players.some((p) => p.debutant) && (
-                  <p className="text-[11.5px] text-slate-500 pb-1">Debut = would be their first Test for {nation.name}.</p>
+                  <p className="text-xs text-slate-500 pb-1">Debut = would be their first Test for {nation.name}.</p>
                 )}
               </>
             )}
@@ -103,15 +103,15 @@ export default function WorldCupNationPage() {
               return (
                 <Link key={m.id} to={`/world-cup/${m.id}`} className="flex items-center gap-3 py-3 border-t border-white/[.05] first:border-t-0 hover:opacity-80">
                   <span className="flex-1 min-w-0 flex flex-col">
-                    <span className="flex items-center gap-2 font-bold text-[14px] text-white">
+                    <span className="flex items-center gap-2 font-bold text-sm text-white">
                       v {oppAbbr !== "TBA" && <Flag abbr={oppAbbr} className="w-5 h-[15px]" />}
                       {oppAbbr === "TBA" ? "TBA" : oppName}
                     </span>
-                    <span className="text-[11.5px] text-slate-500 truncate">
+                    <span className="text-xs text-slate-500 truncate">
                       {m.roundName} · {m.venue}, {m.city}
                     </span>
                   </span>
-                  <span className="shrink-0 text-[12.5px] font-semibold text-slate-400 tabular-nums">
+                  <span className="shrink-0 text-meta font-semibold text-slate-400 tabular-nums">
                     {done ? `${us}–${them}` : m.status === "LIVE" ? "● Live" : kickoffLabel(m.kickoffAt)}
                   </span>
                 </Link>

@@ -21,7 +21,7 @@ export default function NotFoundPage() {
           Home
         </Link>
         <Link to="/news" className="text-brand-violet hover:text-brand-hover">
-          NRL News
+          NRL news
         </Link>
         <Link to="/teams" className="text-brand-violet hover:text-brand-hover">
           Teams

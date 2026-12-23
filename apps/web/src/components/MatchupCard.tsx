@@ -42,13 +42,13 @@ export default function MatchupCard({ game }: { game: Game }) {
           const a = away && s.get(away);
           const better = h == null || a == null || h === a ? null : h < a === Boolean(s.lowWins) ? "h" : "a";
           const value = (r: LadderRow | null, on: boolean) => (
-            <span className={`w-14 font-display italic font-black text-[21px] leading-none tabular-nums ${on ? "text-white" : "text-slate-500"}`}>{r ? s.show(r) : "New"}</span>
+            <span className={`w-14 font-display italic font-black text-xl leading-none tabular-nums ${on ? "text-white" : "text-slate-500"}`}>{r ? s.show(r) : "New"}</span>
           );
           return (
             <div key={s.label} className={`py-3.5 ${i > 0 ? "border-t border-white/[.06]" : ""}`}>
               <div className="flex items-center justify-between text-center">
                 <span className="text-left">{value(home, better !== "a")}</span>
-                <span className="text-[13px] text-slate-400">{s.label}</span>
+                <span className="text-meta text-slate-400">{s.label}</span>
                 <span className="text-right">{value(away, better !== "h")}</span>
               </div>
               {s.bar && h != null && a != null && h + a > 0 && (
@@ -61,7 +61,7 @@ export default function MatchupCard({ game }: { game: Game }) {
           );
         })}
       </div>
-      <p className="mt-2 text-[12px] text-slate-500">{LADDER_SEASON} regular season.</p>
+      <p className="mt-2 text-xs text-slate-500">{LADDER_SEASON} regular season.</p>
     </section>
   );
 }

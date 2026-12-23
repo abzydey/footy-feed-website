@@ -36,7 +36,7 @@ function kickoffLabel(iso: string): string {
 
 function HeroTeam({ team, align, linkTeam }: { team: Game["homeTeam"]; align: "start" | "end"; linkTeam: boolean }) {
   const name = (
-    <span className="font-display italic font-black text-[19px] leading-tight text-white truncate max-w-full lg:text-[32px] uppercase">
+    <span className="font-display italic font-black text-[1.0625rem] leading-tight text-white truncate max-w-full lg:text-3xl uppercase">
       {team.shortName}
     </span>
   );
@@ -93,19 +93,19 @@ export default function MatchHero({ game, linkTo, children }: MatchHeroProps) {
       <ClubCanvas team={game.homeTeam} away={game.awayTeam} />
       <div className="relative px-5 pt-5 pb-5 lg:px-7 lg:pt-[22px] lg:pb-6 flex flex-col gap-4 lg:gap-5">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[14px] lg:text-[16px] font-bold text-white">
+          <span className="text-sm lg:text-lg font-bold text-white">
             {game.round}
           </span>
-          <span className={`text-[12.5px] lg:text-[14px] font-semibold ${status.cls}`}>{status.text}</span>
+          <span className={`text-meta lg:text-sm font-semibold ${status.cls}`}>{status.text}</span>
         </div>
 
         <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-3 items-center">
           <HeroTeam team={game.homeTeam} align="start" linkTeam={!linkTo} />
           <div className="flex flex-col items-center gap-0.5">
-            <span className="font-display italic font-black text-[34px] lg:text-[56px] leading-none text-white tabular-nums whitespace-nowrap">
+            <span className="font-display italic font-black text-4xl lg:text-6xl leading-none text-white tabular-nums whitespace-nowrap">
               {live || finished ? `${game.homeScore ?? 0}–${game.awayScore ?? 0}` : countdownTo(game.kickoffAt, now)}
             </span>
-            <span className="text-[12px] lg:text-[13px] font-semibold text-white/75">
+            <span className="text-xs lg:text-meta font-semibold text-white/75">
               {live ? "Score" : finished ? "Final" : "to kick-off"}
             </span>
           </div>
@@ -115,11 +115,11 @@ export default function MatchHero({ game, linkTo, children }: MatchHeroProps) {
         {children}
 
         <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/15">
-          <span className="text-[12.5px] lg:text-[13.5px] text-white/75 truncate">
+          <span className="text-meta lg:text-sm text-white/75 truncate">
             {game.venue}
             {game.weatherFlag && <span title={game.weatherNote ?? "Weather-affected fixture"}> · ☔ {game.weatherNote ?? ""}</span>}
           </span>
-          {linkTo && <span className="shrink-0 text-[12.5px] lg:text-[14px] font-bold text-white">Match centre →</span>}
+          {linkTo && <span className="shrink-0 text-meta lg:text-sm font-bold text-white">Match centre →</span>}
         </div>
       </div>
     </>

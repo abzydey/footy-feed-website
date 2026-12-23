@@ -115,12 +115,12 @@ export default function EventCard({ event, compact = false, headingLevel = "h3" 
             <div className="flex items-baseline gap-1.5 text-sm min-w-0">
               {event.sourceAuthor && <span className="font-bold text-white truncate">{event.sourceAuthor}</span>}
               <span className="text-slate-500 truncate">@{handle}</span>
-              <span className="text-slate-600 shrink-0">·</span>
+              <span className="text-slate-500 shrink-0">·</span>
               <time dateTime={event.createdAt} className="text-slate-500 shrink-0">
                 {timeAgo(event.createdAt)}
               </time>
             </div>
-            {event.body && <p className="text-slate-200 text-[13.5px] leading-relaxed mt-1">{event.body}</p>}
+            {event.body && <p className="text-slate-200 text-sm leading-relaxed mt-1">{event.body}</p>}
             {event.media && event.media.length > 0 && <TweetMediaView media={event.media} />}
             {gameLink}
             {event.sourceUrl && (
@@ -155,21 +155,21 @@ export default function EventCard({ event, compact = false, headingLevel = "h3" 
   return (
     <article className="bg-surface border border-white/[.07] rounded-[22px] px-[18px] pt-[17px] pb-[14px] mb-3.5 last:mb-0 hover:border-brand-violet/45 transition-colors duration-150">
       <div className="flex items-center gap-2 mb-[9px]">
-        <span className="text-[12px] font-semibold text-slate-400">{kicker}</span>
+        <span className="text-xs font-semibold text-slate-400">{kicker}</span>
         <span className="w-[3px] h-[3px] rounded-full bg-white/25 shrink-0" />
-        <span className="text-[11px] font-semibold text-white/38">{timeAgo(event.createdAt)}</span>
+        <span className="text-tag font-semibold text-slate-400">{timeAgo(event.createdAt)}</span>
         {event.isOriginalArticle && (
           // Full Set Purple, deliberately not Siren (the "matters right now"
           // urgency color, e.g. the LINEUP_CHANGE FINAL badge below) — this
           // badge marks provenance (we wrote it), not urgency.
-          <span className="inline-flex items-center gap-1 text-[9.5px] font-extrabold uppercase tracking-wider text-brand-violet border border-brand-violet/40 bg-brand-violet/10 rounded px-1.5 py-[3px]">
+          <span className="inline-flex items-center gap-1 text-tag font-extrabold uppercase tracking-wider text-brand-violet border border-brand-violet/40 bg-brand-violet/10 rounded px-1.5 py-[3px]">
             Full Set Original
           </span>
         )}
       </div>
       {event.type === "LINEUP_CHANGE" && event.teamListStage && (
         <span
-          className={`inline-block text-[10px] font-bold uppercase tracking-wider border rounded px-1.5 py-0.5 mb-1.5 ${STAGE_BADGE_CLASS[event.teamListStage]}`}
+          className={`inline-block text-tag font-bold uppercase tracking-wider border rounded px-1.5 py-0.5 mb-1.5 ${STAGE_BADGE_CLASS[event.teamListStage]}`}
         >
           {event.teamListStage === "FINAL" && "🚨 "}
           {STAGE_LABEL[event.teamListStage]}
@@ -177,13 +177,13 @@ export default function EventCard({ event, compact = false, headingLevel = "h3" 
       )}
       <Heading
         className={`font-extrabold text-white tracking-[-.018em] [text-wrap:pretty] ${
-          compact ? "text-[17px] leading-[1.2]" : "text-[18.5px] leading-[1.18]"
+          compact ? "text-lg leading-[1.2]" : "text-xl leading-[1.18]"
         }`}
       >
         {event.headline}
       </Heading>
       <p
-        className={`text-white/56 leading-[1.48] mt-[7px] [text-wrap:pretty] whitespace-pre-line ${compact ? "text-[13px]" : "text-[13.5px]"} ${clamped ? "line-clamp-4" : ""}`}
+        className={`text-slate-300 leading-[1.48] mt-[7px] [text-wrap:pretty] whitespace-pre-line ${compact ? "text-meta" : "text-sm"} ${clamped ? "line-clamp-4" : ""}`}
       >
         {event.body && <PlayerLinkedText text={event.body} />}
       </p>
@@ -191,7 +191,7 @@ export default function EventCard({ event, compact = false, headingLevel = "h3" 
         <button
           type="button"
           onClick={() => setExpanded(true)}
-          className="mt-1.5 -mb-1 py-1 text-[12.5px] font-bold text-white/75 hover:text-white"
+          className="mt-1.5 -mb-1 py-1 text-meta font-bold text-white/75 hover:text-white"
         >
           Show more
         </button>
@@ -203,10 +203,10 @@ export default function EventCard({ event, compact = false, headingLevel = "h3" 
       {gameLink}
       <div className="flex items-center justify-between mt-[13px] pt-3 border-t border-white/[.06]">
         <div className="flex items-center gap-[7px] min-w-0">
-          <span className="shrink-0 w-4 h-4 rounded-[4px] bg-surface-inset flex items-center justify-center text-[8.5px] font-extrabold text-white/60">
+          <span className="shrink-0 w-4 h-4 rounded-[4px] bg-surface-inset flex items-center justify-center text-tag font-extrabold text-white/60">
             {monogram}
           </span>
-          <span className="text-[11.5px] font-semibold text-white/46 truncate">{source}</span>
+          <span className="text-xs font-semibold text-slate-400 truncate">{source}</span>
         </div>
         <div className="shrink-0 flex items-center gap-4">
         {(event.type === "GENERAL_NEWS" || event.type === "TRANSFER") && (

@@ -28,7 +28,7 @@ const DESCRIPTION =
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="space-y-2 scroll-mt-20">
-      <h2 className="font-bold text-[17px] text-white">{title}</h2>
+      <h2 className="font-bold text-lg text-white">{title}</h2>
       {children}
     </section>
   );
@@ -36,7 +36,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 function OnFullSet({ children }: { children: ReactNode }) {
   return (
-    <p className="rounded-xl bg-brand-violet/[.08] border border-brand-violet/25 px-3.5 py-2.5 text-[13.5px] text-slate-300">
+    <p className="rounded-xl bg-brand-violet/[.08] border border-brand-violet/25 px-3.5 py-2.5 text-sm text-slate-300">
       <span className="font-bold text-brand-violet">On Full Set: </span>
       {children}
     </p>
@@ -61,16 +61,16 @@ export default function ContractsExplainedPage() {
 
   return (
     <div className="max-w-2xl mx-auto p-4 py-10">
-      <p className="text-[11px] font-bold uppercase tracking-[.14em] text-brand-violet mb-1.5">Guide</p>
-      <h1 className="font-display italic font-black text-3xl tracking-tight text-white uppercase mb-2">NRL contracts explained</h1>
-      <p className="text-slate-400 text-[14.5px] leading-relaxed mb-6">
+      <p className="text-tag font-bold uppercase tracking-[.14em] text-brand-violet mb-1.5">Guide</p>
+      <h1 className="font-display italic font-black text-3xl lg:text-5xl leading-[1.1] tracking-tight text-white mb-2">NRL contracts explained</h1>
+      <p className="text-slate-400 text-base leading-relaxed mb-6">
         The words you'll see in signing news, and on Full Set's signings tracker, free agency list and club pages, in plain
         English.
       </p>
 
       <nav className="rounded-2xl bg-surface border border-white/[.07] px-4 py-3 mb-8">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">On this page</div>
-        <ol className="space-y-1 text-[14px]">
+        <div className="text-tag font-bold uppercase tracking-wider text-slate-500 mb-1.5">On this page</div>
+        <ol className="space-y-1 text-sm">
           {CONTENTS.map(([id, label]) => (
             <li key={id}>
               <a href={`#${id}`} className="text-slate-300 hover:text-white">
@@ -81,7 +81,7 @@ export default function ContractsExplainedPage() {
         </ol>
       </nav>
 
-      <div className="space-y-8 text-slate-300 text-[14.5px] leading-relaxed">
+      <div className="space-y-8 text-slate-300 text-base leading-relaxed">
         <Section id="top-30" title="Top 30 and development players">
           <p>
             Each NRL club has a top squad of 30 players. The salary cap covers the 30 highest-paid players at each club (see{" "}
@@ -194,8 +194,8 @@ export default function ContractsExplainedPage() {
             Every club has the same cap on what it can pay its top 30. It's made up of a base cap, a $300,000 allowance for
             veteran and developed players, and a $100,000 allowance for cars:
           </p>
-          <div className="rounded-xl bg-surface border border-white/[.07] overflow-hidden text-[13.5px]">
-            <div className="grid grid-cols-3 px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-white/[.055]">
+          <div className="rounded-xl bg-surface border border-white/[.07] overflow-hidden text-sm">
+            <div className="grid grid-cols-3 px-3.5 py-2 text-tag font-bold uppercase tracking-wider text-slate-500 border-b border-white/[.055]">
               <span>Season</span>
               <span className="text-right">Base cap</span>
               <span className="text-right">Total</span>
@@ -244,7 +244,7 @@ export default function ContractsExplainedPage() {
               audited every year, and a club that goes over the cap or makes undisclosed payments is issued a breach notice.
             </li>
           </ul>
-          <h3 className="font-bold text-[15px] text-white pt-1">How clubs use the cap</h3>
+          <h3 className="font-bold text-base text-white pt-1">How clubs use the cap</h3>
           <p>
             Clubs spend it in different ways. Some pay a few stars at the top, which means more players on minimum deals.
             Others have no true marquee player but plenty paid around the average. Money paid out to players who have left
@@ -255,7 +255,7 @@ export default function ContractsExplainedPage() {
             suddenly have all that money free to spend. Most of it has usually gone already, on re-signing other players,
             contract extensions and bonuses that kicked in.
           </p>
-          <p className="text-[13px] text-slate-500">
+          <p className="text-meta text-slate-500">
             Source:{" "}
             <a href="https://www.nrl.com/operations/integrity/salary-cap/" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
               NRL.com, The Salary Cap
@@ -305,7 +305,7 @@ export default function ContractsExplainedPage() {
           </p>
         </Section>
 
-        <p className="text-[13px] text-slate-500 border-t border-white/[.07] pt-5">
+        <p className="text-meta text-slate-500 border-t border-white/[.07] pt-5">
           Spot something wrong or want a term added? Email{" "}
           <a href="mailto:thefullsetapp@gmail.com" className="text-slate-300 hover:text-white">
             thefullsetapp@gmail.com

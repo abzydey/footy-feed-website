@@ -51,7 +51,7 @@ export default function WorldCupMatchPage() {
 
   return (
     <div className="max-w-3xl lg:max-w-5xl mx-auto p-4 lg:px-5 lg:pt-7 space-y-6">
-      <Link to="/world-cup" className="inline-block text-[13px] font-bold text-brand-violet hover:text-brand-hover">
+      <Link to="/world-cup" className="inline-block text-meta font-bold text-brand-violet hover:text-brand-hover">
         ← World Cup
       </Link>
       {error && <p className="text-red-400 text-sm">{error}</p>}
@@ -64,12 +64,12 @@ export default function WorldCupMatchPage() {
             footer={
               <span className="shrink-0 flex items-center gap-4">
                 {m.status === "SCHEDULED" && m.ticketUrl && (
-                  <a href={m.ticketUrl} target="_blank" rel="noreferrer" className="text-[12.5px] lg:text-[14px] font-bold text-slate-300 hover:text-white">
+                  <a href={m.ticketUrl} target="_blank" rel="noreferrer" className="text-meta lg:text-sm font-bold text-slate-300 hover:text-white">
                     Tickets
                   </a>
                 )}
                 {m.matchCentreUrl && (
-                  <a href={m.matchCentreUrl} target="_blank" rel="noreferrer" className="text-[12.5px] lg:text-[14px] font-bold text-brand-violet">
+                  <a href={m.matchCentreUrl} target="_blank" rel="noreferrer" className="text-meta lg:text-sm font-bold text-brand-violet">
                     Official match centre →
                   </a>
                 )}

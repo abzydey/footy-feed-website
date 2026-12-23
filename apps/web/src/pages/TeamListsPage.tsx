@@ -85,10 +85,10 @@ export default function TeamListsPage() {
                 <TeamBadge team={game.awayTeam} size="sm" className="-ml-1.5" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[14.5px] font-bold text-white">
+                <span className="block text-base font-bold text-white">
                   {game.homeTeam.shortName} v {game.awayTeam.shortName}
                 </span>
-                <span className="block text-[12px] text-slate-400 truncate">
+                <span className="block text-xs text-slate-400 truncate">
                   {formatKickoff(game.kickoffAt)}
                   {game.venue && ` · ${game.venue}`}
                 </span>
@@ -121,7 +121,7 @@ export default function TeamListsPage() {
                 {game.homeTeam.shortName} vs {game.awayTeam.shortName}
               </Link>
             </SectionLabel>
-            <p className="text-[11.5px] font-semibold text-white/42 -mt-2 mb-2.5">
+            <p className="text-xs font-semibold text-slate-400 -mt-2 mb-2.5">
               {formatKickoff(game.kickoffAt)}
               {game.venue && ` · ${game.venue}`}
             </p>

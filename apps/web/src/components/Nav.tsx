@@ -44,7 +44,7 @@ const DESKTOP_LINKS: NavItem[] = IN_SEASON
       { to: "/news", label: "News" },
       { to: "/teams", label: "Teams" },
       { to: "/games", label: "Games" },
-      { to: "/team-lists", label: "Team Lists" },
+      { to: "/team-lists", label: "Team lists" },
       { to: "/injuries", label: "Injuries" },
     ]
   : [
@@ -165,7 +165,7 @@ export default function Nav() {
                 to={link.to}
                 end={link.end}
                 className={({ isActive }) =>
-                  `h-full flex items-center border-b-2 text-[14.5px] transition-colors duration-150 ${
+                  `h-full flex items-center border-b-2 text-base transition-colors duration-150 ${
                     isActive
                       ? "border-brand-violet text-white font-bold"
                       : "border-transparent text-slate-400 font-semibold hover:text-white"
@@ -180,7 +180,7 @@ export default function Nav() {
           <ThemeToggle className="shrink-0 w-10 h-10 -mr-5" />
           <Link
             to="/search"
-            className="shrink-0 h-10 flex items-center gap-2 rounded-full border border-white/10 bg-surface pl-3 pr-4 text-[13.5px] text-slate-400 hover:text-white hover:border-white/20 transition-colors duration-150"
+            className="shrink-0 h-10 flex items-center gap-2 rounded-full border border-white/10 bg-surface pl-3 pr-4 text-sm text-slate-400 hover:text-white hover:border-white/20 transition-colors duration-150"
           >
             <SearchIcon size={18} />
             Search
@@ -208,7 +208,7 @@ export default function Nav() {
               end={tab.end}
               onClick={tapHaptic}
               className={({ isActive }) =>
-                `relative flex flex-col items-center justify-center gap-[3px] text-[10.5px] transition-colors duration-150 ${
+                `relative flex flex-col items-center justify-center gap-[3px] text-tag transition-colors duration-150 ${
                   isActive && !sheetOpen ? "text-brand-violet font-bold" : "text-slate-400 font-semibold"
                 }`
               }
@@ -224,7 +224,7 @@ export default function Nav() {
               setSheetOpen((o) => !o);
             }}
             aria-expanded={sheetOpen}
-            className={`relative flex flex-col items-center justify-center gap-[3px] text-[10.5px] transition-colors duration-150 ${
+            className={`relative flex flex-col items-center justify-center gap-[3px] text-tag transition-colors duration-150 ${
               sheetOpen || moreActive ? "text-brand-violet font-bold" : "text-slate-400 font-semibold"
             }`}
           >
@@ -269,7 +269,7 @@ function MoreSheet({ open, onClose, pathname }: { open: boolean; onClose: () => 
         <div className="space-y-4">
           {MORE_GROUPS.map((group) => (
             <div key={group}>
-              <h2 className="mb-1.5 px-1 text-[12.5px] font-semibold text-slate-400">{group}</h2>
+              <h2 className="mb-1.5 px-1 text-meta font-semibold text-slate-400">{group}</h2>
               <div className="grid grid-cols-2 gap-1.5">
                 {MORE_LINKS.filter((l) => l.group === group && !TABS.some((t) => t.to === l.to)).map((link) => {
                   const active = matches(pathname, link);
@@ -278,7 +278,7 @@ function MoreSheet({ open, onClose, pathname }: { open: boolean; onClose: () => 
                       key={link.to}
                       to={link.to}
                       onClick={tapHaptic}
-                      className={`rounded-[14px] border px-3.5 py-3 text-[14.5px] font-semibold ${
+                      className={`rounded-[14px] border px-3.5 py-3 text-base font-semibold ${
                         active ? "border-brand-violet/60 bg-brand-violet/15 text-white" : "border-white/[.07] bg-surface text-white"
                       }`}
                     >
@@ -328,7 +328,7 @@ function DesktopMore({ active }: { active: boolean }) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className={`h-full flex items-center gap-1 border-b-2 text-[14.5px] transition-colors duration-150 ${
+        className={`h-full flex items-center gap-1 border-b-2 text-base transition-colors duration-150 ${
           active ? "border-brand-violet text-white font-bold" : "border-transparent text-slate-400 font-semibold hover:text-white"
         }`}
       >
@@ -344,7 +344,7 @@ function DesktopMore({ active }: { active: boolean }) {
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `block rounded-lg px-3 py-2 text-[14px] font-semibold transition-colors duration-150 ${
+                `block rounded-lg px-3 py-2 text-sm font-semibold transition-colors duration-150 ${
                   isActive ? "bg-brand-violet/15 text-white" : "text-slate-300 hover:bg-white/[.05] hover:text-white"
                 }`
               }

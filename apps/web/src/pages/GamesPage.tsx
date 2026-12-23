@@ -19,7 +19,7 @@ function GameRow({ game }: { game: Game }) {
   const side = (team: Game["homeTeam"], away: boolean) => (
     <span className={`flex min-w-0 flex-1 items-center gap-2 ${away ? "flex-row-reverse text-right" : ""}`}>
       <TeamBadge team={team} size="sm" />
-      <span className="min-w-0 font-bold text-[14.5px] lg:text-[16px] leading-tight text-white">{team.shortName}</span>
+      <span className="min-w-0 font-bold text-base lg:text-lg leading-tight text-white">{team.shortName}</span>
     </span>
   );
   return (
@@ -27,14 +27,14 @@ function GameRow({ game }: { game: Game }) {
       <span className="flex items-center gap-2">
         {side(game.homeTeam, false)}
         <span className="shrink-0 text-center">
-          <span className="block font-display italic font-black text-[18px] leading-none text-white tabular-nums whitespace-nowrap">
+          <span className="block font-display italic font-black text-lg leading-none text-white tabular-nums whitespace-nowrap">
             {played
               ? `${game.homeScore ?? 0}–${game.awayScore ?? 0}`
               : kickoffTimeTbc(game.kickoffAt)
                 ? "TBC"
                 : d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}
           </span>
-          <span className={`mt-1 block text-[12px] font-semibold ${game.status === "LIVE" ? "text-brand-siren" : "text-slate-400"}`}>
+          <span className={`mt-1 block text-xs font-semibold ${game.status === "LIVE" ? "text-brand-siren" : "text-slate-400"}`}>
             {game.status === "LIVE"
               ? `● Live${game.liveClock ? ` ${game.liveClock}` : ""}`
               : d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}
@@ -43,7 +43,7 @@ function GameRow({ game }: { game: Game }) {
         {side(game.awayTeam, true)}
       </span>
       {(game.venue || game.weatherFlag) && (
-        <span className="mt-3 block border-t border-white/[.06] pt-2.5 text-center text-[12px] text-slate-400 truncate">
+        <span className="mt-3 block border-t border-white/[.06] pt-2.5 text-center text-xs text-slate-400 truncate">
           {game.venue}
           {game.weatherFlag && ` · ☔ ${game.weatherNote ?? "Weather-affected"}`}
         </span>

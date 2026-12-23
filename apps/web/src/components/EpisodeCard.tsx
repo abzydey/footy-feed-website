@@ -77,10 +77,10 @@ export function EpisodeCard({ episode, large = false }: { episode: Episode; larg
           />
         </div>
         <div className="px-4 py-3.5">
-          <div className="text-[12.5px] text-slate-400 mb-1">
+          <div className="text-meta text-slate-400 mb-1">
             {episode.podcast.name} · {formatDate(episode.publishedAt)}
           </div>
-          <h3 className="font-bold text-[16px] text-white leading-snug">{episode.title}</h3>
+          <h3 className="font-bold text-lg text-white leading-snug">{episode.title}</h3>
         </div>
       </article>
     );
@@ -103,10 +103,10 @@ export function EpisodeCard({ episode, large = false }: { episode: Episode; larg
           </span>
         </span>
         <span className="block px-4 pt-3.5 pb-4 lg:px-6 lg:pt-5 lg:pb-6">
-          <span className="block text-[12.5px] text-slate-400">
+          <span className="block text-meta text-slate-400">
             {episode.podcast.name} · {formatDate(episode.publishedAt)}
           </span>
-          <span className="mt-1 block text-[18px] lg:text-[23px] font-bold leading-snug text-white">{episode.title}</span>
+          <span className="mt-1 block text-lg lg:text-2xl font-bold leading-snug text-white">{episode.title}</span>
         </span>
       </button>
     );
@@ -125,10 +125,10 @@ export function EpisodeCard({ episode, large = false }: { episode: Episode; larg
         )}
       </div>
       <div className="min-w-0 flex-1 py-0.5">
-        <div className="text-[12px] text-slate-400 mb-1 truncate">
+        <div className="text-xs text-slate-400 mb-1 truncate">
           {episode.podcast.name} · {formatDate(episode.publishedAt)}
         </div>
-        <h3 className="font-bold text-[14.5px] leading-snug text-white [text-wrap:pretty] line-clamp-2">
+        <h3 className="font-bold text-base leading-snug text-white [text-wrap:pretty] line-clamp-2">
           {episode.title}
         </h3>
       </div>

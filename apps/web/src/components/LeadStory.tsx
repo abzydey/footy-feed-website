@@ -16,11 +16,11 @@ export default function LeadStory({ story }: { story: EventItem }) {
       <div className={`relative flex ${team ? "min-h-[272px] lg:min-h-[330px]" : "min-h-[220px] lg:min-h-[290px]"} flex-col p-5 lg:p-8`}>
         {team && <TeamBadge team={{ slug: team.slug, shortName: team.name, primaryColor: team.primaryColor ?? null }} size="xl" />}
         <div className="mt-auto pt-6">
-          <div className="text-[12.5px] font-semibold text-white/75">
+          <div className="text-meta font-semibold text-white/75">
             {team?.name ?? kicker(story)} · {timeAgo(story.createdAt)}
           </div>
-          <h2 className="mt-1.5 text-[25px] lg:text-[36px] font-bold leading-[1.14] tracking-[-.022em] [text-wrap:balance]">{story.headline}</h2>
-          {story.body && <p className="mt-2 max-w-[60ch] text-[14px] lg:text-[15.5px] leading-[1.45] text-white/75 line-clamp-2">{story.body}</p>}
+          <h2 className="mt-1.5 text-2xl lg:text-4xl font-bold leading-[1.14] tracking-[-.022em] [text-wrap:balance]">{story.headline}</h2>
+          {story.body && <p className="mt-2 max-w-[60ch] text-sm lg:text-base leading-[1.45] text-white/75 line-clamp-2">{story.body}</p>}
         </div>
       </div>
     </Link>

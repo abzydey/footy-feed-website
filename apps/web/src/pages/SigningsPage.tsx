@@ -22,10 +22,10 @@ function Section({ title, moves, empty }: { title: string; moves: Transfer[]; em
     <section className="rounded-[22px] bg-surface border border-white/[.07] px-4 pt-3.5 pb-1.5">
       <div className="flex items-center justify-between mb-1">
         <h2 className="card-title">{title}</h2>
-        <span className="text-[12px] font-bold text-slate-500">{moves.length}</span>
+        <span className="text-xs font-bold text-slate-500">{moves.length}</span>
       </div>
       {moves.length === 0 ? (
-        <p className="text-[13px] text-slate-500 py-3">{empty}</p>
+        <p className="text-meta text-slate-500 py-3">{empty}</p>
       ) : (
         moves.map((t, i) => <TransferRow key={t.id} transfer={t} divider={i > 0} />)
       )}
@@ -47,7 +47,7 @@ function LatestMoves({ moves, complete }: { moves: Transfer[]; complete: boolean
     if (last?.month === month) last.rows.push(t);
     else months.push({ month, rows: [t] });
   }
-  if (moves.length === 0) return <p className="text-[13px] text-slate-500 py-3">No confirmed moves yet.</p>;
+  if (moves.length === 0) return <p className="text-meta text-slate-500 py-3">No confirmed moves yet.</p>;
   return (
     <div className="space-y-6">
       {months.map((m) => (
@@ -64,7 +64,7 @@ function LatestMoves({ moves, complete }: { moves: Transfer[]; complete: boolean
         <button
           type="button"
           onClick={() => setShown((n) => n + PAGE_SIZE)}
-          className="w-full rounded-full border border-white/[.14] py-3 text-[14px] font-bold text-white hover:border-brand-violet/50"
+          className="w-full rounded-full border border-white/[.14] py-3 text-sm font-bold text-white hover:border-brand-violet/50"
         >
           Show more moves
         </button>
@@ -139,7 +139,7 @@ export default function SigningsPage() {
   };
 
   const chip = (active: boolean) =>
-    `shrink-0 flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12.5px] font-bold whitespace-nowrap transition-colors duration-150 ${
+    `shrink-0 flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-meta font-bold whitespace-nowrap transition-colors duration-150 ${
       active ? "bg-brand-violet text-white border-transparent" : "bg-white/[.04] text-white/60 border-white/[.14] hover:text-white"
     }`;
 
@@ -147,7 +147,7 @@ export default function SigningsPage() {
     <div className="max-w-3xl mx-auto p-4 space-y-5">
       <PageHero
         eyebrow={`${upcomingSeason()} season`}
-        title="Signings Tracker"
+        title="Signings tracker"
         subtitle="Every confirmed signing, re-signing and departure, club by club."
       />
       <LastUpdated kind="transfers" className="!mt-1.5" />
@@ -160,7 +160,7 @@ export default function SigningsPage() {
         to="/free-agents"
         className="flex items-center justify-between gap-3 rounded-[18px] border border-brand-violet/30 bg-brand-violet/[.08] px-4 py-3 hover:border-brand-violet/60"
       >
-        <span className="text-[14px] font-bold text-white">Free agency 2028: who's still available?</span>
+        <span className="text-sm font-bold text-white">Free agency 2028: who's still available?</span>
         <span className="text-brand-violet" aria-hidden="true">→</span>
       </Link>
 

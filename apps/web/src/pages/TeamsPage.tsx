@@ -51,8 +51,8 @@ export default function TeamsPage() {
               <div className="flex items-center gap-3 px-3.5 py-3.5">
                 <TeamBadge team={team} size="md" />
                 <span className="min-w-0 flex flex-col">
-                  <span className="font-extrabold text-[15px] text-white truncate">{team.shortName}</span>
-                  <span className="text-[11.5px] text-slate-500 truncate">{team.name}</span>
+                  <span className="font-extrabold text-base text-white truncate">{team.shortName}</span>
+                  <span className="text-xs text-slate-500 truncate">{team.name}</span>
                 </span>
               </div>
             </MorphLink>

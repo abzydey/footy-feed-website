@@ -44,7 +44,7 @@ export default function OfflineNotice() {
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-slate-400" aria-hidden="true">
           <path d="M2 8.8a15 15 0 0 1 4.2-2.6M9.9 5.2A15 15 0 0 1 22 8.8M5 12.6a10 10 0 0 1 5-2.5M16.8 11.3A10 10 0 0 1 19 12.6M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18" />
         </svg>
-        <p className="flex-1 min-w-0 text-[13px] leading-snug text-slate-300">
+        <p className="flex-1 min-w-0 text-meta leading-snug text-slate-300">
           <b className="text-white">You're offline.</b> Showing what was last loaded.
         </p>
         <button
@@ -53,7 +53,7 @@ export default function OfflineNotice() {
             tapHaptic();
             refresh();
           }}
-          className="shrink-0 rounded-full bg-brand-violet px-3.5 py-1.5 text-[12.5px] font-bold text-white hover:bg-brand-hover transition-colors duration-150"
+          className="shrink-0 rounded-full bg-brand-violet px-3.5 py-1.5 text-meta font-bold text-white hover:bg-brand-hover transition-colors duration-150"
         >
           Try again
         </button>

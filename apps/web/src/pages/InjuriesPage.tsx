@@ -11,7 +11,7 @@ import { useDocumentMeta } from "../lib/useDocumentMeta";
 // — kept in sync manually, there being no shared component between a
 // single-team list and this league-wide one.
 const STATUS_COLOR: Record<string, string> = {
-  QUESTIONABLE: "text-white/50",
+  QUESTIONABLE: "text-slate-400",
   OUT: "text-brand-siren",
   INJURED: "text-brand-siren",
   SUSPENDED: "text-brand-siren",
@@ -63,21 +63,21 @@ export default function InjuriesPage() {
               <Link to={`/teams/${team.slug}`} className="flex items-center gap-3 pb-3">
                 <TeamBadge team={team} size="sm" />
                 <h2 className="card-title flex-1">{team.shortName}</h2>
-                <span className="text-[13px] font-semibold text-slate-400 tabular-nums">{rows.length}</span>
+                <span className="text-meta font-semibold text-slate-400 tabular-nums">{rows.length}</span>
               </Link>
               {rows.map((p) => (
                 <div key={p.id} className="flex items-center justify-between gap-3 border-t border-white/[.06] py-2.5">
                   <div className="min-w-0">
                     {p.playerSlug ? (
-                      <Link to={`/players/${p.playerSlug}`} className="text-[14.5px] font-bold text-white hover:text-brand-hover">
+                      <Link to={`/players/${p.playerSlug}`} className="text-base font-bold text-white hover:text-brand-hover">
                         {p.name}
                       </Link>
                     ) : (
-                      <span className="text-[14.5px] font-bold text-white">{p.name}</span>
+                      <span className="text-base font-bold text-white">{p.name}</span>
                     )}
-                    {p.currentStatusNote && <div className="mt-0.5 text-[13px] leading-snug text-slate-400">{p.currentStatusNote}</div>}
+                    {p.currentStatusNote && <div className="mt-0.5 text-meta leading-snug text-slate-400">{p.currentStatusNote}</div>}
                   </div>
-                  <span className={`shrink-0 text-[13px] font-bold whitespace-nowrap ${STATUS_COLOR[p.currentStatus] ?? "text-white/50"}`}>
+                  <span className={`shrink-0 text-meta font-bold whitespace-nowrap ${STATUS_COLOR[p.currentStatus] ?? "text-slate-400"}`}>
                     {p.currentStatus.charAt(0) + p.currentStatus.slice(1).toLowerCase()}
                   </span>
                 </div>

@@ -81,7 +81,7 @@ export default function HomePage() {
       <section className="lg:col-span-2 lg:row-start-2">
         <div className="flex items-baseline justify-between mb-3">
           <h2 className="section-title">Latest</h2>
-          <Link to="/news" className="text-[13px] font-bold text-brand-violet hover:text-brand-hover">
+          <Link to="/news" className="text-meta font-bold text-brand-violet hover:text-brand-hover">
             All news →
           </Link>
         </div>
@@ -89,7 +89,7 @@ export default function HomePage() {
         {error && !feed && <p className="text-red-400 text-sm">{error}</p>}
         {!feed && !error && <FeedSkeleton count={4} />}
         {articles && articles.length === 0 && (
-          <p className="text-[13.5px] font-semibold text-white/50 text-center mt-6">No stories yet.</p>
+          <p className="text-sm font-semibold text-slate-400 text-center mt-6">No stories yet.</p>
         )}
         {/* Headlines only (the full cards are on the News page), so Home
             shows eight stories in the space two cards used to take. */}

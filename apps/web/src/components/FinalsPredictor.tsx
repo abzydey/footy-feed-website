@@ -49,7 +49,7 @@ function PickableTeamRow({
     return (
       <div className="flex items-center gap-2 py-[5px] opacity-40">
         <div className="w-8 h-8 shrink-0 rounded-full bg-white/[.05] border border-white/10" />
-        <span className="text-[13px] font-semibold text-white/35">TBD</span>
+        <span className="text-meta font-semibold text-slate-400">TBD</span>
       </div>
     );
   }
@@ -58,9 +58,9 @@ function PickableTeamRow({
     correctness === "correct"
       ? "text-brand-violet"
       : correctness === "wrong"
-        ? "text-white/40"
+        ? "text-slate-400"
         : isActual === "loser"
-          ? "text-white/40"
+          ? "text-slate-400"
           : "text-white";
 
   return (
@@ -74,10 +74,10 @@ function PickableTeamRow({
     >
       <div className="flex items-center gap-2 min-w-0">
         <TeamBadge team={team} size="sm" />
-        <span className={`text-[13.5px] font-extrabold truncate ${textClass}`}>{teamAbbreviation(team)}</span>
+        <span className={`text-sm font-extrabold truncate ${textClass}`}>{teamAbbreviation(team)}</span>
       </div>
-      {isPick && !isActual && <span className="shrink-0 text-[10px] font-bold text-brand-violet uppercase tracking-wider">Pick</span>}
-      {correctness === "correct" && <span className="shrink-0 text-[10px] font-bold text-brand-violet uppercase tracking-wider">✓ Correct</span>}
+      {isPick && !isActual && <span className="shrink-0 text-tag font-bold text-brand-violet uppercase tracking-wider">Pick</span>}
+      {correctness === "correct" && <span className="shrink-0 text-tag font-bold text-brand-violet uppercase tracking-wider">✓ Correct</span>}
     </button>
   );
 }
@@ -121,7 +121,7 @@ export default function FinalsPredictor({ top8, realBracket }: { top8: LadderRow
           <button
             type="button"
             onClick={resetPicks}
-            className="text-[11px] font-bold text-slate-500 hover:text-brand-siren uppercase tracking-wider transition-colors duration-150"
+            className="text-tag font-bold text-slate-500 hover:text-brand-siren uppercase tracking-wider transition-colors duration-150"
           >
             Reset picks
           </button>
@@ -137,7 +137,7 @@ export default function FinalsPredictor({ top8, realBracket }: { top8: LadderRow
 
           return (
             <div key={id} className="rounded-xl bg-surface border border-white/10 shadow-card px-3 py-2.5">
-              <div className="text-[10.5px] font-bold text-white/40 uppercase tracking-wider mb-1">{SLOT_LABEL[id]}</div>
+              <div className="text-tag font-bold text-slate-400 uppercase tracking-wider mb-1">{SLOT_LABEL[id]}</div>
               {(["home", "away"] as const).map((side) => {
                 const team = slot[side];
                 const isPick = !!team && userPickId === team.id;

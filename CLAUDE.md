@@ -281,6 +281,13 @@ the pages stay under More as a record. The notes below are for reference.
   rest. Headings use `section-title` / `card-title`, sentence case; purple is
   for links and actions, not labels. The phone tab bar floats: leave
   `--tab-space` free at the bottom. New loading states hold their space.
+- Text sizes (23 Dec 2026): only the named ones in `tailwind.config.js`
+  (`text-tag` 11px, the smallest, then `xs meta sm base lg xl 2xl`…), never
+  `text-[13.5px]`. Grey text is `text-slate-400`/`-500`; odd opacities like
+  `text-white/42` don't exist in Tailwind and do nothing. Page titles are
+  sentence case ("Signings tracker"); club and player names on posters stay
+  capitals. Fans' iPhone Text Size is followed up to 1.25× (`lib/textSize.ts`):
+  check new screens with `--text-scale: 1.25` on `html`.
 - "My club" on Home is saved on the device only (`lib/myTeam.ts`).
 - Speed (23 Dec 2026): `middleware.ts` writes the page's own data into the
   HTML (`data`) and preloads its other API calls (`PRELOAD`), and

@@ -59,14 +59,14 @@ function Side({ team }: { team: Game["homeTeam"] }) {
   return (
     <Link to={`/teams/${team.slug}`} className="flex min-w-0 flex-col items-center gap-3">
       <TeamBadge team={team} size="xl" />
-      <span className={`max-w-full truncate font-display font-black italic uppercase leading-none ${team.shortName.length > 8 ? "text-[19px]" : "text-[23px]"} lg:text-[34px]`}>{team.shortName}</span>
+      <span className={`max-w-full truncate font-display font-black italic uppercase leading-none ${team.shortName.length > 8 ? "text-xl" : "text-2xl"} lg:text-4xl`}>{team.shortName}</span>
     </Link>
   );
 }
 
 function Tries({ tries, align }: { tries: TryScorer[]; align: string }) {
   return (
-    <ul className={`min-w-0 flex-1 space-y-1 text-[13.5px] ${align}`}>
+    <ul className={`min-w-0 flex-1 space-y-1 text-sm ${align}`}>
       {tries.map((t) => (
         <li key={t.id} className={`flex gap-1.5 ${align ? "justify-end" : ""}`}>
           <span className="truncate">{surnameOf(t.scorer)}</span> <span className="text-white/65 tabular-nums">{t.minute}'</span>
@@ -95,8 +95,8 @@ export default function MatchDay({ game, detail, team }: { game: Game; detail: G
       <ClubCanvas team={game.homeTeam} away={game.awayTeam} />
       <div className="relative flex min-h-[min(62svh,520px)] flex-col px-5 pt-5 pb-5 lg:min-h-[440px] lg:px-8 lg:pt-7">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-display text-[24px] font-black italic uppercase leading-none">{done ? "Full time" : live ? "Live" : "Match day"}</h2>
-          <span className="truncate text-[13.5px] font-semibold text-white/80">{game.round}</span>
+          <h2 className="font-display text-2xl font-black italic uppercase leading-none">{done ? "Full time" : live ? "Live" : "Match day"}</h2>
+          <span className="truncate text-sm font-semibold text-white/80">{game.round}</span>
         </div>
 
         <div className="my-auto py-8">
@@ -106,15 +106,15 @@ export default function MatchDay({ game, detail, team }: { game: Game; detail: G
           </div>
           <div className="mt-7 text-center">
             {covered ? (
-              <button type="button" onClick={() => setShown(true)} className="rounded-full bg-[#fff] px-7 py-3 text-[16px] font-bold text-[#0B1533]">
+              <button type="button" onClick={() => setShown(true)} className="rounded-full bg-[#fff] px-7 py-3 text-lg font-bold text-[#0B1533]">
                 Show the score
               </button>
             ) : (
-            <div className="font-display text-[72px] font-black italic leading-[.9] tabular-nums tracking-tight lg:text-[104px]" aria-live={live ? "polite" : undefined}>
+            <div className="font-display text-6xl font-black italic leading-[.9] tabular-nums tracking-tight lg:text-[104px]" aria-live={live ? "polite" : undefined}>
               {live || done ? `${game.homeScore ?? 0}\u2013${game.awayScore ?? 0}` : <Clock kickoffAt={game.kickoffAt} />}
             </div>
             )}
-            <div className={`mt-2.5 text-[15px] font-bold ${live ? "text-brand-siren" : "text-white/85"}`}>
+            <div className={`mt-2.5 text-base font-bold ${live ? "text-brand-siren" : "text-white/85"}`}>
               {live ? `\u25CF Live${game.liveClock ? ` \u00B7 ${game.liveClock}` : ""}` : done ? (covered ? "Tap when you're ready" : resultLine(game)) : `Kick-off ${kickoff}`}
             </div>
           </div>
@@ -133,10 +133,10 @@ export default function MatchDay({ game, detail, team }: { game: Game; detail: G
               Share the win
             </SharePicture>
           )}
-          <Link to={`/games/${game.id}`} state={{ game }} className="glass block rounded-full py-3 text-center text-[15px] font-bold">
+          <Link to={`/games/${game.id}`} state={{ game }} className="glass block rounded-full py-3 text-center text-base font-bold">
             {listsIn && !live && !done ? "See the teams" : "Match centre"}
           </Link>
-          {game.venue && <p className="pt-1 text-center text-[13px] text-white/70">{game.venue}</p>}
+          {game.venue && <p className="pt-1 text-center text-meta text-white/70">{game.venue}</p>}
         </div>
       </div>
     </section>

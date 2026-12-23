@@ -11,9 +11,9 @@ import TeamBadge from "./TeamBadge";
 const STATUS_COLOR: Record<FinalsInjuryStatus, string> = {
   OUT: "text-brand-siren",
   LIKELY: "text-brand-violet",
-  UNLIKELY: "text-white/55",
-  TBA: "text-white/35",
-  TBC: "text-white/35",
+  UNLIKELY: "text-slate-400",
+  TBA: "text-slate-400",
+  TBC: "text-slate-400",
 };
 
 const STATUS_LABEL: Record<FinalsInjuryStatus, string> = {
@@ -40,7 +40,7 @@ export default function FinalsInjuryWatch({
     .filter((g) => g.rows.length > 0);
 
   if (grouped.length === 0) {
-    return <p className="text-[13.5px] font-semibold text-white/50 text-center py-4">No finals injury news yet.</p>;
+    return <p className="text-sm font-semibold text-slate-400 text-center py-4">No finals injury news yet.</p>;
   }
 
   return (
@@ -55,10 +55,10 @@ export default function FinalsInjuryWatch({
             {rows.map((r) => (
               <div key={r.id} className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <span className="text-[13px] font-bold text-white">{r.player}</span>
-                  <span className="text-[12px] text-slate-500"> — {r.injury}</span>
+                  <span className="text-meta font-bold text-white">{r.player}</span>
+                  <span className="text-xs text-slate-500"> — {r.injury}</span>
                 </div>
-                <span className={`shrink-0 text-[11px] font-extrabold uppercase tracking-wider ${STATUS_COLOR[r.status]}`}>
+                <span className={`shrink-0 text-tag font-extrabold uppercase tracking-wider ${STATUS_COLOR[r.status]}`}>
                   {STATUS_LABEL[r.status]}
                 </span>
               </div>

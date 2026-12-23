@@ -26,16 +26,16 @@ function OffSeasonCard() {
       to="/signings"
       className="block rounded-[22px] border border-brand-violet/35 bg-surface px-[18px] py-5 lg:px-7 lg:py-6 hover:border-brand-violet/60 transition-colors duration-150"
     >
-      <span className="font-display italic font-black text-[13px] lg:text-[15px] tracking-[.14em] text-brand-violet uppercase">
+      <span className="font-display italic font-black text-meta lg:text-base tracking-[.14em] text-brand-violet uppercase">
         Off-season
       </span>
-      <h2 className="font-display italic font-black text-[30px] lg:text-[40px] leading-tight text-white mt-1">
+      <h2 className="font-display italic font-black text-3xl lg:text-5xl leading-tight text-white mt-1">
         {upcomingSeason()} season
       </h2>
-      <p className="text-[13.5px] lg:text-[14.5px] text-slate-400 mt-1">
+      <p className="text-sm lg:text-base text-slate-400 mt-1">
         The draw's on its way. Until then, follow every club's signings, re-signings and departures.
       </p>
-      <span className="inline-block mt-4 text-[13px] lg:text-[14px] font-bold text-brand-violet">Signings tracker →</span>
+      <span className="inline-block mt-4 text-meta lg:text-sm font-bold text-brand-violet">Signings tracker →</span>
     </Link>
   );
 }
@@ -56,9 +56,9 @@ function TeamRow({ team, score, live }: { team: Game["homeTeam"]; score: number 
     <div className="flex items-center justify-between gap-2 py-[3px]">
       <div className="flex items-center gap-1.5 min-w-0">
         <TeamBadge team={team} size="sm" />
-        <span className="text-[13px] font-extrabold text-white truncate">{teamAbbreviation(team)}</span>
+        <span className="text-meta font-extrabold text-white truncate">{teamAbbreviation(team)}</span>
       </div>
-      {live && <span className="text-[13px] font-extrabold text-white tabular-nums shrink-0">{score}</span>}
+      {live && <span className="text-meta font-extrabold text-white tabular-nums shrink-0">{score}</span>}
     </div>
   );
 }
@@ -80,11 +80,11 @@ function FixtureCard({ game, onOpen }: { game: Game; onOpen: () => void }) {
       className="snap-center shrink-0 w-[136px] cursor-pointer rounded-xl bg-surface border border-white/10 px-2.5 py-2 active:scale-[0.98] transition-transform duration-100"
     >
       <div className="flex items-center justify-between mb-1.5">
-        <span className="text-[10px] font-bold text-white/45 uppercase tracking-wide">
+        <span className="text-tag font-bold text-slate-400 uppercase tracking-wide">
           {new Date(game.kickoffAt).toLocaleDateString(undefined, { weekday: "short", day: "numeric" })}
         </span>
         <span
-          className={`text-[10px] font-bold uppercase tracking-wide ${live ? "text-brand-siren" : "text-white/45"}`}
+          className={`text-tag font-bold uppercase tracking-wide ${live ? "text-brand-siren" : "text-slate-400"}`}
         >
           {live ? `Live${game.liveClock ? ` ${game.liveClock}` : ""}` : formatKickoffTime(game.kickoffAt)}
         </span>
@@ -93,11 +93,11 @@ function FixtureCard({ game, onOpen }: { game: Game; onOpen: () => void }) {
       <TeamRow team={game.awayTeam} score={game.awayScore} live={live} />
       {(game.venue || game.weatherFlag) && (
         <div className="mt-1.5 pt-1.5 border-t border-white/[.06] flex items-center gap-1 min-w-0">
-          {game.venue && <span className="text-[9.5px] font-semibold text-white/35 truncate">{game.venue}</span>}
+          {game.venue && <span className="text-tag font-semibold text-slate-400 truncate">{game.venue}</span>}
           {game.weatherFlag && (
             <span
               title={game.weatherNote ?? "Weather-affected fixture"}
-              className="shrink-0 text-[9.5px]"
+              className="shrink-0 text-tag"
               aria-label="Weather-affected fixture"
             >
               ☔

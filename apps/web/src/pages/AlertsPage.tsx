@@ -23,12 +23,12 @@ function FollowRow({ targetType, targetId, label, detail, team }: { targetType: 
       <div className="flex min-h-[40px] items-center gap-3">
         {team && <TeamBadge team={team} size="sm" />}
         <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-bold text-white">{label}</span>
-          {detail && <span className="block text-[13px] text-slate-400">{detail}</span>}
+          <span className="block text-base font-bold text-white">{label}</span>
+          {detail && <span className="block text-meta text-slate-400">{detail}</span>}
         </span>
         <Switch on={following} busy={busy} onChange={toggle} label={`${label} alerts`} />
       </div>
-      {error && <p role="alert" className="mt-1 text-[13px] text-slate-300">{error}</p>}
+      {error && <p role="alert" className="mt-1 text-meta text-slate-300">{error}</p>}
     </div>
   );
 }
@@ -38,8 +38,8 @@ function HideScores({ on }: { on: boolean }) {
     <div className={CARD}>
       <div className="flex min-h-[60px] items-center gap-3 py-2.5">
         <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-bold text-white">Hide scores on Home</span>
-          <span className="block text-[13px] text-slate-400">Watching later? Scores stay covered until you tap</span>
+          <span className="block text-base font-bold text-white">Hide scores on Home</span>
+          <span className="block text-meta text-slate-400">Watching later? Scores stay covered until you tap</span>
         </span>
         <Switch
           on={on}
@@ -125,10 +125,10 @@ export default function AlertsPage() {
       {needsApp ? (
         <section className="rounded-[22px] bg-surface border border-white/[.07] p-5">
           <h2 className="card-title">Alerts need the app on iPhone</h2>
-          <p className="mt-1.5 text-[14.5px] leading-relaxed text-slate-300">
+          <p className="mt-1.5 text-base leading-relaxed text-slate-300">
             Safari can't send alerts from a website. Get the free app, then choose your clubs there.
           </p>
-          <a href={APP_STORE_URL} target="_blank" rel="noreferrer" className="mt-4 inline-block rounded-full bg-brand-violet px-5 py-2.5 text-[14px] font-bold text-white hover:bg-brand-hover">
+          <a href={APP_STORE_URL} target="_blank" rel="noreferrer" className="mt-4 inline-block rounded-full bg-brand-violet px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-hover">
             Get the app
           </a>
         </section>
@@ -141,29 +141,29 @@ export default function AlertsPage() {
               {ALERT_KINDS.map((k) => (
                 <div key={k.id} className="flex min-h-[60px] items-center gap-3 py-2.5">
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[15px] font-bold text-white">{k.label}</span>
-                    <span className="block text-[13px] text-slate-400">{k.detail}</span>
+                    <span className="block text-base font-bold text-white">{k.label}</span>
+                    <span className="block text-meta text-slate-400">{k.detail}</span>
                   </span>
                   <Switch on={following && muted !== null && !muted.includes(k.id)} busy={following && !muted} disabled={!following} onChange={() => flip(k.id)} label={k.label} />
                 </div>
               ))}
             </div>
-            {!following && <p className="mt-2 text-[13px] text-slate-400">Turn on a club first.</p>}
+            {!following && <p className="mt-2 text-meta text-slate-400">Turn on a club first.</p>}
 
             <h2 className="section-title mt-6">Live scores</h2>
-            <p className="mb-2.5 mt-1 text-[13.5px] text-slate-400">Off until you turn them on, so a game you're saving for later isn't spoiled. For the clubs you follow.</p>
+            <p className="mb-2.5 mt-1 text-sm text-slate-400">Off until you turn them on, so a game you're saving for later isn't spoiled. For the clubs you follow.</p>
             <div className={CARD}>
               {SCORE_ALERT_KINDS.map((k) => (
                 <div key={k.id} className="flex min-h-[60px] items-center gap-3 py-2.5">
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[15px] font-bold text-white">{k.label}</span>
-                    <span className="block text-[13px] text-slate-400">{k.detail}</span>
+                    <span className="block text-base font-bold text-white">{k.label}</span>
+                    <span className="block text-meta text-slate-400">{k.detail}</span>
                   </span>
                   <Switch on={following && scores !== null && scores.includes(k.id)} busy={following && !scores} disabled={!following} onChange={() => flipScore(k.id)} label={`${k.label} score alerts`} />
                 </div>
               ))}
             </div>
-            {error && <p role="alert" className="mt-2 text-[13px] text-slate-300">{error}</p>}
+            {error && <p role="alert" className="mt-2 text-meta text-slate-300">{error}</p>}
           </section>
 
           <section>
@@ -177,7 +177,7 @@ export default function AlertsPage() {
             </div>
           </section>
           </div>
-          <p className="text-[13px] leading-relaxed text-slate-400">
+          <p className="text-meta leading-relaxed text-slate-400">
             Saved for this device only. More on how we handle it in our{" "}
             <Link to="/privacy" className="text-brand-violet hover:text-brand-hover">
               privacy policy

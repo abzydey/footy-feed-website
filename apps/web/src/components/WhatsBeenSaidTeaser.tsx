@@ -106,7 +106,7 @@ async function resolveQueryAndResult(): Promise<{ query: string; result: SearchR
   return null;
 }
 
-// A live example of "What's Been Said" right on Home, rather than just
+// A live example of "What's been said" right on Home, rather than just
 // describing the feature — a first-time visitor sees a real result within
 // a few seconds instead of reading marketing copy about it. Self-updating:
 // the topic searched isn't hardcoded, it's resolved fresh on every load
@@ -132,12 +132,12 @@ export default function WhatsBeenSaidTeaser() {
     >
       <div className="flex items-center gap-2 mb-[9px]">
         <span className="card-title shrink-0">
-          What's Been Said
+          What's been said
         </span>
         {state && (
           <>
             <span className="w-[3px] h-[3px] rounded-full bg-white/25 shrink-0" />
-            <span className="text-[11px] font-semibold text-white/38 truncate">searched &ldquo;{state.query}&rdquo;</span>
+            <span className="text-tag font-semibold text-slate-400 truncate">searched &ldquo;{state.query}&rdquo;</span>
           </>
         )}
       </div>
@@ -158,24 +158,24 @@ export default function WhatsBeenSaidTeaser() {
         </div>
       ) : state.result.kind === "transcript" ? (
         <>
-          <p className="text-[14.5px] leading-snug text-white/92 line-clamp-2">
+          <p className="text-base leading-snug text-white/92 line-clamp-2">
             &ldquo;{state.result.snippet}&rdquo;
           </p>
-          <p className="mt-1 text-[12px] font-bold text-white/75 truncate">
+          <p className="mt-1 text-xs font-bold text-white/75 truncate">
             {state.result.podcast} — {state.result.episodeTitle}
           </p>
         </>
       ) : (
         <>
-          <p className="text-[14.5px] leading-snug font-bold text-white/92 truncate">
+          <p className="text-base leading-snug font-bold text-white/92 truncate">
             Discussed on {state.result.podcast}
           </p>
-          <p className="mt-1 text-[12px] font-bold text-white/75 truncate">{state.result.episodeTitle}</p>
+          <p className="mt-1 text-xs font-bold text-white/75 truncate">{state.result.episodeTitle}</p>
         </>
       )}
 
       <div className="flex items-center justify-between mt-2.5 pt-2.5 border-t border-white/[.06]">
-        <span className="text-[11.5px] font-semibold text-white/46">Search what else they're saying</span>
+        <span className="text-xs font-semibold text-slate-400">Search what else they're saying</span>
         <span className="shrink-0 flex items-center gap-[5px] text-xs font-extrabold tracking-[.02em] text-brand-violet">
           <ChevronRight />
         </span>

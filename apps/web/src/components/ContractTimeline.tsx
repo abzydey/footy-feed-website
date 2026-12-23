@@ -39,7 +39,7 @@ export default function ContractTimeline({ seasons }: { seasons: Season[] }) {
                   {reported && "*"}
                 </span>
               ) : (
-                <span className="truncate font-display text-[17px] font-black italic uppercase">
+                <span className="truncate font-display text-lg font-black italic uppercase">
                   {team.shortName}
                   {reported && "*"}
                 </span>
@@ -50,8 +50,8 @@ export default function ContractTimeline({ seasons }: { seasons: Season[] }) {
         );
       })}
       <div className="min-w-0 flex-1">
-        <div className="flex h-[52px] items-center rounded-xl border border-dashed border-white/20 px-2.5 text-[12.5px] font-semibold text-slate-400">Open</div>
-        <div className="mt-1.5 text-center text-[13px] font-bold tabular-nums text-slate-500">{end + 1}</div>
+        <div className="flex h-[52px] items-center rounded-xl border border-dashed border-white/20 px-2.5 text-meta font-semibold text-slate-400">Open</div>
+        <div className="mt-1.5 text-center text-meta font-bold tabular-nums text-slate-500">{end + 1}</div>
       </div>
     </div>
   );
@@ -59,7 +59,7 @@ export default function ContractTimeline({ seasons }: { seasons: Season[] }) {
 
 function Years({ years }: { years: number[] }) {
   return (
-    <div className="mt-1.5 flex text-[13px] font-bold tabular-nums text-white">
+    <div className="mt-1.5 flex text-meta font-bold tabular-nums text-white">
       {years.map((y) => (
         <span key={y} className="flex-1 text-center">
           {years.length > 4 ? `\u2019${String(y).slice(2)}` : y}
