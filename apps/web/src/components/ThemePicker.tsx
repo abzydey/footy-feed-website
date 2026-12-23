@@ -3,6 +3,7 @@ import { useState } from "react";
 import { clubThemeOn, setClubThemeOn } from "../lib/clubTheme";
 import { useMyTeam } from "../lib/myTeam";
 import { getThemePref, setThemePref, ThemePref } from "../lib/theme";
+import AppIconPicker from "./AppIconPicker";
 import Switch from "./ui/Switch";
 
 const OPTIONS: { value: ThemePref; label: string }[] = [
@@ -19,7 +20,7 @@ export default function ThemePicker() {
   const team = useMyTeam();
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex w-full max-w-full min-w-0 flex-col items-center gap-3 sm:w-auto">
     <div className="flex items-center gap-3">
       <span className="text-[12.5px] font-semibold text-slate-400">Appearance</span>
       <div role="radiogroup" aria-label="Appearance" className="flex rounded-full border border-white/[.09] bg-surface p-0.5">
@@ -55,6 +56,7 @@ export default function ThemePicker() {
           />
         </div>
       )}
+      <AppIconPicker />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { prisma } from "./prisma";
 import { isTwitterConfigured, getTwitterClient } from "./twitter";
 import { buildMatchCentreUrl, fetchMatchCentre, parseTrySummaries, MatchCentreData } from "./matchCentreParser";
+import { updateLiveActivities } from "./liveActivities";
 import { HANDLE_TO_TEAM_SLUG } from "./teamTwitterHandles";
 
 // The live-blog account(s) to read scores from — distinct from
@@ -199,6 +200,7 @@ async function tryMatchCentre(game: Candidate): Promise<boolean> {
       where: { id: game.id },
       data: { homeScore: mc.homeScore, awayScore: mc.awayScore, status: "FULL_TIME", liveClock: null, liveScoreUpdatedAt: new Date() },
     });
+    await updateLiveActivities(game.id, { status: "FULL_TIME", homeScore: mc.homeScore, awayScore: mc.awayScore, clock: "" }, true);
     console.log(`[matchCentre] FULL TIME: ${game.homeTeam.shortName} ${mc.homeScore}-${mc.awayScore} ${game.awayTeam.shortName}`);
     return true;
   }
@@ -218,6 +220,11 @@ async function tryMatchCentre(game: Candidate): Promise<boolean> {
     where: { id: game.id },
     data: { homeScore: mc.homeScore, awayScore: mc.awayScore, liveClock, status: "LIVE", liveScoreUpdatedAt: new Date() },
   });
+  await updateLiveActivities(
+    game.id,
+    { status: "LIVE", homeScore: mc.homeScore, awayScore: mc.awayScore, clock: liveClock },
+    game.homeScore !== mc.homeScore || game.awayScore !== mc.awayScore
+  );
   console.log(`[matchCentre] ${game.homeTeam.shortName} ${mc.homeScore}-${mc.awayScore} ${game.awayTeam.shortName} (${liveClock})`);
   return true;
 }
@@ -310,6 +317,11 @@ export async function pollLiveScores(): Promise<void> {
           where: { id: game.id },
           data: { homeScore, awayScore, liveClock: chosen.minute, status: "LIVE", liveScoreUpdatedAt: new Date() },
         });
+        await updateLiveActivities(
+          game.id,
+          { status: "LIVE", homeScore, awayScore, clock: chosen.minute ?? "" },
+          game.homeScore !== homeScore || game.awayScore !== awayScore
+        );
         console.log(
           `[liveScorePoller] ${game.homeTeam.shortName} ${homeScore}-${awayScore} ${game.awayTeam.shortName}${
             chosen.minute ? ` (${chosen.minute})` : ""

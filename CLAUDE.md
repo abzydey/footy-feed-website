@@ -288,8 +288,23 @@ the pages stay under More as a record. The notes below are for reference.
 - Alerts: fans switch kinds off at /alerts (`apps/api/src/lib/alertKinds.ts`,
   same names in `apps/web/src/lib/alerts.ts`). Player and comparison pictures:
   `apps/web/src/lib/playerCard.ts`.
-- iPhone Home Screen widget: `apps/web/ios/App/FullSetWidget` (read its
-  README). It joins the build only once its own Apple profile is in Codemagic.
+- iPhone extras (Home Screen widget, live score on the Lock Screen, app icon
+  choices): Swift in `apps/web/ios/App/FullSetWidget` and `FullSetNative`, added
+  to the build by `apps/web/ios/add-native.rb`. Read the README in
+  `FullSetWidget` first. The web side is `lib/nativeExtras.ts`, the server side
+  `apps/api/src/lib/liveActivities.ts` (called by the live score poller).
+- Club colours (owner, 23 Dec 2026): with a club picked, links, buttons and
+  glows take its colour (`lib/clubTheme.ts`), so `brand-violet` means "the
+  accent", not always purple. The logo stays purple. After changing a club's
+  accent run `npx tsx scripts/check-club-theme.mjs` from `apps/web` (contrast).
+- `/welcome` picks the club; the app opens on it once. `/signings/:id` is a
+  confirmed deal's poster: tapping a confirmed deal opens it (reported deals
+  and departures still open the player page).
+- Match day (`MatchDay.tsx`): Home leads with your club's game that day. Team
+  lists show on a field (`TeamField.tsx`, spots in `lib/field.ts`).
+- `MorphLink` (`lib/morph.tsx`): the tapped card grows into the page's
+  `.morph-hero`. A `view-transition-name` may be on one element only, or the
+  browser skips the animation.
 - New page? Add it to `apps/web/middleware.ts` (STATIC_META or a pattern)
   too, or search engines are told it doesn't exist.
 - Season switches in `apps/web/src/lib/season.ts` (IN_SEASON,

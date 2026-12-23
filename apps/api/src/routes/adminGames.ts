@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 
+import { updateLiveActivities } from "../lib/liveActivities";
 import { prisma } from "../lib/prisma";
 import { requireAdmin } from "../middleware/adminAuth";
 
@@ -82,6 +83,8 @@ router.post("/:id/result", async (req, res) => {
     }),
   ]);
 
+  await updateLiveActivities(game.id, { status: "FULL_TIME", homeScore, awayScore, clock: "" }, true);
+
   const updated = await prisma.game.findUnique({
     where: { id: game.id },
     include: {
@@ -128,6 +131,8 @@ router.post("/:id/live-score", async (req, res) => {
       awayTeam: { select: { id: true, name: true, shortName: true, slug: true } },
     },
   });
+
+  await updateLiveActivities(game.id, { status: "LIVE", homeScore, awayScore, clock: liveClock ?? "" }, true);
 
   res.json(updated);
 });

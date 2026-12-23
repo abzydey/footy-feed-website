@@ -136,22 +136,43 @@ workflows:
           fi
       - name: Sync the web build into the iOS shell
         script: cd apps/web && npx cap sync ios
-      # The Home Screen widget is its own signed bundle (au.fullset.app.widget)
-      # with its own App Store profile. Until that profile is in Codemagic the
-      # app builds without the widget. Before signing, so it gets a profile
-      # too. Steps: apps/web/ios/App/FullSetWidget/README.md
-      - name: Add the Home Screen widget if its profile is here
+      # iPhone extras: app icon choices always; the Home Screen widget and the
+      # Lock Screen score only once the widget (its own signed bundle,
+      # au.fullset.app.widget) has its App Store profile in Codemagic. Before
+      # signing, so the widget gets a profile too. This Swift can't be compiled
+      # in a cloud session, so it's tried here first: if it doesn't build, the
+      # app goes out without it. Steps: apps/web/ios/App/FullSetWidget/README.md
+      - name: Add the iPhone extras (icons, widget, Lock Screen score)
         script: |
-          FOUND=""
+          APP=apps/web/ios/App
+          KEEP=$(mktemp -d)
+          cp $APP/App.xcodeproj/project.pbxproj $APP/App/Info.plist $APP/App/capacitor.config.json "$KEEP/"
+          put_back() {
+            cp "$KEEP/project.pbxproj" $APP/App.xcodeproj/project.pbxproj
+            cp "$KEEP/Info.plist" "$KEEP/capacitor.config.json" $APP/App/
+          }
+          try() {
+            ruby apps/web/ios/add-native.rb $1 && xcodebuild build -quiet -project $APP/App.xcodeproj -scheme App \
+              -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -configuration Release \
+              -derivedDataPath /tmp/extras-check CODE_SIGNING_ALLOWED=NO
+          }
+          gem list -i xcodeproj >/dev/null || gem install xcodeproj --no-document
+          WIDGET=""
           for f in "$HOME/Library/MobileDevice/Provisioning Profiles/"*.mobileprovision "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/"*.mobileprovision; do
             [ -f "$f" ] || continue
-            if security cms -D -i "$f" 2>/dev/null | grep -q "\.au\.fullset\.app\.widget<"; then FOUND=1; fi
+            if security cms -D -i "$f" 2>/dev/null | grep -q "\.au\.fullset\.app\.widget<"; then WIDGET="--widget"; fi
           done
-          if [ -n "$FOUND" ]; then
-            gem list -i xcodeproj >/dev/null || gem install xcodeproj --no-document
-            ruby apps/web/ios/add-widget.rb
+          [ -n "$WIDGET" ] || echo "WARNING: no profile for au.fullset.app.widget: no widget or Lock Screen score in this build"
+          if try $WIDGET; then
+            echo "OK: extras added"
           else
-            echo "WARNING: no profile for au.fullset.app.widget — building without the widget"
+            put_back
+            if [ -n "$WIDGET" ] && try; then
+              echo "WARNING: the widget and Lock Screen score didn't compile, so this build has the app icons only"
+            else
+              put_back
+              echo "WARNING: the extras didn't compile, so this build goes out without them"
+            fi
           fi
       - name: Fetch signing files matching the bundle ID above
         # The real fix for "No matching profiles found" wasn't a flag here --
@@ -239,22 +260,34 @@ workflows:
         auth: integration
         submit_to_testflight: true
 
-  # Compiles the Home Screen widget for the simulator, unsigned: proves the
-  # Swift builds without needing its Apple profile or touching TestFlight.
+  # Compiles the app with every iPhone extra for the simulator, unsigned:
+  # proves the Swift builds without needing the widget's Apple profile or
+  # touching TestFlight.
   ios-widget-check:
     name: iOS widget check
-    max_build_duration: 20
+    max_build_duration: 40
     instance_type: mac_mini_m1
     environment:
+      groups:
+        - firebase_ios
       node: 22.11.0
       xcode: latest
     scripts:
       - *npm_workspace_install
-      - name: Add the widget to the Xcode project
+      - *build_web
+      - name: Restore GoogleService-Info.plist
+        script: |
+          if [ -n "${GOOGLE_SERVICE_INFO_PLIST:-}" ]; then
+            echo "$GOOGLE_SERVICE_INFO_PLIST" > apps/web/ios/App/App/GoogleService-Info.plist
+          fi
+      - name: Sync the web build into the iOS shell
+        script: cd apps/web && npx cap sync ios
+      - name: Add the extras to the Xcode project
         script: |
           gem list -i xcodeproj >/dev/null || gem install xcodeproj --no-document
-          ruby apps/web/ios/add-widget.rb
-      - name: Compile the widget
+          ruby apps/web/ios/add-native.rb --widget
+      - name: Compile
         script: |
-          xcodebuild build -project apps/web/ios/App/App.xcodeproj -target FullSetWidget \
-            -sdk iphonesimulator -configuration Release CODE_SIGNING_ALLOWED=NO
+          xcodebuild build -quiet -project apps/web/ios/App/App.xcodeproj -scheme App \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -configuration Release \
+            CODE_SIGNING_ALLOWED=NO

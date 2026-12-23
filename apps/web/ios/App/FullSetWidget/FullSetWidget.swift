@@ -7,7 +7,7 @@ import WidgetKit
 // widget itself (press and hold, Edit Widget), so nothing is shared with the
 // app. Data: GET /api/widget/:slug (apps/api/src/routes/widget.ts).
 //
-// Added to the Xcode project by ios/add-widget.rb during a Codemagic build,
+// Added to the Xcode project by ios/add-native.rb during a Codemagic build,
 // not by hand: see README.md beside this file.
 
 // MARK: - Clubs
@@ -336,5 +336,6 @@ struct NextGameWidget: Widget {
 struct FullSetWidgets: WidgetBundle {
     var body: some Widget {
         NextGameWidget()
+        GameActivityWidget()
     }
 }

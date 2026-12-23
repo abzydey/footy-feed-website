@@ -252,6 +252,8 @@ model Game {
   events Event[]
   tries  Try[]
 
+  liveActivities LiveActivity[]
+
   @@index([kickoffAt])
   @@map("games")
 }
@@ -956,4 +958,18 @@ model SquadSeason {
   @@unique([playerId, season])
   @@index([teamId, season])
   @@map("squad_seasons")
+}
+
+// A game on a fan's iPhone Lock Screen (a Live Activity). The phone gives each
+// one its own address, which only lasts while the card is up.
+model LiveActivity {
+  id            String   @id @default(cuid())
+  gameId        String
+  game          Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  fcmToken      String
+  activityToken String   @unique
+  createdAt     DateTime @default(now())
+
+  @@index([gameId])
+  @@map("live_activities")
 }

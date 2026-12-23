@@ -65,7 +65,7 @@ const adminViaCopyright = isStandalone && !isNativeApp;
 export function FooterContent({ stacked = false }: { stacked?: boolean }) {
   const copyright = `© ${new Date().getFullYear()} Full Set`;
   return (
-    <div className={`flex flex-col items-center justify-between gap-4 ${stacked ? "" : "sm:flex-row"}`}>
+    <div className={`flex flex-col items-center justify-between gap-4 ${stacked ? "w-full min-w-0" : "sm:flex-row"}`}>
       <div className="flex items-center gap-4 text-xs text-slate-500">
         <Link to="/about" className="hover:text-white transition-colors duration-150">
           About
@@ -85,7 +85,7 @@ export function FooterContent({ stacked = false }: { stacked?: boolean }) {
 
       {/* force-dark + partner-band: the logos are light artwork, so in the
           light theme this row sits on a navy band (index.css). */}
-      <div className="partner-band force-dark flex items-center gap-3">
+      <div className={`partner-band force-dark flex items-center gap-3 ${stacked ? "flex-wrap justify-center" : ""}`}>
         <span className="font-display font-extrabold text-[9.5px] tracking-[.24em] text-white/40 uppercase">
           Our partners
         </span>
