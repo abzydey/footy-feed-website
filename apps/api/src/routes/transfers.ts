@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import { playerSlugLookup } from "../lib/playerSlugs";
 import { prisma } from "../lib/prisma";
+import { POSTER_KINDS } from "../lib/signings";
 
 const router = Router();
 
@@ -34,6 +35,31 @@ router.get("/", async (req, res) => {
 
   const slugOf = await playerSlugLookup();
   res.json(transfers.map((t) => ({ ...t, playerSlug: slugOf(t.player) })));
+});
+
+// GET /api/transfers/:id — one confirmed deal, for its poster. `seasons` are
+// the seasons he's contracted at that club, from the squads.
+router.get("/:id", async (req, res) => {
+  const t = await prisma.transfer.findUnique({
+    where: { id: req.params.id },
+    include: {
+      fromTeam: { select: TEAM_SELECT },
+      toTeam: { select: TEAM_SELECT },
+      event: { select: { id: true, headline: true, sourceUrl: true, sourceName: true, slug: true, isOriginalArticle: true } },
+    },
+  });
+  if (!t || t.reported || !t.toTeam || !(POSTER_KINDS as readonly string[]).includes(t.kind)) return res.status(404).json({ error: "Signing not found" });
+
+  const playerSlug = (await playerSlugLookup())(t.player);
+  const player = playerSlug
+    ? await prisma.squadPlayer.findUnique({
+        where: { slug: playerSlug },
+        select: { name: true, position: true, seasons: { where: { teamId: t.toTeam.id, reported: false }, orderBy: { season: "asc" }, select: { season: true } } },
+      })
+    : null;
+  // Only up to the end of this deal: a later one has its own poster.
+  const seasons = (player?.seasons ?? []).map((s) => s.season).filter((y) => t.contractUntil != null && y <= t.contractUntil);
+  res.json({ ...t, playerSlug, position: player?.position ?? null, seasons: seasons[seasons.length - 1] === t.contractUntil ? seasons : [] });
 });
 
 export default router;

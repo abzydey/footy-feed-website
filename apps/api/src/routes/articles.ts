@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import { canonicalPathFor } from "../lib/canonical";
 import { prisma } from "../lib/prisma";
+import { signingForStory } from "../lib/signings";
 
 const router = Router();
 
@@ -26,7 +27,8 @@ router.get("/:slug", async (req, res) => {
     return res.status(404).json({ error: "Article not found" });
   }
 
-  res.json({ ...article, canonicalPath: await canonicalPathFor(article) });
+  const [canonicalPath, signing] = await Promise.all([canonicalPathFor(article), signingForStory(article)]);
+  res.json({ ...article, canonicalPath, signing });
 });
 
 export default router;

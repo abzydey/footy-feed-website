@@ -3,6 +3,7 @@ import { Router } from "express";
 import { canonicalPathFor } from "../lib/canonical";
 import { getHomeLead } from "../lib/homeLead";
 import { prisma } from "../lib/prisma";
+import { signingForStory } from "../lib/signings";
 
 const router = Router();
 
@@ -101,7 +102,8 @@ router.get("/:id", async (req, res) => {
     },
   });
   if (!event) return res.status(404).json({ error: "Story not found" });
-  res.json({ ...event, canonicalPath: await canonicalPathFor(event) });
+  const [canonicalPath, signing] = await Promise.all([canonicalPathFor(event), signingForStory(event)]);
+  res.json({ ...event, canonicalPath, signing });
 });
 
 export default router;

@@ -70,7 +70,7 @@ router.get("/:slug", async (req, res) => {
   if (!player) return res.status(404).json({ error: "Player not found" });
 
   const names = [player.name, ...player.aliases];
-  const [freeAgent, transfers, stories] = await Promise.all([
+  const [freeAgent, transfers, stories, lists] = await Promise.all([
     prisma.freeAgent.findFirst({
       where: { OR: [{ player: { in: names } }, { aliases: { hasSome: names } }] },
       include: { team: { select: TEAM_SELECT } },
@@ -93,7 +93,24 @@ router.get("/:slug", async (req, res) => {
       take: 30,
       select: { id: true, headline: true, createdAt: true, sourceName: true, sourceUrl: true, slug: true, isOriginalArticle: true, type: true },
     }),
+    prisma.event.findMany({
+      where: { type: "LINEUP_CHANGE", gameId: { not: null }, OR: names.map((n) => ({ body: { contains: `. ${n}` } })) },
+      orderBy: { game: { kickoffAt: "desc" } },
+      take: 6,
+      select: { body: true, game: { select: { round: true, kickoffAt: true } }, team: { select: TEAM_SELECT } },
+    }),
   ]);
+
+  // The number he was last named in, from our own team lists: a fact about
+  // one game, so it's shown with that game.
+  let jersey: { number: number; round: string; season: number; team: (typeof lists)[number]["team"] } | null = null;
+  for (const l of lists) {
+    const hit = names.map((n) => l.body.match(new RegExp(`(?:^|\\D)(\\d{1,2})\\. ${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=,|\\.|$)`))).find(Boolean);
+    if (hit && l.game) {
+      jersey = { number: Number(hit[1]), round: l.game.round, season: l.game.kickoffAt.getFullYear(), team: l.team };
+      break;
+    }
+  }
 
   const seen = new Set<string>();
   const uniqueStories = stories.filter((s) => (seen.has(s.headline) ? false : (seen.add(s.headline), true))).slice(0, 10);
@@ -121,6 +138,7 @@ router.get("/:slug", async (req, res) => {
       ? { season: freeAgent.season, team: freeAgent.team, tier: freeAgent.tier, linked, freeAgentNow: freeAgent.freeAgentNow, note: freeAgent.note }
       : null,
     transfers,
+    jersey,
     stories: uniqueStories,
   });
 });
