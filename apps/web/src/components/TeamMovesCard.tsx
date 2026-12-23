@@ -19,7 +19,7 @@ export default function TeamMovesCard({ teamId, teamSlug, teamName }: { teamId: 
       .catch(() => setMoves((prev) => prev ?? []));
   }, [teamSlug, refreshTick]);
 
-  if (!moves) return null;
+  if (!moves) return <div className="mb-[26px] h-[720px] rounded-[18px] bg-surface/60 border border-white/[.05] animate-pulse" aria-hidden="true" />;
 
   const groups: { title: string; list: Transfer[] }[] = [
     { title: "Gains", list: moves.filter((m) => (m.kind === "SIGNED" || m.kind === "UPGRADED") && m.toTeam?.id === teamId) },

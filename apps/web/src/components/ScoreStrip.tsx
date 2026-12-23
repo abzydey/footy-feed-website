@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import { api, Game } from "../lib/api";
 import { useRefreshTick } from "../lib/refresh";
+import { IN_SEASON } from "../lib/season";
 import { teamColors } from "../lib/teamBadge";
 import { kickoffTimeTbc } from "../lib/sydneyTime";
 
@@ -196,7 +197,22 @@ export default function ScoreStrip() {
     return () => window.clearInterval(id);
   }, [anyLive]);
 
-  if (!games || games.length === 0) return opener ? <SeasonCountdown opener={opener} /> : null;
+  // Holds the strip's space while it loads (plus the countdown's between
+  // seasons), so the headlines don't jump down when the games arrive.
+  if (!games) {
+    return (
+      <div className="space-y-2.5" aria-hidden="true">
+        {!IN_SEASON && <div className="h-[145px] rounded-[14px] bg-surface border border-white/[.07] animate-pulse" />}
+        <div className="flex gap-2 overflow-hidden -mr-4 lg:mr-0">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-[126px] w-[152px] shrink-0 rounded-[14px] bg-surface border border-white/[.07] animate-pulse" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (games.length === 0) return opener ? <SeasonCountdown opener={opener} /> : null;
 
   const step = (dir: -1 | 1) => {
     const row = rowRef.current;

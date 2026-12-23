@@ -33,17 +33,17 @@ const SHIELD_CLIP = "polygon(50% 0%, 93% 13%, 93% 58%, 50% 100%, 7% 58%, 7% 13%)
 // reads as a unified system rather than 17 one-off looks. drop-shadow (a
 // filter, not box-shadow) is used for the lift because it follows the
 // clip-path silhouette; box-shadow would draw against the element's
-// underlying rectangle and show through the shield's cut corners.
+// underlying rectangle and show through the shield's cut corners. It sits on
+// a wrapper (.team-badge in index.css) because a clip-path also clips its own
+// element's filter.
 export default function TeamBadge({ team, size = "md", className = "" }: TeamBadgeProps) {
   const background = teamBadgeBackground(team);
   return (
-    <div
-      className={`shrink-0 border border-white/[.18] ${background ? "" : "bg-surface-inset"} ${SIZE_CLASSES[size]} ${className}`}
-      style={{
-        background,
-        clipPath: SHIELD_CLIP,
-        filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.5))",
-      }}
-    />
+    <div className={`team-badge shrink-0 ${SIZE_CLASSES[size]} ${className}`}>
+      <div
+        className={`w-full h-full border border-white/[.18] ${background ? "" : "bg-surface-inset"}`}
+        style={{ background, clipPath: SHIELD_CLIP }}
+      />
+    </div>
   );
 }

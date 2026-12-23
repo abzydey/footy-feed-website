@@ -50,7 +50,7 @@ export default function PodcastsPage() {
   return (
     <div className="max-w-3xl mx-auto p-4 space-y-6">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="shrink-0 font-display italic font-black text-2xl sm:text-3xl tracking-tight text-white uppercase">Podcasts</h1>
+        <h1 className="shrink-0 font-display italic font-black text-[28px] lg:text-[34px] leading-tight tracking-tight text-white">Podcasts</h1>
         {channels.length > 1 && (
           <select
             value={channelFilter}

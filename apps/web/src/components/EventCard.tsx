@@ -74,6 +74,15 @@ interface EventCardProps {
 
 export default function EventCard({ event, compact = false, headingLevel = "h3" }: EventCardProps) {
   const Heading = headingLevel;
+  // In a feed, a long news summary shows its first few lines with "Show
+  // more", so more stories fit on a screen. Always in full on its own page.
+  // Team lists are never shortened.
+  const [expanded, setExpanded] = useState(false);
+  const clamped =
+    !expanded &&
+    headingLevel === "h3" &&
+    (event.type === "GENERAL_NEWS" || event.type === "TRANSFER") &&
+    (event.body?.length ?? 0) > 260;
   const gameLink = event.game ? (
     <Link
       to={`/games/${event.game.id}`}
@@ -174,10 +183,19 @@ export default function EventCard({ event, compact = false, headingLevel = "h3" 
         {event.headline}
       </Heading>
       <p
-        className={`text-white/56 leading-[1.48] mt-[7px] [text-wrap:pretty] whitespace-pre-line ${compact ? "text-[13px]" : "text-[13.5px]"}`}
+        className={`text-white/56 leading-[1.48] mt-[7px] [text-wrap:pretty] whitespace-pre-line ${compact ? "text-[13px]" : "text-[13.5px]"} ${clamped ? "line-clamp-4" : ""}`}
       >
         {event.body && <PlayerLinkedText text={event.body} />}
       </p>
+      {clamped && (
+        <button
+          type="button"
+          onClick={() => setExpanded(true)}
+          className="mt-1.5 -mb-1 py-1 text-[12.5px] font-bold text-white/75 hover:text-white"
+        >
+          Show more
+        </button>
+      )}
       {/* A photo attached to a news story (addNews.ts "media"), shown the
           same way as a social post's. */}
       {event.media && event.media.length > 0 && <TweetMediaView media={event.media} />}

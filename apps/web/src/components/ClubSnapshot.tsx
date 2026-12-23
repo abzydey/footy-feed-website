@@ -11,16 +11,19 @@ import { updatedLabel } from "./LastUpdated";
 // on the free agency market. Squad counts are confirmed deals only.
 export default function ClubSnapshot({ teamSlug, onOpenSquad }: { teamSlug: string; onOpenSquad: () => void }) {
   const [s, setS] = useState<ClubSummary | null>(null);
+  const [failed, setFailed] = useState(false);
   const refreshTick = useRefreshTick();
 
   useEffect(() => {
+    setFailed(false);
     api
       .getClubSummary(teamSlug)
       .then(setS)
-      .catch(() => {});
+      .catch(() => setFailed(true));
   }, [teamSlug, refreshTick]);
 
-  if (!s) return null;
+  // Holds the card's space while it loads, so the page below doesn't jump.
+  if (!s) return failed ? null : <div className="mb-[26px] h-[362px] rounded-[18px] bg-surface border border-white/[.07] animate-pulse" aria-hidden="true" />;
 
   const { squad, nextSeason, moves, freeAgents } = s;
   // A new club with no squad yet for the coming season (the Chiefs before 2028).

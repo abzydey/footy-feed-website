@@ -128,7 +128,7 @@ export default function App() {
         {/* Keyed on the path so each page fades in, the way app screens do,
             instead of swapping instantly like web pages. */}
         <main key={location.pathname} className="animate-page-in">
-          <Suspense fallback={null}>
+          <Suspense fallback={<div className="min-h-screen" />}>
           {/* New page? Add it to middleware.ts too (STATIC_META or a pattern),
               or search engines are told it doesn't exist (404). */}
           <Routes>

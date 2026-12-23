@@ -35,7 +35,7 @@ export default function LatestEpisodeTeaser() {
   const refreshTick = useRefreshTick();
   useEffect(() => {
     api
-      .listEpisodesBrowse()
+      .latestEpisode(EXCLUDED_PODCAST_SLUG)
       .then((eps) => setEpisode(eps.find((ep) => ep.podcast.slug !== EXCLUDED_PODCAST_SLUG) ?? null))
       .catch(() => setEpisode((prev) => prev ?? null));
   }, [refreshTick]);

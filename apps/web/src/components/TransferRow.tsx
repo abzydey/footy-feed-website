@@ -52,14 +52,20 @@ export default function TransferRow({ transfer: t, divider = true }: { transfer:
       {badgeTeam ? (
         <TeamBadge team={badgeTeam} size="sm" />
       ) : (
-        <span className="w-8 h-8 shrink-0 rounded-lg bg-surface-inset" aria-hidden="true" />
+        // A club outside the NRL (Leeds, St Helens…): the same shield, no club colours.
+        <TeamBadge team={{ slug: "", shortName: "", primaryColor: null }} size="sm" />
       )}
       <span className="min-w-0 flex-1 flex flex-col gap-[1px]">
-        <span className="flex items-center gap-2 min-w-0">
-          <span className="font-bold text-[14px] text-white truncate">{t.player}</span>
-          <span className={`shrink-0 rounded-full px-2 py-[2px] text-[10px] font-extrabold uppercase tracking-wider ${KIND_CLASS[t.kind]}`}>
-            {KIND_LABEL[t.kind]}
-          </span>
+        {/* One chip per row, so a player's name never gets cut off: a deal the
+            club hasn't announced shows Reported or Cooling-off in place of
+            Signed (the line below already says where he's going). */}
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+          <span className="font-bold text-[14px] text-white">{t.player}</span>
+          {!t.reported && (
+            <span className={`shrink-0 rounded-full px-2 py-[2px] text-[10px] font-extrabold uppercase tracking-wider ${KIND_CLASS[t.kind]}`}>
+              {KIND_LABEL[t.kind]}
+            </span>
+          )}
           {t.reported && (
             <span
               className="shrink-0 rounded-full px-2 py-[1px] text-[10px] font-extrabold uppercase tracking-wider text-brand-violet border border-dashed border-brand-violet/60"

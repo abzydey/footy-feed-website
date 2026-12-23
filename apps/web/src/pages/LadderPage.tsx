@@ -8,7 +8,11 @@ import { useDocumentMeta } from "../lib/useDocumentMeta";
 
 // Must match exactly between the column header and every row — see the
 // design handoff's Ladder section: "# TEAM P W L D F A DIFF PTS".
-const GRID_COLS = "30px 1fr 24px 24px 24px 22px 34px 34px 38px 32px";
+// Between seasons the final ladder is still last season's, including after
+// New Year.
+const LADDER_SEASON = new Date().getFullYear() - (!IN_SEASON && new Date().getMonth() < 8 ? 1 : 0);
+
+const GRID_COLS = "27px 1fr 21px 21px 21px 18px 31px 31px 37px 29px";
 const FINALS_CUTOFF_RANK = 8;
 
 export default function LadderPage() {
@@ -38,14 +42,15 @@ export default function LadderPage() {
     <div>
       <div className="bg-gradient-to-b from-surface-hover to-app px-5 pt-4 pb-3.5">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
-          <h1 className="font-display italic font-black text-[28px] tracking-[.01em] text-white uppercase">
+          <h1 className="font-display italic font-black text-[28px] leading-tight tracking-tight text-white">
             {IN_SEASON ? "Ladder" : "Final ladder"}
           </h1>
           <span className="flex items-center gap-1.5 bg-white/[.06] border border-white/[.12] rounded-full px-3 py-1.5 text-[11.5px] font-bold text-white/72">
-            {new Date().getFullYear()} NRL Premiership
+            {LADDER_SEASON} NRL Premiership
           </span>
         </div>
         <div className="max-w-3xl mx-auto flex items-center gap-2.5 mt-2">
+          {!rows && !error && <span className="h-4 w-[139px] rounded bg-white/[.06] animate-pulse" aria-hidden="true" />}
           {asOfRound !== null && (
             <>
               <span className="text-xs font-semibold text-white/42">
@@ -66,7 +71,7 @@ export default function LadderPage() {
         {error && <p className="text-red-400 text-sm p-4">{error}</p>}
 
         {!rows && !error && (
-          <div className="px-4">
+          <div className="px-4 pt-px">
             {Array.from({ length: 17 }).map((_, i) => (
               <div key={i} className="h-10 bg-surface rounded-[14px] my-1.5 animate-pulse" />
             ))}
@@ -75,9 +80,9 @@ export default function LadderPage() {
 
         {rows && (
           <div className="overflow-x-auto scrollbar-hide">
-            <div className="min-w-[380px]">
+            <div className="min-w-[350px]">
               <div
-                className="grid items-center gap-0 px-4 py-[9px] bg-surface-alt border-y border-white/[.07] font-display font-bold text-[11px] tracking-[.1em] text-white/40"
+                className="grid items-center gap-0 px-3 py-[9px] bg-surface-alt border-y border-white/[.07] font-display font-bold text-[11px] tracking-[.1em] text-white/40"
                 style={{ gridTemplateColumns: GRID_COLS }}
               >
                 <span>#</span>
@@ -98,7 +103,7 @@ export default function LadderPage() {
                   <div key={row.team.id}>
                     <Link
                       to={`/teams/${row.team.slug}`}
-                      className={`grid items-center px-4 py-2.5 border-b border-white/5 ${top8 ? "bg-brand-violet/[.07] shadow-[inset_3px_0_0_theme(colors.brand.violet)]" : ""}`}
+                      className={`grid items-center px-3 py-2.5 border-b border-white/5 ${top8 ? "bg-brand-violet/[.07] shadow-[inset_3px_0_0_theme(colors.brand.violet)]" : ""}`}
                       style={{ gridTemplateColumns: GRID_COLS }}
                     >
                       <span className="flex items-center gap-[3px]">

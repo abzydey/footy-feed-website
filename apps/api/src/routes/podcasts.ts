@@ -14,8 +14,14 @@ router.get("/", async (_req, res) => {
 // Powers the Podcasts browse page (a directory of watchable/listenable
 // episodes) — a separate feature from podcast search, which reads
 // TranscriptSegments instead of this.
-router.get("/episodes", async (_req, res) => {
+// ?limit= and ?exclude=<podcast slug> let Home ask for just the latest one
+// instead of downloading every episode.
+router.get("/episodes", async (req, res) => {
+  const limit = Math.min(Math.max(parseInt(String(req.query.limit ?? ""), 10) || 0, 0), 200);
+  const exclude = typeof req.query.exclude === "string" ? req.query.exclude : undefined;
   const episodes = await prisma.episode.findMany({
+    ...(exclude && { where: { podcast: { slug: { not: exclude } } } }),
+    ...(limit && { take: limit }),
     orderBy: { publishedAt: { sort: "desc", nulls: "last" } },
     include: { podcast: { select: { name: true, slug: true } } },
   });

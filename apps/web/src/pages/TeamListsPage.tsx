@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { api, RoundLineups } from "../lib/api";
+import TeamBadge from "../components/TeamBadge";
 import TeamListCard from "../components/TeamListCard";
 import PageHero from "../components/ui/PageHero";
 import SectionLabel from "../components/ui/SectionLabel";
@@ -21,6 +22,9 @@ function formatKickoff(iso: string) {
     minute: "2-digit",
   });
 }
+
+// Lists come out in game week; before that there's nothing to show.
+const LISTS_DUE_MS = 7 * 24 * 60 * 60 * 1000;
 
 // Every game in the current round, all in one scrollable page — same
 // per-team INITIAL/24HR/FINAL stage tracker as an individual game page (see
@@ -52,6 +56,48 @@ export default function TeamListsPage() {
           <div className="h-9 w-64 bg-white/10 rounded animate-pulse" />
         </div>
         <FeedSkeleton count={3} />
+      </div>
+    );
+  }
+
+  const upcoming = data.games.filter(({ game }) => game.status !== "FULL_TIME");
+  const noListsYet =
+    upcoming.length > 0 &&
+    upcoming.every(
+      ({ game, homeTeamLineup, awayTeamLineup }) =>
+        new Date(game.kickoffAt).getTime() - Date.now() > LISTS_DUE_MS &&
+        [homeTeamLineup, awayTeamLineup].every((l) => !l.INITIAL && !l.TWENTY_FOUR_HOUR && !l.FINAL)
+    );
+
+  // Weeks out from the round: one short list of the matchups, not a page of
+  // empty "Pending" boxes.
+  if (noListsYet) {
+    return (
+      <div className="max-w-3xl mx-auto p-4 space-y-5">
+        <PageHero eyebrow={data.round ?? undefined} title="Team lists" subtitle="Clubs usually name their teams on the Tuesday before each round." />
+        <div className="rounded-[18px] bg-surface border border-white/[.07] px-4">
+          {upcoming.map(({ game }, i) => (
+            <Link
+              key={game.id}
+              to={`/games/${game.id}`}
+              className={`flex items-center gap-3 py-3 hover:opacity-80 ${i > 0 ? "border-t border-white/[.06]" : ""}`}
+            >
+              <span className="flex shrink-0">
+                <TeamBadge team={game.homeTeam} size="sm" />
+                <TeamBadge team={game.awayTeam} size="sm" className="-ml-1.5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[14.5px] font-bold text-white">
+                  {game.homeTeam.shortName} v {game.awayTeam.shortName}
+                </span>
+                <span className="block text-[12px] text-slate-400 truncate">
+                  {formatKickoff(game.kickoffAt)}
+                  {game.venue && ` · ${game.venue}`}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
       </div>
     );
   }

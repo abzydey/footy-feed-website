@@ -569,6 +569,8 @@ export const api = {
   getCurrentRoundLineups: () => request<RoundLineups>("/games/current-round"),
   listPodcasts: () => request<Podcast[]>("/podcasts"),
   listEpisodesBrowse: () => request<Episode[]>("/podcasts/episodes"),
+  // Just the newest episode of any show but `exclude` (Home's teaser).
+  latestEpisode: (exclude: string) => request<Episode[]>(`/podcasts/episodes?limit=1&exclude=${exclude}`),
   search: (q: string) => request<SearchResult[]>(`/search?q=${encodeURIComponent(q)}`),
   searchNews: (q: string) => request<NewsSearchResult[]>(`/search/news?q=${encodeURIComponent(q)}`),
   getTrendingTopic: () => request<{ topic: string | null }>(`/search/trending`),

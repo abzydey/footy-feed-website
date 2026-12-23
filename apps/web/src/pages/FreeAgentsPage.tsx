@@ -32,6 +32,13 @@ const chip = (active: boolean) =>
     active ? "bg-brand-violet text-white border-transparent" : "bg-white/[.04] text-white/60 border-white/[.14] hover:text-white"
   }`;
 
+// Short enough to leave the player's name its room: "Rabbitohs to 2029".
+function outcomeChip(p: FreeAgent): string {
+  if (p.status !== "SIGNED") return outcomeText(p);
+  const club = p.newTeam?.shortName ?? p.newTeamLabel ?? "Signed";
+  return p.until ? `${club} to ${p.until}` : club;
+}
+
 // One player. A deal only reported (not yet confirmed) gets a dashed
 // "Reported" chip. Crossed off (struck through in purple) once he's re-signed,
 // signed elsewhere or retired, with the outcome on the right. Tapping a
@@ -46,7 +53,7 @@ function PlayerRow({ p, divider }: { p: FreeAgent; divider: boolean }) {
       {p.team ? <TeamBadge team={p.team} size="sm" /> : <span className="w-8 h-8 shrink-0 rounded-lg bg-surface-inset" aria-hidden="true" />}
       <span className="min-w-0 flex-1 flex flex-col gap-[1px]">
         <span
-          className={`font-bold text-[14px] truncate ${done ? "text-slate-400 line-through decoration-brand-violet decoration-2" : "text-white"}`}
+          className={`font-bold text-[14px] ${done ? "text-slate-400 line-through decoration-brand-violet decoration-2" : "text-white"}`}
         >
           {p.player}
         </span>
@@ -64,7 +71,7 @@ function PlayerRow({ p, divider }: { p: FreeAgent; divider: boolean }) {
               p.status === "RE_SIGNED" ? "text-brand-violet bg-brand-violet/[.12]" : p.status === "SIGNED" ? "text-white bg-white/[.08]" : "text-white/55 bg-white/[.05]"
             }`}
           >
-            {outcomeText(p)}
+            {outcomeChip(p)}
           </span>
         </span>
       ) : reported ? (

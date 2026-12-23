@@ -21,7 +21,9 @@ export default function SigningsHomeCard() {
       .catch(() => setMoves((prev) => prev ?? []));
   }, [refreshTick]);
 
-  if (!moves || moves.length === 0) return null;
+  // Holds the card's space while it loads, so Home doesn't jump.
+  if (!moves) return <div className="h-[362px] rounded-[18px] bg-surface border border-white/[.07] animate-pulse" aria-hidden="true" />;
+  if (moves.length === 0) return null;
 
   return (
     <section className="bg-surface border border-white/[.07] rounded-[18px] px-4 pt-3.5 pb-1.5">

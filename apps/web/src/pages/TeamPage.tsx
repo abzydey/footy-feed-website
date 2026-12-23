@@ -94,6 +94,7 @@ export default function TeamPage() {
     socialPosts: EventItem[];
   } | null>(null);
   const [ladderRow, setLadderRow] = useState<LadderRow | null>(null);
+  const [ladderLoaded, setLadderLoaded] = useState(false);
   const [allGames, setAllGames] = useState<Game[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   // ?tab=squad opens straight on the contract grid (linked from Players).
@@ -119,7 +120,8 @@ export default function TeamPage() {
     api
       .getLadder()
       .then((ladder) => setLadderRow(ladder.rows.find((r) => r.team.id === data.team.id) ?? null))
-      .catch(() => setLadderRow(null));
+      .catch(() => setLadderRow(null))
+      .finally(() => setLadderLoaded(true));
   }, [data]);
 
   useDocumentMeta({
@@ -151,9 +153,14 @@ export default function TeamPage() {
 
   if (!data) {
     return (
-      <div className="max-w-3xl mx-auto p-4 space-y-6">
-        <div className="h-40 bg-surface rounded-2xl animate-pulse" />
-        <FeedSkeleton count={2} />
+      // Same heights as the header, tabs and first cards, so nothing jumps.
+      <div key="loading" className="min-h-screen">
+        <div className="h-[199px] bg-surface animate-pulse" />
+        <div className="max-w-3xl mx-auto p-4 space-y-6">
+          <div className="h-[44px] bg-surface rounded-xl animate-pulse" />
+          <div className="h-[362px] bg-surface rounded-[18px] animate-pulse" />
+          <FeedSkeleton count={2} />
+        </div>
       </div>
     );
   }
@@ -252,6 +259,7 @@ export default function TeamPage() {
               )}
               {team.shortName}
             </h1>
+            {!ladderLoaded && <div className="h-4 mt-1.5" aria-hidden="true" />}
             {ladderRow && (
               <div className="flex items-center gap-2 text-xs font-bold text-white/50 mt-1.5">
                 <span>{ordinal(ladderRow.rank)}</span>

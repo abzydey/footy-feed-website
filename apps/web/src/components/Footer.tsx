@@ -33,20 +33,20 @@ const PARTNERS = [
   {
     name: "House Money",
     href: "https://housemoney.au",
-    logo: "/partners/house-money-wordmark.png",
+    logo: "/partners/house-money-wordmark.webp",
     height: 17,
   },
   {
     name: "Arcane Accountants",
     href: "https://arcaneaccountants.com",
-    logo: "/partners/arcane-accountants-logo.png",
+    logo: "/partners/arcane-accountants-logo.webp",
     height: 30,
     filter: "brightness(1.35) contrast(1.25)",
   },
   {
     name: "Dream Drafting Sydney",
     href: "https://dreamdraftingsydney.com.au",
-    logo: "/partners/dream-drafting-sydney-logo.png",
+    logo: "/partners/dream-drafting-sydney-logo.webp",
     height: 32,
     filter: "brightness(1.4) contrast(1.3)",
   },
@@ -101,6 +101,8 @@ export function FooterContent({ stacked = false }: { stacked?: boolean }) {
               <img
                 src={p.logo}
                 alt={p.name}
+                loading="lazy"
+                decoding="async"
                 style={{ height: p.height, filter: p.filter }}
                 className="w-auto object-contain"
               />

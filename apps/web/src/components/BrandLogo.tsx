@@ -9,7 +9,7 @@ export default function BrandLogo({ className }: { className?: string }) {
   return (
     <>
       <img src="/brand/fullset-header-lockup.svg" alt="Full Set — Your team. The full set." className={`logo-on-dark ${className ?? ""}`} />
-      <img src="/brand/fullset-header-lockup-light.svg" alt="Full Set — Your team. The full set." className={`logo-on-light ${className ?? ""}`} />
+      <img src="/brand/fullset-header-lockup-light.svg" alt="Full Set — Your team. The full set." loading="lazy" className={`logo-on-light ${className ?? ""}`} />
     </>
   );
 }
