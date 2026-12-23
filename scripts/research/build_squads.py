@@ -70,8 +70,8 @@ put("Hugo Hart", 2027, "sea-eagles", "DEVELOPMENT"); put("Hugo Hart", 2028, "sea
 put("Itula Seve", 2027, "roosters", "TOP_30"); put("Itula Seve", 2028, "roosters", "TOP_30"); drop_after("Itula Seve", 2028)
 put("Sam Verrills", 2027, "roosters", "DEVELOPMENT", note="One-year deal"); drop_after("Sam Verrills", 2027)
 put("Christopher Petrus", 2027, "eels", "DEVELOPMENT"); put("Christopher Petrus", 2028, "eels", None)
-# Eels: the NRL's official 2027 top 30 (as of 23 Dec 2026, 30 names). It moves Ryda
-# Talagi up from development and adds Lincoln Fletcher (club extension to 2027, Nov 2024).
+# Eels: the NRL's official 2027 top 30 (as of 23 Dec 2026, 30 names). It has Ryda
+# Talagi (our development label was wrong) and Lincoln Fletcher, upgraded (club extension to 2027, Nov 2024).
 # "Sam Tuavaiti" on the graphic is Sam Tuivaiti (the club's spelling).
 put("Ryda Talagi", 2027, "eels", "TOP_30")
 put("Lincoln Fletcher", 2027, "eels", "TOP_30"); player("Lincoln Fletcher")["position"] = "Halfback"
