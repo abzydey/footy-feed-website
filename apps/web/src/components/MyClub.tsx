@@ -4,6 +4,9 @@ import { Link } from "react-router-dom";
 import { api, ClubSummary, EventItem, Game, Team } from "../lib/api";
 import { dedupeStories } from "../lib/feed";
 import { timeAgo } from "../lib/format";
+import { useFollow } from "../lib/follows";
+import { needsIosHomeScreenInstall } from "../lib/push";
+import { APP_STORE_URL } from "./AppStoreBadge";
 import { MyTeam, setMyTeam, useMyTeam } from "../lib/myTeam";
 import { tapHaptic } from "../lib/platform";
 import { useRefreshTick } from "../lib/refresh";
@@ -75,6 +78,32 @@ function nextGameLine(game: Game, team: MyTeam): { title: string; when: string }
   };
 }
 
+// Offered until the club's alerts are on; the club's own page turns them off.
+// iPhone browsers can't get alerts, so there it points to the app.
+function AlertsRow({ team, busy, error, onTap }: { team: MyTeam; busy: boolean; error: string | null; onTap: () => void }) {
+  const button = "shrink-0 rounded-full bg-[#fff] px-4 py-2 text-[13px] font-bold text-[#0B1533] disabled:opacity-60";
+  const needsApp = needsIosHomeScreenInstall();
+  return (
+    <div className="border-t border-white/15 pt-3 pb-3">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[13.5px] leading-snug text-white/80">
+          {needsApp ? `Get ${team.shortName} alerts in the app` : `${team.shortName} news, as it happens`}
+        </span>
+        {needsApp ? (
+          <a href={APP_STORE_URL} target="_blank" rel="noreferrer" className={button}>
+            Get the app
+          </a>
+        ) : (
+          <button type="button" onClick={onTap} disabled={busy} className={button}>
+            {busy ? "Turning on…" : "Get alerts"}
+          </button>
+        )}
+      </div>
+      {error && <p role="alert" className="mt-2 text-[12.5px] text-white">{error}</p>}
+    </div>
+  );
+}
+
 function ClubCard({ team, leadHeadline, onChange }: { team: MyTeam; leadHeadline?: string; onChange: () => void }) {
   const [summary, setSummary] = useState<ClubSummary | null>(null);
   const [next, setNext] = useState<Game | null | undefined>(undefined);
@@ -95,6 +124,8 @@ function ClubCard({ team, leadHeadline, onChange }: { team: MyTeam; leadHeadline
       });
   }, [team.slug, refreshTick]);
 
+  const alerts = useFollow("TEAM", team.id);
+
   const line = next ? nextGameLine(next, team) : null;
   const hasSquad = summary && summary.squad.top30 > 0;
   const stats = summary
@@ -114,8 +145,10 @@ function ClubCard({ team, leadHeadline, onChange }: { team: MyTeam; leadHeadline
           <Link to={`/teams/${team.slug}`} className="flex min-w-0 items-center gap-3.5">
             <TeamBadge team={team} size="lg" />
             <span className="min-w-0">
-              <span className="block text-[12.5px] font-semibold text-white/75">My club</span>
-              <span className="block font-display italic font-black text-[32px] lg:text-[40px] leading-[1] uppercase">{team.shortName}</span>
+              <span className="block text-[12.5px] font-semibold text-white/75">{alerts.following ? "My club, alerts on" : "My club"}</span>
+              <span className={`block font-display italic font-black ${team.shortName.length > 7 ? "text-[25px]" : "text-[32px]"} lg:text-[40px] leading-[1.1] uppercase whitespace-nowrap`}>
+                {team.shortName}
+              </span>
             </span>
           </Link>
           <button type="button" onClick={onChange} className="glass shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-bold">
@@ -154,6 +187,7 @@ function ClubCard({ team, leadHeadline, onChange }: { team: MyTeam; leadHeadline
           ))}
           {shown?.length === 0 && <p className="py-3 text-[13.5px] text-white/70">No other news from the {team.shortName} right now.</p>}
         </div>
+        {!alerts.following && <AlertsRow team={team} busy={alerts.busy} error={alerts.error} onTap={alerts.toggle} />}
       </div>
     </section>
   );

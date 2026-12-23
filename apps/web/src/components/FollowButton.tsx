@@ -1,6 +1,4 @@
-import { useState } from "react";
-
-import { followTarget } from "../lib/push";
+import { useFollow } from "../lib/follows";
 
 interface FollowButtonProps {
   targetType: "TEAM" | "PLAYER" | "LEAGUE";
@@ -21,43 +19,27 @@ export default function FollowButton({
   compact = false,
   glass = false,
 }: FollowButtonProps) {
-  const [state, setState] = useState<"idle" | "loading" | "following" | "error">("idle");
-  const [error, setError] = useState<string | null>(null);
-
-  async function handleClick() {
-    setState("loading");
-    setError(null);
-    try {
-      await followTarget(targetType, targetId);
-      setState("following");
-    } catch (err) {
-      setState("error");
-      setError(err instanceof Error ? err.message : "Something went wrong");
-    }
-  }
-
+  const { following, busy, error, toggle } = useFollow(targetType, targetId);
   const sizeClasses = compact ? "text-xs px-2 py-1" : "text-sm px-4 py-2";
+  const look = glass
+    ? "glass text-white"
+    : following
+      ? "border-2 border-brand-violet bg-brand-violet text-white"
+      : "border-2 border-brand-violet text-brand-violet hover:bg-brand-hover hover:border-brand-hover hover:text-white";
 
-  if (state === "following") {
-    return (
-      <span className={`inline-flex items-center gap-1 rounded-full ${glass ? "glass text-white" : "bg-brand-violet text-white"} font-bold ${sizeClasses}`}>
-        {followingLabel}
-      </span>
-    );
-  }
-
+  // Tapping it again once following turns the alerts off.
   return (
     <div>
       <button
-        onClick={handleClick}
-        disabled={state === "loading"}
-        className={`rounded-full font-bold ${
-          glass ? "glass text-white" : "border-2 border-brand-violet text-brand-violet hover:bg-brand-hover hover:border-brand-hover hover:text-white"
-        } disabled:opacity-60 transition-all duration-150 active:scale-95 ${sizeClasses}`}
+        type="button"
+        onClick={toggle}
+        disabled={busy}
+        aria-pressed={following}
+        className={`rounded-full font-bold disabled:opacity-60 transition-all duration-150 active:scale-95 ${look} ${sizeClasses}`}
       >
-        {state === "loading" ? "Following…" : label}
+        {following ? followingLabel : busy ? "Following…" : label}
       </button>
-      {state === "error" && <p className="text-xs text-red-400 mt-1">{error}</p>}
+      {error && <p className={`text-xs mt-1 max-w-[240px] ${glass ? "text-white" : "text-red-400"}`}>{error}</p>}
     </div>
   );
 }
