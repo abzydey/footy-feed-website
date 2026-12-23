@@ -6171,7 +6171,7 @@
    {
     "season": 2027,
     "team": "eels",
-    "list": "DEVELOPMENT"
+    "list": "TOP_30"
    },
    {
     "season": 2028,
@@ -9518,6 +9518,19 @@
     "season": 2027,
     "team": "wests-tigers",
     "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Lincoln Fletcher",
+  "slug": "lincoln-fletcher",
+  "aliases": [],
+  "position": "Halfback",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "eels",
+    "list": "TOP_30"
    }
   ]
  },
