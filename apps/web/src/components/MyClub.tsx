@@ -12,6 +12,10 @@ import { tapHaptic } from "../lib/platform";
 import { useRefreshTick } from "../lib/refresh";
 import { MorphLink } from "../lib/morph";
 import { kickoffTimeTbc } from "../lib/sydneyTime";
+import { useSinceLastVisit } from "../lib/lastVisit";
+import { getStoredFcmToken } from "../lib/push";
+import { SCORE_ALERT_KINDS } from "../lib/alerts";
+import { markAskedAboutScores, wasAskedAboutScores } from "../lib/spoilers";
 import ClubCanvas from "./ClubCanvas";
 import MatchDay, { useMatchDay } from "./MatchDay";
 import { hrefFor } from "./HeadlineList";
@@ -95,6 +99,57 @@ function AlertsRow({ team, busy, error, onTap }: { team: MyTeam; busy: boolean; 
   );
 }
 
+// Asked once, near a game: a live score can spoil one they're watching later,
+// so nothing is sent unless they say yes (owner, 24 Dec 2026).
+const ASK_FROM_MS = 10 * 86_400_000;
+function ScoresAsk({ onDone }: { onDone: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  const done = () => {
+    markAskedAboutScores();
+    onDone();
+  };
+  const yes = async () => {
+    const token = getStoredFcmToken();
+    if (!token) return done();
+    tapHaptic();
+    setBusy(true);
+    setError(false);
+    try {
+      await api.alertChoices(token, { scores: SCORE_ALERT_KINDS.map((k) => k.id) });
+      done();
+    } catch {
+      setError(true);
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="border-t border-white/15 pb-3.5 pt-3.5">
+      <p className="text-[15px] font-bold">Want live score alerts?</p>
+      <p className="mt-0.5 text-[13.5px] leading-snug text-white/80">Kick-off, tries, half-time and full time. If you watch games later, say no and we won't spoil them.</p>
+      <div className="mt-3 flex gap-2.5">
+        <button type="button" onClick={yes} disabled={busy} className="flex-1 rounded-full bg-[#fff] py-2.5 text-[14px] font-bold text-[#0B1533] disabled:opacity-60">
+          {busy ? "Turning on\u2026" : "Yes, send scores"}
+        </button>
+        <button type="button" onClick={() => (tapHaptic(), done())} disabled={busy} className="glass flex-1 rounded-full py-2.5 text-[14px] font-bold">
+          No spoilers
+        </button>
+      </div>
+      {error && <p role="alert" className="mt-2 text-[12.5px]">That didn't save. Check your connection and try again.</p>}
+    </div>
+  );
+}
+
+// One line on the card: a story, a team list that's come out, or a game
+// that's finished (never its score).
+interface CardItem {
+  key: string;
+  text: string;
+  href: string;
+  at: string;
+  first: number; // sorts what's new: 0 leads
+}
+
 function ClubCard({ team, leadHeadline }: { team: MyTeam; leadHeadline?: string }) {
   // On match day the game takes over the top of Home, and the club card
   // follows without its "next game" line.
@@ -102,6 +157,9 @@ function ClubCard({ team, leadHeadline }: { team: MyTeam; leadHeadline?: string 
   const [summary, setSummary] = useState<ClubSummary | null>(null);
   const [next, setNext] = useState<Game | null | undefined>(undefined);
   const [stories, setStories] = useState<EventItem[] | null>(null);
+  const [others, setOthers] = useState<CardItem[]>([]);
+  const since = useSinceLastVisit();
+  const [asked, setAsked] = useState(wasAskedAboutScores);
   const refreshTick = useRefreshTick();
 
   useEffect(() => {
@@ -110,6 +168,19 @@ function ClubCard({ team, leadHeadline }: { team: MyTeam; leadHeadline?: string 
       .getTeamBrief(team.slug)
       .then((b) => {
         setNext(b.nextFixture);
+        const extra: CardItem[] = [];
+        const lists = Object.values(b.lineupStages ?? {}).filter((e): e is EventItem => Boolean(e));
+        const latest = lists.sort((x, y) => y.createdAt.localeCompare(x.createdAt))[0];
+        if (latest && b.currentGame) {
+          const stage = latest.teamListStage === "FINAL" ? "final team is" : latest.teamListStage === "TWENTY_FOUR_HOUR" ? "24-hour team list is" : "team list is";
+          extra.push({ key: latest.id, text: `The ${team.shortName} ${stage} in`, href: `/games/${b.currentGame.id}`, at: latest.createdAt, first: 1 });
+        }
+        if (b.lastGame) {
+          // Roughly when it ended.
+          const over = new Date(new Date(b.lastGame.kickoffAt).getTime() + 2 * 3_600_000).toISOString();
+          extra.push({ key: b.lastGame.id, text: `${b.lastGame.homeTeam.shortName} v ${b.lastGame.awayTeam.shortName} has been played`, href: `/games/${b.lastGame.id}`, at: over, first: 0 });
+        }
+        setOthers(extra);
         setStories(dedupeStories(b.recentEvents.filter((e) => e.type === "GENERAL_NEWS" || e.type === "TRANSFER")));
       })
       .catch(() => {
@@ -129,7 +200,14 @@ function ClubCard({ team, leadHeadline }: { team: MyTeam; leadHeadline?: string 
         { value: `+${summary.moves.gains} −${summary.moves.losses}`, label: "Ins and outs" },
       ].filter((s): s is { value: string; label: string } => s !== null)
     : null;
-  const shown = stories?.filter((s) => s.headline !== leadHeadline).slice(0, 2);
+  const listed: CardItem[] | undefined = stories
+    ?.filter((s) => s.headline !== leadHeadline)
+    .map((s) => ({ key: s.id, text: s.headline, href: hrefFor(s), at: s.createdAt, first: s.type === "TRANSFER" ? 2 : 3 }));
+  // Back after a while: what's new comes first, the rest fills the card.
+  const isNew = (i: CardItem) => since !== null && new Date(i.at).getTime() > since;
+  const fresh = since !== null && listed ? [...others, ...listed].filter(isNew).sort((a, b) => a.first - b.first || b.at.localeCompare(a.at)) : [];
+  const shown = since === null ? listed?.slice(0, 2) : listed && [...fresh, ...listed.filter((i) => !isNew(i))].slice(0, 3);
+  const gameSoon = today !== null || (next != null && new Date(next.kickoffAt).getTime() - Date.now() < ASK_FROM_MS);
 
   return (
     <>
@@ -174,16 +252,28 @@ function ClubCard({ team, leadHeadline }: { team: MyTeam; leadHeadline?: string 
           ))}
         </div>
 
-        <div className="mt-4 min-h-[128px] border-t border-white/15">
+        <div className={`mt-4 border-t border-white/15 ${since === null ? "min-h-[128px]" : "min-h-[222px]"}`}>
+          {since !== null && listed && (
+            <div className="flex items-baseline justify-between gap-3 pt-3 text-[13px] font-semibold text-white/75">
+              <h3>{fresh.length ? `${fresh.length} new since you were last here` : "Nothing new since you were last here"}</h3>
+              {fresh.length > 3 && (
+                <Link to={`/teams/${team.slug}`} className="font-bold text-white">
+                  See all
+                </Link>
+              )}
+            </div>
+          )}
           {shown?.map((s, i) => (
-            <Link key={s.id} to={hrefFor(s)} className={`flex items-baseline gap-3 py-3 ${i > 0 ? "border-t border-white/10" : ""}`}>
-              <span className="min-w-0 flex-1 text-[14.5px] font-semibold leading-[1.35] line-clamp-2">{s.headline}</span>
-              <span className="shrink-0 text-[12px] text-white/60">{timeAgo(s.createdAt)}</span>
+            <Link key={s.key} to={s.href} className={`flex items-baseline gap-3 py-3 ${i > 0 ? "border-t border-white/10" : ""}`}>
+              <span className="min-w-0 flex-1 text-[14.5px] font-semibold leading-[1.35] line-clamp-2">{s.text}</span>
+              <span className="shrink-0 text-[12px] text-white/60">{timeAgo(s.at)}</span>
             </Link>
           ))}
           {shown?.length === 0 && <p className="py-3 text-[13.5px] text-white/70">No other news from the {team.shortName} right now.</p>}
         </div>
-        {alerts.following ? (
+        {alerts.following && !asked && gameSoon ? (
+          <ScoresAsk onDone={() => setAsked(true)} />
+        ) : alerts.following ? (
           <Link to="/alerts" className="flex items-center justify-between border-t border-white/15 py-3.5 text-[13.5px] text-white/80">
             Alerts are on
             <span className="font-bold text-white">Choose what you get</span>

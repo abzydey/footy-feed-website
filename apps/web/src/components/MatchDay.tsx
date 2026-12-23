@@ -3,12 +3,15 @@ import { Link } from "react-router-dom";
 
 import { api, Game, GameDetail, TryScorer } from "../lib/api";
 import { surnameOf } from "../lib/field";
+import { drawResultCard } from "../lib/playerCard";
+import { useHideScores } from "../lib/spoilers";
 import { needsLivePolling, usePolling } from "../lib/liveGamePolling";
 import { matchDayGame, resultLine } from "../lib/matchDay";
 import { MyTeam } from "../lib/myTeam";
 import { useRefreshTick } from "../lib/refresh";
 import ClubCanvas from "./ClubCanvas";
 import LockScreenButton from "./LockScreenButton";
+import SharePicture from "./SharePicture";
 import { useNow } from "./MatchHero";
 import TeamBadge from "./TeamBadge";
 
@@ -80,7 +83,12 @@ export default function MatchDay({ game, detail, team }: { game: Game; detail: G
   const done = game.status === "FULL_TIME";
   const listsIn = detail && [detail.homeTeamLineup, detail.awayTeamLineup].some((l) => l.INITIAL || l.TWENTY_FOUR_HOUR || l.FINAL);
   const kickoff = new Date(game.kickoffAt).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-  const tries = (live || done) && detail && detail.homeTries.length + detail.awayTries.length > 0;
+  const hideScores = useHideScores();
+  const [shown, setShown] = useState(false);
+  const covered = hideScores && !shown && (live || done);
+  const home = game.homeTeam.slug === team.slug;
+  const won = done && (home ? (game.homeScore ?? 0) > (game.awayScore ?? 0) : (game.awayScore ?? 0) > (game.homeScore ?? 0));
+  const tries = !covered && (live || done) && detail && detail.homeTries.length + detail.awayTries.length > 0;
 
   return (
     <section aria-label={`${team.shortName} match day`} className="force-dark poster relative overflow-hidden rounded-[26px] text-white">
@@ -97,11 +105,17 @@ export default function MatchDay({ game, detail, team }: { game: Game; detail: G
             <Side team={game.awayTeam} />
           </div>
           <div className="mt-7 text-center">
+            {covered ? (
+              <button type="button" onClick={() => setShown(true)} className="rounded-full bg-[#fff] px-7 py-3 text-[16px] font-bold text-[#0B1533]">
+                Show the score
+              </button>
+            ) : (
             <div className="font-display text-[72px] font-black italic leading-[.9] tabular-nums tracking-tight lg:text-[104px]" aria-live={live ? "polite" : undefined}>
               {live || done ? `${game.homeScore ?? 0}\u2013${game.awayScore ?? 0}` : <Clock kickoffAt={game.kickoffAt} />}
             </div>
+            )}
             <div className={`mt-2.5 text-[15px] font-bold ${live ? "text-brand-siren" : "text-white/85"}`}>
-              {live ? `\u25CF Live${game.liveClock ? ` \u00B7 ${game.liveClock}` : ""}` : done ? resultLine(game) : `Kick-off ${kickoff}`}
+              {live ? `\u25CF Live${game.liveClock ? ` \u00B7 ${game.liveClock}` : ""}` : done ? (covered ? "Tap when you're ready" : resultLine(game)) : `Kick-off ${kickoff}`}
             </div>
           </div>
           {tries && (
@@ -114,6 +128,11 @@ export default function MatchDay({ game, detail, team }: { game: Game; detail: G
 
         <div className="space-y-2.5">
           {!done && <LockScreenButton game={game} />}
+          {won && !covered && (
+            <SharePicture name={`fullset-${team.slug}-win`} draw={(c) => drawResultCard(c, game, detail?.homeTries ?? [], detail?.awayTries ?? [])} variant="solid">
+              Share the win
+            </SharePicture>
+          )}
           <Link to={`/games/${game.id}`} state={{ game }} className="glass block rounded-full py-3 text-center text-[15px] font-bold">
             {listsIn && !live && !done ? "See the teams" : "Match centre"}
           </Link>

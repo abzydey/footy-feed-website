@@ -1,4 +1,4 @@
-import { PlayerProfile, Signing } from "./api";
+import { Game, PlayerProfile, Signing, TryScorer } from "./api";
 import { body, display, fitText, loadImage } from "./canvas";
 import { formatSalary } from "./contracts";
 import { FIELD_SPOTS, markerColors, surnameOf } from "./field";
@@ -201,6 +201,59 @@ export async function drawSigningCard(canvas: HTMLCanvasElement, s: Signing): Pr
       ctx.fillText(String(y), x, 1092);
     });
   }
+  await footer(ctx, null);
+}
+
+// A finished game in the winner's colours: the score, then who scored.
+export async function drawResultCard(canvas: HTMLCanvasElement, game: Game, homeTries: TryScorer[], awayTries: TryScorer[]): Promise<void> {
+  const ctx = await start(canvas);
+  const hs = game.homeScore ?? 0;
+  const as = game.awayScore ?? 0;
+  const winner = as > hs ? game.awayTeam : game.homeTeam;
+  paintClub(ctx, { team: winner }, 0, 0, W, H, 0.7);
+
+  ctx.fillStyle = SOFT;
+  ctx.fillText(fitText(ctx, [game.round, game.venue].filter(Boolean).join(" · "), W - PAD * 2, body(600), 34, 22), PAD, 128);
+  const decider = /^grand final$/i.test(game.round);
+  ctx.fillStyle = WHITE;
+  // Narrower than the page, to stay clear of the club stripes.
+  if (hs === as) ctx.fillText(fitText(ctx, "FULL TIME", 770, display, 150, 70), PAD - 4, 400);
+  else {
+    ctx.fillText(fitText(ctx, winner.shortName.toUpperCase(), 770, display, 190, 80), PAD - 4, 372);
+    ctx.font = display(104);
+    ctx.fillText(decider ? "PREMIERS" : "WIN", PAD - 2, 474);
+  }
+
+  const row = (team: Game["homeTeam"], score: number, other: number, y: number) => {
+    ctx.fillStyle = score >= other ? WHITE : SOFT;
+    ctx.fillText(fitText(ctx, team.shortName, 640, body(700), 60, 36), PAD, y);
+    ctx.textAlign = "right";
+    ctx.font = display(128);
+    ctx.fillText(String(score), W - PAD - 6, y + 22);
+    ctx.textAlign = "left";
+  };
+  row(game.homeTeam, hs, as, 640);
+  ctx.fillStyle = LINE;
+  ctx.fillRect(PAD, 694, W - PAD * 2, 2);
+  row(game.awayTeam, as, hs, 796);
+
+  // One line a scorer, his minutes together. Trimmed if a side ran riot.
+  const colW = (W - PAD * 2 - 48) / 2;
+  const list = (tries: TryScorer[], x: number, title: string) => {
+    const by = new Map<string, number[]>();
+    for (const t of [...tries].sort((a, b) => a.minute - b.minute)) by.set(t.scorer, [...(by.get(t.scorer) ?? []), t.minute]);
+    if (by.size === 0) return;
+    ctx.fillStyle = SOFT;
+    ctx.font = body(600)(26);
+    ctx.fillText(`${title} tries`, x, 908);
+    const lines = [...by].map(([who, mins]) => `${surnameOf(who)} ${mins.map((m) => `${m}'`).join(", ")}`);
+    const most = 6;
+    const cut = lines.length > most ? [...lines.slice(0, most - 1), `and ${lines.length - most + 1} more`] : lines;
+    ctx.fillStyle = WHITE;
+    cut.forEach((l, i) => ctx.fillText(fitText(ctx, l, colW, body(700), 32, 20), x, 956 + i * 43));
+  };
+  list(homeTries, PAD, game.homeTeam.shortName);
+  list(awayTries, PAD + colW + 48, game.awayTeam.shortName);
   await footer(ctx, null);
 }
 

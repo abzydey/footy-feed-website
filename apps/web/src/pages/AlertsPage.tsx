@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { api, Team } from "../lib/api";
-import { ALERT_KINDS } from "../lib/alerts";
+import { ALERT_KINDS, SCORE_ALERT_KINDS } from "../lib/alerts";
 import { GENERAL_NEWS_TARGET_ID } from "../lib/constants";
 import { useFollow, useFollows } from "../lib/follows";
 import { tapHaptic } from "../lib/platform";
 import { getStoredFcmToken, needsIosHomeScreenInstall } from "../lib/push";
+import { markAskedAboutScores, setHideScores, useHideScores } from "../lib/spoilers";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { APP_STORE_URL } from "../components/AppStoreBadge";
 import TeamBadge from "../components/TeamBadge";
@@ -32,12 +33,35 @@ function FollowRow({ targetType, targetId, label, detail, team }: { targetType: 
   );
 }
 
+function HideScores({ on }: { on: boolean }) {
+  return (
+    <div className={CARD}>
+      <div className="flex min-h-[60px] items-center gap-3 py-2.5">
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-bold text-white">Hide scores on Home</span>
+          <span className="block text-[13px] text-slate-400">Watching later? Scores stay covered until you tap</span>
+        </span>
+        <Switch
+          on={on}
+          onChange={() => {
+            tapHaptic();
+            setHideScores(!on);
+          }}
+          label="Hide scores on Home"
+        />
+      </div>
+    </div>
+  );
+}
+
 // What this phone gets alerts about: which clubs, and which kinds. No
 // account: it's tied to the device's own notification address.
 export default function AlertsPage() {
   const follows = useFollows();
   const [teams, setTeams] = useState<Team[] | null>(null);
   const [muted, setMuted] = useState<string[] | null>(null);
+  const [scores, setScores] = useState<string[] | null>(null);
+  const hideScores = useHideScores();
   const [error, setError] = useState<string | null>(null);
   const following = Object.keys(follows).length > 0;
   // Clubs first until one is on. Decided once, so nothing moves under a tap.
@@ -52,7 +76,10 @@ export default function AlertsPage() {
   useEffect(() => {
     const token = getStoredFcmToken();
     if (!following || !token) return;
-    api.alertChoices(token).then((r) => setMuted(r.muted)).catch(() => setError("Couldn't load your choices. Check your connection and try again."));
+    api.alertChoices(token).then((r) => {
+      setMuted(r.muted);
+      setScores(r.scores ?? []);
+    }).catch(() => setError("Couldn't load your choices. Check your connection and try again."));
   }, [following]);
 
   const flip = async (kind: string) => {
@@ -64,9 +91,26 @@ export default function AlertsPage() {
     setMuted(next);
     setError(null);
     try {
-      await api.alertChoices(token, next);
+      await api.alertChoices(token, { muted: next });
     } catch {
       setMuted(before);
+      setError("That didn't save. Check your connection and try again.");
+    }
+  };
+
+  const flipScore = async (kind: string) => {
+    const token = getStoredFcmToken();
+    if (!scores || !token) return;
+    tapHaptic();
+    const before = scores;
+    const next = scores.includes(kind) ? scores.filter((k) => k !== kind) : [...scores, kind];
+    setScores(next);
+    setError(null);
+    try {
+      await api.alertChoices(token, { scores: next });
+      markAskedAboutScores();
+    } catch {
+      setScores(before);
       setError("That didn't save. Check your connection and try again.");
     }
   };
@@ -104,8 +148,22 @@ export default function AlertsPage() {
                 </div>
               ))}
             </div>
-            {error && <p role="alert" className="mt-2 text-[13px] text-slate-300">{error}</p>}
             {!following && <p className="mt-2 text-[13px] text-slate-400">Turn on a club first.</p>}
+
+            <h2 className="section-title mt-6">Live scores</h2>
+            <p className="mb-2.5 mt-1 text-[13.5px] text-slate-400">Off until you turn them on, so a game you're saving for later isn't spoiled. For the clubs you follow.</p>
+            <div className={CARD}>
+              {SCORE_ALERT_KINDS.map((k) => (
+                <div key={k.id} className="flex min-h-[60px] items-center gap-3 py-2.5">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-bold text-white">{k.label}</span>
+                    <span className="block text-[13px] text-slate-400">{k.detail}</span>
+                  </span>
+                  <Switch on={following && scores !== null && scores.includes(k.id)} busy={following && !scores} disabled={!following} onChange={() => flipScore(k.id)} label={`${k.label} score alerts`} />
+                </div>
+              ))}
+            </div>
+            {error && <p role="alert" className="mt-2 text-[13px] text-slate-300">{error}</p>}
           </section>
 
           <section>
@@ -128,6 +186,7 @@ export default function AlertsPage() {
           </p>
         </>
       )}
+      <HideScores on={hideScores} />
     </div>
   );
 }

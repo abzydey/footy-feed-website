@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import { api, Game } from "../lib/api";
 import { MorphLink } from "../lib/morph";
+import { useHideScores } from "../lib/spoilers";
 import { useRefreshTick } from "../lib/refresh";
 import { IN_SEASON } from "../lib/season";
 import { teamColors } from "../lib/teamBadge";
@@ -63,8 +64,10 @@ function defaultIndex(games: StripGame[], now: number): number {
 
 function GameCard({ g }: { g: StripGame }) {
   const live = g.status === "LIVE";
-  const showScores = g.status !== "SCHEDULED";
+  const hidden = useHideScores();
+  const showScores = g.status !== "SCHEDULED" && !hidden;
   const leader =
+    !hidden &&
     g.status === "FULL_TIME" && g.sides[0].score != null && g.sides[1].score != null && g.sides[0].score !== g.sides[1].score
       ? g.sides[0].score > g.sides[1].score
         ? 0

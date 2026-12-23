@@ -7,8 +7,10 @@ import TeamListCard from "../components/TeamListCard";
 import LockScreenButton from "../components/LockScreenButton";
 import MatchHero from "../components/MatchHero";
 import MatchupCard from "../components/MatchupCard";
+import SharePicture from "../components/SharePicture";
 import SectionLabel from "../components/ui/SectionLabel";
 import { FeedSkeleton } from "../components/ui/Skeleton";
+import { drawResultCard } from "../lib/playerCard";
 import { useDocumentMeta, useJsonLd } from "../lib/useDocumentMeta";
 import { LISTS_DUE_MS } from "../lib/season";
 import { needsLivePolling, usePolling } from "../lib/liveGamePolling";
@@ -51,7 +53,7 @@ export default function GamePage() {
 
   // Refreshes score/clock/try-list while this game is live (or about to be)
   // — without this, a viewer sitting on the page never sees the score move,
-  // even though the API's own liveScorePoller is updating it every 2.5min.
+  // even though the API's own liveScorePoller is updating it every 30 seconds.
   usePolling(() => {
     if (id && needsLivePolling(dataRef.current?.game)) {
       api.getGame(id).then(setData).catch(() => {});
@@ -138,6 +140,11 @@ export default function GamePage() {
         <div className="force-dark empty:hidden">
           <LockScreenButton game={game} />
         </div>
+      )}
+      {finished && game.homeScore !== null && game.awayScore !== null && (
+        <SharePicture name={`fullset-${game.homeTeam.slug}-v-${game.awayTeam.slug}`} draw={(c) => drawResultCard(c, game, data.homeTries, data.awayTries)}>
+          Share the result
+        </SharePicture>
       )}
       {game.status === "SCHEDULED" && <MatchupCard game={game} />}
 

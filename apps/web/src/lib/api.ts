@@ -613,8 +613,8 @@ export const api = {
   followLive: (gameId: string, fcmToken: string, activityToken: string) =>
     request<void>(`/live-activities`, { method: "POST", body: JSON.stringify({ gameId, fcmToken, activityToken }) }),
   // Kinds of alert this device has off; pass `muted` to change them.
-  alertChoices: (fcmToken: string, muted?: string[]) =>
-    request<{ muted: string[] }>(`/follows/alerts`, { method: "POST", body: JSON.stringify({ fcmToken, muted }) }),
+  alertChoices: (fcmToken: string, change: { muted?: string[]; scores?: string[] } = {}) =>
+    request<{ muted: string[]; scores: string[] }>(`/follows/alerts`, { method: "POST", body: JSON.stringify({ fcmToken, ...change }) }),
   adminLogin: (email: string, password: string) =>
     request<{ token: string }>(`/admin/auth/login`, { method: "POST", body: JSON.stringify({ email, password }) }),
   adminListEvents: (token: string) =>

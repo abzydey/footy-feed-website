@@ -47,7 +47,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               <b className="text-white">Notifications, if you turn them on.</b> We store the push token that Apple,
-              Google or your browser gives us for your device, the teams and players you follow, the kinds of alert you switch off, and a record of
+              Google or your browser gives us for your device, the teams and players you follow, the kinds of alert you switch on or off, and a record of
               the alerts sent to it. We use these only to send the alerts you asked for.
             </li>
             <li>

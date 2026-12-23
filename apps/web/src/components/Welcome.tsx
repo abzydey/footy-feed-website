@@ -121,7 +121,7 @@ function ClubReveal({ team, from, onDone: close }: { team: MyTeam; from: Spot; o
     if (had || !alerts.following || finishing) return;
     setFinishing(true);
     const token = getStoredFcmToken();
-    (token && muted.length ? api.alertChoices(token, muted) : Promise.resolve()).catch(() => {}).finally(onDone);
+    (token && muted.length ? api.alertChoices(token, { muted }) : Promise.resolve()).catch(() => {}).finally(onDone);
   }, [alerts.following]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const busy = alerts.busy || finishing;
