@@ -1,15 +1,12 @@
-import { ReactNode, useState } from "react";
+import { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
 import { EventItem, Team, TeamListStages } from "../lib/api";
 import { STAGE_BADGE_CLASS, STAGE_LABEL, TeamListStage } from "../lib/teamListStage";
 import { usePlayerSlugs } from "../lib/playerLinks";
 import { sameTimeDayBefore } from "../lib/sydneyTime";
-import { computeChangedNames, currentSheet, NumberedPlayer, parseOmittedNames, parseTeamList } from "../lib/teamSheet";
-import { drawTeamSheet } from "../lib/playerCard";
-import SharePicture from "./SharePicture";
+import { computeChangedNames, NumberedPlayer, parseOmittedNames, parseTeamList } from "../lib/teamSheet";
 import TeamBadge from "./TeamBadge";
-import TeamField from "./TeamField";
 
 function timeAgo(iso: string) {
   const diffMs = Date.now() - new Date(iso).getTime();
@@ -187,10 +184,7 @@ export default function TeamListCard({
   stages,
   kickoffAt,
   header,
-  title,
 }: {
-  // The game, for the shared picture: "Round 1 v Titans".
-  title?: string;
   team?: Team;
   stages: TeamListStages;
   kickoffAt: string | null; // null = no expected times (World Cup — release times unknown)
@@ -208,13 +202,8 @@ export default function TeamListCard({
   const changedAt24hr = computeChangedNames(stages.INITIAL?.body, stages.TWENTY_FOUR_HOUR?.body);
   const changedAtFinal = computeChangedNames(stages.INITIAL?.body, stages.FINAL?.body);
 
-  const current = team ? currentSheet(stages) : null;
-  const [asList, setAsList] = useState(false);
-  const field = team && current && !asList;
-
   return (
     <div className="rounded-[22px] bg-surface border border-white/[.07] p-4 space-y-3">
-      <div className="flex items-center justify-between gap-3">
       {header ??
         (team && (
           <Link
@@ -225,32 +214,7 @@ export default function TeamListCard({
             {team.shortName}
           </Link>
         ))}
-        {current && (
-          <div role="radiogroup" aria-label="Show team as" className="flex shrink-0 rounded-full bg-white/[.06] p-0.5">
-            {[false, true].map((list) => (
-              <button
-                key={String(list)}
-                type="button"
-                role="radio"
-                aria-checked={asList === list}
-                onClick={() => setAsList(list)}
-                className={`rounded-full px-3 py-1 text-[12.5px] font-bold ${asList === list ? "bg-white/[.14] text-white" : "text-slate-400"}`}
-              >
-                {list ? "List" : "Field"}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-      {field && (
-        <>
-          <TeamField team={team} {...current} />
-          <SharePicture name={`fullset-${team.slug}-team`} draw={(c) => drawTeamSheet(c, team, current, title ?? "")}>
-            Share this team
-          </SharePicture>
-        </>
-      )}
-      <div className={`space-y-2 ${field ? "hidden" : ""}`}>
+      <div className="space-y-2">
         {/* omittedNames only ever applies to the INITIAL grid — it's the
             "who got cut from this original list" annotation. A 24hr/Final
             grid renders its own actual current squad, so a name appearing

@@ -1,0 +1,2939 @@
+{
+ "AJ Brimson": {
+  "main": "Centre",
+  "games": 18,
+  "also": [
+   "Fullback",
+   "Five-eighth"
+  ]
+ },
+ "Adam Christensen": {
+  "main": "Second-row",
+  "games": 17,
+  "also": []
+ },
+ "Adam Doueihi": {
+  "main": "Halfback",
+  "games": 14,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Adam Pompey": {
+  "main": "Centre",
+  "games": 16,
+  "also": []
+ },
+ "Addin Fonua-Blake": {
+  "main": "Prop",
+  "games": 20,
+  "also": []
+ },
+ "Alec MacDonald": {
+  "main": "Second-row",
+  "games": 2,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Alekolasimi Jones": {
+  "main": "Lock",
+  "games": 5,
+  "also": []
+ },
+ "Alex Conti": {
+  "main": "Halfback",
+  "games": 15,
+  "also": []
+ },
+ "Alex Johnston": {
+  "main": "Winger",
+  "games": 22,
+  "also": []
+ },
+ "Alex Seyfarth": {
+  "main": "Lock",
+  "games": 5,
+  "also": [
+   "Second-row",
+   "Prop"
+  ]
+ },
+ "Alex Twal": {
+  "main": "Lock",
+  "games": 16,
+  "also": []
+ },
+ "Ali Leiataua": {
+  "main": "Centre",
+  "games": 22,
+  "also": []
+ },
+ "Alofiana Khan-Pereira": {
+  "main": "Winger",
+  "games": 18,
+  "also": []
+ },
+ "Angus Hinchey": {
+  "main": "Lock",
+  "games": 8,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Antonio Verhoeven": {
+  "main": "Centre",
+  "games": 10,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Apa Twidle": {
+  "main": "Fullback",
+  "games": 6,
+  "also": [
+   "Halfback",
+   "Centre"
+  ]
+ },
+ "Apisai Koroisau": {
+  "main": "Hooker",
+  "games": 18,
+  "also": []
+ },
+ "Arama Hau": {
+  "main": "Second-row",
+  "games": 17,
+  "also": []
+ },
+ "Araz Nanva": {
+  "main": "Centre",
+  "games": 20,
+  "also": []
+ },
+ "Ashton Ward": {
+  "main": "Halfback",
+  "games": 13,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Asu Kepaoa": {
+  "main": "Second-row",
+  "games": 13,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Ata Mariota": {
+  "main": "Second-row",
+  "games": 6,
+  "also": [
+   "Prop"
+  ]
+ },
+ "Ativalu Lisati": {
+  "main": "Second-row",
+  "games": 10,
+  "also": []
+ },
+ "Aublix Tawha": {
+  "main": "Prop",
+  "games": 4,
+  "also": []
+ },
+ "Bailey Biondi-Odo": {
+  "main": "Halfback",
+  "games": 17,
+  "also": []
+ },
+ "Bailey Hayward": {
+  "main": "Hooker",
+  "games": 20,
+  "also": [
+   "Lock",
+   "Five-eighth"
+  ]
+ },
+ "Bailey Simonsson": {
+  "main": "Winger",
+  "games": 5,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Beau Fermor": {
+  "main": "Second-row",
+  "games": 22,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Ben Hunt": {
+  "main": "Halfback",
+  "games": 7,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Ben Talty": {
+  "main": "Prop",
+  "games": 4,
+  "also": []
+ },
+ "Ben Trbojevic": {
+  "main": "Second-row",
+  "games": 21,
+  "also": []
+ },
+ "Benaiah Ioelu": {
+  "main": "Hooker",
+  "games": 16,
+  "also": []
+ },
+ "Billy Burns": {
+  "main": "Second-row",
+  "games": 12,
+  "also": []
+ },
+ "Billy Phillips": {
+  "main": "Second-row",
+  "games": 2,
+  "also": []
+ },
+ "Billy Scott": {
+  "main": "Hooker",
+  "games": 7,
+  "also": []
+ },
+ "Billy Smith": {
+  "main": "Centre",
+  "games": 11,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Billy Walters": {
+  "main": "Hooker",
+  "games": 5,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Blaize Talagi": {
+  "main": "Five-eighth",
+  "games": 18,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Blake Hosking": {
+  "main": "Lock",
+  "games": 18,
+  "also": []
+ },
+ "Blake Mozer": {
+  "main": "Hooker",
+  "games": 2,
+  "also": []
+ },
+ "Blake Steep": {
+  "main": "Second-row",
+  "games": 5,
+  "also": []
+ },
+ "Blake Wilson": {
+  "main": "Winger",
+  "games": 10,
+  "also": []
+ },
+ "Blayke Brailey": {
+  "main": "Hooker",
+  "games": 21,
+  "also": []
+ },
+ "Bodhi Sharpley": {
+  "main": "Lock",
+  "games": 4,
+  "also": []
+ },
+ "Brad Schneider": {
+  "main": "Halfback",
+  "games": 9,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Braden Uele": {
+  "main": "Prop",
+  "games": 13,
+  "also": []
+ },
+ "Bradman Best": {
+  "main": "Centre",
+  "games": 18,
+  "also": []
+ },
+ "Braidon Burns": {
+  "main": "Winger",
+  "games": 21,
+  "also": []
+ },
+ "Brandon Smith": {
+  "main": "Hooker",
+  "games": 16,
+  "also": []
+ },
+ "Brandon Wakeham": {
+  "main": "Hooker",
+  "games": 14,
+  "also": []
+ },
+ "Braydon Trindall": {
+  "main": "Five-eighth",
+  "games": 23,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Brendan Piakura": {
+  "main": "Second-row",
+  "games": 11,
+  "also": []
+ },
+ "Brian Kelly": {
+  "main": "Winger",
+  "games": 18,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Brian Pouniu": {
+  "main": "Second-row",
+  "games": 9,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Brian To'o": {
+  "main": "Winger",
+  "games": 24,
+  "also": []
+ },
+ "Briton Nikora": {
+  "main": "Second-row",
+  "games": 18,
+  "also": []
+ },
+ "Bronson Garlick": {
+  "main": "Hooker",
+  "games": 8,
+  "also": []
+ },
+ "Bronson Xerri": {
+  "main": "Centre",
+  "games": 14,
+  "also": []
+ },
+ "Bunty Afoa": {
+  "main": "Prop",
+  "games": 6,
+  "also": []
+ },
+ "Caleb Navale": {
+  "main": "Lock",
+  "games": 1,
+  "also": []
+ },
+ "Cameron Bukowski": {
+  "main": "Hooker",
+  "games": 17,
+  "also": []
+ },
+ "Cameron Munster": {
+  "main": "Five-eighth",
+  "games": 19,
+  "also": []
+ },
+ "Cameron Murray": {
+  "main": "Lock",
+  "games": 19,
+  "also": []
+ },
+ "Campbell Graham": {
+  "main": "Winger",
+  "games": 16,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Casey McLean": {
+  "main": "Centre",
+  "games": 20,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Chanel Harris-Tavita": {
+  "main": "Five-eighth",
+  "games": 21,
+  "also": []
+ },
+ "Charlie Guymer": {
+  "main": "Second-row",
+  "games": 2,
+  "also": []
+ },
+ "Charlie Murray": {
+  "main": "Lock",
+  "games": 13,
+  "also": []
+ },
+ "Charnze Nicoll-Klokstad": {
+  "main": "Fullback",
+  "games": 6,
+  "also": [
+   "Centre",
+   "Winger"
+  ]
+ },
+ "Chevy Stewart": {
+  "main": "Fullback",
+  "games": 12,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Chris Randall": {
+  "main": "Lock",
+  "games": 15,
+  "also": [
+   "Second-row",
+   "Hooker"
+  ]
+ },
+ "Chris Vea'ila": {
+  "main": "Centre",
+  "games": 12,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Christopher Petrus": {
+  "main": "Second-row",
+  "games": 2,
+  "also": []
+ },
+ "Clayton Faulalo": {
+  "main": "Fullback",
+  "games": 5,
+  "also": [
+   "Winger",
+   "Centre",
+   "Five-eighth"
+  ]
+ },
+ "Clint Gutherson": {
+  "main": "Fullback",
+  "games": 17,
+  "also": []
+ },
+ "Coby Black": {
+  "main": "Halfback",
+  "games": 20,
+  "also": []
+ },
+ "Cody Hopwood": {
+  "main": "Prop",
+  "games": 11,
+  "also": []
+ },
+ "Cody Ramsey": {
+  "main": "Fullback",
+  "games": 7,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Cody Walker": {
+  "main": "Five-eighth",
+  "games": 23,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Coen Hess": {
+  "main": "Prop",
+  "games": 9,
+  "also": []
+ },
+ "Connelly Lemuelu": {
+  "main": "Second-row",
+  "games": 21,
+  "also": []
+ },
+ "Connor Muhleisen": {
+  "main": "Hooker",
+  "games": 4,
+  "also": []
+ },
+ "Connor Tracey": {
+  "main": "Fullback",
+  "games": 22,
+  "also": []
+ },
+ "Connor Votano": {
+  "main": "Fullback",
+  "games": 17,
+  "also": []
+ },
+ "Connor Watson": {
+  "main": "Hooker",
+  "games": 3,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Cooper Bai": {
+  "main": "Lock",
+  "games": 9,
+  "also": []
+ },
+ "Cooper Clarke": {
+  "main": "Second-row",
+  "games": 12,
+  "also": []
+ },
+ "Corey Horsburgh": {
+  "main": "Prop",
+  "games": 12,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Corey Waddell": {
+  "main": "Second-row",
+  "games": 3,
+  "also": []
+ },
+ "Cory Paix": {
+  "main": "Hooker",
+  "games": 18,
+  "also": []
+ },
+ "Cyrus Stanley-Traill": {
+  "main": "Second-row",
+  "games": 8,
+  "also": []
+ },
+ "Daine Laurie": {
+  "main": "Five-eighth",
+  "games": 3,
+  "also": [
+   "Fullback",
+   "Winger"
+  ]
+ },
+ "Dallin Watene-Zelezniak": {
+  "main": "Winger",
+  "games": 22,
+  "also": []
+ },
+ "Dane Gagai": {
+  "main": "Centre",
+  "games": 26,
+  "also": []
+ },
+ "Daniel Atkinson": {
+  "main": "Five-eighth",
+  "games": 12,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "David Fale": {
+  "main": "Winger",
+  "games": 6,
+  "also": [
+   "Centre"
+  ]
+ },
+ "David Fifita": {
+  "main": "Second-row",
+  "games": 17,
+  "also": []
+ },
+ "Davvy Moale": {
+  "main": "Prop",
+  "games": 7,
+  "also": []
+ },
+ "Dayne Jennings": {
+  "main": "Winger",
+  "games": 2,
+  "also": []
+ },
+ "De La Salle Va'a": {
+  "main": "Prop",
+  "games": 20,
+  "also": []
+ },
+ "Dean Ieremia": {
+  "main": "Winger",
+  "games": 5,
+  "also": []
+ },
+ "Deine Mariner": {
+  "main": "Winger",
+  "games": 10,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Demitric Vaimauga": {
+  "main": "Prop",
+  "games": 1,
+  "also": []
+ },
+ "Diesel Hagan": {
+  "main": "Hooker",
+  "games": 6,
+  "also": []
+ },
+ "Dom Young": {
+  "main": "Winger",
+  "games": 27,
+  "also": []
+ },
+ "Dylan Brown": {
+  "main": "Halfback",
+  "games": 15,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Dylan Edwards": {
+  "main": "Fullback",
+  "games": 23,
+  "also": []
+ },
+ "Dylan Egan": {
+  "main": "Second-row",
+  "games": 16,
+  "also": []
+ },
+ "Dylan Lucas": {
+  "main": "Second-row",
+  "games": 16,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Eddie Ieremia-Toeava": {
+  "main": "Second-row",
+  "games": 7,
+  "also": []
+ },
+ "Edward Kosi": {
+  "main": "Winger",
+  "games": 6,
+  "also": []
+ },
+ "Egan Butcher": {
+  "main": "Lock",
+  "games": 3,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Eliesa Katoa": {
+  "main": "Second-row",
+  "games": 51,
+  "also": []
+ },
+ "Elijah Rasmussen": {
+  "main": "Prop",
+  "games": 1,
+  "also": []
+ },
+ "Elijah Salesa-Leaumoana": {
+  "main": "Lock",
+  "games": 11,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Enari Tuala": {
+  "main": "Centre",
+  "games": 12,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Erin Clark": {
+  "main": "Lock",
+  "games": 26,
+  "also": []
+ },
+ "Ethan Alaia": {
+  "main": "Five-eighth",
+  "games": 11,
+  "also": [
+   "Fullback"
+  ]
+ },
+ "Ethan Bullemor": {
+  "main": "Prop",
+  "games": 3,
+  "also": []
+ },
+ "Ethan King": {
+  "main": "Fullback",
+  "games": 11,
+  "also": []
+ },
+ "Ethan Roberts": {
+  "main": "Second-row",
+  "games": 9,
+  "also": []
+ },
+ "Ethan Sanders": {
+  "main": "Halfback",
+  "games": 23,
+  "also": []
+ },
+ "Ethan Strange": {
+  "main": "Five-eighth",
+  "games": 20,
+  "also": []
+ },
+ "Euan Aitken": {
+  "main": "Second-row",
+  "games": 12,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Ezra Mam": {
+  "main": "Five-eighth",
+  "games": 19,
+  "also": []
+ },
+ "Fanafou Seve": {
+  "main": "Prop",
+  "games": 4,
+  "also": []
+ },
+ "Felise Kaufusi": {
+  "main": "Prop",
+  "games": 8,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Felix Fa'atili": {
+  "main": "Prop",
+  "games": 1,
+  "also": []
+ },
+ "Finau Latu": {
+  "main": "Prop",
+  "games": 1,
+  "also": []
+ },
+ "Fletcher Baker": {
+  "main": "Prop",
+  "games": 15,
+  "also": []
+ },
+ "Fletcher Hunt": {
+  "main": "Centre",
+  "games": 8,
+  "also": [
+   "Fullback",
+   "Winger"
+  ]
+ },
+ "Fletcher Sharpe": {
+  "main": "Five-eighth",
+  "games": 18,
+  "also": [
+   "Fullback",
+   "Winger"
+  ]
+ },
+ "Fonua Pole": {
+  "main": "Prop",
+  "games": 17,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Francis Manuleleua": {
+  "main": "Second-row",
+  "games": 13,
+  "also": []
+ },
+ "Francis Molo": {
+  "main": "Prop",
+  "games": 14,
+  "also": []
+ },
+ "Freddy Lussick": {
+  "main": "Hooker",
+  "games": 17,
+  "also": []
+ },
+ "Gabriel Satrick": {
+  "main": "Hooker",
+  "games": 13,
+  "also": []
+ },
+ "Gehamat Shibasaki": {
+  "main": "Centre",
+  "games": 13,
+  "also": []
+ },
+ "Gordon Chan Kum Tong": {
+  "main": "Hooker",
+  "games": 17,
+  "also": []
+ },
+ "Grant Anderson": {
+  "main": "Winger",
+  "games": 9,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Greg Marzhew": {
+  "main": "Winger",
+  "games": 27,
+  "also": []
+ },
+ "Griffin Neame": {
+  "main": "Prop",
+  "games": 9,
+  "also": []
+ },
+ "Haizyn Mellars": {
+  "main": "Winger",
+  "games": 18,
+  "also": []
+ },
+ "Hamish Stewart": {
+  "main": "Second-row",
+  "games": 15,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Hamiso Tabuai-Fidow": {
+  "main": "Fullback",
+  "games": 21,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Harrison Edwards": {
+  "main": "Hooker",
+  "games": 4,
+  "also": [
+   "Lock",
+   "Prop"
+  ]
+ },
+ "Harrison Graham": {
+  "main": "Hooker",
+  "games": 5,
+  "also": []
+ },
+ "Harrison Hassett": {
+  "main": "Second-row",
+  "games": 25,
+  "also": []
+ },
+ "Harry Grant": {
+  "main": "Hooker",
+  "games": 17,
+  "also": []
+ },
+ "Harry Hayes": {
+  "main": "Lock",
+  "games": 5,
+  "also": []
+ },
+ "Haumole Olakau'atu": {
+  "main": "Second-row",
+  "games": 21,
+  "also": []
+ },
+ "Hayden Buchanan": {
+  "main": "Centre",
+  "games": 8,
+  "also": []
+ },
+ "Hayden Watson": {
+  "main": "Halfback",
+  "games": 8,
+  "also": []
+ },
+ "Hayze Perham": {
+  "main": "Fullback",
+  "games": 6,
+  "also": []
+ },
+ "Heamasi Makasini": {
+  "main": "Centre",
+  "games": 10,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Heath Mason": {
+  "main": "Fullback",
+  "games": 10,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Heilum Luki": {
+  "main": "Second-row",
+  "games": 25,
+  "also": []
+ },
+ "Herbie Farnworth": {
+  "main": "Centre",
+  "games": 25,
+  "also": []
+ },
+ "Hohepa Puru": {
+  "main": "Hooker",
+  "games": 5,
+  "also": []
+ },
+ "Hudson Young": {
+  "main": "Second-row",
+  "games": 13,
+  "also": []
+ },
+ "Hugo Hart": {
+  "main": "Second-row",
+  "games": 11,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Hugo Peel": {
+  "main": "Fullback",
+  "games": 8,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Hugo Savala": {
+  "main": "Centre",
+  "games": 15,
+  "also": [
+   "Halfback",
+   "Five-eighth"
+  ]
+ },
+ "Isaah Yeo": {
+  "main": "Lock",
+  "games": 18,
+  "also": []
+ },
+ "Isaiah Iongi": {
+  "main": "Fullback",
+  "games": 13,
+  "also": []
+ },
+ "Isaiah Papali'i": {
+  "main": "Second-row",
+  "games": 24,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Isaiah Tass": {
+  "main": "Centre",
+  "games": 6,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Isaiya Katoa": {
+  "main": "Halfback",
+  "games": 22,
+  "also": []
+ },
+ "Iszac Fa'asuamaleaui": {
+  "main": "Prop",
+  "games": 7,
+  "also": []
+ },
+ "Izack Tago": {
+  "main": "Centre",
+  "games": 8,
+  "also": []
+ },
+ "J'maine Hopgood": {
+  "main": "Lock",
+  "games": 26,
+  "also": [
+   "Prop"
+  ]
+ },
+ "Jack Attard": {
+  "main": "Fullback",
+  "games": 10,
+  "also": []
+ },
+ "Jack Bostock": {
+  "main": "Centre",
+  "games": 16,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Jack Cogger": {
+  "main": "Halfback",
+  "games": 4,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Jack Cole": {
+  "main": "Five-eighth",
+  "games": 5,
+  "also": []
+ },
+ "Jack Hetherington": {
+  "main": "Prop",
+  "games": 6,
+  "also": []
+ },
+ "Jack Howarth": {
+  "main": "Centre",
+  "games": 17,
+  "also": []
+ },
+ "Jack Underhill": {
+  "main": "Prop",
+  "games": 13,
+  "also": []
+ },
+ "Jack Wighton": {
+  "main": "Centre",
+  "games": 19,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Jack Williams": {
+  "main": "Prop",
+  "games": 13,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Jackson Ford": {
+  "main": "Prop",
+  "games": 13,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Jackson Shereb": {
+  "main": "Second-row",
+  "games": 12,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Jacob Halangahu": {
+  "main": "Lock",
+  "games": 6,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Jacob Kiraz": {
+  "main": "Winger",
+  "games": 18,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Jacob Laban": {
+  "main": "Second-row",
+  "games": 21,
+  "also": []
+ },
+ "Jacob Liddle": {
+  "main": "Hooker",
+  "games": 3,
+  "also": []
+ },
+ "Jacob Preston": {
+  "main": "Second-row",
+  "games": 19,
+  "also": []
+ },
+ "Jacob Saifiti": {
+  "main": "Prop",
+  "games": 17,
+  "also": []
+ },
+ "Jacob Webster": {
+  "main": "Prop",
+  "games": 16,
+  "also": []
+ },
+ "Jaeman Salmon": {
+  "main": "Lock",
+  "games": 18,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Jahream Bula": {
+  "main": "Fullback",
+  "games": 21,
+  "also": []
+ },
+ "Jahrome Hughes": {
+  "main": "Halfback",
+  "games": 18,
+  "also": []
+ },
+ "Jaiyden Hunt": {
+  "main": "Second-row",
+  "games": 6,
+  "also": []
+ },
+ "Jake Averillo": {
+  "main": "Centre",
+  "games": 9,
+  "also": []
+ },
+ "Jake Clifford": {
+  "main": "Five-eighth",
+  "games": 17,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Jake Elliott": {
+  "main": "Five-eighth",
+  "games": 5,
+  "also": [
+   "Hooker"
+  ]
+ },
+ "Jake Simpkin": {
+  "main": "Hooker",
+  "games": 8,
+  "also": []
+ },
+ "Jake Trbojevic": {
+  "main": "Lock",
+  "games": 24,
+  "also": []
+ },
+ "Jamayne Isaako": {
+  "main": "Winger",
+  "games": 26,
+  "also": []
+ },
+ "James Fisher-Harris": {
+  "main": "Prop",
+  "games": 23,
+  "also": []
+ },
+ "James Schiller": {
+  "main": "Winger",
+  "games": 14,
+  "also": []
+ },
+ "James Tedesco": {
+  "main": "Fullback",
+  "games": 21,
+  "also": []
+ },
+ "James Walsh": {
+  "main": "Centre",
+  "games": 7,
+  "also": []
+ },
+ "Jamie Humphreys": {
+  "main": "Halfback",
+  "games": 6,
+  "also": []
+ },
+ "Jared Haywood": {
+  "main": "Hooker",
+  "games": 1,
+  "also": []
+ },
+ "Jarome Luai": {
+  "main": "Five-eighth",
+  "games": 20,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Jason Saab": {
+  "main": "Winger",
+  "games": 23,
+  "also": []
+ },
+ "Jason Salalilo": {
+  "main": "Prop",
+  "games": 2,
+  "also": []
+ },
+ "Jason Taumalolo": {
+  "main": "Prop",
+  "games": 22,
+  "also": []
+ },
+ "Javon Andrews": {
+  "main": "Five-eighth",
+  "games": 12,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Jaxen Edgar": {
+  "main": "Fullback",
+  "games": 23,
+  "also": []
+ },
+ "Jaxon Purdue": {
+  "main": "Centre",
+  "games": 17,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Jaxson Allen": {
+  "main": "Hooker",
+  "games": 3,
+  "also": []
+ },
+ "Jayden Brailey": {
+  "main": "Lock",
+  "games": 5,
+  "also": [
+   "Hooker"
+  ]
+ },
+ "Jayden Campbell": {
+  "main": "Five-eighth",
+  "games": 16,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Jayden Sullivan": {
+  "main": "Halfback",
+  "games": 6,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Jaydn Su'A": {
+  "main": "Second-row",
+  "games": 7,
+  "also": []
+ },
+ "Jaylan De Groot": {
+  "main": "Centre",
+  "games": 6,
+  "also": [
+   "Winger",
+   "Fullback"
+  ]
+ },
+ "Jed Reardon": {
+  "main": "Centre",
+  "games": 13,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Jed Stuart": {
+  "main": "Winger",
+  "games": 14,
+  "also": []
+ },
+ "Jensen Taumoepeau": {
+  "main": "Winger",
+  "games": 6,
+  "also": []
+ },
+ "Jeral Skelton": {
+  "main": "Winger",
+  "games": 11,
+  "also": []
+ },
+ "Jeremiah Nanai": {
+  "main": "Second-row",
+  "games": 8,
+  "also": []
+ },
+ "Jeremy Marshall-King": {
+  "main": "Hooker",
+  "games": 16,
+  "also": []
+ },
+ "Jermaine McEwen": {
+  "main": "Second-row",
+  "games": 24,
+  "also": []
+ },
+ "Jesse Colquhoun": {
+  "main": "Prop",
+  "games": 11,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Jesse McLean": {
+  "main": "Winger",
+  "games": 12,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Jesse Ramien": {
+  "main": "Centre",
+  "games": 14,
+  "also": []
+ },
+ "Jethro Rinakama": {
+  "main": "Winger",
+  "games": 10,
+  "also": []
+ },
+ "Jett Cleary": {
+  "main": "Halfback",
+  "games": 16,
+  "also": []
+ },
+ "Jett Liu": {
+  "main": "Prop",
+  "games": 11,
+  "also": []
+ },
+ "Jezaiah Funa-Iuta": {
+  "main": "Second-row",
+  "games": 16,
+  "also": []
+ },
+ "Joash Papalii": {
+  "main": "Fullback",
+  "games": 7,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Jock Madden": {
+  "main": "Halfback",
+  "games": 9,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Joe Chan": {
+  "main": "Second-row",
+  "games": 9,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Joe Roddy": {
+  "main": "Second-row",
+  "games": 6,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Joey Walsh": {
+  "main": "Five-eighth",
+  "games": 6,
+  "also": []
+ },
+ "John Fineanganofo": {
+  "main": "Lock",
+  "games": 10,
+  "also": []
+ },
+ "John Radel": {
+  "main": "Prop",
+  "games": 18,
+  "also": []
+ },
+ "Jojo Fifita": {
+  "main": "Centre",
+  "games": 20,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Jonah Glover": {
+  "main": "Halfback",
+  "games": 12,
+  "also": []
+ },
+ "Jonah Pezet": {
+  "main": "Five-eighth",
+  "games": 5,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Jonathan Sua": {
+  "main": "Winger",
+  "games": 5,
+  "also": []
+ },
+ "Jordan Riki": {
+  "main": "Second-row",
+  "games": 22,
+  "also": []
+ },
+ "Jordan Samrani": {
+  "main": "Centre",
+  "games": 15,
+  "also": []
+ },
+ "Joseph Manu": {
+  "main": "Centre",
+  "games": 21,
+  "also": []
+ },
+ "Joseph Tapine": {
+  "main": "Prop",
+  "games": 24,
+  "also": []
+ },
+ "Josh Addo-Carr": {
+  "main": "Winger",
+  "games": 23,
+  "also": []
+ },
+ "Josh Curran": {
+  "main": "Second-row",
+  "games": 3,
+  "also": [
+   "Prop"
+  ]
+ },
+ "Josh Feledy": {
+  "main": "Centre",
+  "games": 6,
+  "also": []
+ },
+ "Josh King": {
+  "main": "Prop",
+  "games": 24,
+  "also": []
+ },
+ "Josh Patston": {
+  "main": "Second-row",
+  "games": 4,
+  "also": []
+ },
+ "Josiah Karapani": {
+  "main": "Winger",
+  "games": 22,
+  "also": []
+ },
+ "Josiah Pahulu": {
+  "main": "Prop",
+  "games": 6,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Junior Paulo": {
+  "main": "Prop",
+  "games": 13,
+  "also": []
+ },
+ "Junior Tupou": {
+  "main": "Winger",
+  "games": 6,
+  "also": []
+ },
+ "Jye Gray": {
+  "main": "Fullback",
+  "games": 12,
+  "also": []
+ },
+ "Jye Linnane": {
+  "main": "Centre",
+  "games": 13,
+  "also": []
+ },
+ "KL Iro": {
+  "main": "Centre",
+  "games": 23,
+  "also": []
+ },
+ "Kade Reed": {
+  "main": "Halfback",
+  "games": 10,
+  "also": []
+ },
+ "Kaeo Weekes": {
+  "main": "Fullback",
+  "games": 23,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Kai Pearce-Paul": {
+  "main": "Second-row",
+  "games": 12,
+  "also": []
+ },
+ "Kaiden Lahrs": {
+  "main": "Prop",
+  "games": 12,
+  "also": []
+ },
+ "Kain Anderson": {
+  "main": "Centre",
+  "games": 11,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Kalani Leuluai-Going": {
+  "main": "Lock",
+  "games": 6,
+  "also": []
+ },
+ "Kalyn Ponga": {
+  "main": "Fullback",
+  "games": 19,
+  "also": []
+ },
+ "Kayliss Fatialofa": {
+  "main": "Second-row",
+  "games": 19,
+  "also": []
+ },
+ "Keano Kini": {
+  "main": "Fullback",
+  "games": 24,
+  "also": []
+ },
+ "Keaon Koloamatangi": {
+  "main": "Prop",
+  "games": 20,
+  "also": [
+   "Second-row",
+   "Lock"
+  ]
+ },
+ "Kelma Tuilagi": {
+  "main": "Second-row",
+  "games": 15,
+  "also": []
+ },
+ "Kit Laulilii": {
+  "main": "Prop",
+  "games": 1,
+  "also": []
+ },
+ "Kitione Kautoga": {
+  "main": "Second-row",
+  "games": 19,
+  "also": []
+ },
+ "Klese Haas": {
+  "main": "Prop",
+  "games": 8,
+  "also": [
+   "Second-row",
+   "Lock"
+  ]
+ },
+ "Kobe Hetherington": {
+  "main": "Prop",
+  "games": 10,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Kodi Nikorima": {
+  "main": "Five-eighth",
+  "games": 22,
+  "also": []
+ },
+ "Kotoni Staggs": {
+  "main": "Centre",
+  "games": 21,
+  "also": []
+ },
+ "Kulikefu Finefeuiaki": {
+  "main": "Second-row",
+  "games": 23,
+  "also": []
+ },
+ "Kurt Capewell": {
+  "main": "Second-row",
+  "games": 15,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Kurt Donoghoe": {
+  "main": "Lock",
+  "games": 12,
+  "also": [
+   "Hooker"
+  ]
+ },
+ "Kurt Mann": {
+  "main": "Hooker",
+  "games": 3,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Kurtis Morrin": {
+  "main": "Prop",
+  "games": 3,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Kyle Flanagan": {
+  "main": "Halfback",
+  "games": 17,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Kyle McCarthy": {
+  "main": "Centre",
+  "games": 20,
+  "also": []
+ },
+ "LJ Nonu": {
+  "main": "Winger",
+  "games": 8,
+  "also": []
+ },
+ "Lachlan Crouch": {
+  "main": "Prop",
+  "games": 11,
+  "also": []
+ },
+ "Lachlan Galvin": {
+  "main": "Halfback",
+  "games": 24,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Lachlan Hubner": {
+  "main": "Lock",
+  "games": 3,
+  "also": []
+ },
+ "Lachlan Ilias": {
+  "main": "Halfback",
+  "games": 6,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Latrell Mitchell": {
+  "main": "Centre",
+  "games": 11,
+  "also": [
+   "Fullback"
+  ]
+ },
+ "Latrell Siegwalt": {
+  "main": "Centre",
+  "games": 8,
+  "also": []
+ },
+ "Latu Fainu": {
+  "main": "Five-eighth",
+  "games": 2,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Lehi Hopoate": {
+  "main": "Winger",
+  "games": 21,
+  "also": [
+   "Fullback"
+  ]
+ },
+ "Leka Halasima": {
+  "main": "Second-row",
+  "games": 11,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Leo Thompson": {
+  "main": "Prop",
+  "games": 19,
+  "also": []
+ },
+ "Lewis Symonds": {
+  "main": "Lock",
+  "games": 6,
+  "also": [
+   "Prop"
+  ]
+ },
+ "Liam Henry": {
+  "main": "Prop",
+  "games": 10,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Liam Ison": {
+  "main": "Fullback",
+  "games": 19,
+  "also": []
+ },
+ "Liam Le Blanc": {
+  "main": "Lock",
+  "games": 8,
+  "also": [
+   "Second-row",
+   "Prop"
+  ]
+ },
+ "Liam Martin": {
+  "main": "Second-row",
+  "games": 18,
+  "also": []
+ },
+ "Liam Sutton": {
+  "main": "Five-eighth",
+  "games": 4,
+  "also": []
+ },
+ "Lincoln Fletcher": {
+  "main": "Halfback",
+  "games": 3,
+  "also": []
+ },
+ "Lindsay Collins": {
+  "main": "Prop",
+  "games": 16,
+  "also": []
+ },
+ "Lindsay Smith": {
+  "main": "Prop",
+  "games": 16,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Lipoi Hopoi": {
+  "main": "Prop",
+  "games": 6,
+  "also": [
+   "Second-row",
+   "Lock"
+  ]
+ },
+ "Lockyer-Azile Foliola": {
+  "main": "Hooker",
+  "games": 5,
+  "also": []
+ },
+ "Logan Spinks": {
+  "main": "Second-row",
+  "games": 21,
+  "also": []
+ },
+ "Loko Pasifiki Tonga": {
+  "main": "Prop",
+  "games": 2,
+  "also": []
+ },
+ "Lorenzo Talataina": {
+  "main": "Five-eighth",
+  "games": 21,
+  "also": []
+ },
+ "Luca Moretti": {
+  "main": "Prop",
+  "games": 13,
+  "also": [
+   "Second-row",
+   "Lock"
+  ]
+ },
+ "Luke Brooks": {
+  "main": "Five-eighth",
+  "games": 15,
+  "also": []
+ },
+ "Luke Garner": {
+  "main": "Second-row",
+  "games": 6,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Luke Hanson": {
+  "main": "Five-eighth",
+  "games": 16,
+  "also": []
+ },
+ "Luke Laulilii": {
+  "main": "Winger",
+  "games": 9,
+  "also": []
+ },
+ "Luke Metcalf": {
+  "main": "Five-eighth",
+  "games": 2,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Luke Sommerton": {
+  "main": "Hooker",
+  "games": 15,
+  "also": []
+ },
+ "Luron Patea": {
+  "main": "Prop",
+  "games": 11,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Lyhkan King-Togia": {
+  "main": "Five-eighth",
+  "games": 8,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Malachi Smith": {
+  "main": "Lock",
+  "games": 15,
+  "also": []
+ },
+ "Manaia Waitere": {
+  "main": "Centre",
+  "games": 5,
+  "also": [
+   "Winger",
+   "Fullback"
+  ]
+ },
+ "Marata Niukore": {
+  "main": "Second-row",
+  "games": 8,
+  "also": [
+   "Prop"
+  ]
+ },
+ "Mark Tuialii": {
+  "main": "Centre",
+  "games": 16,
+  "also": []
+ },
+ "Mason Barber": {
+  "main": "Fullback",
+  "games": 11,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Mason Kira": {
+  "main": "Second-row",
+  "games": 5,
+  "also": [
+   "Prop"
+  ]
+ },
+ "Mat Croker": {
+  "main": "Lock",
+  "games": 28,
+  "also": []
+ },
+ "Matt Burton": {
+  "main": "Five-eighth",
+  "games": 13,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Matt Doorey": {
+  "main": "Second-row",
+  "games": 1,
+  "also": []
+ },
+ "Matthew Humphries": {
+  "main": "Halfback",
+  "games": 6,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Matthew Hunter": {
+  "main": "Halfback",
+  "games": 23,
+  "also": []
+ },
+ "Matthew Timoko": {
+  "main": "Centre",
+  "games": 18,
+  "also": []
+ },
+ "Matthew Watts": {
+  "main": "Prop",
+  "games": 1,
+  "also": []
+ },
+ "Matty Nicholson": {
+  "main": "Second-row",
+  "games": 5,
+  "also": []
+ },
+ "Mavrik Geyer": {
+  "main": "Prop",
+  "games": 9,
+  "also": [
+   "Lock",
+   "Second-row"
+  ]
+ },
+ "Mawene Hiroti": {
+  "main": "Centre",
+  "games": 9,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Max Feagai": {
+  "main": "Centre",
+  "games": 14,
+  "also": []
+ },
+ "Max King": {
+  "main": "Prop",
+  "games": 20,
+  "also": []
+ },
+ "Max Plath": {
+  "main": "Hooker",
+  "games": 9,
+  "also": [
+   "Lock",
+   "Second-row"
+  ]
+ },
+ "Michael Gabrael": {
+  "main": "Centre",
+  "games": 14,
+  "also": []
+ },
+ "Mitch Barnett": {
+  "main": "Prop",
+  "games": 13,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Mitch Kenny": {
+  "main": "Hooker",
+  "games": 9,
+  "also": []
+ },
+ "Mitchell Moses": {
+  "main": "Halfback",
+  "games": 19,
+  "also": []
+ },
+ "Mitchell Woods": {
+  "main": "Halfback",
+  "games": 1,
+  "also": []
+ },
+ "Moeaki Fotuaika": {
+  "main": "Prop",
+  "games": 16,
+  "also": []
+ },
+ "Morgan Knowles": {
+  "main": "Lock",
+  "games": 25,
+  "also": []
+ },
+ "Morgan Smithies": {
+  "main": "Lock",
+  "games": 7,
+  "also": []
+ },
+ "Moses Leo": {
+  "main": "Winger",
+  "games": 13,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Moses Leota": {
+  "main": "Prop",
+  "games": 26,
+  "also": []
+ },
+ "Moses Suli": {
+  "main": "Centre",
+  "games": 15,
+  "also": []
+ },
+ "Myles Martin": {
+  "main": "Lock",
+  "games": 3,
+  "also": []
+ },
+ "Nat Butcher": {
+  "main": "Second-row",
+  "games": 6,
+  "also": [
+   "Prop",
+   "Lock"
+  ]
+ },
+ "Nathan Cleary": {
+  "main": "Halfback",
+  "games": 22,
+  "also": []
+ },
+ "Naufahu Whyte": {
+  "main": "Prop",
+  "games": 27,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Navren Willett": {
+  "main": "Winger",
+  "games": 16,
+  "also": []
+ },
+ "Nicho Hynes": {
+  "main": "Halfback",
+  "games": 11,
+  "also": []
+ },
+ "Nick Meaney": {
+  "main": "Centre",
+  "games": 15,
+  "also": []
+ },
+ "Nick Tsougranis": {
+  "main": "Centre",
+  "games": 8,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Niwhai Puru": {
+  "main": "Halfback",
+  "games": 4,
+  "also": []
+ },
+ "Nixon Putt": {
+  "main": "Second-row",
+  "games": 18,
+  "also": []
+ },
+ "Noah Martin": {
+  "main": "Second-row",
+  "games": 9,
+  "also": []
+ },
+ "Oliver Burton": {
+  "main": "Centre",
+  "games": 1,
+  "also": []
+ },
+ "Oliver Pascoe": {
+  "main": "Hooker",
+  "games": 14,
+  "also": []
+ },
+ "Onitoni Large": {
+  "main": "Five-eighth",
+  "games": 10,
+  "also": []
+ },
+ "Oregon Kaufusi": {
+  "main": "Prop",
+  "games": 4,
+  "also": []
+ },
+ "Oryn Keeley": {
+  "main": "Second-row",
+  "games": 9,
+  "also": []
+ },
+ "Owen Pattie": {
+  "main": "Hooker",
+  "games": 9,
+  "also": []
+ },
+ "Pasami Saulo": {
+  "main": "Prop",
+  "games": 3,
+  "also": []
+ },
+ "Patrick Carrigan": {
+  "main": "Lock",
+  "games": 18,
+  "also": [
+   "Prop"
+  ]
+ },
+ "Patrick Herbert": {
+  "main": "Centre",
+  "games": 11,
+  "also": []
+ },
+ "Patrick Moimoi": {
+  "main": "Centre",
+  "games": 18,
+  "also": []
+ },
+ "Paul Alamoti": {
+  "main": "Centre",
+  "games": 18,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Payne Haas": {
+  "main": "Prop",
+  "games": 17,
+  "also": []
+ },
+ "Peter Hola": {
+  "main": "Prop",
+  "games": 14,
+  "also": []
+ },
+ "Peter Mamouzelos": {
+  "main": "Hooker",
+  "games": 12,
+  "also": []
+ },
+ "Phillip Coates": {
+  "main": "Winger",
+  "games": 12,
+  "also": []
+ },
+ "Phillip Sami": {
+  "main": "Winger",
+  "games": 24,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Phoenix Crossland": {
+  "main": "Hooker",
+  "games": 25,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Preston Conn": {
+  "main": "Second-row",
+  "games": 19,
+  "also": []
+ },
+ "Preston Riki": {
+  "main": "Prop",
+  "games": 8,
+  "also": []
+ },
+ "Reece Foley": {
+  "main": "Five-eighth",
+  "games": 17,
+  "also": []
+ },
+ "Reece Robson": {
+  "main": "Hooker",
+  "games": 22,
+  "also": []
+ },
+ "Reece Walsh": {
+  "main": "Fullback",
+  "games": 16,
+  "also": []
+ },
+ "Reed Mahoney": {
+  "main": "Hooker",
+  "games": 22,
+  "also": []
+ },
+ "Reuben Cotter": {
+  "main": "Lock",
+  "games": 22,
+  "also": []
+ },
+ "Reuben Garrick": {
+  "main": "Centre",
+  "games": 23,
+  "also": []
+ },
+ "Rex Bassingthwaighte": {
+  "main": "Fullback",
+  "games": 8,
+  "also": []
+ },
+ "Richard Penisini": {
+  "main": "Winger",
+  "games": 2,
+  "also": []
+ },
+ "Riley Jones": {
+  "main": "Centre",
+  "games": 17,
+  "also": []
+ },
+ "Riley Pollard": {
+  "main": "Halfback",
+  "games": 12,
+  "also": [
+   "Five-eighth",
+   "Hooker"
+  ]
+ },
+ "Riley Price": {
+  "main": "Prop",
+  "games": 16,
+  "also": []
+ },
+ "Robert Derby": {
+  "main": "Winger",
+  "games": 15,
+  "also": []
+ },
+ "Robert Toia": {
+  "main": "Centre",
+  "games": 24,
+  "also": []
+ },
+ "Rocco Berry": {
+  "main": "Centre",
+  "games": 6,
+  "also": []
+ },
+ "Roman Tuaimau": {
+  "main": "Second-row",
+  "games": 12,
+  "also": []
+ },
+ "Ronald Philitoga": {
+  "main": "Winger",
+  "games": 19,
+  "also": []
+ },
+ "Ronald Volkman": {
+  "main": "Five-eighth",
+  "games": 16,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Ronaldo Mulitalo": {
+  "main": "Winger",
+  "games": 17,
+  "also": []
+ },
+ "Royce Hunt": {
+  "main": "Prop",
+  "games": 7,
+  "also": []
+ },
+ "Ryan Couchman": {
+  "main": "Lock",
+  "games": 14,
+  "also": []
+ },
+ "Ryda Talagi": {
+  "main": "Prop",
+  "games": 6,
+  "also": []
+ },
+ "Ryley Smith": {
+  "main": "Hooker",
+  "games": 10,
+  "also": []
+ },
+ "Salesi Foketi": {
+  "main": "Second-row",
+  "games": 9,
+  "also": [
+   "Lock",
+   "Prop"
+  ]
+ },
+ "Sam Hughes": {
+  "main": "Prop",
+  "games": 8,
+  "also": []
+ },
+ "Sam Hyne": {
+  "main": "Prop",
+  "games": 5,
+  "also": []
+ },
+ "Sam McIntyre": {
+  "main": "Second-row",
+  "games": 10,
+  "also": [
+   "Prop",
+   "Lock"
+  ]
+ },
+ "Sam Stonestreet": {
+  "main": "Winger",
+  "games": 12,
+  "also": []
+ },
+ "Sam Tuivaiti": {
+  "main": "Prop",
+  "games": 6,
+  "also": []
+ },
+ "Sam Verrills": {
+  "main": "Hooker",
+  "games": 9,
+  "also": []
+ },
+ "Sam Walker": {
+  "main": "Halfback",
+  "games": 23,
+  "also": []
+ },
+ "Samuel Healey": {
+  "main": "Hooker",
+  "games": 4,
+  "also": []
+ },
+ "Samuela Fainu": {
+  "main": "Second-row",
+  "games": 16,
+  "also": []
+ },
+ "Sandon Smith": {
+  "main": "Halfback",
+  "games": 13,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Savelio Tamale": {
+  "main": "Winger",
+  "games": 13,
+  "also": []
+ },
+ "Saxon Pryke": {
+  "main": "Lock",
+  "games": 4,
+  "also": []
+ },
+ "Scott Drinkwater": {
+  "main": "Fullback",
+  "games": 25,
+  "also": []
+ },
+ "Scott Sorensen": {
+  "main": "Second-row",
+  "games": 2,
+  "also": []
+ },
+ "Sean Keppie": {
+  "main": "Prop",
+  "games": 6,
+  "also": []
+ },
+ "Sean O'Sullivan": {
+  "main": "Five-eighth",
+  "games": 7,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Sean Russell": {
+  "main": "Centre",
+  "games": 14,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Sebastian Kris": {
+  "main": "Centre",
+  "games": 12,
+  "also": []
+ },
+ "Sebastian Su'a": {
+  "main": "Prop",
+  "games": 13,
+  "also": []
+ },
+ "Selwyn Cobbo": {
+  "main": "Winger",
+  "games": 19,
+  "also": [
+   "Centre",
+   "Fullback"
+  ]
+ },
+ "Setu Tu": {
+  "main": "Winger",
+  "games": 17,
+  "also": []
+ },
+ "Shaun Packer": {
+  "main": "Hooker",
+  "games": 10,
+  "also": []
+ },
+ "Shawn Blore": {
+  "main": "Second-row",
+  "games": 8,
+  "also": []
+ },
+ "Siale Faeamani": {
+  "main": "Winger",
+  "games": 5,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Simi Sasagi": {
+  "main": "Centre",
+  "games": 14,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Simione Laiafi": {
+  "main": "Prop",
+  "games": 10,
+  "also": []
+ },
+ "Sione Fainu": {
+  "main": "Second-row",
+  "games": 10,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Sione Finau": {
+  "main": "Winger",
+  "games": 19,
+  "also": []
+ },
+ "Sione Fonua": {
+  "main": "Centre",
+  "games": 12,
+  "also": []
+ },
+ "Sione Katoa": {
+  "main": "Winger",
+  "games": 20,
+  "also": []
+ },
+ "Siosifa Talakai": {
+  "main": "Centre",
+  "games": 3,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Sitili Tupouniua": {
+  "main": "Second-row",
+  "games": 6,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Siua Wong": {
+  "main": "Second-row",
+  "games": 26,
+  "also": []
+ },
+ "Siulagi Tuimalata-Brown": {
+  "main": "Winger",
+  "games": 10,
+  "also": []
+ },
+ "Solomone Saukuru": {
+  "main": "Centre",
+  "games": 4,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Soni Luke": {
+  "main": "Hooker",
+  "games": 3,
+  "also": []
+ },
+ "Sosaia Alatini": {
+  "main": "Centre",
+  "games": 14,
+  "also": []
+ },
+ "Spencer Leniu": {
+  "main": "Prop",
+  "games": 9,
+  "also": []
+ },
+ "Stanley Huen": {
+  "main": "Second-row",
+  "games": 5,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Starford To'a": {
+  "main": "Centre",
+  "games": 7,
+  "also": []
+ },
+ "Stefano Utoikamanu": {
+  "main": "Prop",
+  "games": 24,
+  "also": []
+ },
+ "Stephen Crichton": {
+  "main": "Centre",
+  "games": 11,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Sua Fa'alogo": {
+  "main": "Fullback",
+  "games": 24,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Sunia Turuva": {
+  "main": "Winger",
+  "games": 13,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Sunny Kama": {
+  "main": "Centre",
+  "games": 11,
+  "also": []
+ },
+ "Taane Milne": {
+  "main": "Centre",
+  "games": 14,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Taine Tuaupiki": {
+  "main": "Fullback",
+  "games": 20,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Talanoa Penitani": {
+  "main": "Centre",
+  "games": 2,
+  "also": []
+ },
+ "Tallis Duncan": {
+  "main": "Second-row",
+  "games": 11,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Tallyn Da Silva": {
+  "main": "Hooker",
+  "games": 10,
+  "also": []
+ },
+ "Tanah Boyd": {
+  "main": "Halfback",
+  "games": 10,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Taniela Paseka": {
+  "main": "Prop",
+  "games": 20,
+  "also": []
+ },
+ "Tanner Stowers-Smith": {
+  "main": "Prop",
+  "games": 3,
+  "also": []
+ },
+ "Taylan May": {
+  "main": "Centre",
+  "games": 9,
+  "also": []
+ },
+ "Taylor Losalu": {
+  "main": "Prop",
+  "games": 17,
+  "also": []
+ },
+ "Te Maire Martin": {
+  "main": "Halfback",
+  "games": 12,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Teancum Brown": {
+  "main": "Prop",
+  "games": 9,
+  "also": []
+ },
+ "Teig Wilton": {
+  "main": "Second-row",
+  "games": 22,
+  "also": []
+ },
+ "Terrell May": {
+  "main": "Prop",
+  "games": 22,
+  "also": []
+ },
+ "Tevita Naufahu": {
+  "main": "Winger",
+  "games": 7,
+  "also": []
+ },
+ "Tevita Tatola": {
+  "main": "Prop",
+  "games": 23,
+  "also": []
+ },
+ "Thomas Cant": {
+  "main": "Second-row",
+  "games": 3,
+  "also": []
+ },
+ "Thomas Fletcher": {
+  "main": "Second-row",
+  "games": 13,
+  "also": []
+ },
+ "Thomas Hazelton": {
+  "main": "Prop",
+  "games": 6,
+  "also": []
+ },
+ "Thomas Jenkins": {
+  "main": "Winger",
+  "games": 25,
+  "also": []
+ },
+ "Thomas Mikaele": {
+  "main": "Prop",
+  "games": 8,
+  "also": []
+ },
+ "Tino Fa'asuamaleaui": {
+  "main": "Prop",
+  "games": 21,
+  "also": [
+   "Lock"
+  ]
+ },
+ "Toby Couchman": {
+  "main": "Prop",
+  "games": 20,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Toby Rodwell": {
+  "main": "Halfback",
+  "games": 20,
+  "also": []
+ },
+ "Toby Rudolf": {
+  "main": "Prop",
+  "games": 11,
+  "also": []
+ },
+ "Toby Sexton": {
+  "main": "Halfback",
+  "games": 32,
+  "also": []
+ },
+ "Toby Winter": {
+  "main": "Centre",
+  "games": 10,
+  "also": []
+ },
+ "Tolutau Koula": {
+  "main": "Centre",
+  "games": 15,
+  "also": [
+   "Fullback"
+  ]
+ },
+ "Tom Ale": {
+  "main": "Prop",
+  "games": 19,
+  "also": []
+ },
+ "Tom Chester": {
+  "main": "Centre",
+  "games": 24,
+  "also": []
+ },
+ "Tom Dearden": {
+  "main": "Halfback",
+  "games": 14,
+  "also": [
+   "Five-eighth"
+  ]
+ },
+ "Tom Duffy": {
+  "main": "Five-eighth",
+  "games": 4,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Tom Gilbert": {
+  "main": "Prop",
+  "games": 12,
+  "also": [
+   "Lock",
+   "Second-row"
+  ]
+ },
+ "Tom Trbojevic": {
+  "main": "Fullback",
+  "games": 14,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Tommy Talau": {
+  "main": "Winger",
+  "games": 3,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Toni Mataele": {
+  "main": "Prop",
+  "games": 11,
+  "also": []
+ },
+ "Tony Francis": {
+  "main": "Centre",
+  "games": 11,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Tony Sukkar": {
+  "main": "Second-row",
+  "games": 7,
+  "also": []
+ },
+ "Trai Fuller": {
+  "main": "Fullback",
+  "games": 5,
+  "also": []
+ },
+ "Trent Loiero": {
+  "main": "Lock",
+  "games": 20,
+  "also": []
+ },
+ "Trent Toelau": {
+  "main": "Hooker",
+  "games": 6,
+  "also": []
+ },
+ "Trey Mooney": {
+  "main": "Prop",
+  "games": 21,
+  "also": []
+ },
+ "Tuku Hau Tapuha": {
+  "main": "Prop",
+  "games": 16,
+  "also": []
+ },
+ "Tyran Wishart": {
+  "main": "Five-eighth",
+  "games": 4,
+  "also": [
+   "Halfback"
+  ]
+ },
+ "Tyreece Tait": {
+  "main": "Winger",
+  "games": 6,
+  "also": []
+ },
+ "Tyrone Munro": {
+  "main": "Winger",
+  "games": 14,
+  "also": []
+ },
+ "Tyson Frizell": {
+  "main": "Prop",
+  "games": 5,
+  "also": [
+   "Second-row",
+   "Lock"
+  ]
+ },
+ "Tyson Smoothy": {
+  "main": "Hooker",
+  "games": 2,
+  "also": []
+ },
+ "Va'a Semu": {
+  "main": "Prop",
+  "games": 9,
+  "also": []
+ },
+ "Valentine Holmes": {
+  "main": "Centre",
+  "games": 24,
+  "also": []
+ },
+ "Vena Patuki-Case": {
+  "main": "Prop",
+  "games": 17,
+  "also": []
+ },
+ "Victor Radley": {
+  "main": "Lock",
+  "games": 20,
+  "also": [
+   "Second-row"
+  ]
+ },
+ "Viliame Kikau": {
+  "main": "Second-row",
+  "games": 14,
+  "also": []
+ },
+ "Wayde Egan": {
+  "main": "Hooker",
+  "games": 25,
+  "also": []
+ },
+ "Will Kennedy": {
+  "main": "Fullback",
+  "games": 26,
+  "also": []
+ },
+ "Will Penisini": {
+  "main": "Centre",
+  "games": 12,
+  "also": []
+ },
+ "Will Warbrick": {
+  "main": "Winger",
+  "games": 18,
+  "also": []
+ },
+ "Wilson De Courcey": {
+  "main": "Centre",
+  "games": 15,
+  "also": [
+   "Winger"
+  ]
+ },
+ "Xavier Coates": {
+  "main": "Winger",
+  "games": 38,
+  "also": []
+ },
+ "Xavier Kerrisk": {
+  "main": "Hooker",
+  "games": 3,
+  "also": []
+ },
+ "Xavier Savage": {
+  "main": "Winger",
+  "games": 19,
+  "also": []
+ },
+ "Xavier Willison": {
+  "main": "Prop",
+  "games": 9,
+  "also": [
+   "Second-row",
+   "Lock"
+  ]
+ },
+ "Zac Garton": {
+  "main": "Lock",
+  "games": 3,
+  "also": []
+ },
+ "Zac Hosking": {
+  "main": "Second-row",
+  "games": 14,
+  "also": []
+ },
+ "Zac Laybutt": {
+  "main": "Winger",
+  "games": 10,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Zac Lomax": {
+  "main": "Winger",
+  "games": 33,
+  "also": [
+   "Centre"
+  ]
+ },
+ "Zakauri Clarke": {
+  "main": "Second-row",
+  "games": 23,
+  "also": []
+ },
+ "Zane Harrison": {
+  "main": "Halfback",
+  "games": 11,
+  "also": []
+ }
+}

@@ -294,6 +294,21 @@ player("Myles Martin")["seasons"][2027]["list"] = None
 # 2026 development deal and missing from the 2027 source lists. List not stated.
 put("Bunty Afoa", 2027, "wests-tigers", "TOP_30"); player("Bunty Afoa")["position"] = player("Bunty Afoa")["position"] or "Prop"
 
+# Official starting positions from NRL.com's 2024-26 match centres (NRL, NSW Cup
+# and Queensland Cup), collected 23 Dec 2026: most-started position, and others
+# he's started in regularly. Enough NRL or Cup starts (5+) also corrects an
+# older position; the Bears' positions are the club's own, so they stay.
+NRLPOS = {key(n): v for n, v in json.load(open(f"{ROOT}/docs/research/positions-nrl-2026.json")).items()}
+for k, p in P.items():
+    o = next((NRLPOS[key(nm)] for nm in [p["name"], *p["aliases"]] if key(nm) in NRLPOS), None)
+    if not o: continue
+    now = (p["position"] or "").split("/")
+    if not p["position"] or (o["games"] >= 5 and o["main"] not in now and p["name"] not in BEARS_POS): p["position"] = o["main"]
+    p["also"] = [q for q in [o["main"], *o["also"]] if q not in p["position"].split("/")]
+# Super League players arriving or back in the NRL.
+for n, pos in (("Adam Clune", "Halfback"), ("Matty Lees", "Prop"), ("Owen Trout", "Prop")):
+    if key(n) in P: player(n)["position"] = player(n)["position"] or pos
+
 # Owner's position rulings (override the team lists)
 for n, pos in {"Jarome Luai": "Five-eighth", "Jack Bostock": "Centre/Winger", "Sean O'Sullivan": "Halfback/Five-eighth"}.items(): player(n)["position"] = pos
 
@@ -338,7 +353,7 @@ for k, p in P.items():
     s = slugify(p["name"]); slugs[s]+=1
     if slugs[s] > 1:
         first = min(p["seasons"]); s = f"{s}-{p['seasons'][first]['team']}"
-    out.append({"name":p["name"],"slug":s,"aliases":sorted(p["aliases"]-{p["name"]}),"position":p["position"],
+    out.append({"name":p["name"],"slug":s,"aliases":sorted(p["aliases"]-{p["name"]}),"position":p["position"], **({"otherPositions": o} if (o := [q for q in p.get("also", []) if q not in (p["position"] or "").split("/")]) else {}),
                 "seasons":[{"season":y,**{kk:vv for kk,vv in v.items() if vv not in (None,False) or kk=="list"}} for y,v in sorted(p["seasons"].items())]})
 json.dump(out, open(f"{ROOT}/docs/research/squads-seed.json","w"), indent=1, ensure_ascii=False)
 

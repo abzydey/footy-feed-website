@@ -307,10 +307,13 @@ the pages stay under More as a record. The notes below are for reference.
   confirmed deal's poster: tapping a confirmed deal opens it (reported deals
   and departures still open the player page).
 - Match day (`MatchDay.tsx`): Home leads with your club's game that day. Team
-  lists show on a field (`TeamField.tsx`, spots in `lib/field.ts`).
+  lists always show as lists, never on a field (owner, 23 Dec 2026); the field
+  (`TeamField.tsx`, spots in `lib/field.ts`) is only for /best-19.
 - Pick your best 19 (`/best-19`, `/best-19/<club|nrl|nsw|qld>`, `lib/best19.ts`):
   picks are saved on the device; `?t=` in the link carries a side to a mate.
   Players come from `/api/players/list` (the squads); the Chiefs' are 2028's.
+  Positions: `docs/research/positions-nrl-2026.json` (official NRL.com starting
+  positions, NRL and state Cups), applied by build_squads.py.
 - Score alerts are off until a fan says yes (owner, 23 Dec 2026: don't spoil a
   game they're watching later). `Subscriber.scoreAlerts`, sent by
   `apps/api/src/lib/scoreAlerts.ts` from the live score poller (every 30

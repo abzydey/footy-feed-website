@@ -320,7 +320,7 @@ function PlayerList({ slot, picks, pool, teams, loaded, onPick, onClear, onClose
   const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f'\u2019-]/g, "").toLowerCase();
   const wanted = plain(q.trim());
   const rank = (p: PickPlayer) => {
-    const fit = fitOf(slot, p.position);
+    const fit = fitOf(slot, p);
     return fit < 0 ? 9 : fit;
   };
   const found = pool.filter((p) => !wanted || plain(p.name).includes(wanted)).sort((a, b) => rank(a) - rank(b) || surnameOf(a.name).localeCompare(surnameOf(b.name)));
@@ -383,7 +383,7 @@ function PlayerList({ slot, picks, pool, teams, loaded, onPick, onClear, onClose
                         {club && <TeamBadge team={club} size="sm" />}
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-[15.5px] font-semibold text-white">{p.name}</span>
-                          {(club || p.position) && <span className="block truncate text-[13px] text-slate-400">{[p.position, club?.shortName].filter(Boolean).join(" · ")}</span>}
+                          {(club || p.position) && <span className="block truncate text-[13px] text-slate-400">{[[p.position, ...(p.otherPositions ?? [])].filter(Boolean).join(", "), club?.shortName].filter(Boolean).join(" · ")}</span>}
                         </span>
                         {at >= 0 && <span className="shrink-0 text-[13px] font-bold text-brand-violet">{at === slot ? "Picked" : `Wearing ${at + 1}`}</span>}
                       </button>

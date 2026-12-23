@@ -930,6 +930,8 @@ model SquadPlayer {
   // Other spellings ("William Kennedy" for Will Kennedy) so search finds them.
   aliases   String[]
   position  String?
+  // Where else he's started regularly, for /best-19.
+  otherPositions String[] @default([])
   note      String?
   seasons   SquadSeason[]
   createdAt DateTime      @default(now())

@@ -7,6 +7,7 @@ export interface PickPlayer {
   name: string;
   slug: string;
   position: string | null;
+  otherPositions?: string[]; // where else he's started regularly
   club: string | null; // next season
   nextClub: string | null; // the season after
 }
@@ -41,11 +42,13 @@ const FIT: string[][] = [
 ];
 export const slotName = (i: number) => FIT[i]?.[0] ?? "Bench";
 // 0 is the natural position; -1 is out of position or not known.
-export function fitOf(i: number, position: string | null): number {
+export function fitOf(i: number, p: PickPlayer): number {
   if (i >= 13) return 0;
-  // "Centre/Winger" counts as either.
-  const fits = (position ?? "").split("/").map((p) => FIT[i].indexOf(p)).filter((n) => n >= 0);
-  return fits.length ? Math.min(...fits) : -1;
+  const own = (p.position ?? "").split("/"); // "Centre/Winger" counts as either
+  if (own.includes(FIT[i][0])) return 0;
+  if (p.otherPositions?.includes(FIT[i][0])) return 1;
+  const near = [...own, ...(p.otherPositions ?? [])].map((q) => FIT[i].indexOf(q)).filter((n) => n >= 0);
+  return near.length ? 1 + Math.min(...near) : -1;
 }
 
 export type Picks = (string | null)[]; // player slugs, jersey 1 first

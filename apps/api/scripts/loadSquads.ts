@@ -8,7 +8,7 @@ import { randomUUID } from "crypto";
 import { prisma } from "../src/lib/prisma";
 
 type SeedSeason = { season: number; team: string; list?: "TOP_30" | "DEVELOPMENT" | null; salary?: number; reported?: boolean; note?: string };
-type SeedPlayer = { name: string; slug: string; aliases: string[]; position: string | null; note?: string; seasons: SeedSeason[] };
+type SeedPlayer = { name: string; slug: string; aliases: string[]; position: string | null; otherPositions?: string[]; note?: string; seasons: SeedSeason[] };
 
 async function main() {
   const file = process.argv[2] ?? path.join(__dirname, "../../../docs/research/squads-seed.json");
@@ -16,7 +16,7 @@ async function main() {
   const teams = await prisma.team.findMany({ select: { id: true, slug: true } });
   const teamId = Object.fromEntries(teams.map((t) => [t.slug, t.id]));
 
-  const players = seed.map((p) => ({ id: randomUUID(), name: p.name, slug: p.slug, aliases: p.aliases, position: p.position, note: p.note ?? null }));
+  const players = seed.map((p) => ({ id: randomUUID(), name: p.name, slug: p.slug, aliases: p.aliases, position: p.position, otherPositions: p.otherPositions ?? [], note: p.note ?? null }));
   const seasons = seed.flatMap((p, i) =>
     p.seasons.map((s) => {
       if (!teamId[s.team]) throw new Error(`Unknown team ${s.team} for ${p.name}`);
