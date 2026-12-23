@@ -309,6 +309,11 @@ the pages stay under More as a record. The notes below are for reference.
   its FS square (`ClubLogo`; owner asked, 23 Dec 2026): the logo file itself is
   never changed, and posts, pictures and sharing keep the plain logo. After changing a club's
   accent run `npx tsx scripts/check-club-theme.mjs` (contrast).
+- Eels blue is `#043674`, taken from their logo (owner, 24 Dec 2026). A club's
+  main colour lives in the database (`Team.primaryColor`), `clubTheme.ts`,
+  `brand/post-maker/clubs.json` (then the Post Maker) and `FullSetWidget.swift`;
+  after changing it, run `npx tsx scripts/app-icon-choices.mjs`. Posters use
+  `posterColors` in `teamBadge.ts` so no two clubs' look the same.
 - `/welcome` picks the club; the app opens on it once, and on iPhone its last
   step offers the club's app icon (Apple requires the fan to choose it). `/signings/:id` is a
   confirmed deal's poster: tapping a confirmed deal opens it (reported deals

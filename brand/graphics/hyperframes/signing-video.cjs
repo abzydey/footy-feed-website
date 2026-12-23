@@ -61,10 +61,12 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
   await b.close();
   const size = Math.floor(Math.min(230, (925 / w100) * 100));
 
+  // Clubs whose poster differs from their badge: same as POSTER in apps/web/src/lib/teamBadge.ts.
+  const POSTER = { titans: ["#1FB6F2", "#0A2C66", "#FFD02F"], cowboys: ["#082C5F", "#D5DAE1", "#FFDD02"] };
   const club = (team, cls) => {
     const c = clubs.find((x) => x.slug === team.slug);
     if (!c) throw new Error(`${team.slug} isn't in brand/post-maker/clubs.json`);
-    const [c1, c2 = c1, c3 = c2] = c.slug === "titans" ? ["#1FB6F2", "#0A2C66", "#FFD02F"] : c.colors; // the Titans as in lib/teamBadge.ts posterColors
+    const [c1, c2 = c1, c3 = c2] = POSTER[c.slug] ?? c.colors;
     return `<div class="club" id="${cls}" style="background:${c1}"><i class="band b1" style="background:${c2}"></i><i class="band b2" style="background:${c3}"></i><i class="across"></i><i class="up"></i></div>`;
   };
 

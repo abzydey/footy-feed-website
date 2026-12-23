@@ -272,9 +272,11 @@ export function teamColors(team: { slug: string; primaryColor: string | null }):
 }
 
 // A club's colours for its poster background: the ground, the wide band, the
-// thin band. Same as its badge, except the Titans, whose blue and gold looked
-// just like the Eels' (owner, 24 Dec 2026): sky blue with a navy band.
+// thin band. Same as its badge, except where two clubs came out alike (owner,
+// 24 Dec 2026). Blue with a wide gold band is the Eels'; the Titans are sky
+// blue with a navy band, the Cowboys navy with a silver one.
 const POSTER: Record<string, string[]> = {
+  cowboys: ["#082C5F", "#D5DAE1", "#FFDD02"],
   titans: ["#1FB6F2", "#0A2C66", "#FFD02F"],
 };
 export function posterColors(team: { slug: string; primaryColor: string | null }): string[] {

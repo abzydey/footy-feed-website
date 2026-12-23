@@ -47,7 +47,7 @@ enum Club: String, AppEnum, CaseIterable {
         case .knights: return (0x0254A6, 0xEE3524, 0xEE3524)
         case .cowboys: return (0x082C5F, 0xFFDD02, 0xFFDD02)
         case .chiefs: return (0x2B2627, 0xFAAC1A, 0xE0201F)
-        case .eels: return (0x006EB5, 0xFFD326, 0xFFD326)
+        case .eels: return (0x043674, 0xFFD326, 0xFFD326)
         case .panthers: return (0x000000, 0xFFFFFF, 0xFFFFFF)
         case .bears: return (0x000000, 0xE4002B, 0xE4002B)
         case .rabbitohs: return (0xFD2500, 0x15943B, 0x15943B)

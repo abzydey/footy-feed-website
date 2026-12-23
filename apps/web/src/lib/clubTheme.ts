@@ -23,7 +23,7 @@ export const CLUB_ACCENTS: Record<string, { dark: string; light: string; glow: [
   knights: { dark: "#FF7D6F", light: "#0254A6", glow: ["#0A6CD0", "#EE3524"] },
   cowboys: { dark: "#FFDD02", light: "#1A4C94", glow: ["#1E5FC0", "#FFDD02"] },
   "png-chiefs": { dark: "#FAAC1A", light: "#B23A12", glow: ["#F05A25", "#FAAC1A"] },
-  eels: { dark: "#FFD326", light: "#0063A5", glow: ["#0A86DA", "#FFD326"] },
+  eels: { dark: "#FFD326", light: "#043674", glow: ["#0B4DA3", "#FFD326"] },
   panthers: { dark: "#E8D148", light: "#A92827", glow: ["#BB302F", "#2C9C29"] },
   "perth-bears": { dark: "#FF7A90", light: "#C80026", glow: ["#E4002B", "#E4002B"] },
   rabbitohs: { dark: "#3FC76C", light: "#0F7A30", glow: ["#15943B", "#FD2500"] },

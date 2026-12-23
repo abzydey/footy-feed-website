@@ -12,6 +12,8 @@ const CHANGED = "fullset:my-team";
 export function getMyTeam(): MyTeam | null {
   try {
     const t = JSON.parse(localStorage.getItem(KEY) ?? "null") as MyTeam | null;
+    // Saved before the Eels' blue was matched to their logo (24 Dec 2026).
+    if (t?.primaryColor === "#006EB5") t.primaryColor = "#043674";
     return t?.slug && t.name && t.shortName ? t : null;
   } catch {
     return null;

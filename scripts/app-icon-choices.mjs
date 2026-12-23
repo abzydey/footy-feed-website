@@ -7,7 +7,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
-import { teamColors } from "../apps/web/src/lib/teamBadge.ts";
+import { posterColors } from "../apps/web/src/lib/teamBadge.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CATALOG = path.join(ROOT, "apps/web/ios/App/FullSetNative/AppIcons.xcassets");
@@ -32,7 +32,7 @@ const club = ([c1, c2 = "#FFFFFF", c3 = c2]) => `
 
 const teams = await (await fetch("https://footy-feedapi-production.up.railway.app/api/teams")).json();
 const icons = [["IconBlack", "black", on('<rect width="1024" height="1024" fill="#000"/>')]];
-for (const t of teams) icons.push([`Icon${t.slug.replace(/-/g, "")}`, t.slug, on(club(teamColors(t)))]);
+for (const t of teams) icons.push([`Icon${t.slug.replace(/-/g, "")}`, t.slug, on(club(posterColors(t)))]);
 
 await mkdir(PREVIEWS, { recursive: true });
 await mkdir(CATALOG, { recursive: true });
