@@ -607,6 +607,9 @@ export const api = {
     request(`/follows`, { method: "POST", body: JSON.stringify({ fcmToken, targetType, targetId }) }),
   unfollow: (id: string) => request(`/follows/${id}`, { method: "DELETE" }),
   myFollows: (fcmToken: string) => request<{ id: string; targetType: string; targetId: string }[]>(`/follows/${fcmToken}`),
+  // The live score on this phone's Lock Screen: where to send each update.
+  followLive: (gameId: string, fcmToken: string, activityToken: string) =>
+    request<void>(`/live-activities`, { method: "POST", body: JSON.stringify({ gameId, fcmToken, activityToken }) }),
   // Kinds of alert this device has off; pass `muted` to change them.
   alertChoices: (fcmToken: string, muted?: string[]) =>
     request<{ muted: string[] }>(`/follows/alerts`, { method: "POST", body: JSON.stringify({ fcmToken, muted }) }),

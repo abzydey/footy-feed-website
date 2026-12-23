@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import ClubSnapshot from "../components/ClubSnapshot";
 import SquadView from "../components/SquadView";
 
@@ -83,6 +83,7 @@ function FixtureRow({ team, game }: { team: Team; game: Game }) {
 export default function TeamPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const slugFor = usePlayerSlugs();
   const [data, setData] = useState<{
     team: Team;
@@ -155,10 +156,30 @@ export default function TeamPage() {
   if (error) return <p className="p-4 text-red-400 text-sm">{error}</p>;
 
   if (!data) {
+    // Opened from a list: the club is already known, so its header shows now.
+    const known = (location.state as { team?: Team } | null)?.team;
     return (
       // Same heights as the header, tabs and first cards, so nothing jumps.
       <div key="loading" className="min-h-screen">
-        <div className="h-[199px] bg-surface animate-pulse" />
+        {known?.slug === slug && known ? (
+          <div className="morph-hero force-dark relative h-[199px] overflow-hidden px-5 pt-[60px] text-white">
+            <ClubCanvas team={known} />
+            <div className="relative max-w-3xl mx-auto flex items-center gap-3.5">
+              <TeamBadge team={known} size="xl" />
+              <div className="font-display italic font-black text-[36px] lg:text-[46px] leading-[.95] tracking-[.01em] uppercase">
+                {known.name.endsWith(known.shortName) && known.name !== known.shortName && (
+                  <>
+                    {known.name.slice(0, -known.shortName.length).trim()}
+                    <br />
+                  </>
+                )}
+                {known.shortName}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="h-[199px] bg-surface animate-pulse" />
+        )}
         <div className="max-w-3xl mx-auto p-4 space-y-6">
           <div className="h-[44px] bg-surface rounded-xl animate-pulse" />
           <div className="h-[362px] bg-surface rounded-[18px] animate-pulse" />
@@ -225,7 +246,7 @@ export default function TeamPage() {
 
   return (
     <div>
-      <div className="force-dark relative overflow-hidden px-5 pt-5 pb-6 text-white">
+      <div className="morph-hero force-dark relative overflow-hidden px-5 pt-5 pb-6 text-white">
         <ClubCanvas team={team} />
         <div className="relative">
         <div className="max-w-3xl mx-auto flex items-center justify-between mb-4">

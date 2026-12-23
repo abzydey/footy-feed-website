@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Game } from "../lib/api";
 import ClubCanvas from "./ClubCanvas";
 import TeamBadge from "./TeamBadge";
+import { MorphLink } from "../lib/morph";
 import { kickoffTimeTbc } from "../lib/sydneyTime";
 
 // "2d 06h" / "6h 12m" / "12m" until kickoff.
@@ -17,7 +18,7 @@ function countdownTo(iso: string, now: number): string {
   return `${m}m`;
 }
 
-function useNow(intervalMs: number) {
+export function useNow(intervalMs: number) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), intervalMs);
@@ -126,9 +127,9 @@ export default function MatchHero({ game, linkTo, children }: MatchHeroProps) {
 
   const shell = "force-dark poster relative block rounded-[26px] overflow-hidden text-white";
   return linkTo ? (
-    <Link to={linkTo} className={`${shell}`}>
+    <MorphLink to={linkTo} page="game" state={{ game }} className={shell}>
       {body}
-    </Link>
+    </MorphLink>
   ) : (
     <div className={shell}>{body}</div>
   );

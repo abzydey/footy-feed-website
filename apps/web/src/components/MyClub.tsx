@@ -10,8 +10,10 @@ import { APP_STORE_URL } from "./AppStoreBadge";
 import { MyTeam, useMyTeam } from "../lib/myTeam";
 import { tapHaptic } from "../lib/platform";
 import { useRefreshTick } from "../lib/refresh";
+import { MorphLink } from "../lib/morph";
 import { kickoffTimeTbc } from "../lib/sydneyTime";
 import ClubCanvas from "./ClubCanvas";
+import MatchDay, { useMatchDay } from "./MatchDay";
 import { hrefFor } from "./HeadlineList";
 import TeamBadge from "./TeamBadge";
 
@@ -94,6 +96,9 @@ function AlertsRow({ team, busy, error, onTap }: { team: MyTeam; busy: boolean; 
 }
 
 function ClubCard({ team, leadHeadline }: { team: MyTeam; leadHeadline?: string }) {
+  // On match day the game takes over the top of Home, and the club card
+  // follows without its "next game" line.
+  const today = useMatchDay(team);
   const [summary, setSummary] = useState<ClubSummary | null>(null);
   const [next, setNext] = useState<Game | null | undefined>(undefined);
   const [stories, setStories] = useState<EventItem[] | null>(null);
@@ -127,11 +132,13 @@ function ClubCard({ team, leadHeadline }: { team: MyTeam; leadHeadline?: string 
   const shown = stories?.filter((s) => s.headline !== leadHeadline).slice(0, 2);
 
   return (
+    <>
+    {today && <MatchDay game={today.game} detail={today.detail} team={team} />}
     <section aria-label={team.name} className="force-dark poster relative overflow-hidden rounded-[26px] text-white">
       <ClubCanvas team={team} />
       <div className="relative p-5 pb-2 lg:px-7 lg:pt-6">
         <div className="flex items-start justify-between gap-4">
-          <Link to={`/teams/${team.slug}`} className="flex min-w-0 items-center gap-3.5">
+          <MorphLink to={`/teams/${team.slug}`} page="team" state={{ team }} className="flex min-w-0 items-center gap-3.5">
             <TeamBadge team={team} size="lg" />
             <span className="min-w-0">
               <span className="block text-[12.5px] font-semibold text-white/75">My club</span>
@@ -139,13 +146,13 @@ function ClubCard({ team, leadHeadline }: { team: MyTeam; leadHeadline?: string 
                 {team.shortName}
               </span>
             </span>
-          </Link>
+          </MorphLink>
           <Link to="/welcome" className="glass shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-bold">
             Change
           </Link>
         </div>
 
-        <div className="mt-5 min-h-[42px]">
+        <div className={`mt-5 min-h-[42px] ${today ? "hidden" : ""}`}>
           {line && next && (
             <Link to={`/games/${next.id}`} className="block">
               <span className="block text-[17px] font-bold leading-tight">{line.title}</span>
@@ -186,5 +193,6 @@ function ClubCard({ team, leadHeadline }: { team: MyTeam; leadHeadline?: string 
         )}
       </div>
     </section>
+    </>
   );
 }

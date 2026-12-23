@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { api, Game } from "../lib/api";
+import { MorphLink } from "../lib/morph";
 import { useRefreshTick } from "../lib/refresh";
 import { IN_SEASON } from "../lib/season";
 import { teamColors } from "../lib/teamBadge";
@@ -10,6 +11,7 @@ import { kickoffTimeTbc } from "../lib/sydneyTime";
 // One game in the strip, in the shape the cards draw.
 interface StripGame {
   key: string;
+  game: Game;
   href: string;
   label: string; // "Round 1", "Grand Final"
   kickoff: number;
@@ -26,6 +28,7 @@ const AHEAD_DAYS = 21; // how far ahead fixtures are listed
 function fromNrl(g: Game): StripGame {
   return {
     key: `nrl-${g.id}`,
+    game: g,
     href: `/games/${g.id}`,
     label: g.round,
     kickoff: new Date(g.kickoffAt).getTime(),
@@ -68,10 +71,11 @@ function GameCard({ g }: { g: StripGame }) {
         : 1
       : -1;
   return (
-    <Link
+    <MorphLink
       to={g.href}
-      data-game-card
-      className="snap-start shrink-0 w-[152px] rounded-[18px] bg-surface border border-white/[.07] px-3 py-2.5 hover:border-brand-violet/45 transition-colors duration-150"
+      page="game"
+      state={{ game: g.game }}
+      className="game-card snap-start shrink-0 w-[152px] rounded-[18px] bg-surface border border-white/[.07] px-3 py-2.5 hover:border-brand-violet/45 transition-colors duration-150"
     >
       <div className="text-[13.5px] font-bold text-white truncate">{g.label}</div>
       <div className={`mt-0.5 text-[11.5px] font-semibold truncate ${live ? "text-brand-siren" : "text-slate-400"}`}>
@@ -92,7 +96,7 @@ function GameCard({ g }: { g: StripGame }) {
         ))}
       </div>
       {g.venue && <div className="mt-1.5 text-[10.5px] text-slate-500 truncate">{g.venue}</div>}
-    </Link>
+    </MorphLink>
   );
 }
 
@@ -185,7 +189,7 @@ export default function ScoreStrip() {
     const row = rowRef.current;
     if (!games || games.length === 0 || !row || positioned.current) return;
     positioned.current = true;
-    const card = row.querySelectorAll<HTMLElement>("[data-game-card]")[defaultIndex(games, Date.now())];
+    const card = row.querySelectorAll<HTMLElement>(".game-card")[defaultIndex(games, Date.now())];
     if (card) row.scrollLeft = card.offsetLeft; // row is position:relative, so offsetLeft is within it
   }, [games]);
 

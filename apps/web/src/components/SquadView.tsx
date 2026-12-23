@@ -1,3 +1,4 @@
+import { MorphLink } from "../lib/morph";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -154,8 +155,10 @@ function Block({ title, rows, years, team }: { title: string; rows: Row[]; years
             const reported = r.seasons.some((s) => s.team.id === team.id && s.reported);
             const sub = [r.position, salary != null ? formatSalary(salary) : null].filter(Boolean).join(" · ");
             return (
-              <Link
+              <MorphLink
                 key={r.slug}
+                page="player"
+                state={{ player: { name: r.name, position: r.position, team: (r.seasons.find((c) => c.season >= 2027) ?? r.seasons[r.seasons.length - 1])?.team ?? null } }}
                 to={`/players/${r.slug}`}
                 className="grid gap-[3px] items-center px-3 py-2 hover:bg-white/[.03] transition-colors duration-150"
                 style={cols}
@@ -176,7 +179,7 @@ function Block({ title, rows, years, team }: { title: string; rows: Row[]; years
                     unknownLength={r.seasons.some((s) => s.season === y - 1 && s.note === UNKNOWN_LENGTH)}
                   />
                 ))}
-              </Link>
+              </MorphLink>
             );
           })}
         </div>

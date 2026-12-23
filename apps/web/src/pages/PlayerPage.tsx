@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 
-import { api, PlayerProfile, SearchResult } from "../lib/api";
+import { api, PlayerProfile, SearchResult, TransferTeam } from "../lib/api";
 import { formatSalary, LIST_LABEL } from "../lib/contracts";
 import { drawPlayerCard } from "../lib/playerCard";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
@@ -28,8 +28,49 @@ function saidTime(seconds: number) {
   return `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
 }
 
+// First name small, surname big, on his club's colours, over the number he
+// last wore for them (from our team lists; none shown after a move).
+function PlayerHero({ name, position, team, jersey }: { name: string; position: string | null; team: TransferTeam | null; jersey?: PlayerProfile["jersey"] }) {
+  const space = name.indexOf(" ");
+  const number = jersey && jersey.team?.slug === team?.slug ? jersey : null;
+  return (
+    <div className="morph-hero force-dark relative overflow-hidden pt-9 pb-7 text-white">
+      <ClubCanvas team={team} badgeRight />
+      <div className="relative max-w-3xl mx-auto px-4">
+        {number && (
+          <span aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-display text-[190px] lg:text-[230px] font-black italic leading-none tabular-nums text-white/[.17]">
+            {number.number}
+          </span>
+        )}
+        <div className="relative min-w-0">
+          <h1 className="font-display italic font-black text-white uppercase">
+            <span className="block text-[19px] leading-tight tracking-[.02em] text-white/80">{space > 0 ? name.slice(0, space) : ""}</span>
+            <span className="block text-[46px] lg:text-[64px] leading-[.98] tracking-tight [overflow-wrap:anywhere]">{name.slice(space + 1)}</span>
+          </h1>
+          <div className="mt-2.5 flex items-center gap-2.5 text-[14px] font-semibold text-white/85">
+            {team && (
+              <Link to={`/teams/${team.slug}`} className="flex items-center gap-2.5">
+                <TeamBadge team={team} size="sm" />
+                {team.name}
+              </Link>
+            )}
+            {position && <span>{team ? `· ${position}` : position}</span>}
+          </div>
+          {number && (
+            <p className="mt-1.5 text-[12.5px] text-white/70">
+              Last wore {number.number}: {number.round}, {number.season}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function PlayerPage() {
   const { slug = "" } = useParams();
+  // Opened from a list: name and club are already known.
+  const known = (useLocation().state as { player?: { name: string; position: string | null; team: TransferTeam | null } } | null)?.player;
   const [player, setPlayer] = useState<PlayerProfile | null>(null);
   const [missing, setMissing] = useState(false);
   const [said, setSaid] = useState<SearchResult[] | null>(null);
@@ -71,39 +112,17 @@ export default function PlayerPage() {
   if (missing) return <NotFoundPage />;
   if (!player) return (
     <div key="loading" className="min-h-screen">
-      <div className="h-[186px] bg-surface animate-pulse" />
+      {known ? <PlayerHero name={known.name} position={known.position} team={known.team} /> : <div className="h-[186px] bg-surface animate-pulse" />}
       <div className="max-w-3xl mx-auto p-4"><RowListSkeleton count={6} /></div>
     </div>
   );
 
   const offContract = player.freeAgent && !player.seasons.some((s) => s.season >= player.freeAgent!.season && !s.reported);
   const reportedNext = player.seasons.find((s) => s.reported);
-  const space = player.name.indexOf(" ");
-  const firstName = space > 0 ? player.name.slice(0, space) : "";
-  const surname = player.name.slice(space + 1);
 
   return (
     <div>
-      {/* First name small, surname big, on his club's colours. */}
-      <div className="force-dark relative overflow-hidden pt-9 pb-7 text-white">
-        <ClubCanvas team={current?.team} badgeRight />
-        <div className="relative max-w-3xl mx-auto px-4 flex items-center justify-between gap-4">
-          <div className="min-w-0">
-            <h1 className="font-display italic font-black text-white uppercase">
-              <span className="block text-[17px] leading-tight tracking-[.02em] text-white/75">{firstName}</span>
-              <span className="block text-[42px] lg:text-[56px] leading-[.98] tracking-tight [overflow-wrap:anywhere]">{surname}</span>
-            </h1>
-            <p className="mt-2 text-[13.5px] font-semibold text-white/80">
-              {[player.position, current?.team.name].filter(Boolean).join(" · ")}
-            </p>
-          </div>
-          {current && (
-            <Link to={`/teams/${current.team.slug}`} aria-label={current.team.name} className="shrink-0">
-              <TeamBadge team={current.team} size="xl" />
-            </Link>
-          )}
-        </div>
-      </div>
+      <PlayerHero name={player.name} position={player.position} team={current?.team ?? null} jersey={player.jersey} />
       <div className="max-w-3xl mx-auto p-4">
         <Link to={`/compare?a=${player.slug}`} className="mb-3 flex items-center justify-between rounded-[18px] border border-white/[.07] bg-surface px-4 py-3 text-[14.5px] font-bold text-white">
           Compare with another player

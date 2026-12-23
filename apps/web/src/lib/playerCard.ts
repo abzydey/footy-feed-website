@@ -1,6 +1,7 @@
 import { PlayerProfile, Signing } from "./api";
 import { body, display, fitText, loadImage } from "./canvas";
 import { formatSalary } from "./contracts";
+import { FIELD_SPOTS, markerColors, surnameOf } from "./field";
 import { dealLine } from "./signings";
 import { teamColors } from "./teamBadge";
 
@@ -200,6 +201,80 @@ export async function drawSigningCard(canvas: HTMLCanvasElement, s: Signing): Pr
       ctx.fillText(String(y), x, 1092);
     });
   }
+  await footer(ctx, null);
+}
+
+// The 13 on the field and the bench, for sharing a team list.
+export async function drawTeamSheet(
+  canvas: HTMLCanvasElement,
+  team: { slug: string; name: string; shortName: string; primaryColor: string | null },
+  current: { sheet: { starters: { number: number; name: string }[]; bench: { number: number; name: string }[] }; stage: string; out: Set<string> },
+  title: string
+): Promise<void> {
+  const ctx = await start(canvas);
+  const { fill, ring, text, turf } = markerColors(team);
+  ctx.fillStyle = turf;
+  ctx.fillRect(0, 0, W, H);
+  const top = 170;
+  const height = 850;
+  ctx.fillStyle = "rgba(255,255,255,0.045)";
+  for (let i = 0; i < 7; i += 2) ctx.fillRect(0, top + (i * height) / 7, W, height / 7);
+  ctx.fillStyle = "rgba(255,255,255,0.2)";
+  for (const f of [2, 4, 6]) ctx.fillRect(PAD, top + (f * height) / 7, W - PAD * 2, 3);
+  const shade = ctx.createLinearGradient(0, 0, 0, H);
+  shade.addColorStop(0, navy(0.55));
+  shade.addColorStop(0.2, navy(0));
+  shade.addColorStop(0.7, navy(0.35));
+  shade.addColorStop(0.8, navy(0.9));
+  shade.addColorStop(1, navy(0.97));
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = WHITE;
+  ctx.fillText(fitText(ctx, team.shortName.toUpperCase(), 560, display, 92, 50), PAD - 2, 122);
+  ctx.textAlign = "right";
+  ctx.fillText(fitText(ctx, title, 420, body(700), 34, 22), W - PAD, 88);
+  ctx.fillStyle = SOFT;
+  ctx.font = body(600)(27);
+  ctx.fillText(current.stage === "FINAL" ? "Final team" : current.stage === "TWENTY_FOUR_HOUR" ? "24-hour team list" : "Team list", W - PAD, 126);
+
+  ctx.textAlign = "center";
+  const named = (p: { name: string }) => !current.out.has(p.name.toLowerCase());
+  current.sheet.starters.forEach((p, i) => {
+    const x = (FIELD_SPOTS[i][0] / 100) * W;
+    const y = top + (FIELD_SPOTS[i][1] / 100) * height - 14;
+    ctx.globalAlpha = named(p) ? 1 : 0.45;
+    ctx.beginPath();
+    ctx.arc(x, y, 46, 0, Math.PI * 2);
+    ctx.fillStyle = ring;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x, y, 41, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.fillStyle = text;
+    ctx.font = display(44);
+    ctx.fillText(String(p.number), x - 2, y + 16);
+    ctx.fillStyle = WHITE;
+    ctx.fillText(fitText(ctx, surnameOf(p.name), 250, body(700), 29, 20), x, y + 82);
+    ctx.globalAlpha = 1;
+  });
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = SOFT;
+  ctx.font = body(600)(26);
+  ctx.fillText("Bench", PAD, 1070);
+  const bench = current.sheet.bench.filter(named).slice(0, 6);
+  const colW = (W - PAD * 2) / 3;
+  bench.forEach((p, i) => {
+    const x = PAD + (i % 3) * colW;
+    const y = 1116 + Math.floor(i / 3) * 48;
+    ctx.fillStyle = SOFT;
+    ctx.font = display(30);
+    ctx.fillText(String(p.number), x, y);
+    ctx.fillStyle = WHITE;
+    ctx.fillText(fitText(ctx, p.name, colW - 64, body(700), 29, 18), x + 48, y);
+  });
   await footer(ctx, null);
 }
 

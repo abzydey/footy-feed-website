@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 
-import { api, GameDetail, Team, TryScorer } from "../lib/api";
+import { api, Game, GameDetail, Team, TryScorer } from "../lib/api";
 import EventCard from "../components/EventCard";
 import TeamListCard from "../components/TeamListCard";
+import LockScreenButton from "../components/LockScreenButton";
 import MatchHero from "../components/MatchHero";
 import MatchupCard from "../components/MatchupCard";
 import SectionLabel from "../components/ui/SectionLabel";
@@ -36,6 +37,7 @@ function TryList({ team, tries }: { team: Team; tries: TryScorer[] }) {
 
 export default function GamePage() {
   const { id } = useParams<{ id: string }>();
+  const location = useLocation();
   const [data, setData] = useState<GameDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const dataRef = useRef(data);
@@ -96,9 +98,17 @@ export default function GamePage() {
   if (error) return <p className="p-4 text-red-400 text-sm">{error}</p>;
 
   if (!data) {
+    // Opened from the scores row: the game is already known.
+    const known = (location.state as { game?: Game } | null)?.game;
     return (
       <div key="loading" className="min-h-screen max-w-3xl lg:max-w-5xl mx-auto p-4 lg:px-5 lg:pt-7 space-y-6">
-        <div className="h-[222px] lg:h-[250px] rounded-[26px] bg-surface animate-pulse" />
+        {known?.id === id && known ? (
+          <div className="morph-hero morph-plain">
+            <MatchHero game={known} />
+          </div>
+        ) : (
+          <div className="h-[222px] lg:h-[250px] rounded-[26px] bg-surface animate-pulse" />
+        )}
         <FeedSkeleton count={3} />
       </div>
     );
@@ -113,6 +123,7 @@ export default function GamePage() {
 
   return (
     <div className="max-w-3xl lg:max-w-5xl mx-auto p-4 lg:px-5 lg:pt-7 space-y-6">
+      <div className="morph-hero morph-plain">
       <MatchHero game={game}>
         {(live || finished) && (data.homeTries.length > 0 || data.awayTries.length > 0) && (
           <div className="flex gap-4 pt-4 border-t border-white/15">
@@ -121,7 +132,13 @@ export default function GamePage() {
           </div>
         )}
       </MatchHero>
+      </div>
 
+      {!finished && (
+        <div className="force-dark empty:hidden">
+          <LockScreenButton game={game} />
+        </div>
+      )}
       {game.status === "SCHEDULED" && <MatchupCard game={game} />}
 
       <section>
@@ -132,8 +149,8 @@ export default function GamePage() {
           </p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <TeamListCard team={game.homeTeam} stages={homeTeamLineup} kickoffAt={game.kickoffAt} />
-            <TeamListCard team={game.awayTeam} stages={awayTeamLineup} kickoffAt={game.kickoffAt} />
+            <TeamListCard team={game.homeTeam} title={`${game.round} v ${game.awayTeam.shortName}`} stages={homeTeamLineup} kickoffAt={game.kickoffAt} />
+            <TeamListCard team={game.awayTeam} title={`${game.round} v ${game.homeTeam.shortName}`} stages={awayTeamLineup} kickoffAt={game.kickoffAt} />
           </div>
         )}
       </section>

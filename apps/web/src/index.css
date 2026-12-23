@@ -399,3 +399,26 @@ a.bg-surface:active, a.poster:active { transform: scale(0.98); opacity: 1; }
   .welcome-badge, .club-reveal, .reveal-badge, .reveal-name, .reveal-rest, .signing-wipe, .signing-in { animation: none; }
   .reveal-sweep { display: none; }
 }
+
+/* ---- A tapped card grows into the page it opens (lib/morph.tsx). ---- */
+html.morph-new main .morph-hero { view-transition-name: morph-hero; }
+/* Not on a game, which has two badges: a name may only be used once. */
+html.morph-new main .morph-hero:not(.morph-plain) .team-badge:not(.badge-still) { view-transition-name: morph-badge; }
+html.morphing .tab-bar { view-transition-name: morph-tabs; }
+html.morphing header.sticky { view-transition-name: morph-bar; }
+::view-transition-group(morph-hero),
+::view-transition-group(morph-badge) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(morph-hero),
+::view-transition-new(morph-hero) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+::view-transition-old(morph-hero) { animation-duration: 130ms; }
+::view-transition-group(morph-hero) { overflow: clip; border-radius: 18px; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 260ms; }

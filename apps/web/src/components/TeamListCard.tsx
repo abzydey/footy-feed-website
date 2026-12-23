@@ -1,11 +1,15 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { EventItem, Team, TeamListStages } from "../lib/api";
 import { STAGE_BADGE_CLASS, STAGE_LABEL, TeamListStage } from "../lib/teamListStage";
 import { usePlayerSlugs } from "../lib/playerLinks";
 import { sameTimeDayBefore } from "../lib/sydneyTime";
+import { computeChangedNames, currentSheet, NumberedPlayer, parseOmittedNames, parseTeamList } from "../lib/teamSheet";
+import { drawTeamSheet } from "../lib/playerCard";
+import SharePicture from "./SharePicture";
 import TeamBadge from "./TeamBadge";
+import TeamField from "./TeamField";
 
 function timeAgo(iso: string) {
   const diffMs = Date.now() - new Date(iso).getTime();
@@ -22,107 +26,6 @@ function formatExpected(iso: string) {
     hour: "numeric",
     minute: "2-digit",
   });
-}
-
-interface NumberedPlayer {
-  number: number;
-  name: string;
-}
-
-interface ParsedTeamList {
-  starters: NumberedPlayer[];
-  bench: NumberedPlayer[];
-  reserves: NumberedPlayer[];
-}
-
-// Matches "14. Blake Mozer" style tokens wherever they appear in a team-list
-// body — including right after a "Bench:"/"Reserves:" label, since those are
-// followed by the same "N. Name" pattern. Requires the digits to be
-// immediately followed by a literal "." (not just any digits — "1-19" or
-// "20th" in a free-text update like "named 1-19 as originally listed" or
-// "Blake Wilson is the 20th man" won't match), so a short change blurb
-// naturally parses to zero entries rather than a broken partial table.
-const NUMBERED_PLAYER = /(\d{1,2})\.\s*([^,.]+?)(?=,|\.|$)/g;
-
-function extractPlayers(segment: string): NumberedPlayer[] {
-  return [...segment.matchAll(NUMBERED_PLAYER)].map((m) => ({ number: Number(m[1]), name: m[2].trim() }));
-}
-
-// Splits into starters/bench/reserves by the "Bench:"/"Reserves:" section
-// labels admin entries always use, rather than by jersey number range — a
-// number alone doesn't reliably say which tier a player's actually in (a
-// starter dropping back to interchange keeps their real number rather than
-// being renumbered into the 14-19 range, and a special tribute jersey like
-// a one-off No.23 for a milestone game shouldn't get shuffled into
-// "Reserves" just because 23 is a high number).
-function parseTeamList(body: string): ParsedTeamList | null {
-  const totalMatches = [...body.matchAll(NUMBERED_PLAYER)];
-  if (totalMatches.length < 10) return null; // doesn't look like a full team sheet — render as plain text instead
-
-  const benchIdx = body.indexOf("Bench:");
-  const reservesIdx = body.indexOf("Reserves:");
-
-  if (benchIdx === -1) {
-    // No section labels present — fall back to the old number-range
-    // bucketing so a body without them still renders sensibly.
-    const players = totalMatches.map((m) => ({ number: Number(m[1]), name: m[2].trim() }));
-    return {
-      starters: players.filter((p) => p.number <= 13),
-      bench: players.filter((p) => p.number >= 14 && p.number <= 19),
-      reserves: players.filter((p) => p.number >= 20),
-    };
-  }
-
-  return {
-    starters: extractPlayers(body.slice(0, benchIdx)),
-    bench: extractPlayers(reservesIdx === -1 ? body.slice(benchIdx) : body.slice(benchIdx, reservesIdx)),
-    reserves: reservesIdx === -1 ? [] : extractPlayers(body.slice(reservesIdx)),
-  };
-}
-
-// Pulls the comma-separated names out of a 24hr/Final update's "Omitted
-// from the NN — Name, Name." clause (see routes/events.ts admin entries) —
-// used to strike those names through on the INITIAL roster grid so it's
-// obvious at a glance who dropped out later, without losing the original
-// full list.
-const OMITTED_NAMES = /Omitted from the \d+ — ([^.]+)\./;
-
-function parseOmittedNames(body: string | undefined): string[] {
-  if (!body) return [];
-  const match = body.match(OMITTED_NAMES);
-  if (!match) return [];
-  return match[1]
-    .split(",")
-    .map((n) => n.trim())
-    .filter(Boolean);
-}
-
-// Names on the Final grid that occupy a different slot than they (or
-// whoever was there before) did on the Initial grid — a position swap, or
-// a bench/reserve player promoted into the run-on side. Starters are
-// compared slot-by-slot (jersey number tracks the player, not the
-// position, per NRL convention and this app's own data — see
-// nrl_jersey_number_positions memory — so list order, not number, is what
-// actually encodes "which position" for 1-13). Bench is compared as a set,
-// not by slot order: bench interchange order carries no positional
-// meaning the way starters 1-13 do, and comparing by order would falsely
-// flag every player listed after whoever actually moved, just because
-// removing one name shifts everyone else's index.
-function computeChangedNames(initialBody: string | undefined, finalBody: string | undefined): Set<string> {
-  if (!initialBody || !finalBody) return new Set();
-  const initial = parseTeamList(initialBody);
-  const final = parseTeamList(finalBody);
-  if (!initial || !final) return new Set();
-
-  const changed = new Set<string>();
-  final.starters.forEach((p, i) => {
-    if (initial.starters[i]?.name.toLowerCase() !== p.name.toLowerCase()) changed.add(p.name.toLowerCase());
-  });
-  const initialBenchNames = new Set(initial.bench.map((p) => p.name.toLowerCase()));
-  for (const p of final.bench) {
-    if (!initialBenchNames.has(p.name.toLowerCase())) changed.add(p.name.toLowerCase());
-  }
-  return changed;
 }
 
 // 24hr and Final are the two checkpoints with a real, computable
@@ -284,7 +187,10 @@ export default function TeamListCard({
   stages,
   kickoffAt,
   header,
+  title,
 }: {
+  // The game, for the shared picture: "Round 1 v Titans".
+  title?: string;
   team?: Team;
   stages: TeamListStages;
   kickoffAt: string | null; // null = no expected times (World Cup — release times unknown)
@@ -302,19 +208,49 @@ export default function TeamListCard({
   const changedAt24hr = computeChangedNames(stages.INITIAL?.body, stages.TWENTY_FOUR_HOUR?.body);
   const changedAtFinal = computeChangedNames(stages.INITIAL?.body, stages.FINAL?.body);
 
+  const current = team ? currentSheet(stages) : null;
+  const [asList, setAsList] = useState(false);
+  const field = team && current && !asList;
+
   return (
-    <div className="rounded-xl bg-surface border border-white/10 p-4 shadow-card space-y-2.5">
+    <div className="rounded-[22px] bg-surface border border-white/[.07] p-4 space-y-3">
+      <div className="flex items-center justify-between gap-3">
       {header ??
         (team && (
           <Link
             to={`/teams/${team.slug}`}
-            className="flex items-center gap-2.5 font-display font-extrabold text-white hover:text-brand-hover transition-colors duration-150"
+            className="flex items-center gap-2.5 text-[17px] font-bold text-white hover:text-brand-hover transition-colors duration-150"
           >
             <TeamBadge team={team} size="sm" />
             {team.shortName}
           </Link>
         ))}
-      <div className="space-y-2">
+        {current && (
+          <div role="radiogroup" aria-label="Show team as" className="flex shrink-0 rounded-full bg-white/[.06] p-0.5">
+            {[false, true].map((list) => (
+              <button
+                key={String(list)}
+                type="button"
+                role="radio"
+                aria-checked={asList === list}
+                onClick={() => setAsList(list)}
+                className={`rounded-full px-3 py-1 text-[12.5px] font-bold ${asList === list ? "bg-white/[.14] text-white" : "text-slate-400"}`}
+              >
+                {list ? "List" : "Field"}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      {field && (
+        <>
+          <TeamField team={team} {...current} />
+          <SharePicture name={`fullset-${team.slug}-team`} draw={(c) => drawTeamSheet(c, team, current, title ?? "")}>
+            Share this team
+          </SharePicture>
+        </>
+      )}
+      <div className={`space-y-2 ${field ? "hidden" : ""}`}>
         {/* omittedNames only ever applies to the INITIAL grid — it's the
             "who got cut from this original list" annotation. A 24hr/Final
             grid renders its own actual current squad, so a name appearing

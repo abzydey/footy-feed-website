@@ -6,6 +6,7 @@ import Footer from "./components/Footer";
 import { onForegroundMessage, onNotificationTap } from "./lib/push";
 import { onOwnLinkOpen } from "./lib/nativeLinks";
 import { isNativeApp } from "./lib/platform";
+import { isMorphing } from "./lib/morph";
 import { PullToRefresh, RefreshProvider } from "./lib/refresh";
 import OfflineNotice from "./components/OfflineNotice";
 import { useScrollRestoration } from "./lib/scrollRestoration";
@@ -110,14 +111,19 @@ export default function App() {
   const [firstKey] = useState(location.key);
   const moved = useRef(false);
   if (location.key !== firstKey) moved.current = true;
-  const entrance =
-    !moved.current
+  // Decided once per page: a page a card grew into (lib/morph.tsx) must not
+  // slide as well.
+  const entranceRef = useRef({ key: "", value: "" });
+  const entranceNow =
+    !moved.current || isMorphing()
       ? ""
       : navType === "POP"
         ? "animate-page-back"
         : navType === "PUSH" && !isTabPath(location.pathname)
           ? "animate-page-push"
           : "animate-page-in";
+  if (entranceRef.current.key !== location.pathname) entranceRef.current = { key: location.pathname, value: entranceNow };
+  const entrance = entranceRef.current.value;
 
   // FCM only auto-shows a system notification when the tab isn't focused
   // (handled by the service worker) — a foreground/open tab has to be

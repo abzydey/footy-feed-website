@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 
 import { api, Team } from "../lib/api";
 import TeamBadge from "../components/TeamBadge";
 import PageHero from "../components/ui/PageHero";
 import PlayerSearch from "../components/PlayerSearch";
 import { TileGridSkeleton } from "../components/ui/Skeleton";
+import { MorphLink } from "../lib/morph";
 import { teamColors } from "../lib/teamBadge";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
@@ -36,8 +36,10 @@ export default function TeamsPage() {
       {teams && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {teams.map((team) => (
-            <Link
+            <MorphLink
               key={team.id}
+              page="team"
+              state={{ team }}
               to={`/teams/${team.slug}`}
               className="rounded-[18px] overflow-hidden bg-surface border border-white/[.07] hover:border-brand-violet/45 transition-colors duration-150"
             >
@@ -53,7 +55,7 @@ export default function TeamsPage() {
                   <span className="text-[11.5px] text-slate-500 truncate">{team.name}</span>
                 </span>
               </div>
-            </Link>
+            </MorphLink>
           ))}
         </div>
       )}

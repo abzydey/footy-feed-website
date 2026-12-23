@@ -6,6 +6,7 @@ import { byTier, isDone, isReported } from "../lib/freeAgents";
 import PageHero from "../components/ui/PageHero";
 import SectionLabel from "../components/ui/SectionLabel";
 import PlayerSearch from "../components/PlayerSearch";
+import { MorphLink } from "../lib/morph";
 import TeamBadge from "../components/TeamBadge";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
@@ -63,7 +64,7 @@ export default function PlayersPage() {
         <div className="rounded-2xl bg-surface border border-white/[.07] divide-y divide-white/[.06] overflow-hidden">
           {!agents && <div className="h-[590px]" />}
           {available.map((p) => (
-            <Link key={p.id} to={`/players/${playerSlug(p.player)}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-surface-hover">
+            <MorphLink key={p.id} page="player" state={{ player: { name: p.player, position: p.position ?? null, team: p.team } }} to={`/players/${playerSlug(p.player)}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-surface-hover">
               {p.team ? <TeamBadge team={p.team} size="sm" /> : <span className="w-6 shrink-0" />}
               <span className="flex-1 min-w-0">
                 <span className="block font-bold text-[14.5px] text-white truncate">{p.player}</span>
@@ -76,7 +77,7 @@ export default function PlayersPage() {
                   {p.linked.length} club{p.linked.length === 1 ? "" : "s"} linked
                 </span>
               )}
-            </Link>
+            </MorphLink>
           ))}
         </div>
       </section>

@@ -126,8 +126,8 @@ export default function TeamListsPage() {
               {game.venue && ` · ${game.venue}`}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <TeamListCard team={game.homeTeam} stages={homeTeamLineup} kickoffAt={game.kickoffAt} />
-              <TeamListCard team={game.awayTeam} stages={awayTeamLineup} kickoffAt={game.kickoffAt} />
+              <TeamListCard team={game.homeTeam} title={`${game.round} v ${game.awayTeam.shortName}`} stages={homeTeamLineup} kickoffAt={game.kickoffAt} />
+              <TeamListCard team={game.awayTeam} title={`${game.round} v ${game.homeTeam.shortName}`} stages={awayTeamLineup} kickoffAt={game.kickoffAt} />
             </div>
           </section>
       ))}
