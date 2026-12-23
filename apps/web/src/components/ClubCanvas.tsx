@@ -1,4 +1,4 @@
-import { teamColors } from "../lib/teamBadge";
+import { posterColors, teamColors } from "../lib/teamBadge";
 
 type CanvasTeam = { slug: string; primaryColor?: string | null };
 
@@ -16,7 +16,7 @@ const colorsOf = (team?: CanvasTeam | null) => (team?.primaryColor ? teamColors(
 // overflow-hidden force-dark` (it's dark in both themes). `badgeRight` moves
 // the bands in, clear of a shield at the right edge.
 export default function ClubCanvas({ team, away, badgeRight = false }: { team?: CanvasTeam | null; away?: CanvasTeam; badgeRight?: boolean }) {
-  const [c1, c2 = "#FFFFFF", c3 = c2] = colorsOf(team);
+  const [c1, c2 = "#FFFFFF", c3 = c2] = !away && team?.primaryColor ? posterColors({ slug: team.slug, primaryColor: team.primaryColor }) : colorsOf(team);
   const band = { transform: SKEW, maskImage: FADE, WebkitMaskImage: FADE };
   if (away) {
     const [a1, a2 = "#FFFFFF"] = colorsOf(away);

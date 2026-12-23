@@ -270,3 +270,13 @@ export function teamColors(team: { slug: string; primaryColor: string | null }):
   const style = TEAM_BADGE_STYLE[team.slug];
   return [team.primaryColor, style?.secondary, style?.tertiary].filter((c): c is string => Boolean(c));
 }
+
+// A club's colours for its poster background: the ground, the wide band, the
+// thin band. Same as its badge, except the Titans, whose blue and gold looked
+// just like the Eels' (owner, 24 Dec 2026): sky blue with a navy band.
+const POSTER: Record<string, string[]> = {
+  titans: ["#1FB6F2", "#0A2C66", "#FFD02F"],
+};
+export function posterColors(team: { slug: string; primaryColor: string | null }): string[] {
+  return POSTER[team.slug] ?? teamColors(team);
+}

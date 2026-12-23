@@ -3,7 +3,7 @@ import { body, display, fitText, loadImage } from "./canvas";
 import { formatSalary } from "./contracts";
 import { FIELD_SPOTS, markerColors, surnameOf } from "./field";
 import { dealLine } from "./signings";
-import { teamColors } from "./teamBadge";
+import { posterColors, teamColors } from "./teamBadge";
 
 // Pictures of one player, or two side by side, for fans to post: 1080×1350,
 // in the club's colours, the same look as his page. Always the dark look,
@@ -43,7 +43,7 @@ function nextClub(p: PlayerProfile): Season | undefined {
 
 // Club colour, two raked bands fading downwards, navy shade: ClubCanvas.
 function paintClub(ctx: CanvasRenderingContext2D, s: Pick<Season, "team"> | undefined, x: number, y: number, w: number, h: number, shade = 0.82) {
-  const [c1, c2 = WHITE, c3 = c2] = colorsOf(s);
+  const [c1, c2 = WHITE, c3 = c2] = s ? posterColors(s.team) : colorsOf(s);
   ctx.save();
   ctx.beginPath();
   ctx.rect(x, y, w, h);
