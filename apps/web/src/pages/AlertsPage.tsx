@@ -112,7 +112,7 @@ export default function AlertsPage() {
             <h2 className="section-title mb-2.5">Clubs</h2>
             <div className={CARD}>
               <FollowRow targetType="LEAGUE" targetId={GENERAL_NEWS_TARGET_ID} label="All NRL news" detail="Every club's stories" />
-              {!sorted && Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-[60px]" aria-hidden="true" />)}
+              {!sorted && Array.from({ length: 19 }).map((_, i) => <div key={i} className="h-[61px]" aria-hidden="true" />)}
               {sorted?.map((t) => (
                 <FollowRow key={t.id} targetType="TEAM" targetId={t.id} label={t.shortName} team={t} />
               ))}
