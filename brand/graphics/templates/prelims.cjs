@@ -6,9 +6,11 @@ const fs = require("fs"), path = require("path");
 const { page } = require("../common.cjs");
 const clubs = require("../../post-maker/clubs.json");
 // The club's main colour with its second colour on the end, like the site's posters.
+// The Cowboys lead with yellow so they don't look like the Eels (owner, 24 Dec 2026).
+const BARS = { roosters: ["#00305E", "#FFFFFF", "#E82C2E"], cowboys: ["#FFDD02", "#082C5F"] };
 const bar = (name, n) => {
   const { slug, colors } = clubs.find((c) => c.short === name || c.slug.endsWith(name.toLowerCase().replace(" ", "-")));
-  const [a, b, c = b] = slug === "roosters" ? ["#00305E", "#FFFFFF", "#E82C2E"] : colors;
+  const [a, b, c = b] = BARS[slug] ?? colors;
   if (n === 1) return `linear-gradient(90deg,${a} 68%,${b} 68%)`;
   return `linear-gradient(90deg,${a} calc(100% - 26px),${b} calc(100% - 26px) calc(100% - 9px),${c} calc(100% - 9px))`;
 };
