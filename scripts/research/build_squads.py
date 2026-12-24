@@ -337,6 +337,15 @@ player("Cooper Bai")["seasons"][2027]["list"] = None
 # (22 Dec 2026): development in 2027, top 30 in 2028 (extended to 2028 in July).
 put("Josh Feledy", 2027, "sea-eagles", "DEVELOPMENT")
 put("Josh Feledy", 2028, "sea-eagles", "TOP_30")
+# Sharks: the NRL's official 2027 top 30 (as of 24 Dec 2026, 28 names). Xavier
+# Cacciotti is on it but not in the source lists (hooker, contracted to the end of
+# 2028: sharks.com.au, 22 Nov 2025). Thomas Dellow is contracted for 2027 but not
+# on it, so his 2027 list is unknown (lock: sharks.com.au, 27 Jun 2026).
+put("Xavier Cacciotti", 2027, "sharks", "TOP_30"); put("Xavier Cacciotti", 2028, "sharks", None)
+player("Xavier Cacciotti")["position"] = "Hooker"
+put("Toby Rudolf", 2027, "sharks", "TOP_30")
+player("Thomas Dellow")["seasons"][2027]["list"] = None
+player("Thomas Dellow")["position"] = player("Thomas Dellow")["position"] or "Lock"
 
 # Harry Grant: Titans 2028-2031, about $5m over four years (CODE Sports, Peter
 # Badel and David Riccio, 21 Dec 2026), about $1.25m a season. Club-confirmed

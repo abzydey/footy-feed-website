@@ -1799,12 +1799,12 @@
   "name": "Thomas Dellow",
   "slug": "thomas-dellow",
   "aliases": [],
-  "position": null,
+  "position": "Lock",
   "seasons": [
    {
     "season": 2027,
     "team": "sharks",
-    "list": "TOP_30"
+    "list": null
    }
   ]
  },
@@ -10975,7 +10975,7 @@
    {
     "season": 2027,
     "team": "sharks",
-    "list": null
+    "list": "TOP_30"
    }
   ]
  },
@@ -11161,6 +11161,24 @@
     "season": 2027,
     "team": "raiders",
     "list": "DEVELOPMENT"
+   }
+  ]
+ },
+ {
+  "name": "Xavier Cacciotti",
+  "slug": "xavier-cacciotti",
+  "aliases": [],
+  "position": "Hooker",
+  "seasons": [
+   {
+    "season": 2027,
+    "team": "sharks",
+    "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "sharks",
+    "list": null
    }
   ]
  }

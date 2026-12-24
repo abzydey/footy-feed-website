@@ -1,7 +1,7 @@
 // 2027 top 30 tracker: which clubs have released their official top 30, and how many names each.
 const fs = require("fs"), path = require("path");
 const { page, accent } = require("../common.cjs");
-const rows = [["Bears",27],["Broncos",28],["Bulldogs",27],["Cowboys",25],["Dolphins",29],["Dragons",27],["Eels",30],["Knights",28],["Panthers",27],["Rabbitohs",29],["Raiders",28],["Roosters", 26],["Sea Eagles",26],["Sharks"],["Storm",26],["Titans",28],["Warriors",28],["Tigers",30]];
+const rows = [["Bears",27],["Broncos",28],["Bulldogs",27],["Cowboys",25],["Dolphins",29],["Dragons",27],["Eels",30],["Knights",28],["Panthers",27],["Rabbitohs",29],["Raiders",28],["Roosters", 26],["Sea Eagles",26],["Sharks",28],["Storm",26],["Titans",28],["Warriors",28],["Tigers",30]];
 const done = rows.filter((r) => r[1]).length;
 const row = ([name, n]) => n ? `
   <div class="row">
@@ -38,10 +38,10 @@ const prog = `<div class="prog">${rows.map((r) => `<i class="${r[1] ? "on" : ""}
 const html = page(
   `TOP 30 TRACKER`,
   "NRL 2027 SQUADS",
-  `<b>${done} of ${rows.length}</b> clubs have named their official 2027 top 30`,
+  done === rows.length ? `<b>All ${done} clubs</b> have named their official 2027 top 30` : `<b>${done} of ${rows.length}</b> clubs have named their official 2027 top 30`,
   prog + `<div class="head"><span>PLAYERS</span></div>`,
   rows.map(row).join(""),
-  `<b style="color:#fff;font-weight:700">Every club's list in full at fullset.au/news/nrl-2027-top-30-squads</b><br>Players named on each club's official "top 30 heading into 2027" graphic. Waiting: not released yet.`,
+  `<b style="color:#fff;font-weight:700">Every club's list in full at fullset.au/news/nrl-2027-top-30-squads</b><br>Players named on each club's official "top 30 heading into 2027" graphic.${done < rows.length ? " Waiting: not released yet." : ""}`,
   css
 );
 fs.writeFileSync(path.join(__dirname, "../out/top-30-tracker.html"), html);
