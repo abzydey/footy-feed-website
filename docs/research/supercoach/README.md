@@ -42,3 +42,35 @@ nrlsupercoachstats.com (`highcharts/data-yearplot.php`).
 
 `price_formula_fit.py` is the fitting script (reads a `prices26.json` of
 {name: {score[], mins[], price[]}} by round).
+
+## Matchup ratings: 2026 backtest (25 Dec 2026)
+
+All 204 regular-season games, starters only (5,304 player-games). Rounds 6–27
+were rated using only earlier rounds (4,264 predictions). Rating = what an
+opponent allows a position, divided by what those same players normally do.
+Green = best quarter of matchups, red = worst quarter. Figures are actual
+result divided by the player's own average (which leans towards the position
+average when he has few games). Chance check: opponents scrambled 200 times.
+
+| Stat | Green | Red | Gap | Scrambles that matched it |
+| --- | --- | --- | --- | --- |
+| Run metres | 1.05 | 0.91 | 14% | 0 of 200 |
+| Tackles | 1.02 | 0.96 | 7% | 0 of 200 |
+| SuperCoach score (our estimate) | 1.02 | 0.96 | 7% | 0 of 200 |
+| Tries | 1.10 | 0.97 | 13% | 3 of 200, but weak in rounds 6–16 and mid was 0.91 |
+| Line breaks | 1.05 | 0.95 | 10% | 24 of 200 (not proven) |
+
+- Red is more reliable than green: for metres, tackles and score, green faded to
+  1.00–1.02 in rounds 17–27 while red stayed 0.89–0.95.
+- Clearest for wingers and centres. No useful score signal for fullbacks,
+  hookers, middles or second-rowers.
+- It barely improves a single player's prediction (score error 19.01 → 18.99):
+  use it as a tie-breaker, not a projection.
+- Left/right edges (jerseys 2, 3, 12 against 4, 5, 11): splitting by side did not
+  help, and a team's leaky side in odd rounds did not repeat in even rounds
+  (tries r = −0.21). Don't rate edges from this. Players keep the same side 93%
+  of the time; which jersey is left or right was not checked.
+- Not tested: possession, who is out, weather, bench players, other seasons.
+
+Run `load_nrl_games.cjs` in an empty folder containing `g26/`, then
+`matchup_backtest.py` and `matchup_backtest_checks.py` from that folder.
