@@ -77,6 +77,9 @@ put("Ryda Talagi", 2027, "eels", "TOP_30")
 put("Lincoln Fletcher", 2027, "eels", "TOP_30"); player("Lincoln Fletcher")["position"] = "Halfback"
 for y in (2028, 2029): put("Ryda Talagi", y, "eels", None)
 put("Leeroy Weatherall", 2027, "cowboys", "DEVELOPMENT")
+# Upgraded from train-and-trial to the 2027 development list (Fox Sports, Ethan
+# Lee Chalk, 25 Dec 2026; owner: records only, no story).
+put("Tyson Walker", 2027, "cowboys", "DEVELOPMENT")
 put("Tony Sukkar", 2027, "wests-tigers", "TOP_30"); put("Tony Sukkar", 2028, "wests-tigers", "TOP_30")
 # Addo-Carr: released by the Eels, Wests Tigers 2027–28 ($450k in 2027, $150k of it paid by the Eels — SMH)
 player("Josh Addo-Carr")["seasons"].clear()
