@@ -30,7 +30,7 @@ export default function MyClub({ leadHeadline }: { leadHeadline?: string }) {
 }
 
 // Tapping a shield opens the club's welcome (its colours, then alerts).
-function ClubPicker() {
+export function ClubPicker() {
   const [teams, setTeams] = useState<Team[] | null>(null);
   const navigate = useNavigate();
   useEffect(() => {

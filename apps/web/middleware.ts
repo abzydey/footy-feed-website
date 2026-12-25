@@ -103,7 +103,7 @@ const STATIC_META: Record<string, Omit<PageMeta, "path">> = {
   "/terms": { title: "Terms of Use", description: "The rules for using Full Set: what's ours, what you can share, and what you can't copy." },
   "/feed/top": { title: "Top Stories", description: "The biggest NRL stories right now." },
   "/feed/signings": { title: "Signing News", description: "The latest NRL signing news." },
-  "/feed/my-teams": { title: "My Teams", description: "News from the clubs you follow.", noindex: true },
+  "/feed/my-teams": { title: "My teams", description: "News from the clubs you follow.", noindex: true },
   "/search": { title: "Search", description: "Search NRL podcast transcripts, chapters, and episodes on Full Set.", noindex: true },
   "/admin": { title: "Admin", description: "Full Set admin.", noindex: true },
 };
