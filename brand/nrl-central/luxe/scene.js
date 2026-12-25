@@ -4,16 +4,16 @@ const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPi
 r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
 const s=new T.Scene();
 // studio: black room with softboxes, what the gold reflects
-const e=new T.Scene();e.background=new T.Color(0x0a0f0c);
+const e=new T.Scene();e.background=new T.Color(window.CFG.room||0x0a0f0c);
 const box=(x,y,z,sx,sy,i,c=0xffffff)=>{const m=new T.Mesh(new T.PlaneGeometry(sx,sy),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
 box(-6,7,6,7,3,9,0xfff4e0);box(8,3,5,2,8,4,0xffe9c8);box(1,-8,6,12,4,2.6,0xffdca8);box(-9,-1,3,1.2,8,3);box(-2,3,11,9,7,1.1,0xfff0d8);
 const pm=new T.PMREMGenerator(r);s.environment=pm.fromScene(e,.03).texture;
-const bg=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshStandardMaterial({color:0x04643a,roughness:.82,metalness:0,envMapIntensity:.25}));bg.position.z=-.62;bg.receiveShadow=true;s.add(bg);
+const bg=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshStandardMaterial({color:window.CFG.green||0x04643a,roughness:.82,metalness:0,envMapIntensity:.25}));bg.position.z=-.62;bg.receiveShadow=true;s.add(bg);
 const key=new T.SpotLight(0xfff1dc,window.CFG.key||260,0,window.CFG.ang||.62,1);const K=window.CFG.light||[0,0];key.position.set(K[0]-5,6.5+K[1],9);key.target.position.set(K[0]+.3,K[1]-.2,0);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=3;key.shadow.bias=-.0004;s.add(key,key.target);
 const rim=new T.DirectionalLight(0xbfffe0,.5);rim.position.set(6,-3,4);s.add(rim);
 const g=new T.Group();g.position.set(mark[0],mark[1],0);g.scale.setScalar(mark[2]);g.rotation.z=34*Math.PI/180;s.add(g);
 // the C
-const R=2,q=1.34,c=.72,b=.07,half=(R-q)/2,mid=(R+q)/2,Z=.3;
+const R=2,q=window.CFG.q||1.34,c=.72,b=.07,half=(R-q)/2,mid=(R+q)/2,Z=.3;
 // cross-section, inset by d: gently domed face, rounded edges, straight sides
 const sec=(d)=>{const o=[],hw=half-d,rr=b;const add=(x,z)=>o.push([mid+x,z]);
  add(-hw,-Z);for(let k=0;k<=10;k++){const t=k/10*Math.PI/2;add(-hw+rr-rr*Math.cos(t),Z-d-rr+rr*Math.sin(t))}
@@ -27,7 +27,7 @@ const P=[],I=[],M=rings[0].length;rings.forEach(a=>a.forEach(p=>P.push(...p)));
 for(let i=0;i<rings.length-1;i++)for(let k=0;k<M-1;k++){const a=i*M+k,b2=a+1,c2=a+M,d=c2+1;I.push(a,c2,b2,b2,c2,d)}
 for(const[ri,fl]of[[0,0],[rings.length-1,1]]){const base=P.length/3,rg=rings[ri];rg.forEach(p=>P.push(...p));for(let k=1;k<M-1;k++)fl?I.push(base,base+k,base+k+1):I.push(base,base+k+1,base+k)}
 const cg=new T.BufferGeometry();cg.setAttribute('position',new T.Float32BufferAttribute(P,3));cg.setIndex(I);cg.computeVertexNormals();
-const C=new T.Mesh(cg,new T.MeshPhysicalMaterial({color:0xf2cd84,metalness:1,roughness:.23,side:2,envMapIntensity:1.5}));C.castShadow=C.receiveShadow=true;g.add(C);
+const C=new T.Mesh(cg,new T.MeshPhysicalMaterial({color:0xf2cd84,metalness:1,roughness:.23,side:2,envMapIntensity:window.CFG.gold||1.5}));C.castShadow=C.receiveShadow=true;g.add(C);
 // the ball: leather grain and pressed seams, no maker's marks
 const W=2048,H=1024,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,W,H);
 let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -37,7 +37,7 @@ const c3=document.createElement('canvas');c3.width=W;c3.height=8;const y=c3.getC
 const bt=new T.CanvasTexture(cv);bt.wrapS=T.RepeatWrapping;bt.anisotropy=8;
 const L=1.27,B=.8,pts=[];for(let i=0;i<=160;i++){const t=-1+2*i/160;pts.push(new T.Vector2(Math.max(1e-4,B*Math.pow(1-Math.pow(Math.abs(t),2.05),.64)),L*t))}
 const ball=new T.Mesh(new T.LatheGeometry(pts,220),new T.MeshPhysicalMaterial({color:0xf3ecdd,roughness:.5,map:ct,bumpMap:bt,bumpScale:window.CFG.bump||2.2,clearcoat:.25,clearcoatRoughness:.45,envMapIntensity:.55}));
-ball.rotation.z=-Math.PI/2;ball.position.set(.06,0,.32);ball.castShadow=ball.receiveShadow=true;g.add(ball);
+ball.rotation.z=-Math.PI/2;ball.position.set(.06,0,.32);ball.scale.setScalar(window.CFG.ball||1);ball.castShadow=ball.receiveShadow=true;g.add(ball);
 const v=new T.PerspectiveCamera(cam[0],w/h,.1,100);v.position.set(0,0,cam[1]);v.lookAt(0,0,0);
 // soft shadows: average many renders with the light moved around a softbox
 const n=window.CFG.n||48,gl=r.getContext(),sum=new Float32Array(w*h*3),px=new Uint8Array(w*h*4),kp=key.position.clone();

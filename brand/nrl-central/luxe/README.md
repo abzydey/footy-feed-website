@@ -9,3 +9,5 @@ Rebuild: copy this folder somewhere empty, then
 No maker's name or stripes on the ball: they're registered. No dark line across it (owner).
 
 The header is 3600x1200 (3:1). X's phone app always cuts about 9% off each side on upload (26 Dec 2026), so everything sits in the middle 82%.
+
+The profile picture is the `icon` render: a thicker, brighter C so it reads at tweet size. `pfp` is the first version.
