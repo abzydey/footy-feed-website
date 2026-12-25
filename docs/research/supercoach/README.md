@@ -102,3 +102,18 @@ only to mark the results. Exception: the price formula's fixed numbers (1086.75,
 
 Not available without SuperCoach: ownership % and official position eligibility.
 Run `no_supercoach_backtest.py` with `g25/`, `g26/` and `prices26.json` in the folder.
+
+## What after-round screenshots add (25 Dec 2026)
+
+Owner's plan: run on our own data, and use screenshots of official numbers after
+games to improve and check the formulas. Simulated over 2026 (160 players with
+real numbers, about 100 a round; samples were random).
+
+- **Score formula**, rounds 10–26: miss 2.01 with none, 1.81 with 30 players a round,
+  1.76 with all ~100. 60 players every fourth round: 1.88. About 23% exact at best.
+- **Price** gap, rounds 3–8 / 9–26: never reset $24,207 / $13,224; real starting prices only
+  $5,892 / $8,857; reset every 4 rounds $4,449 / $4,621; every round $2,609 / $2,579.
+- So: every player's real price once at the start, then about 30 players' scores and
+  prices a round. Players not in a screenshot don't get the price reset.
+- Matchup colours with cut-offs fixed beforehand from 2025 give the same 2026 result
+  (metres 1.05/0.91, score 1.03/0.95, tackles 1.02/0.95).
