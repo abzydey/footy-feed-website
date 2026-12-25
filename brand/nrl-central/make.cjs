@@ -10,7 +10,8 @@ const C=(a1o,a1i,a2o,a2i)=>`M${pt(R,a1o)} A${R} ${R} 0 1 0 ${pt(R,a2o)} L${pt(r,
 const ch=(h)=>{const o=Math.sqrt(R*R-h*h),n=Math.sqrt(r*r-h*h);return `M${o} ${-h} A${R} ${R} 0 1 0 ${o} ${h} L${n} ${h} A${r} ${r} 0 1 1 ${n} ${-h} Z`};
 const c=ch(128);
 const T=-24;
-const ball=(fill,seam)=>{const p='M-186 0C-176 -34 -104 -118 0 -118S176 -34 186 0C176 34 104 118 0 118S-176 34 -186 0Z',k='k'+fill.slice(1)+seam.slice(1);return `<clipPath id="${k}"><path d="${p}"/></clipPath><g transform="translate(16 0)"><path d="${p}" fill="${fill}"/><g clip-path="url(#${k})" fill="none" stroke="${seam}"><path d="M-84 -130Q-122 0 -84 130M84 -130Q122 0 84 130" stroke-width="24"/><path d="M-103 0H103" stroke-width="13"/></g></g>`};
+// a league ball: blunt ends, about 1.45 to 1, panels running lengthwise
+const ball=(fill,seam)=>`<g transform="translate(6 0) scale(1.08)"><path d="M-174 0C-174 -62 -92 -120 0 -120S174 -62 174 0S92 120 0 120S-174 62 -174 0Z" fill="${fill}"/><path d="M-168 0C-120 -104 120 -104 168 0M-168 0C-120 48 120 48 168 0" fill="none" stroke="${seam}" stroke-width="15" stroke-linecap="round"/></g>`;
 const mark=(cc,b,s)=>`<g transform="translate(-14 0) rotate(${T})"><path d="${c}" fill="${cc}"/>${ball(b,s)}</g>`;
 const G='#16C65B',D='#05130C';
 const av=(bg,cc,b,s)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -500 1000 1000" width="800" height="800"><defs><radialGradient id="g" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></radialGradient></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#g)"/>${mark(cc,b,s)}</svg>`;
