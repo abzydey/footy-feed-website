@@ -117,3 +117,20 @@ real numbers, about 100 a round; samples were random).
   prices a round. Players not in a screenshot don't get the price reset.
 - Matchup colours with cut-offs fixed beforehand from 2025 give the same 2026 result
   (metres 1.05/0.91, score 1.03/0.95, tackles 1.02/0.95).
+
+## Matchups by stat, and picking between two players (25 Dec 2026)
+
+Cut-offs from 2025. "Green / red" = result against the players' usual numbers, 2025 then 2026.
+
+- Hold up in both seasons: run metres (1.05/0.92, 1.05/0.91), post-contact metres (1.04/0.93, 1.07/0.91),
+  tackles (1.04/0.97, 1.02/0.95), missed tackles (more 1.11, fewer 0.94), tackle breaks (1.08/0.95, 1.02/0.95),
+  halves' kick metres (1.09/0.91, 1.12/0.99), line breaks (1.09/0.94, 1.07/0.95; weaker).
+- Don't colour: offloads and errors (within chance in 2026 / both seasons).
+- Score colours: both seasons pooled, work for fullbacks 1.08/0.95, wingers 1.07/0.93, centres 1.03/0.95,
+  halves 1.06/0.94. Not hookers, middles or second-rowers.
+- Picking between two starters in the same position (2026, rounds 6–27): the higher likely score won 54% when
+  under 5 apart, 61% at 5–10, 69% at 10–20, 79% above 20. Overall 64.0%, the same as season average (63.9%).
+- Under 5 apart, the better score matchup won 59% (green v red) or 53% (one colour apart).
+
+`matchup_round_data.py <round>` writes one round's data for the mockups:
+https://claude.ai/artifact/FVcf5nRByM62yLa5YWnN5f
