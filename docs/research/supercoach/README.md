@@ -198,3 +198,19 @@ not split, because which of 11 and 12 is left hasn't been checked.
 - `window_data.py` adds the two views to the player page's data (after `pick_screen_data.py` and `window_test.py`).
 - Card layout chosen by the owner: stat and %, Favourable / Neutral / Unfavourable matchup, the position's usual
   average → against the team, then the player's own average apart from it. No sentences.
+
+## Predictions v official results, and which team jobs they help with (25 Dec 2026)
+
+`predictions_v_real.py`: 1,776 predictions (142 of the 160 players with official figures, Rounds 4–26 of 2026) against official SuperCoach
+scores and prices. Average miss 18.1 (season average 18.7), price direction right 76%, same-position pick right 63%.
+
+`team_jobs_test.py` (needs scipy; 20 rounds with 55+ players; same official figures):
+
+- Trades: the five biggest predicted risers rose 100% of the time next round (+$47k) and 83% over three (+$61k);
+  the five biggest fallers fell 97% and 79%. Strongest use.
+- Whole team, best 13 by position under a budget: ours 830 v 777 by season average ($6.5m), 910 v 834 ($7.5m), better
+  in 13 and 17 of 20 rounds.
+- Who to play: same-position calls are 50% within 3 points of predicted score, 57% at 3–6, 61% at 6–10, 67% at 10–15,
+  73% at 15–25, 81% above.
+- Captain from a random 17: 78.1 v 74.9 by season average (perfect 110.2). Benching 4 of 17: no real gain over price
+  or season average.
