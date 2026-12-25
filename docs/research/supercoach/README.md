@@ -134,3 +134,29 @@ Cut-offs from 2025. "Green / red" = result against the players' usual numbers, 2
 
 `matchup_round_data.py <round>` writes one round's data for the mockups:
 https://claude.ai/artifact/FVcf5nRByM62yLa5YWnN5f
+
+## The owner's five stats per position (25 Dec 2026)
+
+The owner set the positions and stats the tool shows (this replaces the earlier position groups in the mockups):
+FLB score, tries, try assists, line breaks, tackle breaks · CTW score, tries, line breaks, tackle breaks, try
+assists · 5/8 score, try assists, line breaks, line break assists, tackle breaks · HFB score, try assists, line
+break assists, forced dropouts, kicks · HOK score, tackles, try assists, line break assists, tries · FRF (props and
+locks) score, tackles, runs, tackle breaks, base points · 2RF score, tackles, tries, line breaks, tackle breaks.
+
+`position_stats_test.py` tests all 35 on 2025 and 2026 (walk-forward, rounds 6–27). A stat gets a colour only if
+green beat red in both seasons and at most 5 of 100 random shuffles of the opponents did as well. Green / red, both
+seasons together:
+
+- Colour (14): FLB score 1.08/0.97; CTW score 1.06/0.94, tries 1.10/0.89, line breaks 1.14/0.93, tackle breaks
+  1.06/0.91; 5/8 score 1.08/0.93, try assists 1.04/0.80; HFB score 1.06/0.93, line break assists 1.27/0.87, kicks
+  1.07/0.95; FRF tackles 1.02/0.97, tackle breaks 1.07/0.95; 2RF score 1.00/0.96, tackles 1.04/0.96.
+- Weak ones among those: FLB score (1.01/1.00 in 2026) and 2RF score (0.97/0.96 in 2026). With 35 tests, one or two
+  passes could be luck. Recheck during 2027.
+- Grey number, no colour (21): everything else, including all five hooker stats. 5/8 line breaks were 1.25/0.68
+  together but reversed in 2026.
+- Pooling centres with wingers makes tries hold up, which they didn't in the earlier split by position.
+- Same-position picks with these positions: higher likely score won 53% (under 5 apart), 60%, 68%, 78%. Under 5
+  apart, the better score matchup won 56% (green v red) or 53% (one colour apart).
+- Base points here = tackles − missed tackles + runs + estimated 8m+ runs.
+
+`position_round_data.py` writes the mockups' data; run the test first (it makes poscuts.json).
