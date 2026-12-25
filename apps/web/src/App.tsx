@@ -36,6 +36,8 @@ const InjuriesPage = lazy(() => import("./pages/InjuriesPage"));
 const SocialPage = lazy(() => import("./pages/SocialPage"));
 const PodcastsPage = lazy(() => import("./pages/PodcastsPage"));
 const HighlightsPage = lazy(() => import("./pages/HighlightsPage"));
+const GraphsPage = lazy(() => import("./pages/GraphsPage"));
+const GraphPage = lazy(() => import("./pages/GraphPage"));
 const SearchPage = lazy(() => import("./pages/SearchPage"));
 const SigningPage = lazy(() => import("./pages/SigningPage"));
 const WelcomePage = lazy(() => import("./pages/WelcomePage"));
@@ -74,6 +76,7 @@ const PAGE_BY_PATH_PREFIX: [prefix: string, page: PageLabel][] = [
   ["/social", "social"],
   ["/podcasts", "podcasts"],
   ["/highlights", "highlights"],
+  ["/graphs", "graphs"],
   ["/judiciary", "judiciary"],
   ["/signings", "signings"],
   ["/free-agents", "free-agents"],
@@ -191,6 +194,8 @@ export default function App() {
             <Route path="/social" element={<SocialPage />} />
             <Route path="/podcasts" element={<PodcastsPage />} />
             <Route path="/highlights" element={<HighlightsPage />} />
+            <Route path="/graphs" element={<GraphsPage />} />
+            <Route path="/graphs/:slug" element={<GraphPage />} />
             <Route path="/judiciary" element={<JudiciaryPage />} />
             <Route path="/injuries" element={<InjuriesPage />} />
             <Route path="/search" element={<SearchPage />} />

@@ -25,6 +25,8 @@ const ROUTES: Record<string, string> = {
   "/injuries": "InjuriesPage",
   "/podcasts": "PodcastsPage",
   "/highlights": "HighlightsPage",
+  "/graphs": "GraphsPage",
+  "/graphs/": "GraphPage",
 };
 
 export function routePreload(): Plugin {

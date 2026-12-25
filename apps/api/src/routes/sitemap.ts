@@ -32,6 +32,7 @@ const STATIC_PATHS = [
   "/social",
   "/podcasts",
   "/highlights",
+  "/graphs",
   "/about",
   "/privacy",
   "/terms",

@@ -79,6 +79,7 @@ const MORE_LINKS: (NavItem & { group: MoreGroup })[] = [
   { to: "/social", label: "Social", group: "News and shows" },
   { to: "/podcasts", label: "Podcasts", group: "News and shows" },
   { to: "/highlights", label: "Highlights", group: "News and shows" },
+  { to: "/graphs", label: "Graphs and videos", group: "News and shows" },
   { to: "/search", label: "What's been said", group: "News and shows" },
 ];
 const MORE_GROUPS: MoreGroup[] = ["Clubs and players", "Match day", "News and shows"];

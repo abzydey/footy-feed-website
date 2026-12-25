@@ -12,6 +12,7 @@ const PAGE_LABEL: Record<string, string> = {
   news: "News",
   "team-lists": "Team lists",
   highlights: "Highlights",
+  graphs: "Graphs and videos",
   judiciary: "Judiciary",
   story: "Stories",
   article: "Full Set articles",

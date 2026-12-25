@@ -11,6 +11,7 @@ export const PAGES = [
   // tab (contract grid), signings, free agency, search, injuries, finals and
   // the World Cup pages.
   "story", "article", "players", "squad", "signings", "free-agents", "search", "injuries", "finals", "world-cup",
+  "graphs",
 ] as const;
 
 const pageViewSchema = z.object({

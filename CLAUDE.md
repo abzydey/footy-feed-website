@@ -271,6 +271,11 @@ the pages stay under More as a record. The notes below are for reference.
   scale stays fixed (owner, 26 Dec 2026). Instagram trims tall videos to 4:5 in
   the feed: keep everything between 285 and 1635 px down. The Storm's 2007 and 2009 titles were stripped:
   never call them plain "premiers".
+- Graphs and videos page (`/graphs`, owner, 26 Dec 2026): every new data graph or
+  video we make goes up there too, with `node scripts/add-graph.mjs <item.json>`,
+  then commit and push. No player photos, tweet cards or app ads. The files
+  (`public/media`) stay out of the app builds; the app loads them from the site,
+  but a new entry's card reaches the app only with its next build.
 - Weekly market wrap every Sunday (owner, 30 Nov 2026): that week's signings
   tracker moves, confirmed vs reported, with the seasons each deal covers
   (`brand/graphics/templates/market-wrap.cjs`).

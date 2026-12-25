@@ -1,5 +1,7 @@
 import { next } from "@vercel/edge";
 
+import GRAPHS from "./src/lib/graphs.json";
+
 // Vercel Edge Middleware: runs before vercel.json's rewrites (which send
 // every page path to /index.html for the Vite SPA). This is the site's SEO
 // layer. The SPA sets each page's title/description/canonical in the
@@ -23,7 +25,7 @@ export const config = {
   // Page paths only — not /assets, /brand, /flags, /partners, the sitemap
   // or anything with a file extension (which includes /index.html itself,
   // fetched below, so this can't loop).
-  matcher: ["/((?!assets/|brand/|flags/|partners/|sitemap\\.xml)[^.]*)"],
+  matcher: ["/((?!assets/|media/|brand/|flags/|partners/|sitemap\\.xml)[^.]*)"],
 };
 
 const SITE_URL = "https://www.fullset.au";
@@ -42,6 +44,7 @@ interface PageMeta {
   noindex?: boolean;
   status?: number;
   jsonLd?: object;
+  image?: string; // link-preview picture, 1200x630; the standard one if not set
   bodyHtml?: string; // pre-rendered content for inside #root
   // API answers this page already fetched, keyed by path. Written into the
   // page so the app opens with them instead of asking the API again
@@ -80,6 +83,7 @@ const STATIC_META: Record<string, Omit<PageMeta, "path">> = {
   "/social": { title: "NRL Social", description: "The best NRL reactions and chatter from X, all in one feed." },
   "/podcasts": { title: "NRL Podcasts", description: "The latest NRL podcast episodes — panel shows, interviews, and analysis, all in one place." },
   "/highlights": { title: "NRL Highlights", description: "Full match highlights from every NRL game, as they're posted." },
+  "/graphs": { title: "NRL Graphs and Videos", description: "Full Set's own NRL graphs and videos: most wins, top 8 finishes, the 2027 draw and the week's signings." },
   "/judiciary": { title: "Judiciary", description: "NRL Match Review Committee outcomes — charges, grades, suspensions and fines, round by round." },
   "/injuries": { title: "Injuries", description: "Every NRL club's current injury and availability list in one place — player, status, and details." },
   "/signings": { title: "NRL Signings Tracker", description: "Every confirmed NRL signing, re-signing and departure, club by club." },
@@ -167,9 +171,35 @@ interface Story {
 
 async function metaFor(path: string): Promise<PageMeta> {
   const fixed = STATIC_META[path];
+  if (path === "/graphs") {
+    const links = GRAPHS.map((g) => `<li><a href="/graphs/${g.slug}">${escapeHtml(g.title)}</a></li>`).join("");
+    return { ...STATIC_META[path], path, bodyHtml: articleShell(`<h1>Graphs and videos</h1><ul>${links}</ul>`) };
+  }
   if (fixed) return { ...fixed, path };
 
   let m: RegExpMatchArray | null;
+
+  if ((m = path.match(/^\/graphs\/([^/]+)$/))) {
+    const g = GRAPHS.find((x) => x.slug === m![1]);
+    if (!g) return notFound(path);
+    return {
+      title: g.title,
+      description: g.text,
+      path,
+      type: "article",
+      image: `${SITE_URL}/media/${g.slug}-share.jpg`,
+      jsonLd: {
+        "@context": "https://schema.org",
+        ...("seconds" in g
+          ? { "@type": "VideoObject", thumbnailUrl: `${SITE_URL}/media/${g.slug}.webp`, uploadDate: `${g.date}T09:00:00+11:00`, duration: `PT${g.seconds}S`, contentUrl: `${SITE_URL}/media/${g.slug}.mp4` }
+          : { "@type": "ImageObject", contentUrl: `${SITE_URL}/media/${g.slug}.webp`, datePublished: g.date, creditText: "Full Set" }),
+        name: g.title,
+        description: g.text,
+        publisher,
+      },
+      bodyHtml: articleShell(`<h1>${escapeHtml(g.title)}</h1><p>${escapeHtml(g.text)}</p>`),
+    };
+  }
 
   if ((m = path.match(/^\/news\/([^/]+)$/))) {
     const a = await api<Story>(`/articles/${encodeURIComponent(m[1])}`);
@@ -367,6 +397,11 @@ function injectMeta(html: string, meta: PageMeta, reqPath: string): string {
     .replace(/<meta\s+property="og:description"[\s\S]*?\/>/, `<meta property="og:description" content="${description}" />`)
     .replace(/<meta\s+name="twitter:title"[\s\S]*?\/>/, `<meta name="twitter:title" content="${title}" />`)
     .replace(/<meta\s+name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${description}" />`);
+
+  if (meta.image)
+    out = out
+      .replace(/<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${meta.image}" />`)
+      .replace(/<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${meta.image}" />`);
 
   const preload = PRELOAD.flatMap(([re, paths]) => {
     const m = reqPath.match(re);

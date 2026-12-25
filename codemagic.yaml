@@ -36,9 +36,11 @@ definitions:
       if [ -n "${GOOGLE_SERVICES_JSON:-}" ]; then
         echo "$GOOGLE_SERVICES_JSON" > apps/web/android/app/google-services.json
       fi
+  # dist/media (the /graphs pictures and videos) stays out of the apps: they
+  # load it from www.fullset.au (src/lib/graphs.ts).
   cap_sync_android: &cap_sync_android
     name: Sync the web build into the Android shell
-    script: cd apps/web && npx cap sync android
+    script: cd apps/web && rm -rf dist/media && npx cap sync android
   write_keystore_properties: &write_keystore_properties
     name: Write keystore.properties from Codemagic's injected signing vars
     script: |
@@ -135,7 +137,7 @@ workflows:
             echo "$GOOGLE_SERVICE_INFO_PLIST" > apps/web/ios/App/App/GoogleService-Info.plist
           fi
       - name: Sync the web build into the iOS shell
-        script: cd apps/web && npx cap sync ios
+        script: cd apps/web && rm -rf dist/media && npx cap sync ios
       # iPhone extras: app icon choices always; the Home Screen widget and the
       # Lock Screen score only once the widget (its own signed bundle,
       # au.fullset.app.widget) has its App Store profile in Codemagic. Before
@@ -281,7 +283,7 @@ workflows:
             echo "$GOOGLE_SERVICE_INFO_PLIST" > apps/web/ios/App/App/GoogleService-Info.plist
           fi
       - name: Sync the web build into the iOS shell
-        script: cd apps/web && npx cap sync ios
+        script: cd apps/web && rm -rf dist/media && npx cap sync ios
       - name: Add the extras to the Xcode project
         script: |
           gem list -i xcodeproj >/dev/null || gem install xcodeproj --no-document

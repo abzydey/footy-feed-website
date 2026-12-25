@@ -158,7 +158,7 @@ export interface Signing extends Transfer {
 
 export type PageLabel =
   | "home" | "news" | "teams" | "games" | "team-lists" | "ladder" | "social" | "podcasts" | "highlights" | "judiciary"
-  | "story" | "article" | "players" | "squad" | "signings" | "free-agents" | "search" | "injuries" | "finals" | "world-cup";
+  | "story" | "article" | "players" | "squad" | "signings" | "free-agents" | "search" | "injuries" | "finals" | "world-cup" | "graphs";
 export type SquadList = "TOP_30" | "DEVELOPMENT";
 export interface SquadEntry {
   name: string;
