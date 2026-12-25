@@ -214,3 +214,10 @@ scores and prices. Average miss 18.1 (season average 18.7), price direction righ
   73% at 15–25, 81% above.
 - Captain from a random 17: 78.1 v 74.9 by season average (perfect 110.2). Benching 4 of 17: no real gain over price
   or season average.
+
+## Team screens (25 Dec 2026)
+
+`team_screen_data.py` makes the Round 11 player pool for the My team, Trades, Captain and Build my team mockups.
+`team_screens_mockup.html` is their source: the line-up picker (`lineup`), team builder (`buildTeam`) and the rules
+(`SQUAD`, `START`, `SCORERS`, `CAP`) in one place. Rules are the 2025 ones (26 players, $11.8m, best 17 score); check
+them against 2027's before building.

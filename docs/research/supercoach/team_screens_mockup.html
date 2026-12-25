@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My team</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&amp;family=Saira:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700;1,800;1,900&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{ rootStyle }}">
+<div style="background: #0b1533; height: 60px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.07); box-sizing: border-box">
+<img src="/_blob/3de6fe4e5f61564a5991a51c0717f596" alt="Full Set" style="height: 36px; width: auto; display: block">
+<span style="font-size: 13px; font-weight: 600; color: #a3b1c6">Round 11, 2026</span>
+</div>
+<div style="padding: 12px 16px 0"><div style="display: grid; grid-template-columns: 1.15fr 1.2fr 1.1fr 1fr .8fr; gap: 2px; padding: 4px; border-radius: 13px; background: var(--alt)"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div></div>
+
+<sc-if value="{{ isCompare }}" hint-placeholder-val="{{ false }}">
+<div><dc-import name="Matchups" embed="{{ true }}" theme="{{ theme }}" first="{{ first }}" second="{{ second }}" hint-size="390px,2700px"></dc-import></div>
+</sc-if>
+
+<sc-if value="{{ isTeam }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 18px 16px 28px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font-family: Saira, 'Arial Narrow', sans-serif; font-style: italic; font-weight: 900; font-size: 30px; line-height: 1.15; color: var(--ink)">My team</h1>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ totals }}" as="t" hint-placeholder-count="3"><div style="background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px"><span style="display: block; font-size: 13px; line-height: 1.35; color: var(--muted)">{{ t.name }}</span><b style="{{ t.style }}">{{ t.value }}</b><span style="display: block; margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--muted)">{{ t.note }}</span></div></sc-for></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700; letter-spacing: -.018em; color: var(--ink)">To do this week</h2>
+<div style="background: var(--card); border: 1px solid var(--violetline); border-radius: 18px; overflow: hidden"><sc-for list="{{ todo }}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{ t.go }}" style="{{ t.style }}"><span style="flex: 1 1 0; min-width: 0"><b style="display: block; font-size: 15px; line-height: 1.35; font-weight: 700; color: var(--ink)">{{ t.title }}</b><span style="display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--body)">{{ t.why }}</span></span><span style="flex: none; font-size: 14px; font-weight: 700; color: var(--violettext)">{{ t.act }}</span></button></sc-for></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700; letter-spacing: -.018em; color: var(--ink)">Who to play</h2><p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--body)">17 players score. Tap any two to compare them.</p></div>
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}"><div style="position: sticky; top: 8px; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 6px 4px 16px; border-radius: 999px; background: #9038e8; color: #ffffff; font-size: 14px; font-weight: 700"><span>{{ selText }}</span><button type="button" onClick="{{ clearSel }}" style="height: 44px; padding: 0 12px; border: 0; background: none; color: #ffffff; font: 700 14px Archivo, sans-serif; text-decoration: underline; cursor: pointer">Cancel</button></div></sc-if>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><h3 style="{{ g.head }}">{{ g.name }}</h3><span style="font-size: 13px; line-height: 1.4; text-align: right; color: var(--muted)">{{ g.note }}</span></div>
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden">
+<sc-for list="{{ g.rows }}" as="p" hint-placeholder-count="5"><button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.on }}" style="{{ p.style }}"><span aria-hidden="true" style="{{ p.badge }}">{{ p.num }}</span><span style="flex: 1 1 0; min-width: 0"><span style="display: block; font-size: 15px; line-height: 1.3; font-weight: 700; color: var(--ink)">{{ p.name }}</span><span style="display: block; font-size: 13px; line-height: 1.4; color: var(--muted)">{{ p.meta }}</span></span><span style="{{ p.tag }}">{{ p.label }}</span><b style="width: 30px; text-align: right; font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums">{{ p.proj }}</b></button></sc-for>
+<sc-if value="{{ g.compare }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ g.compare }}" style="width: 100%; height: 48px; border: 0; border-top: 1px solid var(--line); background: var(--alt); color: var(--violettext); font: 700 14px Archivo, sans-serif; cursor: pointer">{{ g.compareLabel }}</button></sc-if>
+</div>
+</div>
+</sc-for>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">The number is his likely score. Players within 5 points of the last spot are a toss-up, because calls that close are little better than a coin flip. Tags show his score matchup, where our tests say it’s worth using.</p>
+<div style="background: var(--alt); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px"><button type="button" onClick="{{ reveal }}" aria-expanded="{{ shown }}" style="height: 48px; border: 0; border-radius: 999px; background: #9038e8; color: #ffffff; font: 700 15px Archivo, sans-serif; cursor: pointer">{{ revealLabel }}</button><sc-if value="{{ shown }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--body)">{{ teamResult }}</p></sc-if></div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">Example team. Worked out from Rounds 1–10 only. Scores and prices are Full Set estimates, not official SuperCoach figures.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCaptain }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px 16px 28px; display: flex; flex-direction: column; gap: 14px">
+<div><h1 style="margin: 0; font-family: Saira, 'Arial Narrow', sans-serif; font-style: italic; font-weight: 900; font-size: 30px; line-height: 1.15; color: var(--ink)">Captain</h1><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--body)">Your captain’s score counts twice. These are the best three in your team.</p></div>
+<sc-for list="{{ caps }}" as="c" hint-placeholder-count="3"><div style="{{ c.style }}">
+<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="{{ c.badge }}">{{ c.num }}</span><span style="flex: 1 1 0; min-width: 0"><b style="display: block; font-size: 17px; line-height: 1.3; font-weight: 700; color: var(--ink)">{{ c.name }}</b><span style="display: block; font-size: 13px; line-height: 1.4; color: var(--muted)">{{ c.meta }}</span></span><span style="{{ c.tag }}">{{ c.label }}</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--alt)"><sc-for list="{{ c.nums }}" as="n" hint-placeholder-count="3"><span><b style="display: block; font-size: 20px; line-height: 1.2; font-weight: 700; color: var(--ink)">{{ n.v }}</b><span style="display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--muted)">{{ n.k }}</span></span></sc-for></div>
+<p style="margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--body)">{{ c.why }}</p>
+</div></sc-for>
+<button type="button" onClick="{{ capCompare }}" style="height: 48px; border: 0; border-radius: 999px; background: #9038e8; color: #ffffff; font: 700 15px Archivo, sans-serif; cursor: pointer">{{ capCompareLabel }}</button>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">Quiet and big games are the marks he falls below or beats about 1 week in 5. This is a small edge: in our 2026 tests our captain averaged 78 points, against 75 when picking on season average.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTrades }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px 16px 28px; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-family: Saira, 'Arial Narrow', sans-serif; font-style: italic; font-weight: 900; font-size: 30px; line-height: 1.15; color: var(--ink)">Trades</h1>
+<div style="display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700; letter-spacing: -.018em; color: var(--ink)">Who’s going out?</h2>
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden"><sc-for list="{{ outs }}" as="o" hint-placeholder-count="5"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="{{ o.style }}"><span aria-hidden="true" style="{{ o.dot }}"></span><span style="flex: 1 1 0; min-width: 0"><b style="display: block; font-size: 15px; line-height: 1.3; font-weight: 700; color: var(--ink)">{{ o.name }}</b><span style="display: block; font-size: 13px; line-height: 1.4; color: var(--muted)">{{ o.meta }}</span></span><span style="{{ o.moveStyle }}">{{ o.move }}</span></button></sc-for>
+<button type="button" onClick="{{ anyOut }}" style="width: 100%; height: 48px; border: 0; border-top: 1px solid var(--line); background: var(--alt); color: var(--violettext); font: 700 14px Archivo, sans-serif; cursor: pointer">Someone else in my team</button></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 20px; line-height: 1.25; font-weight: 700; letter-spacing: -.018em; color: var(--ink)">Best you can afford</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 13px; background: var(--alt)"><sc-for list="{{ goals }}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div>
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden"><sc-for list="{{ ins }}" as="o" hint-placeholder-count="5"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="{{ o.style }}"><span aria-hidden="true" style="{{ o.dot }}"></span><span style="flex: 1 1 0; min-width: 0"><b style="display: block; font-size: 15px; line-height: 1.3; font-weight: 700; color: var(--ink)">{{ o.name }}</b><span style="display: block; font-size: 13px; line-height: 1.4; color: var(--muted)">{{ o.meta }}</span></span><span style="text-align: right"><b style="display: block; font-size: 15px; color: var(--ink)">{{ o.proj }}</b><span style="{{ o.moveStyle }}">{{ o.move }}</span></span></button></sc-for></div>
+<sc-if value="{{ noIns }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--body)">Nobody else in his position fits your budget.</p></sc-if></div>
+<sc-if value="{{ hasTrade }}" hint-placeholder-val="{{ true }}"><div style="background: var(--card); border: 1px solid var(--violetline); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<b style="font-size: 17px; line-height: 1.35; font-weight: 700; color: var(--ink)">{{ tradeTitle }}</b>
+<div style="display: flex; flex-direction: column"><sc-for list="{{ tradeRows }}" as="r" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: minmax(0, 1fr) 76px 76px; gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.4; color: var(--body)"><span>{{ r.k }}</span><span style="text-align: right; color: var(--muted)">{{ r.a }}</span><b style="text-align: right; color: var(--ink)">{{ r.b }}</b></div></sc-for></div>
+<sc-if value="{{ tradeWarn }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--body)">{{ tradeWarn }}</p></sc-if>
+<div style="{{ tradeBtns }}"><sc-if value="{{ tradeCompare }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ tradeCompare }}" style="height: 48px; border: 0; border-radius: 999px; background: var(--inset); color: var(--ink); font: 700 15px Archivo, sans-serif; cursor: pointer">Compare them</button></sc-if><button type="button" onClick="{{ doTrade }}" style="height: 48px; border: 0; border-radius: 999px; background: #9038e8; color: #ffffff; font: 700 15px Archivo, sans-serif; cursor: pointer">Make this trade</button></div>
+</div></sc-if>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">In our 2026 tests, the five biggest risers we picked each round all went up the next week, and 97% of the five biggest fallers went down. Trades are limited, so save them for moves that help for more than a week.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isBuild }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 18px 16px 28px; display: flex; flex-direction: column; gap: 16px">
+<div><h1 style="margin: 0; font-family: Saira, 'Arial Narrow', sans-serif; font-style: italic; font-weight: 900; font-size: 30px; line-height: 1.15; color: var(--ink)">Build my team</h1><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--body)">Lock in the players you want and we’ll fill the rest within your budget.</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 13px; background: var(--alt)"><sc-for list="{{ modes }}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div>
+<p style="margin: -6px 0 0; font-size: 14px; line-height: 1.5; color: var(--body)">{{ modeNote }}</p>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 600; color: var(--ink)">Budget ($ million)<input type="text" inputmode="decimal" value="{{ capText }}" onChange="{{ setCap }}" style="width: 110px; height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--field); background: var(--card); color: var(--ink); padding: 0 14px; text-align: right; font: 700 17px Archivo, sans-serif"></label>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ bTotals }}" as="t" hint-placeholder-count="3"><div style="background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px"><span style="display: block; font-size: 13px; line-height: 1.35; color: var(--muted)">{{ t.name }}</span><b style="{{ t.style }}">{{ t.value }}</b><span style="display: block; margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--muted)">{{ t.note }}</span></div></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button type="button" onClick="{{ clearB }}" style="height: 48px; border: 0; border-radius: 999px; background: var(--inset); color: var(--ink); font: 700 15px Archivo, sans-serif; cursor: pointer">Pick my own</button><button type="button" onClick="{{ fillB }}" style="height: 48px; border: 0; border-radius: 999px; background: #9038e8; color: #ffffff; font: 700 15px Archivo, sans-serif; cursor: pointer">Fill the rest</button></div>
+<sc-if value="{{ over }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; line-height: 1.5; font-weight: 600; color: var(--r)">{{ over }}</p></sc-if>
+<sc-for list="{{ bGroups }}" as="g" hint-placeholder-count="8"><div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700; color: var(--ink)">{{ g.name }}</h2>
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden"><sc-for list="{{ g.rows }}" as="p" hint-placeholder-count="2"><div style="{{ p.row }}"><button type="button" onClick="{{ p.swap }}" aria-label="{{ p.swapLabel }}" style="flex: 1 1 0; min-width: 0; min-height: 60px; padding: 8px 0 8px 14px; border: 0; background: none; display: flex; align-items: center; gap: 12px; text-align: left; font-family: Archivo, sans-serif; cursor: pointer"><span aria-hidden="true" style="{{ p.badge }}">{{ p.num }}</span><span style="flex: 1 1 0; min-width: 0"><b style="display: block; font-size: 15px; line-height: 1.3; font-weight: 700; color: var(--ink)">{{ p.name }}</b><span style="display: block; font-size: 13px; line-height: 1.4; color: var(--muted)">{{ p.why }}</span></span><span style="text-align: right"><b style="display: block; font-size: 15px; color: var(--ink)">{{ p.proj }}</b><span style="display: block; font-size: 13px; line-height: 1.4; color: var(--muted)">{{ p.price }}</span></span></button><button type="button" onClick="{{ p.lock }}" aria-pressed="{{ p.locked }}" aria-label="{{ p.lockLabel }}" style="{{ p.lockStyle }}">{{ p.lockText }}</button></div></sc-for></div></div></sc-for>
+<button type="button" onClick="{{ useB }}" style="{{ useStyle }}">{{ useLabel }}</button>
+<div style="background: var(--alt); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px"><button type="button" onClick="{{ reveal }}" aria-expanded="{{ shown }}" style="height: 48px; border: 0; border-radius: 999px; background: var(--inset); color: var(--ink); font: 700 15px Archivo, sans-serif; cursor: pointer">{{ revealLabel }}</button><sc-if value="{{ shown }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--body)">{{ buildResult }}</p></sc-if></div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted)">Tap a player to swap him. Set up as 26 players and $11.8m, the 2025 rules, until the 2027 rules are out. Scores and prices are Full Set estimates.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPicker }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 10px 16px 28px; display: flex; flex-direction: column; gap: 14px">
+<button type="button" onClick="{{ back }}" style="align-self: flex-start; border: 0; background: none; padding: 0; height: 44px; color: var(--violettext); font: 700 14px Archivo, sans-serif; cursor: pointer">← Back</button>
+<h1 style="margin: 0; font-family: Saira, 'Arial Narrow', sans-serif; font-style: italic; font-weight: 900; font-size: 28px; line-height: 1.15; color: var(--ink)">{{ pickTitle }}</h1>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink)">Search<input type="text" value="{{ q }}" onChange="{{ setQ }}" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--field); background: var(--card); color: var(--ink); padding: 0 14px; font: 500 16px Archivo, sans-serif"></label>
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden"><sc-for list="{{ options }}" as="o" hint-placeholder-count="10"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}"><span style="flex: 1 1 0; min-width: 0"><b style="display: block; font-size: 15px; font-weight: 700; color: var(--ink)">{{ o.name }}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{ o.meta }}</span></span><span style="font-size: 13px; color: var(--muted)">{{ o.price }}</span><b style="width: 30px; text-align: right; font-size: 15px; color: var(--ink)">{{ o.proj }}</b></button></sc-for></div>
+<sc-if value="{{ noOptions }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--body)">No player by that name fits here.</p></sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"start":{"editor":null,"default":"team"},"frameHeight":{"editor":null,"default":FH},"$preview":{"width":390,"height":FH}}'>
+const CLUBS = /*CLUBS*/;
+const DATA = /*DATA*/;
+const MYTEAM = /*TEAM*/;
+const C = 0.733, F = 1086.75, FLOOR = 201400, CAP = 11800000;
+const P = DATA.players, BY = Object.fromEntries(P.map((p) => [p.id, p]));
+const POSN = { FLB: 'Fullbacks', HFB: 'Halfbacks', '5/8': 'Five-eighths', HOK: 'Hookers', CTW: 'Centres and wingers', FRF: 'Props and locks', '2RF': 'Second-rowers', FLEX: 'Flex' };
+const ONE = { FLB: 'fullback', HFB: 'halfback', '5/8': 'five-eighth', HOK: 'hooker', CTW: 'centre or winger', FRF: 'prop or lock', '2RF': 'second-rower', FLEX: 'player' };
+// Rules in one place, so next season's can be swapped in: squad spots, the starting 13, and how many score.
+const SQUAD = { FLB: 2, HFB: 2, '5/8': 2, HOK: 2, CTW: 7, FRF: 4, '2RF': 6, FLEX: 1 }, START = { FLB: 1, HFB: 1, '5/8': 1, HOK: 1, CTW: 4, FRF: 2, '2RF': 3 }, SCORERS = 17;
+const PLAY = { FLB: 1, HFB: 1, '5/8': 1, HOK: 1, CTW: 6, FRF: 3, '2RF': 4 };
+const THEMES = /*THEMES*/;
+const COL = ['color:var(--r);background:var(--rb)', 'color:var(--y);background:var(--yb)', 'color:var(--g);background:var(--gb)'], OFF = 'color:var(--muted);background:var(--inset)', WORD = ['Tough', 'Neutral', 'Good'];
+const sur = (p) => p.name.slice(p.name.indexOf(' ') + 1);
+const foe = (p) => DATA.opp[p.team] === 'Wests Tigers' ? 'Wests Tigers' : 'the ' + DATA.opp[p.team];
+const k$ = (n) => '$' + Math.round(n / 1000).toLocaleString('en-AU') + 'k', m$ = (n) => (n < 0 ? '−' : '') + '$' + (Math.abs(n) / 1e6).toFixed(2) + 'm';
+const rise = (p) => { if (p.out) return 0; const l2 = (p.price / C - p.price) / F - p.be; return Math.max(FLOOR, C * (p.price + F * (l2 + p.proj))) - p.price; };
+P.forEach((p) => { p.rise = rise(p); });
+const plus = (n) => (n < 0 ? '−' : '+') + k$(Math.abs(n));
+const move = (n) => Math.abs(n) < 500 ? 'No change' : (n > 0 ? '▲ ' : '▼ ') + k$(Math.abs(n)), moveCol = (n) => n >= 500 ? 'var(--g)' : n <= -500 ? 'var(--r)' : 'var(--muted)';
+const sum = (l, f) => l.reduce((t, x) => t + f(x), 0), desc = (f) => (a, b) => f(b) - f(a);
+// Best 17: fill the starting 13 by position, then the next best four of any position.
+function lineup(team, f) {
+  const z = team.filter((p) => !p.out).sort(desc(f)), start = [], used = new Set();
+  for (const pos of Object.keys(START)) z.filter((p) => p.pos === pos).slice(0, START[pos]).forEach((p) => { start.push(p); used.add(p.id); });
+  const extra = z.filter((p) => !used.has(p.id)).slice(0, SCORERS - start.length);
+  return { start, extra, all: [...start, ...extra], sit: z.filter((p) => !used.has(p.id) && !extra.includes(p)) };
+}
+const MIX = { win: [1, 0], bal: [1, 0.25], grow: [0.35, 1] };
+const worth = (team, mode) => { const [a, b] = MIX[mode], l = lineup(team, (p) => p.proj); return a * sum(l.all, (p) => p.proj) + a * 0.12 * sum(l.sit, (p) => p.proj) + b * sum(team, (p) => p.rise / 1000) * 0.6; };
+const memo = {};
+function buildTeam(mode, cap, locked) {
+  const key = mode + cap + '|' + locked.slice().sort().join();
+  if (memo[key]) return memo[key];
+  const [a, b] = MIX[mode], full = (p) => a * p.proj + b * p.rise / 1000 * 0.6, bench = (p) => a * 0.12 * p.proj + b * p.rise / 1000 * 0.6;
+  const keep = locked.map((i) => BY[i]), pool = P.filter((p) => !p.out && !locked.includes(p.id));
+  const at = (lam) => {
+    const team = [...keep], left = new Set(pool); let flexUsed = 0;
+    const take = (f, z) => { const p = z.sort(desc((q) => f(q) - lam * q.price / 1e5))[0]; if (p) { team.push(p); left.delete(p); } };
+    for (const pos of Object.keys(START)) {
+      const have = keep.filter((p) => p.pos === pos).length; flexUsed += Math.max(0, have - SQUAD[pos]);
+      for (let i = have; i < SQUAD[pos]; i++) take(i < PLAY[pos] ? full : bench, [...left].filter((p) => p.pos === pos));
+    }
+    if (!flexUsed) take(bench, [...left]);
+    return team;
+  };
+  const cost = (t) => sum(t, (p) => p.price); let lo = 0, hi = 400;
+  for (let i = 0; i < 26; i++) { const mid = (lo + hi) / 2; if (cost(at(mid)) > cap) lo = mid; else hi = mid; }
+  let team = at(hi);
+  // Spend what is left: keep making the single swap that helps most.
+  for (let n = 0; n < 30; n++) {
+    const bank = cap - cost(team), now = worth(team, mode), ids = new Set(team.map((p) => p.id)); let best = null;
+    team.forEach((o, i) => { if (locked.includes(o.id)) return; for (const p of pool) { if (p.pos !== o.pos || ids.has(p.id) || p.price - o.price > bank) continue; if (p.proj <= o.proj && p.rise <= o.rise) continue; const t = team.slice(); t[i] = p; const g = worth(t, mode) - now; if (g > 0.05 && (!best || g > best[0])) best = [g, t]; } });
+    if (!best) break; team = best[1];
+  }
+  return (memo[key] = team.map((p) => p.id));
+}
+// A squad as named spots, so any spot can be empty.
+function spots(ids) {
+  const out = [], extra = [];
+  for (const pos of Object.keys(START)) { const z = ids.map((i) => BY[i]).filter((p) => p.pos === pos).sort(desc((p) => p.proj || p.price / 1e5)); extra.push(...z.slice(SQUAD[pos])); for (let i = 0; i < SQUAD[pos]; i++) out.push({ pos, id: z[i] ? z[i].id : null }); }
+  out.push({ pos: 'FLEX', id: extra[0] ? extra[0].id : null }); return out;
+}
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: null, team: MYTEAM, sel: null, pair: null, out: null, tin: null, goal: 'points', mode: 'bal', cap: '11.8', b: null, locks: [], slot: null, pick: null, q: '', shown: false }; }
+  renderVals() {
+    const s = this.state, tab = s.tab ?? this.props.start ?? 'team', set = (x) => () => this.setState(x), btn = 'border:0;cursor:pointer;font-family:Archivo,sans-serif;';
+    const team = s.team.map((i) => BY[i]), bank = CAP - sum(team, (p) => p.price), L = lineup(team, (p) => p.proj);
+    const seg = (on, x = '') => btn + 'height:44px;padding:0;border-radius:9px;font-size:14px;font-weight:700;' + x + (on ? 'background:var(--raised);color:var(--ink)' : 'background:transparent;color:var(--muted)');
+    const badge = (p) => 'flex:none;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:Saira,sans-serif;font-style:italic;font-weight:900;font-size:15px;box-sizing:border-box;' + (p ? 'color:#ffffff;background:linear-gradient(rgba(11,21,51,.28),rgba(11,21,51,.28)),' + CLUBS[p.team][0] + ';border-bottom:3px solid ' + CLUBS[p.team][1] : 'color:var(--muted);background:var(--alt);border:1px dashed var(--field)');
+    const tagOf = (p) => { const c = p.m[1]; const none = p.out || c === null || p.m[0] === null; return { label: none ? '' : WORD[c], tag: (none ? 'display:none;' : '') + 'flex:none;width:64px;box-sizing:border-box;text-align:center;border-radius:999px;padding:5px 0;font-size:13px;font-weight:700;' + (c === null || p.m[0] === null ? OFF : COL[c]) }; };
+    const where = (p) => p.out ? p.out : p.pos + ' · v ' + DATA.opp[p.team];
+    const compare = (a, b) => ({ tab: 'compare', pair: [a.id, b.id], sel: null });
+    const big = (c) => 'display:block;margin-top:2px;font-family:Saira,sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1.15;white-space:nowrap;color:' + (c || 'var(--ink)');
+    // my team
+    const caps = [...L.all].sort(desc((p) => p.proj)).slice(0, 3), likely = sum(L.all, (p) => p.proj) + (caps[0] ? caps[0].proj : 0);
+    const line = L.extra.length ? Math.min(...L.extra.map((p) => p.proj)) : 0, bestSit = L.sit.length ? L.sit[0].proj : -99;
+    const tossIn = L.extra.filter((p) => p.proj - bestSit < 5), tossOut = L.sit.filter((p) => line - p.proj < 5), toss = [...tossIn, ...tossOut], outs_ = team.filter((p) => p.out);
+    const play = L.all.filter((p) => !toss.includes(p)).sort(desc((p) => p.proj)), sit = L.sit.filter((p) => !toss.includes(p)), sel = BY[s.sel];
+    const tap = (p) => () => { if (p.out) return this.setState({ tab: 'trades', out: p.id, tin: null, sel: null }); if (!sel) return this.setState({ sel: p.id }); if (sel.id === p.id) return this.setState({ sel: null }); this.setState(compare(sel, p)); };
+    const row = (p, i) => ({ ...tagOf(p), num: p.num, name: p.name, meta: p.out ? p.pos + ' · ' + p.out : where(p) + (L.start.includes(p) && p.proj < line ? ' · must play' : ''), proj: p.out ? '–' : p.proj, badge: badge(p), pick: tap(p), on: s.sel === p.id, style: btn + 'width:100%;min-height:58px;padding:8px 14px;display:flex;align-items:center;gap:12px;text-align:left;background:' + (s.sel === p.id ? 'var(--inset)' : 'none') + ';' + (i ? 'border-top:1px solid var(--line)' : '') });
+    const spotsLeft = tossIn.length, group = (name, note, list, col, cmp) => ({ name, note, rows: list.map(row), head: 'margin:0;font-size:17px;line-height:1.3;font-weight:700;color:' + col, compare: cmp ? set(compare(...cmp)) : null, compareLabel: cmp ? 'Compare ' + sur(cmp[0]) + ' and ' + sur(cmp[1]) : '' });
+    const groups = [group('Play', play.length + ' players', play, 'var(--g)'), ...(toss.length ? [group('Toss-up', 'Pick ' + spotsLeft + ' of these ' + toss.length, toss, 'var(--y)', tossIn.length && tossOut.length ? [tossIn[tossIn.length - 1], tossOut[0]] : null)] : []), ...(sit.length ? [group('Sit', sit.length + (sit.length === 1 ? ' player' : ' players'), sit, 'var(--r)')] : []), ...(outs_.length ? [group('Not playing', 'Tap to trade', outs_, 'var(--muted)')] : [])];
+    const fall = [...team].filter((p) => !p.out).sort((a, b) => a.rise - b.rise), hurt = outs_.filter((p) => p.out !== 'Bye'), bye = outs_.filter((p) => p.out === 'Bye');
+    const todo = [];
+    if (hurt.length) todo.push({ title: hurt.map(sur).join(' and ') + (hurt.length > 1 ? ' aren’t' : ' isn’t') + ' playing', why: hurt.length > 1 ? 'Not in this week’s starting sides.' : hurt[0].out === 'On the bench' ? 'He’s only on the bench this week.' : 'He wasn’t named this week.', act: 'Trade', go: set({ tab: 'trades', out: hurt[0].id, tin: null }) });
+    if (fall[0] && fall[0].rise < -20000) todo.push({ title: 'Think about selling ' + sur(fall[0]), why: 'He’s likely to drop ' + k$(-fall[0].rise) + ' this week' + (play.includes(fall[0]) ? ', but he’s still in your best 17.' : '.'), act: 'Trade', go: set({ tab: 'trades', out: fall[0].id, tin: null }) });
+    if (caps[0]) todo.push({ title: 'Captain ' + sur(caps[0]), why: 'Likely ' + caps[0].proj + (caps[1] ? ', ahead of ' + sur(caps[1]) + ' on ' + caps[1].proj + '.' : '.'), act: 'See why', go: set({ tab: 'captain' }) });
+    if (tossIn.length && tossOut.length) { const a = tossIn[tossIn.length - 1], b = tossOut[0]; todo.push({ title: sur(a) + ' or ' + sur(b) + '?', why: 'Your last spot is a toss-up, ' + a.proj + ' v ' + b.proj + '.', act: 'Compare', go: set(compare(a, b)) }); }
+    if (bye.length) todo.push({ title: bye.map(sur).join(' and ') + (bye.length > 1 ? ' have' : ' has') + ' a bye', why: 'Back next week, so no need to trade.', act: '', go: set({}) });
+    const total = (name, value, note, c) => ({ name, value, note, style: big(c) }), growth = sum(team, (p) => p.rise);
+    const result = (t, cap) => { const l = lineup(t, (p) => p.proj), b = lineup(t, (p) => p.act), got = sum(l.all, (p) => p.act) + (cap ? cap.act : 0), top = [...b.all].sort(desc((p) => p.act))[0], best = sum(b.all, (p) => p.act) + (top ? top.act : 0); return 'This side scored ' + got.toLocaleString('en-AU') + ' with ' + (cap ? sur(cap) : 'nobody') + ' as captain (' + (cap ? cap.act : 0) + '). We expected ' + (sum(l.all, (p) => p.proj) + (cap ? cap.proj : 0)).toLocaleString('en-AU') + '. The perfect 17 and captain from the same squad would have made ' + best.toLocaleString('en-AU') + '.'; };
+    // trades
+    const outP = team.find((p) => p.id === s.out) ?? hurt[0] ?? fall[0], shortlist = [...new Set([outP, ...hurt, ...fall.slice(0, 4)])].slice(0, 5), budget = outP.price + bank;
+    const inPool = P.filter((p) => !p.out && p.pos === outP.pos && p.price <= budget && !s.team.includes(p.id)).sort(desc((p) => s.goal === 'points' ? p.proj : p.rise)).slice(0, 5), inP = inPool.find((p) => p.id === s.tin) ?? inPool[0];
+    const dot = (on) => 'flex:none;width:20px;height:20px;border-radius:999px;box-sizing:border-box;' + (on ? 'border:6px solid #9038e8;background:#ffffff' : 'border:2px solid var(--field)');
+    const opt = (p, on, pick, i) => ({ name: p.name, on, pick, dot: dot(on), move: p.out ? p.out : move(p.rise), moveStyle: 'font-size:13px;font-weight:700;white-space:nowrap;color:' + (p.out ? 'var(--muted)' : moveCol(p.rise)), proj: 'Likely ' + p.proj, style: btn + 'width:100%;min-height:58px;padding:8px 14px;display:flex;align-items:center;gap:12px;text-align:left;background:' + (on ? 'var(--inset)' : 'none') + ';' + (i ? 'border-top:1px solid var(--line)' : '') });
+    const after = inP ? team.map((p) => p.id === outP.id ? inP : p) : team, L2 = lineup(after, (p) => p.proj), top = (l) => Math.max(0, ...l.all.map((p) => p.proj)), tot = (l) => sum(l.all, (p) => p.proj) + top(l);
+    // build
+    const cap = Math.round((parseFloat(s.cap) || 0) * 1e6), auto = s.b === null, slots = auto ? spots(buildTeam(s.mode, cap, s.locks)) : s.b, ids = slots.filter((x) => x.id).map((x) => x.id), bt = ids.map((i) => BY[i]), bCost = sum(bt, (p) => p.price), LB = lineup(bt, (p) => p.proj), full = ids.length === 26, bCap = [...LB.all].sort(desc((p) => p.proj))[0];
+    const why = (p) => { if (s.locks.includes(p.id)) return 'You locked him in'; if (p.out) return p.out; const starts = LB.all.includes(p); if (p.rise >= 30000) return 'Likely to go up ' + k$(p.rise); if (!starts) return p.price < 350000 ? 'Cheap cover' : 'Cover for the bench'; if (p === bCap) return 'Your captain'; const better = P.filter((q) => q.pos === p.pos && !q.out && q.proj > p.proj).length; if (better < 3) return better ? 'Top ' + (better + 1) + ' in his position' : 'Best in his position'; if (p.m[1] === 2) return 'Good matchup v ' + DATA.opp[p.team]; const val = P.filter((q) => q.pos === p.pos && !q.out && q.price <= p.price && q.proj > p.proj).length; return val ? 'Solid for his price' : 'Best score at his price'; };
+    const slotRow = (x, i, n) => { const p = BY[x.id], lk = p && s.locks.includes(p.id); return { num: p ? p.num : '+', badge: badge(p), name: p ? p.name : 'Add a ' + ONE[x.pos], why: p ? why(p) : 'Empty spot', proj: p ? (p.out ? '–' : p.proj) : '', price: p ? k$(p.price) : '', swap: set({ tab: 'picker', pick: 'slot', slot: i, q: '', b: slots }), swapLabel: p ? 'Swap ' + p.name : 'Add a ' + ONE[x.pos], locked: !!lk, lock: () => { if (p) this.setState({ b: slots, locks: lk ? s.locks.filter((k) => k !== p.id) : [...s.locks, p.id] }); }, lockLabel: p ? (lk ? 'Unlock ' : 'Lock in ') + p.name : 'Nobody to lock', lockText: !p ? '' : lk ? 'Locked' : 'Lock', lockStyle: btn + 'flex:none;width:66px;min-height:60px;font-size:13px;font-weight:700;background:none;color:' + (lk ? 'var(--violettext)' : 'var(--muted)'), row: 'display:flex;align-items:center;' + (n ? 'border-top:1px solid var(--line)' : '') }; };
+    // picker: a build spot, or anyone in my team to trade out
+    const slot = slots[s.slot], q = s.q.trim().toLowerCase(), cur = slot && BY[slot.id], room = cap - bCost + (cur ? cur.price : 0);
+    const opts = (s.pick === 'out' ? team : P.filter((p) => slot && (slot.pos === 'FLEX' || p.pos === slot.pos) && !ids.includes(p.id) && (q || (!p.out && p.price <= room)))).filter((p) => !q || p.name.toLowerCase().includes(q)).sort(desc((p) => p.proj)).slice(0, s.pick === 'out' ? 26 : 14);
+    const choose = (p) => () => s.pick === 'out' ? this.setState({ tab: 'trades', out: p.id, tin: null, q: '' }) : this.setState({ tab: 'build', b: slots.map((x, i) => i === s.slot ? { ...x, id: p.id } : x), locks: [...s.locks.filter((k) => !cur || k !== cur.id), p.id], q: '' });
+    const theme = this.props.theme ?? 'dark', shown = s.shown;
+    const pair = s.pair ?? /*PAIR*/;
+    return {
+      theme, first: pair[0], second: pair[1],
+      rootStyle: THEMES[theme] + ';width:390px;height:' + (this.props.frameHeight ?? FH) + 'px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;box-sizing:border-box',
+      tabs: [['team', 'My team'], ['compare', 'Compare'], ['captain', 'Captain'], ['trades', 'Trades'], ['build', 'Build']].map(([k, label]) => { const on = tab === k || (tab === 'picker' && k === (s.pick === 'out' ? 'trades' : 'build')); return { label, on, pick: set({ tab: k, sel: null, shown: false }), style: seg(on, 'font-size:13px;') }; }),
+      isTeam: tab === 'team', isCompare: tab === 'compare', isCaptain: tab === 'captain', isTrades: tab === 'trades', isBuild: tab === 'build', isPicker: tab === 'picker',
+      totals: [total('Likely score', likely.toLocaleString('en-AU'), 'With captain'), total('Team value', m$(sum(team, (p) => p.price)), move(growth) + ' likely', ''), total('In the bank', k$(bank), 'For trades')],
+      todo: todo.slice(0, 5).map((t, i) => ({ ...t, style: btn + 'width:100%;min-height:64px;padding:12px 16px;display:flex;align-items:center;gap:12px;text-align:left;background:none;' + (i ? 'border-top:1px solid var(--line)' : '') })),
+      groups, hasSel: !!sel, selText: sel ? sur(sel) + ' and…? Tap another' : '', clearSel: set({ sel: null }),
+      shown, reveal: set({ shown: !shown }), revealLabel: shown ? 'Hide the result' : 'See what happened', teamResult: result(team, caps[0]), buildResult: full ? result(bt, bCap) : 'Fill all 26 spots first.',
+      caps: caps.map((p, i) => ({ ...tagOf(p), num: p.num, badge: badge(p), name: (i + 1) + '. ' + p.name, meta: where(p), nums: [{ k: 'Quiet game', v: p.lo }, { k: 'Likely', v: p.proj }, { k: 'Big game', v: p.hi }], why: i === 0 ? 'Highest likely score in your team' + (p.m[1] === 2 ? ', and a good matchup.' : p.m[1] === 0 ? ', even with a tough matchup.' : '.') : p.hi > caps[0].hi ? 'Bigger ceiling than ' + sur(caps[0]) + ', if you need to catch up.' : p.lo > caps[0].lo ? 'Safer than ' + sur(caps[0]) + ' on a quiet day.' : 'Your next best if ' + sur(caps[0]) + ' is a late out.', style: 'background:var(--card);border:1px solid ' + (i ? 'var(--line)' : 'var(--violetline)') + ';border-radius:18px;padding:16px' })),
+      capCompare: set(compare(caps[0], caps[1])), capCompareLabel: 'Compare ' + sur(caps[0]) + ' and ' + sur(caps[1]),
+      outs: shortlist.map((p, i) => ({ ...opt(p, p === outP, set({ out: p.id, tin: null }), i), meta: p.pos + ' · ' + p.team + ' · ' + k$(p.price) })), anyOut: set({ tab: 'picker', pick: 'out', q: '' }),
+      goals: [['points', 'Most points'], ['price', 'Price growth']].map(([k, label]) => ({ label, on: s.goal === k, pick: set({ goal: k, tin: null }), style: seg(s.goal === k) })),
+      ins: inPool.map((p, i) => ({ ...opt(p, p === inP, set({ tin: p.id }), i), meta: p.team + ' v ' + DATA.opp[p.team] + ' · ' + k$(p.price) })), noIns: !inPool.length, hasTrade: !!inP,
+      tradeTitle: inP ? sur(outP) + ' out, ' + sur(inP) + ' in' : '', tradeRows: inP ? [{ k: '', a: 'Now', b: 'After' }, { k: 'Likely score', a: tot(L).toLocaleString('en-AU'), b: tot(L2).toLocaleString('en-AU') }, { k: 'Likely price move', a: move(growth), b: move(sum(after, (p) => p.rise)) }, { k: 'In the bank', a: k$(bank), b: k$(bank + outP.price - inP.price) }] : [],
+      tradeWarn: outP.out === 'Bye' ? sur(outP) + ' has a bye and is back next week. This only fixes one round.' : null, tradeCompare: inP && !outP.out ? set(compare(outP, inP)) : null, tradeBtns: 'display:grid;grid-template-columns:repeat(' + (inP && !outP.out ? 2 : 1) + ',minmax(0,1fr));gap:8px',
+      doTrade: inP ? set({ team: after.map((p) => p.id), out: null, tin: null, tab: 'team' }) : set({}),
+      modes: [['win', 'Win now'], ['bal', 'Balanced'], ['grow', 'Grow value']].map(([k, label]) => ({ label, on: s.mode === k, pick: set({ mode: k, b: null }), style: seg(s.mode === k) })), modeNote: { win: 'The most points this week, whatever happens to prices.', bal: 'Strong scores, with some players who should go up in price.', grow: 'Players likely to go up most, so you can afford better ones later.' }[s.mode],
+      capText: s.cap, setCap: (e) => this.setState({ cap: e.target.value }), bTotals: [total('Likely score', (sum(LB.all, (p) => p.proj) + (bCap ? bCap.proj : 0)).toLocaleString('en-AU'), 'With captain'), total('Price growth', plus(sum(bt, (p) => p.rise)), 'Next round', moveCol(sum(bt, (p) => p.rise))), total('Left over', bCost > cap ? '−' + k$(bCost - cap) : k$(cap - bCost), ids.length + ' of 26', bCost > cap ? 'var(--r)' : '')],
+      clearB: set({ b: slots.map((x) => ({ ...x, id: s.locks.includes(x.id) ? x.id : null })) }), fillB: () => this.setState({ b: null, locks: auto ? s.locks : full ? s.locks : ids }), over: bCost > cap ? 'You’re ' + k$(bCost - cap) + ' over budget. Swap someone for a cheaper player.' : null,
+      bGroups: Object.keys(SQUAD).map((pos) => ({ name: POSN[pos], rows: slots.map((x, i) => [x, i]).filter(([x]) => x.pos === pos).map(([x, i], n) => slotRow(x, i, n)) })),
+      useB: full && bCost <= CAP ? set({ team: ids, tab: 'team', out: null, tin: null, sel: null }) : set({}), useLabel: full ? 'Use this team' : 'Fill all 26 spots to use it', useStyle: btn + 'height:52px;border-radius:999px;font-size:16px;font-weight:700;' + (full && bCost <= CAP ? 'background:#9038e8;color:#ffffff' : 'background:var(--inset);color:var(--muted)'),
+      back: set({ tab: s.pick === 'out' ? 'trades' : 'build', q: '' }), pickTitle: s.pick === 'out' ? 'Trade out…' : cur ? 'Swap ' + sur(cur) + ' for…' : 'Add a ' + ONE[slot ? slot.pos : 'FLEX'], q: s.q, setQ: (e) => this.setState({ q: e.target.value }), noOptions: !opts.length,
+      options: opts.map((p, i) => ({ name: p.name, meta: p.team + ' · ' + (p.out ?? 'v ' + DATA.opp[p.team] + ' · ' + move(p.rise)), price: k$(p.price), proj: p.out ? '–' : p.proj, pick: choose(p), style: btn + 'width:100%;min-height:58px;padding:8px 16px;display:flex;align-items:center;gap:12px;text-align:left;background:none;' + (i ? 'border-top:1px solid var(--line)' : '') }))
+    };
+  }
+}
+</script>
+</body>
+</html>
