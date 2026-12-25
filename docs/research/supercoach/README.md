@@ -177,3 +177,7 @@ not split, because which of 11 and 12 is left hasn't been checked.
   together). It is there because it reads better, not because it predicts better.
 - Runs over 8m (our estimate) together: 1.09/0.89, 0 of 100 shuffles as good. Among the strongest stats.
 - `matchup_sentences_data.py` writes the player page's data (needs poscuts.json and n27.json).
+- The "Who should I pick?" screen uses the same sentences and exact-spot colours (`pick_screen_data.py`, run after
+  `position_round_data.py`). Close calls in 2026 (same position, likely scores under 5 apart): the better matchup won
+  58% green v red and 53% one colour apart. The two-colour edge is all centres and wingers (59%, 1,521 pairs);
+  other positions 53% (395 pairs), so the screen quotes 59% only for them.
