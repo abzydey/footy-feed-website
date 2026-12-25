@@ -354,6 +354,11 @@ for y in (2028, 2029, 2030, 2031):
     s = player("Harry Grant")["seasons"].get(y)
     if s and s.get("team") == "titans": s["salary"] = 1250000
 
+# Herbie Farnworth: Roosters from 2028 (reported, not announced), about $1.2m a
+# season (CODE Sports, Michael Carayannis, 25 Dec 2026). Length not reported.
+s = player("Herbie Farnworth")["seasons"].get(2028)
+if s and s.get("team") == "roosters": s["salary"] = 1200000
+
 # H. Output
 out = []; slugs = collections.Counter()
 def slugify(s): return re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKD",s.lower()).encode("ascii","ignore").decode()).strip("-")

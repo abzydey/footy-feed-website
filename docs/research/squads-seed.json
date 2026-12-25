@@ -2387,7 +2387,8 @@
     "season": 2028,
     "team": "roosters",
     "list": "TOP_30",
-    "reported": true
+    "reported": true,
+    "salary": 1200000
    }
   ]
  },
