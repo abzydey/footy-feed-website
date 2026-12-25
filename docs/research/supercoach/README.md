@@ -160,3 +160,20 @@ seasons together:
 - Base points here = tackles − missed tackles + runs + estimated 8m+ runs.
 
 `position_round_data.py` writes the mockups' data; run the test first (it makes poscuts.json).
+
+## Sentences by exact spot (25 Dec 2026)
+
+The player page says, per stat, "Left centres average 7% more points than usual against the Titans this season."
+Spots come from the jersey: 5 left wing, 4 left centre, 3 right centre, 2 right wing (the usual convention, not
+checked against video). Anyone starting from another number falls back to "Centres and wingers". Second-rowers are
+not split, because which of 11 and 12 is left hasn't been checked.
+
+- The % in the sentence is the plain figure: that spot's total against the team ÷ the same players' averages in
+  their other games. The colour uses the shrunk rating, so a big % from few games can still be yellow.
+- `side_stats_test.py` (2025 and 2026, centres and wingers). Rated by exact spot, green / red over both seasons:
+  score 1.06/0.95, line breaks 1.08/0.91, runs over 8m 1.08/0.89, tackle breaks 1.00/0.93 (weak: 0.96/0.95 in
+  2026). Tries by spot do NOT hold (0.97/1.12 in 2025), so they show grey on the player page.
+- Splitting by spot is no more accurate than all centres and wingers together (tries and tackle breaks are better
+  together). It is there because it reads better, not because it predicts better.
+- Runs over 8m (our estimate) together: 1.09/0.89, 0 of 100 shuffles as good. Among the strongest stats.
+- `matchup_sentences_data.py` writes the player page's data (needs poscuts.json and n27.json).
