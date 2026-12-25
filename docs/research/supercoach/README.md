@@ -74,3 +74,31 @@ average when he has few games). Chance check: opponents scrambled 200 times.
 
 Run `load_nrl_games.cjs` in an empty folder containing `g26/`, then
 `matchup_backtest.py` and `matchup_backtest_checks.py` from that folder.
+
+## The whole tool without SuperCoach data (25 Dec 2026)
+
+Owner's direction: try everything with nothing taken from SuperCoach. Inputs were
+NRL.com's 2025 and 2026 regular seasons only (408 games). Each 2026 round was
+predicted from earlier rounds. Real SuperCoach numbers for 160 players were used
+only to mark the results. Exception: the price formula's fixed numbers (1086.75,
+0.733, the $201,400 floor) were originally fitted to real 2026 prices.
+
+- **Score** (simple formula, offload = 3): 2.07 off on average over 2,692 player-games,
+  22% exact, 71% within 2, 92% within 5. Season averages 1.0 off on average, worst 6.1.
+- **Price** started from the player's 2025 average (`average × 8,951`), then moved by our own
+  scores: 5% off in Round 1, 3% by Round 10, 2–3% after. Rise or fall right 94% of the
+  time, 100% for moves over $30k. Under 8 games in 2025 (35 players): 13% off, 4% by Round 15.
+- **Break-even**: rounds 9–26, 3.3 off on average, 96% within 10. Rounds 3–8, 8.6 off
+  (21 for players with little 2025 history).
+- **Expected minutes** (role from the team list): 6.8 off against 8.7 for season average;
+  10.8 against 18.8 when a player moves between bench and starting side.
+- **Projected score**: 17.0 off real scores against 17.6 for season average. Small gain.
+  Best 17 picks averaged 77.3 against 75.3, ahead in 12 of 22 rounds (not conclusive).
+- **Hit rates**: 30+ tackles and 100+ metres close to what was said, except tackles above
+  90% (said 93%, got 84%). Tries are no better than the position average, and too high
+  above 50% (said 56%, got 47%).
+- **Matchups on 2025**: metres (+13%), tackles (+7%) and score (+10%) hold again. Tries do
+  not (+7%, within chance). Line breaks held in 2025 only.
+
+Not available without SuperCoach: ownership % and official position eligibility.
+Run `no_supercoach_backtest.py` with `g25/`, `g26/` and `prices26.json` in the folder.
