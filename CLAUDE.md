@@ -86,7 +86,7 @@ so read the session log's latest entries and Open items when starting work.
 - Late Mail by chat means calling production `POST /api/admin/late-mail/parse`,
   which needs `ADMIN_JWT_SECRET` in the environment (not set by default). The
   older notes' localhost instructions no longer apply.
-- A FINAL team-list update gets a short @NRLCentral tweet draft for the owner:
+- A FINAL team-list update gets a short @centralNRL tweet draft for the owner:
   changes only, never the full roster, and a change already reported at 24 hours
   isn't presented as new. Never auto-post to X.
 - `docs/claude-memory/` has the longer background on each rule, copied from the
@@ -253,6 +253,8 @@ the pages stay under More as a record. The notes below are for reference.
   for a move, the destination club (owner, 5 Dec 2026): pass its slug as
   post.cjs's last argument.
 - Small photos are fine (owner, 8 Dec 2026: they often need posts quickly): post.cjs upscales any photo stretched more than 1.3× with `brand/graphics/upscale.py` (EDSR AI model, about a minute for very small photos; FSRCNN, instant, for medium ones). Models download to `~/.cache/fullset-sr` on first use. `NO_UPSCALE=1` turns it off.
+- NRL Central is the owner's X account (@centralNRL), green, separate from Full
+  Set's look: profile pictures and header in `brand/nrl-central/` (26 Dec 2026).
 - Social graphics live in `brand/graphics/` (see its README): data graphics
   in `templates/` on the shared `common.cjs` page, `shot.cjs` to render,
   `post.cjs` for Post Maker photo posts, `tweetcard.cjs` for tweets.
