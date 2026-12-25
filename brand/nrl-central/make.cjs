@@ -10,8 +10,8 @@ const C=(a1o,a1i,a2o,a2i)=>`M${pt(R,a1o)} A${R} ${R} 0 1 0 ${pt(R,a2o)} L${pt(r,
 const ch=(h)=>{const o=Math.sqrt(R*R-h*h),n=Math.sqrt(r*r-h*h);return `M${o} ${-h} A${R} ${R} 0 1 0 ${o} ${h} L${n} ${h} A${r} ${r} 0 1 1 ${n} ${-h} Z`};
 const c=ch(128);
 const T=-34;
-// shape and seam from a real league ball: one seam tip to tip, the panel under it in shade. No maker's stripes: they're registered.
-const ball=(fill,seam)=>{const top='M-190 0C-184 -44 -100 -122 0 -122S184 -44 190 0',shade=fill==='#fff'?'#C4DBCD':'#124D2E';return `<g transform="translate(8 0) scale(1.04)"><path d="${top}C184 44 100 122 0 122S-184 44 -190 0Z" fill="${fill}"/><path d="M-190 0C-120 58 120 58 190 0C184 44 100 122 0 122S-184 44 -190 0Z" fill="${shade}"/><clipPath id="b${fill.slice(1)}"><path d="${top}C184 44 100 122 0 122S-184 44 -190 0Z"/></clipPath><path d="M-200 -5C-120 61 120 61 200 -5" fill="none" stroke="${seam}" stroke-width="13" clip-path="url(#b${fill.slice(1)})"/></g>`};
+// shape and seam from a real league ball: one seam tip to tip, shown only by the shaded panel under it (owner: no line). No maker's stripes: they're registered.
+const ball=(fill,seam)=>{const top='M-190 0C-184 -44 -100 -122 0 -122S184 -44 190 0',shade=fill==='#fff'?'#B9D3C3':'#124D2E';return `<g transform="translate(8 0) scale(1.04)"><path d="${top}C184 44 100 122 0 122S-184 44 -190 0Z" fill="${fill}"/><path d="M-190 0C-120 58 120 58 190 0C184 44 100 122 0 122S-184 44 -190 0Z" fill="${shade}"/></g>`};
 const mark=(cc,b,s)=>`<g transform="translate(-14 0) rotate(${T})"><path d="${c}" fill="${cc}"/>${ball(b,s)}</g>`;
 const G='#16C65B',D='#05130C';
 const av=(bg,cc,b,s)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -500 1000 1000" width="800" height="800"><defs><radialGradient id="g" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></radialGradient></defs><rect x="-500" y="-500" width="1000" height="1000" fill="url(#g)"/>${mark(cc,b,s)}</svg>`;
