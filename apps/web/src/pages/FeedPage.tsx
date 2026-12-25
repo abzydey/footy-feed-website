@@ -4,10 +4,10 @@ import { Link, useParams } from "react-router-dom";
 import { api, EventItem, Team } from "../lib/api";
 import { dedupeStories } from "../lib/feed";
 import { useFollows } from "../lib/follows";
-import { useMyTeam } from "../lib/myTeam";
+import { useAddedTeams, useMyTeam } from "../lib/myTeam";
 import EventCard from "../components/EventCard";
 import { ClubPicker } from "../components/MyClub";
-import TeamBadge from "../components/TeamBadge";
+import MyTeamsBar from "../components/MyTeamsBar";
 import PageHero from "../components/ui/PageHero";
 import { FeedSkeleton } from "../components/ui/Skeleton";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
@@ -49,6 +49,7 @@ export default function FeedPage() {
   const [teams, setTeams] = useState<Team[] | null>(null);
   const myTeam = useMyTeam();
   const follows = useFollows();
+  const added = useAddedTeams();
 
   useDocumentMeta({
     title: meta.title,
@@ -67,12 +68,12 @@ export default function FeedPage() {
     api.listTeams().then(setTeams).catch(() => setTeams([]));
   }, []);
 
-  // Your club (picked on Home), then every club you get alerts for.
+  // Your club (picked on Home), then clubs added here or with alerts on.
   const myTeams = useMemo(() => {
-    const followed = (teams ?? []).filter((t) => `TEAM:${t.id}` in follows && t.slug !== myTeam?.slug);
+    const followed = (teams ?? []).filter((t) => (added.includes(t.slug) || `TEAM:${t.id}` in follows) && t.slug !== myTeam?.slug);
     return myTeam ? [myTeam, ...followed] : followed;
-  }, [teams, follows, myTeam]);
-  const hasTeams = myTeam !== null || Object.keys(follows).some((k) => k.startsWith("TEAM:"));
+  }, [teams, follows, added, myTeam]);
+  const hasTeams = myTeam !== null || added.length > 0 || Object.keys(follows).some((k) => k.startsWith("TEAM:"));
 
   const items = useMemo(() => {
     if (!feed) return null;
@@ -94,22 +95,9 @@ export default function FeedPage() {
     <div className="max-w-3xl mx-auto p-4 space-y-6">
       <PageHero title={meta.title} subtitle={meta.subtitle} />
 
-      {picking && <ClubPicker />}
+      {picking && <ClubPicker back="/feed/my-teams" />}
       {view === "my-teams" && hasTeams && (
-        <div className="flex min-h-[78px] gap-1 overflow-x-auto scrollbar-hide -mx-1">
-          {myTeams.map((t) => (
-            <Link key={t.slug} to={`/teams/${t.slug}`} className="flex w-[74px] shrink-0 flex-col items-center gap-1.5 rounded-2xl py-1.5">
-              <TeamBadge team={t} size="md" />
-              <span className="text-xs font-semibold text-slate-300 whitespace-nowrap">{t.shortName}</span>
-            </Link>
-          ))}
-          <Link to="/alerts" className="flex w-[74px] shrink-0 flex-col items-center gap-1.5 rounded-2xl py-1.5">
-            <span aria-hidden="true" className="grid h-[46px] w-[46px] place-items-center rounded-full border border-white/[.18] text-2xl font-semibold text-brand-violet">
-              +
-            </span>
-            <span className="text-xs font-semibold text-slate-300 whitespace-nowrap">Add a club</span>
-          </Link>
-        </div>
+        <MyTeamsBar clubs={myTeams} teams={teams ?? []} mainSlug={myTeam?.slug} />
       )}
 
       {error && <p className="text-red-400 text-sm">{error}</p>}

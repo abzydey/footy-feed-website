@@ -30,7 +30,7 @@ export default function MyClub({ leadHeadline }: { leadHeadline?: string }) {
 }
 
 // Tapping a shield opens the club's welcome (its colours, then alerts).
-export function ClubPicker() {
+export function ClubPicker({ back }: { back?: string }) {
   const [teams, setTeams] = useState<Team[] | null>(null);
   const navigate = useNavigate();
   useEffect(() => {
@@ -49,7 +49,7 @@ export function ClubPicker() {
             type="button"
             onClick={() => {
               tapHaptic();
-              navigate("/welcome", { state: { team: t } });
+              navigate("/welcome", { state: { team: t, back } });
             }}
             className="flex w-[74px] shrink-0 flex-col items-center gap-1.5 rounded-2xl py-1.5"
           >

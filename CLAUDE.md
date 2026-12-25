@@ -289,6 +289,9 @@ the pages stay under More as a record. The notes below are for reference.
   capitals. Fans' iPhone Text Size is followed up to 1.25× (`lib/textSize.ts`):
   check new screens with `--text-scale: 1.25` on `html`.
 - "My club" on Home is saved on the device only (`lib/myTeam.ts`).
+- My teams (`/feed/my-teams`, `MyTeamsBar.tsx`): your club plus any added there
+  (saved on the device) or with alerts on. Adding a club never needs alerts: it
+  asks about them afterwards (owner, 25 Dec 2026).
 - Speed (23 Dec 2026): `middleware.ts` writes the page's own data into the
   HTML (`data`) and preloads its other API calls (`PRELOAD`), and
   `vite-route-preload.ts` starts the page's files early. A new page that

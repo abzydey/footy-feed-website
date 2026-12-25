@@ -42,6 +42,42 @@ export function useMyTeam(): MyTeam | null {
   return team;
 }
 
+// Other clubs added on My teams, also kept on this device only. Separate from
+// alerts: a club can be here without them.
+const EXTRA = "fs-my-teams";
+const EXTRA_CHANGED = "fullset:my-teams";
+
+function readExtra(): string[] {
+  try {
+    const list = JSON.parse(localStorage.getItem(EXTRA) ?? "[]");
+    return Array.isArray(list) ? list.filter((s) => typeof s === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveExtra(slugs: string[]) {
+  try {
+    localStorage.setItem(EXTRA, JSON.stringify(slugs));
+  } catch {
+    // Storage blocked: right for this visit only.
+  }
+  window.dispatchEvent(new CustomEvent(EXTRA_CHANGED, { detail: slugs }));
+}
+
+export const addTeam = (team: Pick<Team, "slug">) => saveExtra([...readExtra().filter((s) => s !== team.slug), team.slug]);
+export const removeTeam = (slug: string) => saveExtra(readExtra().filter((s) => s !== slug));
+
+export function useAddedTeams(): string[] {
+  const [slugs, setSlugs] = useState(readExtra);
+  useEffect(() => {
+    const onChange = (e: Event) => setSlugs((e as CustomEvent<string[]>).detail);
+    window.addEventListener(EXTRA_CHANGED, onChange);
+    return () => window.removeEventListener(EXTRA_CHANGED, onChange);
+  }, []);
+  return slugs;
+}
+
 // Whether "Who's your team?" has been shown on this device.
 const SEEN = "fs-welcomed";
 export const markWelcomed = () => {

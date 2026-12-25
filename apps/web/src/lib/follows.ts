@@ -79,7 +79,8 @@ export function useFollow(targetType: TargetType, targetId: string) {
     return () => window.removeEventListener(CHANGED, sync);
   }, [key]);
 
-  const toggle = useCallback(async () => {
+  // True when it saved.
+  const toggle = useCallback(async (): Promise<boolean> => {
     tapHaptic();
     setBusy(true);
     setError(null);
@@ -92,6 +93,7 @@ export function useFollow(targetType: TargetType, targetId: string) {
         const row = (await followTarget(targetType, targetId)) as { id: string };
         save({ ...follows, [key]: row.id });
       }
+      return true;
     } catch (err) {
       setError(
         isNativeApp && !getStoredFcmToken()
@@ -100,6 +102,7 @@ export function useFollow(targetType: TargetType, targetId: string) {
             ? err.message
             : "Something went wrong. Please try again."
       );
+      return false;
     } finally {
       setBusy(false);
     }
