@@ -181,3 +181,6 @@ not split, because which of 11 and 12 is left hasn't been checked.
   `position_round_data.py`). Close calls in 2026 (same position, likely scores under 5 apart): the better matchup won
   58% green v red and 53% one colour apart. The two-colour edge is all centres and wingers (59%, 1,521 pairs);
   other positions 53% (395 pairs), so the screen quotes 59% only for them.
+- Under each sentence both screens show three averages: the player's own for the season, his position against that
+  team, and those same players in their other games. The % compares the last two, not the player with his position
+  (Farnworth averages 88, left centres v Titans 64, those left centres otherwise 59: that is the +7%).

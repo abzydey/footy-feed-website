@@ -28,12 +28,13 @@ def build(RD,board):
                 elif not spot and st!="r8" and (r["pos"],st) in OK:
                     c=board[r["team"]][r["pos"]][i];col=c[1] if c else None
                 if (col==2 and pct<=0) or (col==0 and pct>=0):col=1
-            rows.append([st,pct,col,n,round(float(np.mean([x[st] for x in mine])),1)])
+            rows.append([st,pct,col,n,round(float(np.mean([x[st] for x in mine])),2),round(a/n,2) if n else None,round(u/n,2) if n else None])
         out[r["id"]]=dict(g=g,rows=rows,r8=int(round(r["r8"])))
     return out
 if __name__=="__main__":
     old=json.load(open("d27.json"));new=json.loads(json.dumps(build(27,json.load(open("n27.json"))["board"])))
-    print("same as player page:",all(new[k]["rows"]==v["rows"] for k,v in old.items()))
+    print("same as player page:",all([q[:4] for q in new[k]["rows"]]==[q[:4] for q in v["rows"]] for k,v in old.items()))
+    json.dump(new,open("d27.json","w"),separators=(",",":"))
     for rd in(11,16):
         D=json.load(open(f"n{rd}.json"));B=build(rd,D["board"])
         for p in D["players"]:p["d"]=B[p["id"]]
