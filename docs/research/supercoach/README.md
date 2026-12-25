@@ -184,3 +184,17 @@ not split, because which of 11 and 12 is left hasn't been checked.
 - Under each sentence both screens show three averages: the player's own for the season, his position against that
   team, and those same players in their other games. The % compares the last two, not the player with his position
   (Farnworth averages 88, left centres v Titans 64, those left centres otherwise 59: that is the +7%).
+
+## Season, last 10 or last 5 (25 Dec 2026)
+
+`window_test.py`: the 14 stats that get a colour, rated from the opponent's whole season, last 10 or last 5 games
+(2025 and 2026, walk-forward; a stat holds if green beat red in both seasons and at most 3 of 60 shuffles did as well).
+
+- Season holds for 14 of 14 (they were chosen on it), last 10 for 11, last 5 for 7. Average green–red gap 0.140,
+  0.109, 0.091. Recent form of the opponent's defence is a weaker guide than the full season, so Season is the default.
+- Last 10 fails: 5/8 try assists, HFB line break assists, CTW tackle breaks. Last 5 also fails: HFB score, FRF
+  tackles, 2RF score, CTW line breaks. A stat shows grey ("Not a reliable guide") in any view it fails, and "Too few
+  games to call" under 4 games.
+- `window_data.py` adds the two views to the player page's data (after `pick_screen_data.py` and `window_test.py`).
+- Card layout chosen by the owner: stat and %, Favourable / Neutral / Unfavourable matchup, the position's usual
+  average → against the team, then the player's own average apart from it. No sentences.
