@@ -60,7 +60,8 @@ for (const s of slugs) { const first = Math.max(0, Math.floor((T0 + (start(s) - 
 for (const s of slugs) for (let f = 1; f < N; f++) if (val[s][f] < val[s][f - 1] - 1e-9) throw new Error("a bar went backwards: " + s);
 const pack = (o, m) => JSON.stringify(Object.fromEntries(slugs.map((s) => [s, o[s].map((v) => Math.round(v * m))])));
 
-const X0 = 288, PX = 1.3, FULL = 720, TOP = 432, ROW = 52;
+// Instagram trims a tall video to 4:5 in the feed: everything stays between 285 and 1635 px down.
+const X0 = 288, PX = 1.3, FULL = 720, TOP = 494, ROW = 50;
 const BARS = { roosters: ["#00305E", "#FFFFFF", "#E82C2E"], cowboys: ["#FFDD02", "#082C5F"], sharks: ["#6FD0EF", "#000000"], panthers: ["#15171c", "#FFFFFF"] };
 const grad = (s) => { const [a, b, c = b] = BARS[s] ?? clubs[s].colors; return `linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 45%,rgba(0,0,0,.18)),linear-gradient(90deg,${a} calc(100% - 25px),${b} calc(100% - 25px) calc(100% - 9px),${c} calc(100% - 9px))`; };
 const name = (s) => (s === "wests-tigers" ? "Wests Tigers" : clubs[s].short);
@@ -77,8 +78,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0B1533}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0B1533;font-family:Archivo,sans-serif;color:#fff}
 .clip{position:absolute;inset:0;overflow:hidden}
 #glow{position:absolute;inset:-120px;background:radial-gradient(circle at 86% 4%,rgba(168,85,247,.36),rgba(168,85,247,0) 52%),radial-gradient(circle at 6% 92%,rgba(168,85,247,.2),rgba(168,85,247,0) 46%)}
-#logo{position:absolute;left:60px;top:96px;height:58px}
-h1{position:absolute;left:60px;top:182px;font-family:Saira;font-style:italic;font-weight:900;font-size:98px;line-height:.93;letter-spacing:-1px}
+#logo{position:absolute;left:60px;top:300px;height:54px}
+h1{position:absolute;left:60px;top:374px;white-space:nowrap;font-family:Saira;font-style:italic;font-weight:900;font-size:69px;line-height:1;letter-spacing:-1px}
 .gl{position:absolute;top:${TOP - 6}px;height:${17 * ROW + 8}px;width:2px;background:rgba(255,255,255,.09)}
 .gl span{position:absolute;top:-32px;left:-40px;width:82px;text-align:center;font-weight:700;font-size:22px;color:rgba(255,255,255,.6)}
 #g500{background:rgba(249,190,60,.75);width:3px}#g500 span{color:#FFD479;font-size:27px;font-weight:800;top:-38px}
@@ -89,22 +90,22 @@ h1{position:absolute;left:60px;top:182px;font-family:Saira;font-style:italic;fon
 .br{position:absolute;left:0;top:0;width:${FULL}px;height:39px;border-radius:4px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
 .vl{position:absolute;left:${X0 + 14}px;top:0;line-height:${ROW}px;font-family:Saira;font-style:italic;font-weight:900;font-size:36px;text-shadow:0 0 6px #0B1533,0 0 6px #0B1533;font-variant-numeric:tabular-nums}
 .fl{position:absolute;left:40px;top:1px;width:1000px;height:${ROW - 3}px;border-radius:12px;background:linear-gradient(90deg,rgba(255,212,121,.5),rgba(255,212,121,0) 85%);opacity:0}
-#pr{position:absolute;left:60px;top:${TOP + 17 * ROW + 22}px;width:960px;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}
+#pr{position:absolute;left:60px;top:${TOP + 17 * ROW + 16}px;width:960px;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}
 #prb{height:6px;border-radius:3px;background:#A855F7;transform-origin:0 50%}
-#yr{position:absolute;left:54px;top:${TOP + 17 * ROW + 38}px;font-family:Saira;font-style:italic;font-weight:900;font-size:168px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-3px}
-.side{position:absolute;left:528px;top:${TOP + 17 * ROW + 62}px;width:500px}
+#yr{position:absolute;left:54px;top:${TOP + 17 * ROW + 30}px;font-family:Saira;font-style:italic;font-weight:900;font-size:150px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-3px}
+.side{position:absolute;left:528px;top:${TOP + 17 * ROW + 46}px;width:500px}
 .side small{display:block;font-weight:700;font-size:27px;color:#FFD479}
 .side b{display:flex;align-items:center;gap:16px;font-weight:800;font-size:46px;margin-top:10px;white-space:nowrap}
 .side i{width:46px;height:50px;clip-path:polygon(50% 0%,93% 13%,93% 58%,50% 100%,7% 58%,7% 13%)}
 #cta b{font-family:Saira;font-style:italic;font-weight:900;font-size:51px;line-height:1;margin:0}
 #cta small{color:#fff;font-size:30px;margin-top:14px}
-#note{position:absolute;left:60px;width:960px;top:${TOP + 17 * ROW + 212}px;font-weight:500;font-size:21px;line-height:1.4;color:rgba(255,255,255,.6)}
+#note{position:absolute;left:60px;width:960px;top:${TOP + 17 * ROW + 190}px;font-weight:500;font-size:21px;line-height:1.4;color:rgba(255,255,255,.6)}
 #tag{position:absolute;z-index:300;white-space:nowrap;left:${X0 + 16}px;top:${TOP - 1}px;width:330px;height:${ROW - 1}px;display:flex;align-items:center;font-family:Saira;font-style:italic;font-weight:900;font-size:36px;color:#FFD479}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${DUR}" data-width="1080" data-height="1920">
 <div id="scene" class="clip" data-start="0" data-duration="${DUR}" data-track-index="0" data-track-kind="graphics" data-layout-allow-overlap data-layout-allow-overflow>
 <div id="glow"></div><img id="logo" src="assets/lockup.svg" alt="Full Set">
-<h1>MOST WINS IN<br>THE NRL ERA</h1>
+<h1>MOST WINS IN THE NRL ERA</h1>
 ${[100, 200, 300, 400, 500].map((n) => `<div class="gl" id="g${n}" style="left:${X0 + n * PX}px"><span>${n}</span></div>`).join("")}
 ${slugs.map((s) => `<div class="row" id="r-${s}"><div class="fl"></div><div class="bd" style="background:${badge[s]}"></div><div class="nm">${name(s)}</div><div class="tr"><div class="br" style="background:${grad(s)}"></div></div><div class="vl">0</div></div>`).join("\n")}
 <div id="tag">FIRST TO 500 WINS</div>

@@ -268,7 +268,8 @@ the pages stay under More as a record. The notes below are for reference.
   `/api/transfers`. Offer one when a big signing is confirmed.
 - Bar chart race videos (9:16, sound): `brand/graphics/hyperframes/wins-race-video.cjs`,
   data in `docs/research/nrl-wins-1998-2026.json`. Bars must only ever grow, so the
-  scale stays fixed (owner, 26 Dec 2026). The Storm's 2007 and 2009 titles were stripped:
+  scale stays fixed (owner, 26 Dec 2026). Instagram trims tall videos to 4:5 in
+  the feed: keep everything between 285 and 1635 px down. The Storm's 2007 and 2009 titles were stripped:
   never call them plain "premiers".
 - Weekly market wrap every Sunday (owner, 30 Nov 2026): that week's signings
   tracker moves, confirmed vs reported, with the seasons each deal covers
