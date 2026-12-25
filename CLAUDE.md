@@ -266,6 +266,10 @@ the pages stay under More as a record. The notes below are for reference.
 - Moving signing poster (8 s video with sound) for any confirmed deal:
   `brand/graphics/hyperframes/signing-video.cjs`, with the id from
   `/api/transfers`. Offer one when a big signing is confirmed.
+- Bar chart race videos (9:16, sound): `brand/graphics/hyperframes/wins-race-video.cjs`,
+  data in `docs/research/nrl-wins-1998-2026.json`. Bars must only ever grow, so the
+  scale stays fixed (owner, 26 Dec 2026). The Storm's 2007 and 2009 titles were stripped:
+  never call them plain "premiers".
 - Weekly market wrap every Sunday (owner, 30 Nov 2026): that week's signings
   tracker moves, confirmed vs reported, with the seasons each deal covers
   (`brand/graphics/templates/market-wrap.cjs`).
