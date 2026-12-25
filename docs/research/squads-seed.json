@@ -2382,6 +2382,12 @@
     "season": 2027,
     "team": "dolphins",
     "list": "TOP_30"
+   },
+   {
+    "season": 2028,
+    "team": "roosters",
+    "list": "TOP_30",
+    "reported": true
    }
   ]
  },
