@@ -25,8 +25,7 @@ const H=`<!doctype html><style>@font-face{font-family:N;font-weight:900;font-sty
 <svg viewBox="0 0 1500 500" width="1500" height="500"><defs><radialGradient id="f" cx=".5" cy=".5" r=".72"><stop offset="0" stop-color="#0E3D25"/><stop offset="1" stop-color="${D}"/></radialGradient><radialGradient id="q" cx=".5" cy=".5" r=".5"><stop offset=".45" stop-color="#082617" stop-opacity=".96"/><stop offset="1" stop-color="#082617" stop-opacity="0"/></radialGradient></defs>
 <rect width="1500" height="500" fill="url(#f)"/><g transform="translate(60 0) skewX(-12)">${bands}${lines}</g><ellipse cx="684" cy="275" rx="470" ry="235" fill="url(#q)"/>
 <g transform="translate(1400 262) scale(.86)">${mark('#0F4527','#17603A','#0A2A1A')}</g>
-<text x="684" y="312" text-anchor="middle" font-family="N" font-weight="900" font-size="164" letter-spacing="-1"><tspan fill="#fff">NRL </tspan><tspan fill="${G}">CENTRAL</tspan></text>
-<text x="684" y="374" text-anchor="middle" font-family="N" font-weight="800" font-size="43" letter-spacing="1.5" fill="#D5E6DB">News, team lists and signings</text></svg>`;
+<text x="684" y="318" text-anchor="middle" font-family="N" font-weight="900" font-size="164" letter-spacing="-1"><tspan fill="#fff">NRL </tspan><tspan fill="${G}">CENTRAL</tspan></text></svg>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({deviceScaleFactor:1,viewport:{width:800,height:800}});
 for(const[n,s]of[['a',A],['b',B]]){await p.setContent('<style>*{margin:0}svg{display:block}</style>'+s);await p.screenshot({path:`av-${n}.png`})}
 const q=await b.newPage({deviceScaleFactor:2,viewport:{width:1500,height:500}});await q.setContent(H);await q.evaluate(()=>document.fonts.ready);await q.waitForTimeout(300);await q.screenshot({path:'header.png'});
