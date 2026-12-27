@@ -59,28 +59,29 @@ const LINE = {
   1983: "Three straight for Parra.",
   1986: "Number four for Parra. Still waiting on five.",
   1989: "Canberra take it out of Sydney for the first time.",
-  1992: "Brisbane get their first.",
   1997: "Two comps that year, so two premiers.",
   2005: "The year of Benji's flick pass.",
-  2007: "The Storm won it, then got stripped over the salary cap.",
-  2009: "Same again. Stripped.",
-  2010: "First one for the Dragons since the merger.",
-  2014: "43 years later, Souths get number 21.",
-  2015: "Golden point. Thurston. Field goal.",
+  2007: "Storm stripped. 2009 as well.",
+  2014: "Souths. 43 years later.",
+  2015: "Thurston. Golden point.",
   2016: "Sharks fans, you can turn the porch light off.",
   2024: "Four straight for Penrith.",
   2026: "Number 16 for the Roosters.",
 };
-// When each season lands. A change of colour is never faster than every 0.3 s
-// (fast full-screen flashing can trigger seizures).
-const T0 = 1.5, years = Object.keys(P).map(Number), at = {};
-let t = T0, prev = "";
-for (const y of years) {
-  at[y] = +t.toFixed(3);
-  const next = String(P[y + 1] ?? ""), same = next === String(P[y]);
-  t += (same ? 0.22 : 0.31) + (LINE[y] ? (y === 1966 ? 1.9 : Math.max(0.7, LINE[y].split(" ").length * 0.15)) : 0);
+// One steady beat for every season: no stops on the big years (owner, 27 Dec
+// 2026). Never faster than 0.3 s: fast full-screen flashing can trigger seizures.
+const T0 = 1.5, BEAT = 0.36, years = Object.keys(P).map(Number), at = {};
+years.forEach((y, i) => (at[y] = +(T0 + i * BEAT).toFixed(3)));
+let t = T0 + years.length * BEAT;
+// The year keeps moving, so a line stays up long enough to read and the next waits its turn.
+const lineAt = {};
+let free = 0;
+for (const y of Object.keys(LINE)) {
+  lineAt[y] = +Math.max(at[y], free).toFixed(3);
+  if (lineAt[y] - at[y] > 1.1) throw new Error("line too late: " + y);
+  free = lineAt[y] + Math.max(0.9, LINE[y].split(" ").length * 0.17);
 }
-const TE = +(t + 0.3).toFixed(3), DUR = +(TE + 3.6).toFixed(3);
+const TE = +(Math.max(t, free) + 0.6).toFixed(3), DUR = +(TE + 3.6).toFixed(3);
 
 // Table after each season: most titles first; level clubs stay in the order they got there.
 const cnt = {}, order = [], steps = [], jerseys = [];
@@ -153,7 +154,7 @@ ${slugs.map((s, i) => `<div class="row" id="r${i}"><div class="hl"></div><div cl
 <audio id="sound" class="clip" src="assets/sound.wav" data-start="0" data-duration="${DUR}" data-track-index="1" data-volume="1"></audio>
 </div>
 <script>
-const S=${JSON.stringify(slugs)},C=${JSON.stringify(Object.fromEntries(slugs.map((s) => [s, C[s].slice(0, 4)])))},ST=${JSON.stringify(steps)},LN=${JSON.stringify(Object.entries(LINE).map(([y, l]) => [+y, at[y], l]))};
+const S=${JSON.stringify(slugs)},C=${JSON.stringify(Object.fromEntries(slugs.map((s) => [s, C[s].slice(0, 4)])))},ST=${JSON.stringify(steps)},LN=${JSON.stringify(Object.entries(LINE).map(([y, l]) => [+y, lineAt[y], l]))};
 const T0=${T0},TE=${TE},P="${PURPLE}",NV="${NAVY}",$=(i)=>document.getElementById(i),cl=(x)=>Math.min(1,Math.max(0,x)),out=(x)=>1-Math.pow(1-cl(x),3);
 const R=S.map((s,i)=>{const r=$("r"+i);return{r,h:r.querySelector(".hl"),n:r.querySelector(".nm"),c:r.querySelector(".ct"),j:[...r.querySelectorAll(".j")],o:[...r.querySelectorAll(".o")]}});
 const JT=S.map((s)=>ST.filter((x)=>x.w.includes(s)).map((x)=>x.t)),JIG=${JSON.stringify(slugs.map((s, i) => Array.from({ length: cnt[s] }, (_, n) => jig(i * 23 + n))))};

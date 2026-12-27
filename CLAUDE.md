@@ -276,6 +276,7 @@ the pages stay under More as a record. The notes below are for reference.
   `premiers-video.cjs`, where the screen turns the club's colour, a small jersey stands for
   each title, and lines read like a fan wrote them. Full Set's parts stay the same every
   time: purple opening and closing, navy strip with the logo, slanted numbers.
+  Every season gets the same steady beat, no stops on big years (owner, 27 Dec 2026).
 - Graphs and videos page (`/graphs`, owner, 26 Dec 2026): every new data graph or
   video we make goes up there too, with `node scripts/add-graph.mjs <item.json>`,
   then commit and push. No player photos, tweet cards or app ads. The files
