@@ -47,28 +47,29 @@ const C = {
 };
 // The lines. Every one was checked against the list of premiers.
 const LINE = {
-  1908: "Souths win the very first one.",
-  1913: "Three in a row for the Roosters.",
-  1922: "Norths go back to back. They never win another.",
-  1929: "Five in a row for Souths.",
-  1943: "Newtown's third, and their last.",
-  1952: "Wests win their fourth, and their last.",
-  1956: "St George win one. Now watch this.",
-  1966: "Eleven in a row. The best run since is four.",
-  1971: "20 for Souths. The next one takes 43 years.",
-  1983: "Three in a row for the Eels.",
-  1986: "Eels fans are still waiting for the next one.",
-  1989: "The Raiders take it out of Sydney for the first time.",
-  1992: "The Broncos win their first.",
-  1997: "Two comps, two premiers: Knights and Broncos.",
-  2005: "The Wests Tigers get theirs.",
-  2007: "The Storm win it, then lose it over the salary cap.",
-  2009: "The Storm's 2009 title goes the same way.",
-  2010: "The Dragons win their first since the merger.",
-  2014: "43 years later, Souths finally win number 21.",
-  2016: "The Sharks get there at last.",
-  2024: "Four in a row for the Panthers.",
-  2026: "The Roosters win number 16.",
+  1908: "Souths win the first one.",
+  1913: "Three straight for the Roosters.",
+  1922: "Norths go back to back, and that's it for them.",
+  1929: "Souths win five on the trot.",
+  1943: "Newtown win their third and last.",
+  1952: "Number four for Wests, and their last.",
+  1956: "St George win one. Watch this.",
+  1966: "That's 11 straight. Good luck beating that.",
+  1971: "20 for Souths. The next one's 43 years away.",
+  1983: "Three straight for Parra.",
+  1986: "Number four for Parra. Still waiting on five.",
+  1989: "Canberra take it out of Sydney for the first time.",
+  1992: "Brisbane get their first.",
+  1997: "Two comps that year, so two premiers.",
+  2005: "The year of Benji's flick pass.",
+  2007: "The Storm won it, then got stripped over the salary cap.",
+  2009: "Same again. Stripped.",
+  2010: "First one for the Dragons since the merger.",
+  2014: "43 years later, Souths get number 21.",
+  2015: "Golden point. Thurston. Field goal.",
+  2016: "Sharks fans, you can turn the porch light off.",
+  2024: "Four straight for Penrith.",
+  2026: "Number 16 for the Roosters.",
 };
 // When each season lands. A change of colour is never faster than every 0.3 s
 // (fast full-screen flashing can trigger seizures).
@@ -77,7 +78,7 @@ let t = T0, prev = "";
 for (const y of years) {
   at[y] = +t.toFixed(3);
   const next = String(P[y + 1] ?? ""), same = next === String(P[y]);
-  t += (same ? 0.22 : 0.31) + (LINE[y] ? (y === 1966 ? 1.8 : 0.8) : 0);
+  t += (same ? 0.22 : 0.31) + (LINE[y] ? (y === 1966 ? 1.9 : Math.max(0.7, LINE[y].split(" ").length * 0.15)) : 0);
 }
 const TE = +(t + 0.3).toFixed(3), DUR = +(TE + 3.6).toFixed(3);
 
@@ -95,9 +96,19 @@ for (const y of years) {
 if (jerseys.length !== 118) throw new Error("titles don't add up");
 const slugs = [...order];
 const TOP = 628, BOT = 1388, PITCH = 35, X0 = 222;
-const shape = "M13 3L3 9L0 19L8 21L9 38L31 38L32 21L40 19L37 9L27 3Q20 9 13 3Z";
-const jig = (i) => (((i * 7919) % 9) - 4) * 0.9; // a few degrees each way, as if put there by hand
+const PTS = [[13, 3], [3, 9], [0.5, 19], [8, 21], [9, 38], [31, 38], [32, 21], [39.5, 19], [37, 9], [27, 3]];
+const wob = (a) => ((Math.sin(a * 12.9898) * 43758.5453) % 1) * 1.15; // cut by hand: no two quite the same
+const cut = (k) => PTS.map(([x, y], i) => `${i ? "L" : "M"}${(x + wob(k * 31 + i)).toFixed(1)} ${(y + wob(k * 57 + i + 9)).toFixed(1)}`).join("") + `Q${(20 + wob(k + 3)).toFixed(1)} ${(9 + wob(k + 5)).toFixed(1)} ${(13 + wob(k * 31)).toFixed(1)} ${(3 + wob(k * 57 + 9)).toFixed(1)}Z`;
+const jig = (i) => (((i * 7919) % 9) - 4) * 1.3; // a few degrees each way, as if put there by hand
 cp.execFileSync("python3", [path.join(__dirname, "../sfx/premiers_audio.py"), path.join(A, "sound.wav"), String(DUR), JSON.stringify(jerseys.map((j) => j[2])), JSON.stringify(Object.keys(LINE).map((y) => at[y])), String(TE)], { stdio: "inherit" });
+
+cp.execFileSync("python3", ["-c", `
+import sys,numpy as np
+from PIL import Image,ImageFilter
+r=np.random.default_rng(5); n=r.normal(0,1,(960,540)); f=np.asarray(Image.fromarray((r.normal(0,1,(960,540))*40+128).clip(0,255).astype('uint8')).filter(ImageFilter.GaussianBlur(2)),float)
+v=n*20+(f-f.mean())*.7
+a=np.zeros((960,540,4),'uint8'); a[...,:3]=np.where(v>0,255,0)[...,None]; a[...,3]=np.abs(v).clip(0,60)*.5
+Image.fromarray(a).resize((1080,1920),Image.BICUBIC).save(sys.argv[1])`, path.join(A, "grain.png")]);
 
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
@@ -125,6 +136,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:${PURPLE}}
 #base{position:absolute;left:0;top:1410px;width:1080px;height:510px;background:${NAVY};color:#fff}
 #ln{position:absolute;left:52px;top:22px;width:976px;font-weight:800;font-size:43px;line-height:1.1;letter-spacing:-.8px;text-wrap:balance}
 #ln b{color:#C084FC;font-weight:800}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1410px;object-fit:cover;object-position:top;z-index:50}
 #logo{position:absolute;left:52px;top:148px;height:54px}
 #src{position:absolute;right:52px;top:150px;text-align:right;font-weight:600;font-size:23px;line-height:1.25;color:#c9cede}
 </style></head><body>
@@ -132,10 +144,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:${PURPLE}}
 <div id="scene" class="clip" data-start="0" data-duration="${DUR}" data-track-index="0" data-track-kind="graphics" data-layout-allow-overlap data-layout-allow-overflow data-layout-allow-safe-zone>
 <div class="bg" id="bg0"></div><div class="bg" id="bg1"></div><div class="bg" id="bgb"></div>
 <div id="sub">Every premiership since 1908</div><div id="yr">1908</div><div id="wn">.</div>
-<div id="wall">${slugs.map((s, i) => `<svg class="wall" style="left:${54 + (i % 5) * 200}px;top:${632 + Math.floor(i / 5) * 188}px;transform:rotate(${jig(i * 5 + 2).toFixed(1)}deg)" viewBox="-1 0 42 41"><clipPath id="w${i}"><path d="${shape}"/></clipPath><g clip-path="url(#w${i})">${C[s][4]}</g><path d="${shape}" fill="none" stroke="#fff" stroke-width="1.2"/></svg>`).join("")}</div>
+<div id="wall">${slugs.map((s, i) => `<svg class="wall" style="left:${54 + (i % 5) * 200}px;top:${632 + Math.floor(i / 5) * 188}px;transform:rotate(${jig(i * 5 + 2).toFixed(1)}deg)" viewBox="-1 0 42 41"><clipPath id="w${i}"><path d="${cut(i + 700)}"/></clipPath><g clip-path="url(#w${i})">${C[s][4]}</g><path d="${cut(i + 700)}" fill="none" stroke="#fff" stroke-width="1.2"/></svg>`).join("")}</div>
 <div class="big" id="open">WHO'S WON<br>THE MOST?</div><div class="big" id="end">WHO'S YOUR<br>CLUB?</div>
-${slugs.map((s, i) => `<div class="row" id="r${i}"><div class="hl"></div><div class="nm">${C[s][0]}</div>${Array.from({ length: cnt[s] }, (_, n) => `<svg class="j" style="left:${X0 + n * PITCH}px" viewBox="-1 0 42 41"><clipPath id="k${i}-${n}"><path d="${shape}"/></clipPath><g clip-path="url(#k${i}-${n})">${C[s][4]}</g><path class="o" d="${shape}" fill="none" stroke-width="1.8"/></svg>`).join("")}<div class="ct">0</div></div>`).join("\n")}
+${slugs.map((s, i) => `<div class="row" id="r${i}"><div class="hl"></div><div class="nm">${C[s][0]}</div>${Array.from({ length: cnt[s] }, (_, n) => `<svg class="j" style="left:${X0 + n * PITCH}px" viewBox="-1 0 42 41"><clipPath id="k${i}-${n}"><path d="${cut(i * 23 + n + 1)}"/></clipPath><g clip-path="url(#k${i}-${n})">${C[s][4]}</g><path class="o" d="${cut(i * 23 + n + 1)}" fill="none" stroke-width="1.8"/></svg>`).join("")}<div class="ct">0</div></div>`).join("\n")}
 <div id="base"><div id="ln"></div><img id="logo" src="assets/lockup.svg" alt="Full Set"><div id="src">Source: Rugby League Project.<br>Merged clubs are counted separately.</div></div>
+<img id="grain" src="assets/grain.png" alt="">
 </div>
 <audio id="sound" class="clip" src="assets/sound.wav" data-start="0" data-duration="${DUR}" data-track-index="1" data-volume="1"></audio>
 </div>
