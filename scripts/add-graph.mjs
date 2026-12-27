@@ -27,7 +27,7 @@ let still = file;
 if (video) {
   const secs = +execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], { encoding: "utf8" });
   still = execFileSync("ffmpeg", ["-v", "error", "-ss", String(at ?? secs - 1), "-i", file, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"], { maxBuffer: 1 << 28 });
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", file, "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out(".mp4")]);
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", file, "-vf", "scale=810:-2", "-c:v", "libx264", "-preset", "medium", "-crf", "29", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out(".mp4")]);
   item.seconds = Math.round(secs);
 }
 const full = await sharp(still).resize({ width: 1080 }).webp({ quality: 86 }).toBuffer({ resolveWithObject: true });
