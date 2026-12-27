@@ -7,6 +7,7 @@ const { clubs: C, shape, cut, jig } = require("../jerseys.cjs");
 // cfg: { P: {season: [clubs]}, LINE: {season: words}, total, sub, endSub, open, end (HTML),
 //   startLine, endLine, src, beat?, label?(names, season), wall?, icon?(club), outline?(n), css?,
 //   names?: {season: words under the year}, table?: { rows, steps, icons } for players,
+//   x0?, room?: space for the names on the left and the numbers on the right,
 //   split?: where the second club's colour starts when two share a season,
 //   gone?: {club: last season}, dim?: fade the clubs that missed out and lead with the
 //   first one listed, duo?: [a, b] for two sides only }
@@ -55,7 +56,7 @@ if (cfg.table) {
 if (jerseys.length !== cfg.total) throw new Error("they don't add up: " + jerseys.length);
 const slugs = Object.keys(cnt).sort((a, b) => order.indexOf(a) - order.indexOf(b));
 const nameOf = (s) => cfg.table ? cfg.table.rows[s].name : C[s][0], icon = cfg.icon ?? ((c) => C[c][4]), outline = cfg.outline ?? cut;
-const TOP = 628, BOT = 1388, PITCH = 35, X0 = cfg.table ? 240 : 222;
+const TOP = 628, BOT = 1388, PITCH = 35, X0 = cfg.x0 ?? (cfg.table ? 240 : 222);
 cp.execFileSync("python3", [path.join(__dirname, "../sfx/premiers_audio.py"), path.join(A, "sound.wav"), String(DUR), JSON.stringify(jerseys.map((j) => j[2])), JSON.stringify(Object.keys(LINE).map((y) => at[y])), String(TE)], { stdio: "inherit" });
 
 cp.execFileSync("python3", ["-c", `
@@ -116,7 +117,7 @@ const JT=${cfg.table ? JSON.stringify(slugs.map((s) => jerseys.filter((j) => j[0
 const look=(x)=>x.w.length===0?[NV,"#fff","#fff",null]:[C[x.w[0]][1],C[x.w[0]][2],C[x.w[0]][3],x.w[1]&&!${!!cfg.dim}?C[x.w[1]][1]:null];
 const hgt=(n)=>Math.min(88,${BOT - TOP}/n);
 // The table starts zoomed in and eases out as clubs and titles are added.
-const zoom=(k)=>{if(${!!cfg.duo})return 1;if(k<0)return 1.55;const o=ST[k];return Math.min(1.55,hgt(o.order.length)/40.5,1036/(${X0}+Math.max(...(o.hi?o.order.map((x)=>o.cnt[x]):Object.values(o.cnt)))*${PITCH}+${cfg.table ? 104 : 62}))};
+const zoom=(k)=>{if(${!!cfg.duo})return 1;if(k<0)return 1.55;const o=ST[k];return Math.min(1.55,hgt(o.order.length)/40.5,1036/(${X0}+Math.max(...(o.hi?o.order.map((x)=>o.cnt[x]):Object.values(o.cnt)))*${PITCH}+${cfg.room ?? (cfg.table ? 104 : 62)}))};
 // Where a club's row sits after step k (rows not on the table yet wait below).
 const DUO=${!!cfg.duo},DIM=${!!cfg.dim},LEAD=${!!cfg.dim},WN=${cfg.names ? `((m)=>(w,y)=>m[y])(${JSON.stringify(cfg.names)})` : cfg.label ? cfg.label.toString() : "null"};
 const yOf=(s,k)=>{if(DUO)return ${TOP+6}+S.indexOf(s)*380;const o=k<0?[]:ST[k].order,h=hgt(Math.max(1,o.length)),p=o.indexOf(s);return ${TOP}+(p<0?o.length:p)*h+(h-40*zoom(k))/2};
