@@ -284,7 +284,9 @@ the pages stay under More as a record. The notes below are for reference.
   but a new entry's card reaches the app only with its next build.
 - Weekly market wrap every Sunday (owner, 30 Nov 2026): that week's signings
   tracker moves, confirmed vs reported, with the seasons each deal covers
-  (`brand/graphics/templates/market-wrap.cjs`).
+  (`brand/graphics/templates/market-wrap.cjs`: a strip in each club's colour with a
+  cut-out jersey from `brand/graphics/jerseys.cjs`, the same look as the videos). Graphic
+  only unless they ask for the video.
 
 ## Web app conventions
 
