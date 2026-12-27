@@ -271,6 +271,11 @@ the pages stay under More as a record. The notes below are for reference.
   scale stays fixed (owner, 26 Dec 2026). Instagram trims tall videos to 4:5 in
   the feed: keep everything between 285 and 1635 px down. The Storm's 2007 and 2009 titles were stripped:
   never call them plain "premiers".
+- Data videos must not look AI (fans' comments; owner, 27 Dec 2026): flat colour, no
+  glow, shine or made-up music (the owner adds a song in Instagram). The look:
+  `premiers-video.cjs`, where the screen turns the club's colour, a small jersey stands for
+  each title, and lines read like a fan wrote them. Full Set's parts stay the same every
+  time: purple opening and closing, navy strip with the logo, slanted numbers.
 - Graphs and videos page (`/graphs`, owner, 26 Dec 2026): every new data graph or
   video we make goes up there too, with `node scripts/add-graph.mjs <item.json>`,
   then commit and push. No player photos, tweet cards or app ads. The files
