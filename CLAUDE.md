@@ -287,9 +287,9 @@ the pages stay under More as a record. The notes below are for reference.
   but a new entry's card reaches the app only with its next build.
 - Weekly market wrap every Sunday (owner, 30 Nov 2026): that week's signings
   tracker moves, confirmed vs reported, with the seasons each deal covers
-  (`brand/graphics/templates/market-wrap.cjs`: a strip in each club's colour with a
-  cut-out jersey from `brand/graphics/jerseys.cjs`, the same look as the videos). Graphic
-  only unless they ask for the video.
+  (`brand/graphics/templates/market-wrap.cjs`). Always the original look: navy and purple,
+  a plain list with a small colour bar per club, House Money as sponsor. Not the flat
+  club-colour look of the videos (owner, 28 Dec 2026). Graphic only unless they ask for the video.
 
 ## Web app conventions
 

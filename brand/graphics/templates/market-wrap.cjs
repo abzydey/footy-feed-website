@@ -1,10 +1,10 @@
 // Weekly market wrap: every tracker move announced Mon 21 – Sun 27 Dec 2026, in the
-// flat look fans liked (owner, 27 Dec 2026): each deal is a strip in the colour of the
-// club he's joining, with a cut-out jersey. Re-signings show the seasons the deal adds.
-// Gilbert starts at once (released by the Dolphins); Pole is in the cooling-off period.
-const fs = require("fs"), path = require("path"), cp = require("child_process");
-const { clubs, jersey } = require("../jerseys.cjs");
-// [player, from, to, [first, last] (last null = length not reported), kind]  kind: S signed, R re-signed, U development to top 30
+// original navy list look (owner, 28 Dec 2026: this is the wrap's branding, keep it).
+// Re-signings show the seasons the deal adds. Gilbert starts at once (released by the
+// Dolphins); Pole is in the cooling-off period.
+const fs = require("fs");
+const { accent, page } = require("../common.cjs");
+// [player, from, to (short), [first, last] (last null = length not reported), kind]  kind: S signed, R re-signed, U development deal to top 30
 const C = [
   ["Harry Grant", "Storm", "Titans", [2028, 2031], "S"],
   ["James Tedesco", "", "Roosters", [2028, 2028], "R"],
@@ -12,47 +12,32 @@ const C = [
   ["Tom Gilbert", "Dolphins", "Cowboys", [2027, 2029], "S"],
   ["Lincoln Fletcher", "", "Eels", [2027, 2027], "U"],
 ];
+const KICKER = "NRL · WEEK OF 21 – 27 DEC";
 const R = [
-  ["Fonua Pole", "Wests Tigers", "Bulldogs", [2028, null], "S"],
+  ["Fonua Pole", "Tigers", "Bulldogs", [2028, null], "S"],
   ["Herbie Farnworth", "Dolphins", "Roosters", [2028, null], "S"],
 ];
-const KICKER = "NRL · WEEK OF 21 – 27 DEC", WEEK = "21 to 27 December";
+const name = (s) => (s === "Tigers" ? "Wests Tigers" : s);
+const row = ([p, f, t, u, k], rep) => `<div class="row"><span class="bar" style="background:${accent(t)}"></span><span class="name">${p}${rep ? "<i>*</i>" : ""}</span><span class="move">${k === "R" ? `<em>Re-signed</em> ${name(t)}` : k === "U" ? `Upgraded to <b>${name(t)}</b> top 30` : `${f ? `${name(f)} <span class="ar">→</span> ` : `<span class="ar">→</span> `}<b>${name(t)}</b>`}</span><span class="until">${!u ? "TBC" : u[1] == null ? `From ${u[0]}` : u[0] === u[1] ? `${u[0]} only` : `${u[0]}–${String(u[1]).slice(2)}`}</span></div>`;
+const body = `<div class="sec">CONFIRMED BY THE CLUBS <span>SEASONS</span></div>${C.map((r) => row(r, false)).join("")}
+${R.length ? `<div class="sec rep">REPORTED <span>SEASONS</span></div>${R.map((r) => row(r, true)).join("")}` : ""}`;
+const css = `
+.wrap{padding-top:78px}
+h1{font-size:92px}
+.sec{display:flex;justify-content:space-between;font-weight:800;font-size:17px;letter-spacing:2.5px;color:#A855F7;margin:30px 0 10px;padding-bottom:8px;border-bottom:1.5px solid rgba(255,255,255,.1)}
+.sec span{color:rgba(255,255,255,.62)}
+.sec.rep{margin-top:34px}
+.row{height:${Math.min(98, Math.floor((R.length ? 690 : 780) / (C.length + R.length)))}px}
+.name{width:390px;font-size:${C.length + R.length < 9 ? 31 : 26}px}
+.name i{font-style:normal;color:#A855F7;margin-left:3px}
+.move{flex:1;font-weight:600;font-size:${C.length + R.length < 9 ? 25 : 22}px;color:rgba(255,255,255,.62)}
+.move b{color:#fff;font-weight:700}
+.move em{font-style:normal;color:rgba(255,255,255,.62)}
+.ar{color:#A855F7;font-weight:800}
+.until{width:140px;text-align:right;font-weight:700;font-size:${C.length + R.length < 9 ? 24 : 21}px;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
+`;
+// The animated version (hyperframes/market-wrap-video.cjs) reads the same data.
 module.exports = { C, R, KICKER };
-if (require.main !== module) return;
-
-const out = path.join(__dirname, "../out");
-fs.mkdirSync(out, { recursive: true });
-cp.execFileSync("python3", ["-c", `
-import sys,numpy as np
-from PIL import Image
-v=np.random.default_rng(5).normal(0,20,(1350,1080)); a=np.zeros((1350,1080,4),'uint8')
-a[...,:3]=np.where(v>0,255,0)[...,None]; a[...,3]=np.abs(v).clip(0,60)*.5
-Image.fromarray(a).save(sys.argv[1])`, path.join(out, "grain.png")]);
-const HEAD = 236, FOOT = 172, DIV = 50, H = (1350 - HEAD - FOOT - (R.length ? DIV : 0)) / (C.length + R.length);
-const yrs = ([a, b]) => (b == null ? `From ${a}` : a === b ? `${a}` : `${a}–${String(b).slice(2)}`);
-const what = (f, t, k) => (k === "R" ? `Re-signs with the ${t}` : k === "U" ? `${t}, development deal to top 30` : `${f} to ${t}`);
-const row = ([p, f, t, u, k], i) => `<div class="r" style="background:${clubs[t][1]};color:${clubs[t][2]}"><div class="j">${jersey(t, Math.min(88, H - 22), i * 7 + 3)}</div><div class="t"><b>${p}</b><span>${what(f, t, k)}</span></div><div class="y">${yrs(u)}</div></div>`;
-fs.writeFileSync(path.join(out, "market-wrap.html"), `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Saira:ital,wght@1,900&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1350px;background:#0B1533;font-family:Archivo,sans-serif;color:#fff;position:relative;overflow:hidden}
-.h{height:${HEAD}px;background:#A855F7;padding:30px 52px 0}
-h1{font-family:Saira;font-style:italic;font-weight:900;font-size:128px;line-height:.95;letter-spacing:-3px;margin-left:-6px;white-space:nowrap}
-.h p{font-weight:700;font-size:32px;letter-spacing:-.4px;margin-top:10px}
-.r{height:${H}px;display:flex;align-items:center;padding:0 52px}
-.j{width:112px;flex:none;line-height:0}
-.t{flex:1;min-width:0}.t b{display:block;font-weight:800;font-size:44px;line-height:1.05;letter-spacing:-1.2px}
-.t span{display:block;font-weight:600;font-size:27px;margin-top:5px;letter-spacing:-.3px}
-.y{font-family:Saira;font-style:italic;font-weight:900;font-size:54px;letter-spacing:-1.5px;white-space:nowrap}
-.d{height:${DIV}px;padding:0 52px;display:flex;align-items:center;background:#0B1533;font-weight:700;font-size:25px}
-.g{position:absolute;left:0;top:0;width:1080px;height:${1350 - FOOT}px;object-fit:cover;object-position:top}
-.f{position:absolute;left:52px;right:52px;bottom:0;height:${FOOT}px}
-.f p{font-weight:600;font-size:21px;color:#c9cede;padding-top:18px}
-.f .l{position:absolute;left:0;bottom:36px;height:54px}
-.f .s{position:absolute;right:0;bottom:34px;display:flex;align-items:center;gap:16px;font-weight:600;font-size:21px;color:#c9cede}.f .s img{height:44px}
-</style></head><body>
-<div class="h"><h1>MARKET WRAP</h1><p>${WEEK}. ${C.length} confirmed, ${R.length} reported.</p></div>
-${C.map(row).join("")}${R.length ? `<div class="d">Reported, but not announced by the club yet</div>${R.map((r, i) => row(r, i + C.length)).join("")}` : ""}
-<img class="g" src="grain.png" alt="">
-<div class="f"><p>Years are the seasons each deal covers. For re-signings, the seasons added.</p><img class="l" src="../../fullset-header-lockup.svg" alt="Full Set"><div class="s">Sponsored by<img src="../../../apps/web/public/partners/house-money-wordmark.png" alt="House Money"></div></div>
-</body></html>`);
+// Sponsor (owner, 20 Dec 2026): "Sponsored by House Money" in place of fullset.au.
+const SPONSOR = `<div class="spon"><span>SPONSORED BY</span><img src="../../../apps/web/public/partners/house-money-wordmark.png" alt="House Money"></div>`;
+if (require.main === module) fs.writeFileSync(require("path").join(__dirname, "../out/market-wrap.html"), page("MARKET WRAP", KICKER, `<b>${C.length + R.length} deals this week,</b> ${C.length} confirmed by the clubs`, "", body, "Seasons each deal covers; for re-signings, the seasons added. * Reported, not yet announced by the club (Pole is in the cooling-off period). Full tracker at fullset.au/signings.", css + ".spon{display:flex;flex-direction:column;align-items:flex-end;gap:9px}.spon span{font-weight:800;font-size:15px;letter-spacing:2.5px;color:rgba(255,255,255,.62)}.foot .spon img{height:46px}").replace("<span>fullset.au</span>", SPONSOR));
