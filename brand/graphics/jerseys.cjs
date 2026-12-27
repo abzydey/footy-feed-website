@@ -35,6 +35,8 @@ const clubs = {
   Steelers: ["Steelers", "#B3121D", W, W, bands("#D5202B", W, W)],
   Seagulls: ["Seagulls", "#F2C21A", K, K, bands("#F2C21A", K, W, K)],
   Crushers: ["Crushers", "#1C3C8C", W, "#FFD326", bands("#1C3C8C", "#FFD326", "#D5202B")],
+  Rams: ["Rams", "#16305C", W, "#FFD326", bands("#16305C", "#D5202B", "#FFD326")],
+  "Northern Eagles": ["Northern Eagles", "#741B47", W, W, bands("#741B47", W, "#D5202B", W)],
   Queensland: ["Queensland", "#6B1230", W, W, vee("#7D1535", W)],
   NSW: ["New South Wales", "#74BDEB", NAVY, NAVY, vee("#8FCDF2", NAVY)],
   Bears: ["Bears", "#A3101B", W, W, hoops([K, "#D5202B"], 6)],

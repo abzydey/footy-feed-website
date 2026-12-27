@@ -6,6 +6,8 @@ const NAVY = "#0B1533", PURPLE = "#A855F7", W = "#FFFFFF", K = "#111111";
 const { clubs: C, shape, cut, jig } = require("../jerseys.cjs");
 // cfg: { P: {season: [clubs]}, LINE: {season: words}, total, sub, endSub, open, end (HTML),
 //   startLine, endLine, src, beat?, label?(names, season), wall?, icon?(club), outline?(n), css?,
+//   names?: {season: words under the year}, table?: { rows, steps, icons } for players,
+//   split?: where the second club's colour starts when two share a season,
 //   gone?: {club: last season}, dim?: fade the clubs that missed out and lead with the
 //   first one listed, duo?: [a, b] for two sides only }
 exports.make = (cfg) => {
@@ -34,7 +36,12 @@ const TE = +(Math.max(t, free) + 0.6).toFixed(3), DUR = +(TE + 3.6).toFixed(3);
 
 // Table after each season: most titles first; level clubs stay in the order they got there.
 const cnt = {}, order = [...(cfg.duo ?? [])], steps = [], jerseys = [];
-for (const y of years) {
+if (cfg.table) {
+  // Rows that aren't clubs (players): the caller works out each season's table.
+  for (const y of years) steps.push({ y, t: at[y], ...cfg.table.steps[y] });
+  for (const [id, n, y] of cfg.table.icons) jerseys.push([id, n, at[y]]), (cnt[id] = Math.max(cnt[id] ?? 0, n + 1));
+  order.push(...Object.keys(cnt));
+} else for (const y of years) {
   for (const c of P[y]) {
     cnt[c] = (cnt[c] ?? 0) + 1;
     if (!order.includes(c)) order.push(c);
@@ -47,8 +54,8 @@ for (const y of years) {
 }
 if (jerseys.length !== cfg.total) throw new Error("they don't add up: " + jerseys.length);
 const slugs = Object.keys(cnt).sort((a, b) => order.indexOf(a) - order.indexOf(b));
-const icon = cfg.icon ?? ((c) => C[c][4]), outline = cfg.outline ?? cut;
-const TOP = 628, BOT = 1388, PITCH = 35, X0 = 222;
+const nameOf = (s) => cfg.table ? cfg.table.rows[s].name : C[s][0], icon = cfg.icon ?? ((c) => C[c][4]), outline = cfg.outline ?? cut;
+const TOP = 628, BOT = 1388, PITCH = 35, X0 = cfg.table ? 240 : 222;
 cp.execFileSync("python3", [path.join(__dirname, "../sfx/premiers_audio.py"), path.join(A, "sound.wav"), String(DUR), JSON.stringify(jerseys.map((j) => j[2])), JSON.stringify(Object.keys(LINE).map((y) => at[y])), String(TE)], { stdio: "inherit" });
 
 cp.execFileSync("python3", ["-c", `
@@ -70,7 +77,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:${PURPLE}}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:${PURPLE};font-family:Archivo,sans-serif;color:#fff}
 .clip{position:absolute;inset:0;overflow:hidden}
 .bg{position:absolute;left:0;top:0;width:1080px;height:1410px}
-#bgb{width:540px;left:540px}
+#bgb{width:${1080 - (cfg.split ?? 540)}px;left:${cfg.split ?? 540}px}
 #sub{position:absolute;left:52px;top:300px;font-weight:700;font-size:34px;letter-spacing:-.4px}
 #yr{position:absolute;left:44px;top:316px;font-family:Saira;font-style:italic;font-weight:900;font-size:262px;line-height:1;letter-spacing:-6px;font-variant-numeric:tabular-nums}
 #wn{position:absolute;left:52px;top:556px;font-weight:800;font-size:52px;line-height:1;letter-spacing:-1px;white-space:nowrap}
@@ -95,23 +102,23 @@ ${cfg.duo ? ".row{height:372px}.hl{left:0;width:1080px}.nm{left:52px;top:26px;li
 <div id="sub">${cfg.sub}</div><div id="yr">${years[0]}</div><div id="wn">.</div>
 <div id="wall">${cfg.wall ?? slugs.map((s, i) => `<svg class="wall" style="left:${54 + (i % 5) * 200}px;top:${632 + Math.floor(i / 5) * 188}px;transform:rotate(${jig(i * 5 + 2).toFixed(1)}deg)" viewBox="-1 0 42 41"><clipPath id="w${i}"><path d="${cut(i + 700)}"/></clipPath><g clip-path="url(#w${i})">${C[s][4]}</g><path d="${cut(i + 700)}" fill="none" stroke="#fff" stroke-width="1.2"/></svg>`).join("")}</div>
 <div class="big" id="open">${cfg.open}</div><div class="big" id="end">${cfg.end}</div>
-${slugs.map((s, i) => `<div class="row" id="r${i}"><div class="hl"></div><div class="nm">${C[s][0]}</div>${Array.from({ length: cnt[s] }, (_, n) => `<svg class="j" style="${cfg.duo ? `left:${52 + (n % 13) * 76}px;top:${128 + Math.floor(n / 13) * 88}px` : `left:${X0 + n * PITCH}px`}" viewBox="-1 0 42 41"><clipPath id="k${i}-${n}"><path d="${outline(i * 23 + n + 1)}"/></clipPath><g clip-path="url(#k${i}-${n})">${icon(s)}</g><path class="o" d="${outline(i * 23 + n + 1)}" fill="none" stroke-width="1.8"/></svg>`).join("")}<div class="ct">0</div></div>`).join("\n")}
+${slugs.map((s, i) => `<div class="row" id="r${i}"><div class="hl"></div><div class="nm">${nameOf(s)}</div>${Array.from({ length: cnt[s] }, (_, n) => `<svg class="j" style="${cfg.duo ? `left:${52 + (n % 13) * 76}px;top:${128 + Math.floor(n / 13) * 88}px` : `left:${X0 + n * PITCH}px`}" viewBox="-1 0 42 41"><clipPath id="k${i}-${n}"><path d="${outline(i * 23 + n + 1)}"/></clipPath><g clip-path="url(#k${i}-${n})">${icon(s, n)}</g><path class="o" d="${outline(i * 23 + n + 1)}" fill="none" stroke-width="1.8"/></svg>`).join("")}<div class="ct">0</div></div>`).join("\n")}
 <div id="base"><div id="ln"></div><img id="logo" src="assets/lockup.svg" alt="Full Set"><div id="src">${cfg.src}</div></div>
 <img id="grain" src="assets/grain.png" alt="">
 </div>
 <audio id="sound" class="clip" src="assets/sound.wav" data-start="0" data-duration="${DUR}" data-track-index="1" data-volume="1"></audio>
 </div>
 <script>
-const S=${JSON.stringify(slugs)},C=${JSON.stringify(Object.fromEntries(slugs.map((s) => [s, C[s].slice(0, 4)])))},ST=${JSON.stringify(steps)},LN=${JSON.stringify(Object.entries(LINE).map(([y, l]) => [+y, lineAt[y], l]))};
+const S=${JSON.stringify(slugs)},C=${JSON.stringify(Object.fromEntries((cfg.table ? Object.keys(C) : slugs).map((s) => [s, C[s].slice(0, 4)])))},ST=${JSON.stringify(steps)},LN=${JSON.stringify(Object.entries(LINE).map(([y, l]) => [+y, lineAt[y], l]))};
 const T0=${T0},TE=${TE},P="${PURPLE}",NV="${NAVY}",$=(i)=>document.getElementById(i),cl=(x)=>Math.min(1,Math.max(0,x)),out=(x)=>1-Math.pow(1-cl(x),3);
 const R=S.map((s,i)=>{const r=$("r"+i);return{r,h:r.querySelector(".hl"),n:r.querySelector(".nm"),c:r.querySelector(".ct"),j:[...r.querySelectorAll(".j")],o:[...r.querySelectorAll(".o")]}});
-const JT=S.map((s)=>ST.filter((x)=>x.w.includes(s)).map((x)=>x.t)),JIG=${JSON.stringify(slugs.map((s, i) => Array.from({ length: cnt[s] }, (_, n) => jig(i * 23 + n))))};
+const JT=${cfg.table ? JSON.stringify(slugs.map((s) => jerseys.filter((j) => j[0] === s).map((j) => j[2]))) : "S.map((s)=>ST.filter((x)=>x.w.includes(s)).map((x)=>x.t))"},JIG=${JSON.stringify(slugs.map((s, i) => Array.from({ length: cnt[s] }, (_, n) => jig(i * 23 + n))))};
 const look=(x)=>x.w.length===0?[NV,"#fff","#fff",null]:[C[x.w[0]][1],C[x.w[0]][2],C[x.w[0]][3],x.w[1]&&!${!!cfg.dim}?C[x.w[1]][1]:null];
 const hgt=(n)=>Math.min(88,${BOT - TOP}/n);
 // The table starts zoomed in and eases out as clubs and titles are added.
-const zoom=(k)=>{if(${!!cfg.duo})return 1;if(k<0)return 1.55;const o=ST[k];return Math.min(1.55,hgt(o.order.length)/40.5,1036/(${X0}+Math.max(...Object.values(o.cnt))*${PITCH}+62))};
+const zoom=(k)=>{if(${!!cfg.duo})return 1;if(k<0)return 1.55;const o=ST[k];return Math.min(1.55,hgt(o.order.length)/40.5,1036/(${X0}+Math.max(...(o.hi?o.order.map((x)=>o.cnt[x]):Object.values(o.cnt)))*${PITCH}+${cfg.table ? 104 : 62}))};
 // Where a club's row sits after step k (rows not on the table yet wait below).
-const DUO=${!!cfg.duo},DIM=${!!cfg.dim},LEAD=${!!cfg.dim},WN=${cfg.label ? cfg.label.toString() : "null"};
+const DUO=${!!cfg.duo},DIM=${!!cfg.dim},LEAD=${!!cfg.dim},WN=${cfg.names ? `((m)=>(w,y)=>m[y])(${JSON.stringify(cfg.names)})` : cfg.label ? cfg.label.toString() : "null"};
 const yOf=(s,k)=>{if(DUO)return ${TOP+6}+S.indexOf(s)*380;const o=k<0?[]:ST[k].order,h=hgt(Math.max(1,o.length)),p=o.indexOf(s);return ${TOP}+(p<0?o.length:p)*h+(h-40*zoom(k))/2};
 function draw(t){
   let k=-1;while(k<ST.length-1&&ST[k+1].t<=t)k++;
@@ -130,10 +137,10 @@ function draw(t){
   if(cur){$("yr").textContent=cur.y;$("yr").style.color=L[2];$("wn").textContent=WN?WN(cur.w.map((w)=>C[w][0]),cur.y):cur.w.length?cur.w.map((w)=>C[w][0]).join(" and "):"No premiers"}
   const Z=k<0?1:zoom(k-1)+(zoom(k)-zoom(k-1))*m;
   S.forEach((s,i)=>{const e=R[i],on=cur&&cur.order.includes(s);e.r.style.opacity=on?1:0;if(!on)return;
-    const y1=yOf(s,k),first=JT[i][0]===cur.t,y0=first?y1:yOf(s,k-1),win=(LEAD?cur.w[0]===s:cur.w.includes(s))&&!end,got=cur.w.includes(s)&&!end,n=cur.cnt[s]??0;
+    const y1=yOf(s,k),first=cur.hi?k<1||!ST[k-1].order.includes(s):JT[i][0]===cur.t,y0=first?y1:yOf(s,k-1),win=(cur.hi?cur.hi.includes(s):LEAD?cur.w[0]===s:cur.w.includes(s))&&!end,got=(cur.hi?JT[i].includes(cur.t):cur.w.includes(s))&&!end,n=cur.cnt[s]??0;
     if(DIM)e.r.style.opacity=end||got?1:.5;
     e.r.style.transform="translate("+(DUO?0:52-34*Z).toFixed(2)+"px,"+(y0+(y1-y0)*m).toFixed(2)+"px) scale("+Z.toFixed(4)+")";e.r.style.zIndex=win?5:1;
-    e.h.style.opacity=win?1:0;const ink=win?NV:fg;e.n.style.color=ink;e.c.style.color=ink;e.c.textContent=n;
+    e.h.style.opacity=win?1:0;const ink=win?NV:fg;e.n.style.color=ink;e.c.style.color=ink;e.c.textContent=cur.num?cur.num[s]:n;
     if(!DUO)e.c.style.transform="translateX("+(${X0}+n*${PITCH}+12-(got?${PITCH}*(1-m):0)).toFixed(1)+"px)";
     e.j.forEach((g,a)=>{const d=t-JT[i][a];g.style.opacity=d<0?0:1;if(d<0)return;const q=cl(d/.16),z=1+1.5*(1-q)*(1-q)+(d>.16&&d<.3?-.1*Math.sin((d-.16)/.14*Math.PI):0);g.style.transform="rotate("+(JIG[i][a]+(1-q)*14).toFixed(2)+"deg) scale("+z.toFixed(3)+")";g.style.zIndex=d<.3?9:1});
     e.o.forEach((g)=>g.setAttribute("stroke",win?NV:fg));
