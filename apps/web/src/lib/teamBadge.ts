@@ -96,7 +96,8 @@ export const TEAM_BADGE_STYLE: Record<string, BadgeStyle> = {
   warriors: { pattern: "tri-stripes-h", secondary: "#008643", tertiary: "#DA291C" }, // navy + green + red
   knights: { pattern: "halves-h", secondary: "#EE3524" }, // blue + red
   cowboys: { pattern: "diagonal", secondary: "#FFDD02" }, // navy + gold
-  eels: { pattern: "quarters", secondary: "#FFD326" }, // blue + gold
+  // Hoops, like the jersey: quarters didn't look like Parramatta (owner, 28 Dec 2026).
+  eels: { pattern: "band-h", secondary: "#FFD326", band: ["#FFD326", "#043674", "#FFD326"], bandWeights: [22, 18, 20, 18, 22] }, // blue + gold
   // Confirmed against the actual "2017 colours" club flag sent directly:
   // black field with a red/yellow/green diagonal band — the club dropped
   // teal for this scheme ahead of the 2017 season and has stayed on it

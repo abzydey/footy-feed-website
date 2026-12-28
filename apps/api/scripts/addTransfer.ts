@@ -114,7 +114,8 @@ async function main() {
         kind: m.kind,
         fromTeamId,
         toTeamId,
-        fromLabel: m.fromLabel ?? null,
+        // App versions from before upgrades existed print "null" without a from.
+        fromLabel: m.fromLabel ?? (m.kind === "UPGRADED" && !m.from ? "Development" : null),
         toLabel: m.toLabel ?? null,
         contractUntil: m.until ?? null,
         fromSeason: m.startSeason ?? null,
