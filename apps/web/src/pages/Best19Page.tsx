@@ -28,7 +28,7 @@ export default function Best19Page() {
 
   useDocumentMeta({
     title: side ? `Pick Your ${side.shortName} Best 19` : "Pick Your Best 19",
-    description: "Pick your best 19, put them on the field and share it.",
+    description: side && !isOpenSide(side.slug) ? `Pick your best ${side.name.replace(/^The /, "")} 19, put them on the field and share it with your mates.` : "Pick your best 19, put them on the field and share it.",
     path: slug ? `/best-19/${slug}` : "/best-19",
   });
 
@@ -302,8 +302,43 @@ function Picker({ side, teams }: { side: Side; teams: Team[] }) {
           </div>
         )}
       </div>
+      {!openSide && !sent && pool.length > 0 && <WhoYouCanPick side={side} season={season} pool={pool} />}
       {!wide && list && createPortal(<div className="sheet-up fixed inset-x-0 bottom-0 z-[60] h-[62svh] overflow-hidden rounded-t-[28px] border-t border-white/10 bg-surface-alt shadow-[0_-18px_50px_rgb(4_9_27/.5)]">{list}</div>, document.body)}
     </div>
+  );
+}
+
+// Everyone at the club by position, each going to their own page. It is also
+// what makes one club's page different from the next: without it Google saw
+// the same empty field for all of them and dropped six (31 Dec 2026).
+const GROUPS: [string, string][] = [["Fullback", "Fullbacks"], ["Winger", "Wingers"], ["Centre", "Centres"], ["Five-eighth", "Five-eighths"], ["Halfback", "Halfbacks"], ["Prop", "Props"], ["Hooker", "Hookers"], ["Second-row", "Second-rowers"], ["Lock", "Locks"]];
+function WhoYouCanPick({ side, season, pool }: { side: Side; season: number; pool: PickPlayer[] }) {
+  const main = (p: PickPlayer) => (p.position ?? "").split("/")[0];
+  const known = new Set(GROUPS.map(([k]) => k));
+  const groups = [...GROUPS.map(([k, label]) => ({ label, rows: pool.filter((p) => main(p) === k) })), { label: "Other players", rows: pool.filter((p) => !known.has(main(p))) }].filter((g) => g.rows.length);
+  return (
+    <section className="mt-9">
+      <h2 className="section-title">
+        {side.shortName} players for {season}
+      </h2>
+      <p className="mt-1 text-sm text-slate-400">{pool.length} to choose from. Tap a name for his contract and news.</p>
+      <div className="mt-3 rounded-[18px] border border-white/[.07] bg-surface px-4 lg:columns-2 lg:gap-8 lg:py-2">
+        {groups.map((g) => (
+          <div key={g.label} className="break-inside-avoid border-b border-white/[.06] py-3 last:border-b-0">
+            <h3 className="text-meta font-semibold text-slate-400">{g.label}</h3>
+            <ul className="mt-0.5 flex flex-wrap gap-x-5">
+              {[...g.rows].sort((a, b) => surnameOf(a.name).localeCompare(surnameOf(b.name))).map((p) => (
+                <li key={p.slug}>
+                  <Link to={`/players/${p.slug}`} className="inline-block py-1.5 text-base font-semibold text-white hover:text-brand-violet">
+                    {p.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
