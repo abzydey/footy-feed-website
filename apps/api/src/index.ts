@@ -74,9 +74,21 @@ const allowedOrigins = (process.env.CORS_ORIGIN ?? "http://localhost:5173")
 // each preflight is a full round trip to the API, which from Australia is
 // most of a request's cost. compression gzips JSON (the feed is ~50KB raw).
 app.use(cors({ origin: allowedOrigins, maxAge: 86400 }));
-// The API is for the Full Set apps and website only: tell crawlers to stay out.
+// The API is for the Full Set apps and website only: crawlers stay out, except
+// search engines. Google runs our pages like a browser and obeys this file, so
+// blocking it here left game, club and player pages near-blank and "duplicate"
+// in Search Console (31 Dec 2026). The JSON itself is never a search result.
+const SEARCH_ENGINES = ["Googlebot", "Google-InspectionTool", "Bingbot", "Applebot", "DuckDuckBot"];
 app.get("/robots.txt", (_req, res) => {
-  res.type("text/plain").send("User-agent: *\nDisallow: /\n");
+  res
+    .type("text/plain")
+    .send(
+      `${SEARCH_ENGINES.map((b) => `User-agent: ${b}\n`).join("")}Allow: /api/\nDisallow: /api/admin\nDisallow: /api/pageviews\n\nUser-agent: *\nDisallow: /\n`
+    );
+});
+app.use("/api", (_req, res, next) => {
+  res.setHeader("X-Robots-Tag", "noindex");
+  next();
 });
 // Slows down anyone scraping the public API (see lib/rateLimit.ts).
 app.use("/api", publicApiRateLimit);

@@ -49,7 +49,7 @@ function urlEntry(path: string, lastmod?: Date | null) {
 // rather than a static file, so new stories, teams and games are
 // discoverable immediately with no manual regeneration step.
 router.get("/", async (_req, res) => {
-  const [teams, games, stories, worldCupMatches, squads] = await Promise.all([
+  const [teams, games, stories, worldCupMatches, squads, players] = await Promise.all([
     prisma.team.findMany({ select: { slug: true, updatedAt: true } }),
     prisma.game.findMany({ select: { id: true, kickoffAt: true } }),
     // Oldest first, so the first copy seen per story is its canonical one.
@@ -60,6 +60,8 @@ router.get("/", async (_req, res) => {
     }),
     prisma.worldCupMatch.findMany({ select: { id: true, kickoffAt: true } }),
     prisma.worldCupSquad.findMany({ select: { abbr: true, updatedAt: true } }),
+    // No date: every squad refresh rewrites these rows, so theirs means nothing.
+    prisma.squadPlayer.findMany({ select: { slug: true }, orderBy: { slug: "asc" } }),
   ]);
 
   // One URL per story: its earliest copy, the same canonical every copy's
@@ -78,6 +80,7 @@ router.get("/", async (_req, res) => {
     ...STATIC_PATHS.map((p) => urlEntry(p)),
     ...teams.map((t) => urlEntry(`/teams/${t.slug}`, t.updatedAt)),
     ...teams.map((t) => urlEntry(`/best-19/${t.slug}`)),
+    ...players.map((p) => urlEntry(`/players/${p.slug}`)),
     ...games.map((g) => urlEntry(`/games/${g.id}`, g.kickoffAt)),
     ...worldCupMatches.map((m) => urlEntry(`/world-cup/${m.id}`, m.kickoffAt)),
     ...squads.map((s) => urlEntry(`/world-cup/teams/${s.abbr}`, s.updatedAt)),
