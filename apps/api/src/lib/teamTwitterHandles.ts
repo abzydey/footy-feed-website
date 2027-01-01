@@ -22,4 +22,5 @@ export const HANDLE_TO_TEAM_SLUG: Record<string, string> = {
   nrl_dragons: "dragons",
   sydneyroosters: "roosters",
   weststigers: "wests-tigers",
+  perthbears: "perth-bears", // added 1 Jan 2027; the Chiefs have no X account yet
 };

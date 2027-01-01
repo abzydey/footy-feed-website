@@ -10,13 +10,17 @@ import { extractTweetMedia, stripMediaLinks, TWEET_MEDIA_PARAMS } from "./tweetM
 import { promotionalMatch } from "./socialFilter";
 import { HANDLE_TO_TEAM_SLUG } from "./teamTwitterHandles";
 
-// Comma-separated X usernames to poll, no leading "@". Starts with just the
-// app's own account for an end-to-end test; widen later via env, no code
-// change needed.
-const SOURCE_USERNAMES = (process.env.TWITTER_SOURCE_USERNAMES ?? "centralNRL")
+// Comma-separated X usernames to poll, no leading "@". Once that's set, every
+// club account in teamTwitterHandles.ts is polled too, so a new club only
+// needs adding there.
+const LISTED = (process.env.TWITTER_SOURCE_USERNAMES ?? "centralNRL")
   .split(",")
   .map((u) => u.trim())
   .filter(Boolean);
+const listed = new Set(LISTED.map((u) => u.toLowerCase()));
+const SOURCE_USERNAMES = process.env.TWITTER_SOURCE_USERNAMES
+  ? [...LISTED, ...Object.keys(HANDLE_TO_TEAM_SLUG).filter((h) => !listed.has(h))]
+  : LISTED;
 
 // Hourly (was every 20 min) — X API reads are pay-per-use, and the
 // credit ran out on 2026-10-03; Social doesn't need minute-level freshness.

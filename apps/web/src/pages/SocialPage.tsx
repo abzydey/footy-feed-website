@@ -59,7 +59,8 @@ export default function SocialPage() {
   const refreshTick = useRefreshTick();
   useEffect(() => {
     api.listSocialPosts().then(setPosts).catch((err) => setError(err.message));
-    api.listTeams().then(setTeams).catch(() => setTeams((prev) => prev ?? []));
+    // The Chiefs have no X account yet (Jan 2027).
+    api.listTeams().then((all) => setTeams(all.filter((t) => t.slug !== "png-chiefs"))).catch(() => setTeams((prev) => prev ?? []));
   }, [refreshTick]);
 
   const filtered = useMemo(
