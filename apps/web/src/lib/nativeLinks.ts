@@ -22,6 +22,8 @@ const SYSTEM_HOSTS = new Set([
   "twitter.com",
   "www.twitter.com",
   "mobile.twitter.com",
+  // The App Store app, to rate or update Full Set.
+  "apps.apple.com",
 ]);
 
 export function openLinksInApp(): void {

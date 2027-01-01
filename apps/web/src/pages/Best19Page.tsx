@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import { api, Team } from "../lib/api";
+import { askForReviewAfterSharing } from "../lib/appReview";
 import { countOf, EMPTY, fitOf, fromParam, isOpenSide, loadPicks, nextEmpty, OPEN_SIDES, PickPlayer, Picks, place, savePicks, Side, SLOTS, slotName, toParam } from "../lib/best19";
 import { FIELD_SPOTS, markerColors, surnameOf } from "../lib/field";
 import { useMyTeam } from "../lib/myTeam";
@@ -443,7 +444,7 @@ function SendLink({ side, picks }: { side: Side; picks: Picks }) {
     tapHaptic();
     const touch = matchMedia("(pointer: coarse)").matches;
     if (touch && typeof navigator.share === "function") {
-      await navigator.share({ title: `${side.shortName} best 19`, text: `My ${side.shortName} best 19. Think you can do better?`, url }).catch(() => {});
+      await navigator.share({ title: `${side.shortName} best 19`, text: `My ${side.shortName} best 19. Think you can do better?`, url }).then(askForReviewAfterSharing).catch(() => {});
       return;
     }
     try {

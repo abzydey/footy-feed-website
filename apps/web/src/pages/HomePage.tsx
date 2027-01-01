@@ -6,6 +6,7 @@ import { dedupeStories, readCachedFeed, writeCachedFeed } from "../lib/feed";
 import HeadlineList from "../components/HeadlineList";
 import LeadStory from "../components/LeadStory";
 import Best19Link from "../components/Best19Link";
+import UpdateNote from "../components/UpdateNote";
 import { useMyTeam } from "../lib/myTeam";
 import MyClub from "../components/MyClub";
 import FinalsInjuryHomeCard from "../components/FinalsInjuryHomeCard";
@@ -70,6 +71,7 @@ export default function HomePage() {
       <div className="lg:col-span-2 lg:row-start-1 space-y-5">
         {/* My club is Home's one poster. A lead story joins it only for a big
             moment, when the owner asks. */}
+        <UpdateNote />
         {lead && <LeadStory story={lead} />}
         <MyClub leadHeadline={lead?.headline} />
         <ScoreStrip />

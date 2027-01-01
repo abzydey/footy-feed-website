@@ -593,6 +593,7 @@ export const api = {
   listPickPlayers: () => request<{ season: number; players: PickPlayer[] }>("/players/list"),
   getSquadGrid: (team: string) => request<SquadGrid>(`/squads/${team}/grid`),
   getClubSummary: (team: string) => request<ClubSummary>(`/squads/${team}/summary`),
+  appVersion: () => request<{ ios: string | null }>(`/app-version`),
   getDataUpdated: () => request<DataUpdated>(`/updated`),
   getSquad: (team: string, season?: number) => request<Squad>(`/squads/${team}${season ? `?season=${season}` : ""}`),
   listGames: (round?: string) => request<Game[]>(`/games${round ? `?round=${encodeURIComponent(round)}` : ""}`),

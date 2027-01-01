@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { askForReviewAfterSharing } from "../lib/appReview";
 import { tapHaptic } from "../lib/platform";
 
 // "Share as a picture": makes the picture in the browser, shows it, then
@@ -88,7 +89,7 @@ function Preview({ draw, name, onClose }: { draw: (canvas: HTMLCanvasElement) =>
         </button>
         {picture &&
           (canShare ? (
-            <button type="button" onClick={() => navigator.share({ files: [picture.file] }).catch(() => {})} className={`${button} bg-[#fff] text-[#0B1533]`}>
+            <button type="button" onClick={() => navigator.share({ files: [picture.file] }).then(askForReviewAfterSharing).catch(() => {})} className={`${button} bg-[#fff] text-[#0B1533]`}>
               Share
             </button>
           ) : (
