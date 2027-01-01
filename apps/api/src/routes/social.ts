@@ -13,8 +13,7 @@ router.get("/", async (_req, res) => {
   const posts = await prisma.event.findMany({
     where: { type: "SOCIAL_POST" },
     orderBy: { createdAt: "desc" },
-    // A week of every account: the page filters by club itself.
-    take: 200,
+    take: 40,
     include: {
       team: { select: { id: true, name: true, shortName: true, slug: true } },
       game: {

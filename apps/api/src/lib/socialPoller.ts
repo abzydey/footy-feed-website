@@ -32,9 +32,7 @@ const newestSeen = new Map<string, string>();
 export function decodeEntities(text: string): string {
   return text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 }
-// A week (was 24 hours until 1 Jan 2027): in the off-season a club can go days
-// without posting, and its page sat empty. Costs no more X credit.
-const RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
+const RETENTION_MS = 24 * 60 * 60 * 1000;
 
 // Deletes auto-polled posts once they age past RETENTION_MS. Scoped to
 // createdBy: "twitter-poller" only — an admin can still paste a tweet URL
@@ -44,7 +42,7 @@ async function pruneOldSocialPosts(): Promise<void> {
   const { count } = await prisma.event.deleteMany({
     where: { type: "SOCIAL_POST", createdBy: "twitter-poller", createdAt: { lt: new Date(Date.now() - RETENTION_MS) } },
   });
-  if (count > 0) console.log(`[socialPoller] pruned ${count} post(s) older than a week`);
+  if (count > 0) console.log(`[socialPoller] pruned ${count} post(s) older than 24h`);
 }
 
 // Username -> user id, resolved once per process rather than on every poll.
@@ -149,7 +147,7 @@ export async function pollTwitterSources(): Promise<void> {
         const sourceUrl = `https://x.com/${authorUsername}/status/${tweetId}`;
 
         // Social is meant to feel live, not become a growing archive — skip
-        // anything older than a week. Matters most the first time a new
+        // anything older than 24h. Matters most the first time a new
         // account gets added to SOURCE_USERNAMES: that account's first poll
         // pulls its 10 most recent tweets regardless of age, which for a
         // quieter account could span days or weeks.
