@@ -49,6 +49,10 @@ export async function isMensWorldCupHighlight(v: YouTubeVideo): Promise<boolean>
   });
 }
 
+// For channels that also post soccer, boxing or comedy: footy titles only.
+const FOOTY =
+  /\b(NRLW?|rugby league|RLWC|state of origin|kangaroos|kiwis|broncos|raiders|bulldogs|sharks|cronulla|dolphins|titans|sea eagles|manly|storm|warriors|wahs|knights|cowboys|eels|parramatta|panthers|penrith|rabbitohs|souths|bunnies|dragons|roosters|wests tigers|perth bears|PNG|chiefs)\b/i;
+
 const AUTO_SOURCES: AutoEpisodeSource[] = [
   { podcastId: "cmtkwuhlr0000lm779zvqvinr", youtubeChannelId: "UC4uG6XoaVfbDgv6eKq4kkfg" }, // Fox League
   { podcastId: "cmtb4zrap00004pcu82ngdx8n", youtubeChannelId: "UCno_m3ZHdl87IddEWaLRE7A" }, // The Run Home with Joel and Fletch
@@ -69,6 +73,12 @@ const AUTO_SOURCES: AutoEpisodeSource[] = [
   // highlights bucket (the Highlights page). Women's games and 7Sport's
   // other sport are left out (isMensWorldCupHighlight).
   { podcastId: "cmtm5ahtt0000m5uhkwn3dsh2", youtubeChannelId: "UCxjyNmdeMBoExeefLOuQaqg", titleFilter: /Rugby League World Cup/i, accept: isMensWorldCupHighlight }, // 7Sport — men's World Cup highlights
+  // Added 1 Jan 2027 (owner).
+  { podcastId: "cmyce78hz0000pp0cidntw9uw", youtubeChannelId: "UCBVrn_SGKAOv3yKPi4Oc3-A", titleFilter: /six tackles with gus/i }, // Six Tackles with Gus
+  { podcastId: "cmyce78tk0001pp0cepbcgwuj", youtubeChannelId: "UCkIz98yPxXzswwfB1nQsfVQ", titleFilter: FOOTY }, // Unscripted with Josh Mansour
+  // Numbered titles ("#102 | Mat Croker") are the full interviews.
+  { podcastId: "cmyce795i0002pp0cmp12w5m6", youtubeChannelId: "UCXgvEkXdaHTVzXZZV1TdThg", titleFilter: new RegExp(`^#\\d+ \\||${FOOTY.source}`, "i") }, // Backstage with Cooper and Matty Johns
+  { podcastId: "cmyce79fq0003pp0cvzz0qmc1", youtubeChannelId: "UCS6YrNAEG15RuPQHh79xdSQ", titleFilter: FOOTY }, // SEN League
 ];
 
 interface YouTubeVideo {
@@ -84,6 +94,8 @@ interface YouTubeVideo {
 // as a data problem (junk episode with no real audio content), not
 // something a frontend filter should be papering over.
 const MIN_DURATION_SECONDS = 61;
+const FIRST_RUN_PAGES = 5;
+const FIRST_RUN_EPISODES = 10;
 
 // A scheduled premiere or live stream has no duration yet: treat it as 0
 // (filtered out like a Short) instead of failing the whole channel.
@@ -97,24 +109,44 @@ function isoDurationToSeconds(iso: string | undefined): number {
 // Same playlistItems.list (cheap, 1 quota unit) uploads-playlist trick as
 // podcastDiscovery.ts, but also pulls contentDetails for duration — the
 // browse page shows it, ExternalEpisode's search-only rows don't need it.
-async function fetchChannelVideos(channelId: string, existingIds: Set<string>): Promise<YouTubeVideo[]> {
+// pages > 1 (50 uploads each) is only for a show's first run.
+async function fetchChannelVideos(channelId: string, existingIds: Set<string>, pages: number): Promise<YouTubeVideo[]> {
+  const videos: YouTubeVideo[] = [];
+  let pageToken: string | undefined;
+  for (let page = 0; page < pages; page++) {
+    const result = await fetchUploadsPage(channelId, existingIds, pages > 1 ? 50 : 10, pageToken);
+    videos.push(...result.videos);
+    pageToken = result.nextPageToken;
+    if (!pageToken) break;
+  }
+  return videos;
+}
+
+async function fetchUploadsPage(
+  channelId: string,
+  existingIds: Set<string>,
+  maxResults: number,
+  pageToken?: string
+): Promise<{ videos: YouTubeVideo[]; nextPageToken?: string }> {
   const apiKey = process.env.YOUTUBE_API_KEY!;
   const uploadsPlaylistId = `UU${channelId.slice(2)}`;
 
   const playlistUrl = new URL("https://www.googleapis.com/youtube/v3/playlistItems");
   playlistUrl.searchParams.set("part", "contentDetails");
   playlistUrl.searchParams.set("playlistId", uploadsPlaylistId);
-  playlistUrl.searchParams.set("maxResults", "10");
+  playlistUrl.searchParams.set("maxResults", String(maxResults));
+  if (pageToken) playlistUrl.searchParams.set("pageToken", pageToken);
   playlistUrl.searchParams.set("key", apiKey);
 
   const playlistRes = await fetch(playlistUrl);
   if (!playlistRes.ok) {
     throw new Error(`YouTube playlistItems failed (${playlistRes.status}): ${await playlistRes.text()}`);
   }
-  const playlistData = (await playlistRes.json()) as { items: { contentDetails: { videoId: string } }[] };
+  const playlistData = (await playlistRes.json()) as { items: { contentDetails: { videoId: string } }[]; nextPageToken?: string };
+  const { nextPageToken } = playlistData;
 
   const newVideoIds = playlistData.items.map((item) => item.contentDetails.videoId).filter((id) => !existingIds.has(id));
-  if (newVideoIds.length === 0) return [];
+  if (newVideoIds.length === 0) return { videos: [], nextPageToken };
 
   const videosUrl = new URL("https://www.googleapis.com/youtube/v3/videos");
   videosUrl.searchParams.set("part", "snippet,contentDetails");
@@ -129,13 +161,14 @@ async function fetchChannelVideos(channelId: string, existingIds: Set<string>): 
     items: { id: string; snippet: { title: string; description: string; publishedAt: string }; contentDetails: { duration: string } }[];
   };
 
-  return videosData.items.map((v) => ({
+  const videos = videosData.items.map((v) => ({
     id: v.id,
     title: v.snippet.title,
     description: v.snippet.description,
     publishedAt: v.snippet.publishedAt,
     durationSeconds: isoDurationToSeconds(v.contentDetails?.duration),
   }));
+  return { videos, nextPageToken };
 }
 
 export async function pollAutoEpisodeSources(): Promise<void> {
@@ -154,11 +187,14 @@ export async function pollAutoEpisodeSources(): Promise<void> {
         if (match) existingIds.add(match[1]);
       }
 
-      const videos = await fetchChannelVideos(source.youtubeChannelId, existingIds);
+      // A new show starts with its latest episodes rather than an empty page.
+      const firstRun = existing.length === 0;
+      const videos = await fetchChannelVideos(source.youtubeChannelId, existingIds, firstRun ? FIRST_RUN_PAGES : 1);
       const notAShort = videos.filter((v) => v.durationSeconds >= MIN_DURATION_SECONDS);
       const byTitle = source.titleFilter ? notAShort.filter((v) => source.titleFilter!.test(v.title)) : notAShort;
       const matching: YouTubeVideo[] = [];
       for (const v of byTitle) if (!source.accept || (await source.accept(v))) matching.push(v);
+      if (firstRun) matching.splice(FIRST_RUN_EPISODES); // newest first
       if (matching.length === 0) continue;
 
       for (const v of matching) {
