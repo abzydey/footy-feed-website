@@ -4,10 +4,19 @@
       {
         "appIDs": ["6W9935BZC2.au.fullset.app"],
         "components": [
-          { "/": "/admin*", "exclude": true },
-          { "/": "/yt/*", "exclude": true },
-          { "/": "/sitemap.xml", "exclude": true },
-          { "/": "/*" }
+          {"/": "/admin*", "exclude": true},
+          {"/": "/yt/*", "exclude": true},
+          {"/": "/sitemap.xml", "exclude": true},
+          {"/": "/app", "exclude": true},
+          {"/": "/best-19*", "exclude": true, "comment": "Not in app 1.0.1: open on the website. Remove from here down once the January update is out."},
+          {"/": "/compare*", "exclude": true},
+          {"/": "/graphs*", "exclude": true},
+          {"/": "/signings/?*", "exclude": true},
+          {"/": "/alerts*", "exclude": true},
+          {"/": "/welcome*", "exclude": true},
+          {"/": "/terms*", "exclude": true},
+          {"/": "/contracts-explained*", "exclude": true},
+          {"/": "/*"}
         ]
       }
     ]
