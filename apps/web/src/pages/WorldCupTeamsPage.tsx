@@ -33,7 +33,7 @@ export default function WorldCupTeamsPage() {
 
   return (
     <div className="max-w-3xl lg:max-w-5xl mx-auto p-4 lg:px-5 space-y-5">
-      <PageHero eyebrow="Rugby League World Cup 2026" title="Teams & squads" subtitle="All ten nations. Squads appear here as they're announced." />
+      <PageHero eyebrow="Rugby League World Cup 2026" title="Teams & Squads" subtitle="All ten nations. Squads appear here as they're announced." />
       <WorldCupTabs />
       {error && <p className="text-red-400 text-sm">{error}</p>}
       {!matches && !error && <FeedSkeleton count={4} />}

@@ -25,7 +25,7 @@ export default function GraphsPage() {
 
   return (
     <div className="max-w-4xl mx-auto p-4 space-y-7">
-      <PageHero title="Graphs and videos" subtitle="Made by Full Set. Tap one to open it, then share it with your mates." />
+      <PageHero title="Graphs and Videos" subtitle="Made by Full Set. Tap one to open it, then share it with your mates." />
       <Section title="Videos" graphs={VIDEOS} eager />
       <Section title="Graphs" graphs={STILLS} />
     </div>

@@ -129,7 +129,7 @@ export default function ComparePage() {
 
   return (
     <div className="max-w-3xl mx-auto p-4 space-y-5">
-      <PageHero title="Compare players" subtitle="Club, contract and reported salary, side by side." />
+      <PageHero title="Compare Players" subtitle="Club, contract and reported salary, side by side." />
       <div className="grid grid-cols-2 gap-3">
         <Side slug={a} player={pa} onPick={(s) => set("a", s)} onClear={() => set("a", null)} />
         <Side slug={b} player={pb} onPick={(s) => set("b", s)} onClear={() => set("b", null)} />

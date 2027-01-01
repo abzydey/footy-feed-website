@@ -62,7 +62,7 @@ export default function ContractsExplainedPage() {
   return (
     <div className="max-w-2xl mx-auto p-4 py-10">
       <p className="text-tag font-bold uppercase tracking-[.14em] text-brand-violet mb-1.5">Guide</p>
-      <h1 className="font-display italic font-black text-3xl lg:text-5xl leading-[1.1] tracking-tight text-white mb-2">NRL contracts explained</h1>
+      <h1 className="font-display italic font-black text-3xl lg:text-5xl leading-[1.1] tracking-tight text-white mb-2">NRL Contracts Explained</h1>
       <p className="text-slate-400 text-base leading-relaxed mb-6">
         The words you'll see in signing news, and on Full Set's signings tracker, free agency list and club pages, in plain
         English.

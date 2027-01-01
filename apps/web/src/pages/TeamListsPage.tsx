@@ -72,7 +72,7 @@ export default function TeamListsPage() {
   if (noListsYet) {
     return (
       <div className="max-w-3xl mx-auto p-4 space-y-5">
-        <PageHero eyebrow={data.round ?? undefined} title="Team lists" subtitle="Clubs usually name their teams on the Tuesday before each round." />
+        <PageHero eyebrow={data.round ?? undefined} title="Team Lists" subtitle="Clubs usually name their teams on the Tuesday before each round." />
         <div className="rounded-[18px] bg-surface border border-white/[.07] px-4">
           {upcoming.map(({ game }, i) => (
             <Link
@@ -102,7 +102,7 @@ export default function TeamListsPage() {
 
   return (
     <div className="max-w-3xl mx-auto p-4 space-y-8">
-      <PageHero eyebrow={data.round ?? undefined} title="Team lists" subtitle="Every matchup's team list, all in one place." />
+      <PageHero eyebrow={data.round ?? undefined} title="Team Lists" subtitle="Every matchup's team list, all in one place." />
 
       {/* Once a game's finished, its team lists are historical rather than
           something to check ahead of kickoff — they stay fully visible on

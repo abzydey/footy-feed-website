@@ -40,7 +40,7 @@ export default function LadderPage() {
       <div className="bg-gradient-to-b from-surface-hover to-app px-5 pt-4 pb-3.5">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
           <h1 className="font-display italic font-black text-3xl leading-tight tracking-tight whitespace-nowrap text-white">
-            {IN_SEASON ? "Ladder" : "Final ladder"}
+            {IN_SEASON ? "Ladder" : "Final Ladder"}
           </h1>
           <span className="flex items-center gap-1.5 bg-white/[.06] border border-white/[.12] rounded-full px-3 py-1.5 text-xs font-bold text-white/80">
             {LADDER_SEASON} NRL Premiership

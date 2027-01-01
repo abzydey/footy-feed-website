@@ -147,7 +147,7 @@ export default function SigningsPage() {
     <div className="max-w-3xl mx-auto p-4 space-y-5">
       <PageHero
         eyebrow={`${upcomingSeason()} season`}
-        title="Signings tracker"
+        title="Signings Tracker"
         subtitle="Every confirmed signing, re-signing and departure, club by club."
       />
       <LastUpdated kind="transfers" className="!mt-1.5" />

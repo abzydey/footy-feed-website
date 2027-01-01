@@ -95,7 +95,7 @@ export default function FinalsPage() {
     <div className="max-w-3xl mx-auto p-4 space-y-6">
       <PageHero
         eyebrow="Finals 2026"
-        title="Finals hub"
+        title="Finals Hub"
         subtitle={
           SHOW_PREDICTOR
             ? "The bracket, your predictions, and who's fit for finals — all in one place."

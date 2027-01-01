@@ -14,7 +14,7 @@ export default function NotFoundPage() {
 
   return (
     <div className="max-w-2xl mx-auto p-4 pt-14 text-center">
-      <h1 className="font-display italic font-black text-3xl text-white">Page not found</h1>
+      <h1 className="font-display italic font-black text-3xl text-white">Page Not Found</h1>
       <p className="mt-2 text-slate-400 text-sm">That page doesn't exist, or it's moved.</p>
       <div className="mt-5 flex justify-center gap-4 text-sm font-bold">
         <Link to="/" className="text-brand-violet hover:text-brand-hover">

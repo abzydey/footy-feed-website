@@ -173,7 +173,7 @@ async function metaFor(path: string): Promise<PageMeta> {
   const fixed = STATIC_META[path];
   if (path === "/graphs") {
     const links = GRAPHS.map((g) => `<li><a href="/graphs/${g.slug}">${escapeHtml(g.title)}</a></li>`).join("");
-    return { ...STATIC_META[path], path, bodyHtml: articleShell(`<h1>Graphs and videos</h1><ul>${links}</ul>`) };
+    return { ...STATIC_META[path], path, bodyHtml: articleShell(`<h1>Graphs and Videos</h1><ul>${links}</ul>`) };
   }
   if (fixed) return { ...fixed, path };
 

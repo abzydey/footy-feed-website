@@ -308,9 +308,9 @@ the pages stay under More as a record. The notes below are for reference.
 - Text sizes (23 Dec 2026): only the named ones in `tailwind.config.js`
   (`text-tag` 11px, the smallest, then `xs meta sm base lg xl 2xl`…), never
   `text-[13.5px]`. Grey text is `text-slate-400`/`-500`; odd opacities like
-  `text-white/42` don't exist in Tailwind and do nothing. Page titles are
-  sentence case ("Signings tracker"); the menus use title capitals
-  ("Signings Tracker", in plain lists with arrows; owner, 1 Jan 2027); club and player names on posters stay
+  `text-white/42` don't exist in Tailwind and do nothing. Page titles and
+  menus use title capitals ("Signings Tracker"; owner, 1 Jan 2027), menus as plain
+  lists with arrows; headings inside a page stay sentence case; club and player names on posters stay
   capitals. Fans' iPhone Text Size is followed up to 1.25× (`lib/textSize.ts`):
   check new screens with `--text-scale: 1.25` on `html`.
 - "My club" on Home is saved on the device only (`lib/myTeam.ts`).

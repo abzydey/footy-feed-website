@@ -308,7 +308,7 @@ export default function FreeAgentsPage() {
     <div className="max-w-3xl mx-auto p-4 space-y-5">
       <PageHero
         eyebrow={`Free agency · ${data?.season ?? 2028} season`}
-        title="Free agent tracker"
+        title="Free Agent Tracker"
         subtitle="Every player off contract at the end of 2027, crossed off as they re-sign or move."
       />
       <LastUpdated kind="freeAgents" className="-mt-3" />

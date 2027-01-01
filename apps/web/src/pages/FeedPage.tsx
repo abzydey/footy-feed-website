@@ -21,7 +21,7 @@ const VIEW_META: Record<View, { title: string; subtitle: string; empty: string }
     empty: "No stories yet.",
   },
   "my-teams": {
-    title: "My teams",
+    title: "My Teams",
     subtitle: "News from your club and any others you follow.",
     empty: "No news for your clubs yet.",
   },

@@ -120,7 +120,7 @@ export default function AlertsPage() {
 
   return (
     <div className="max-w-3xl mx-auto p-4 space-y-6">
-      <PageHero title="Your alerts" subtitle="Choose your clubs, then what you hear about." />
+      <PageHero title="Your Alerts" subtitle="Choose your clubs, then what you hear about." />
 
       {needsApp ? (
         <section className="rounded-[22px] bg-surface border border-white/[.07] p-5">

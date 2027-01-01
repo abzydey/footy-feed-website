@@ -43,7 +43,7 @@ function ChooseSide({ teams }: { teams: Team[] | null }) {
   const clubs = [...(teams ?? [])].sort((a, b) => Number(b.slug === mine?.slug) - Number(a.slug === mine?.slug));
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-4 lg:px-5">
-      <PageHero title="Pick your best 19" subtitle="Thirteen on the field, six on the bench. Choose a side to start." />
+      <PageHero title="Pick Your Best 19" subtitle="Thirteen on the field, six on the bench. Choose a side to start." />
       <div className="grid grid-cols-3 gap-2.5">
         {OPEN_SIDES.map((s) => (
           <Link key={s.slug} to={`/best-19/${s.slug}`} onClick={tapHaptic} className="force-dark poster relative flex h-[104px] flex-col justify-end overflow-hidden rounded-[18px] p-3 text-white lg:h-[130px] lg:p-4">
