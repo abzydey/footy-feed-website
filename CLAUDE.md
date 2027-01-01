@@ -282,7 +282,8 @@ the pages stay under More as a record. The notes below are for reference.
   `tries-video.cjs` (players, through `players.cjs`), with its data in `docs/research/`.
 - Graphs and videos page (`/graphs`, owner, 26 Dec 2026): every new data graph or
   video we make goes up there too, with `node scripts/add-graph.mjs <item.json>`,
-  then commit and push. No player photos, tweet cards or app ads. The files
+  then commit and push. No player photos, tweet cards, app ads
+  or moving signing posters (owner, 1 Jan 2027). The files
   (`public/media`) stay out of the app builds; the app loads them from the site,
   but a new entry's card reaches the app only with its next build.
 - Weekly market wrap every Sunday (owner, 30 Nov 2026): that week's signings
