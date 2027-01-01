@@ -44,7 +44,10 @@ function TeamChips({
   );
 }
 
+const PAGE = 30;
+
 export default function SocialPage() {
+  const [shown, setShown] = useState(PAGE);
   const [posts, setPosts] = useState<EventItem[] | null>(null);
   const [teams, setTeams] = useState<Team[]>([]);
   const [selectedTeamId, setSelectedTeamId] = useState<string | null>(null);
@@ -72,18 +75,26 @@ export default function SocialPage() {
       <PageHero title="Social" subtitle="The best NRL reactions and chatter from X." />
 
       {teams.length === 0 && <div className="h-[42px]" aria-hidden="true" />}
-      {teams.length > 0 && <TeamChips teams={teams} selectedId={selectedTeamId} onSelect={setSelectedTeamId} />}
+      {teams.length > 0 && <TeamChips teams={teams} selectedId={selectedTeamId} onSelect={(id) => {
+        setSelectedTeamId(id);
+        setShown(PAGE);
+      }} />}
 
       {error && <p className="text-red-400 text-sm">{error}</p>}
       {!posts && !error && <FeedSkeleton count={5} />}
       {filtered && filtered.length === 0 && (
-        <p className="text-slate-500 text-sm">{selectedTeamId ? "No posts for this team yet." : "No posts yet."}</p>
+        <p className="text-slate-500 text-sm">{selectedTeamId ? `Nothing from the ${teams.find((t) => t.id === selectedTeamId)?.shortName ?? "club"} on X this week.` : "No posts this week."}</p>
       )}
       <div>
-        {filtered?.map((post) => (
+        {filtered?.slice(0, shown).map((post) => (
           <EventCard key={post.id} event={post} />
         ))}
       </div>
+      {filtered && filtered.length > shown && (
+        <button type="button" onClick={() => setShown(shown + PAGE)} className="w-full rounded-full border border-white/15 py-3 text-base font-bold text-white">
+          Show more
+        </button>
+      )}
     </div>
   );
 }
