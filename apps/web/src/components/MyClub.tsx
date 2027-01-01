@@ -247,7 +247,7 @@ function ClubCard({ team, leadHeadline }: { team: MyTeam; leadHeadline?: string 
           {stats?.map((s, i) => (
             <Link key={s.label} to={`/teams/${team.slug}?tab=squad`} className={`flex-1 min-w-0 ${i > 0 ? "pl-4" : ""}`}>
               <span className="block font-display italic font-black text-2xl leading-none tabular-nums whitespace-nowrap">{s.value}</span>
-              <span className="block mt-1.5 text-xs text-white/70 truncate">{s.label}</span>
+              <span className="block mt-1.5 text-xs leading-snug text-white/70">{s.label}</span>
             </Link>
           ))}
         </div>

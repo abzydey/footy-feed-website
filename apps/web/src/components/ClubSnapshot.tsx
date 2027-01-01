@@ -83,7 +83,7 @@ export default function ClubSnapshot({ teamSlug, onOpenSquad }: { teamSlug: stri
             <div className="text-meta font-semibold text-slate-400">Biggest names on the market</div>
             <div className="text-sm text-white font-bold mt-1">
               {freeAgents.top.map((f) => f.player + (f.reported ? "*" : "")).join(", ")}
-              <span className="text-brand-violet"> →</span>
+              <span className="text-brand-violet">{"\u00a0"}→</span>
             </div>
           </Link>
         )}

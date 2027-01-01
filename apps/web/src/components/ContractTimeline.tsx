@@ -22,8 +22,9 @@ export default function ContractTimeline({ seasons }: { seasons: Season[] }) {
       {runs.map((run) => {
         const { team, reported } = run[0];
         const [c1 = "#25346A", c2 = c1] = teamColors(team);
-        // One season among many is too narrow for a name: show the badge.
-        const tight = run.length === 1 && seasons.length > 2;
+        // Too narrow for the name (about 300px shared by every season and the
+        // open one, less the padding and the slant): show the badge.
+        const tight = (run.length / (seasons.length + 1)) * 300 - 45 < team.shortName.length * 12;
         return (
           <div key={run[0].season} className="min-w-0" style={{ flex: run.length }}>
             <div
@@ -50,7 +51,7 @@ export default function ContractTimeline({ seasons }: { seasons: Season[] }) {
         );
       })}
       <div className="min-w-0 flex-1">
-        <div className="flex h-[52px] items-center rounded-xl border border-dashed border-white/20 px-2.5 text-meta font-semibold text-slate-400">Open</div>
+        <div className="flex h-[52px] items-center rounded-xl border border-dashed border-white/20 justify-center px-0.5 text-meta font-semibold text-slate-400">Open</div>
         <div className="mt-1.5 text-center text-meta font-bold tabular-nums text-slate-500">{end + 1}</div>
       </div>
     </div>
