@@ -207,7 +207,11 @@ export default function Nav() {
               key={tab.to}
               to={tab.to}
               end={tab.end}
-              onClick={tapHaptic}
+              onClick={() => {
+                tapHaptic();
+                // Already on that page, the path doesn't change, so close here too.
+                setSheetOpen(false);
+              }}
               className={({ isActive }) =>
                 `relative flex flex-col items-center justify-center gap-[3px] text-tag transition-colors duration-150 ${
                   isActive && !sheetOpen ? "text-brand-violet font-bold" : "text-slate-400 font-semibold"
@@ -245,6 +249,77 @@ export default function Nav() {
 // didn't look professional); in the app, About/partners/© sit at the bottom too,
 // since the app hides the site footer (see App.tsx).
 function MoreSheet({ open, onClose, pathname }: { open: boolean; onClose: () => void; pathname: string }) {
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+
+  // Pull down to close: from the bar at any time, or from anywhere once the
+  // list is at its top. Plain listeners, because React's touchmove can't
+  // stop the page's own scrolling.
+  useEffect(() => {
+    const el = sheetRef.current;
+    if (!el || !open) return;
+    let startY = 0;
+    let startX = 0;
+    let startAt = 0;
+    let pulled = 0;
+    let mode: "undecided" | "pull" | "scroll" = "scroll";
+    let onBar = false;
+
+    const settle = () => {
+      el.style.transition = "";
+      el.style.transform = "";
+    };
+    const onStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      startY = e.touches[0].clientY;
+      startX = e.touches[0].clientX;
+      startAt = e.timeStamp;
+      pulled = 0;
+      onBar = (e.target as Element).closest("[data-sheet-bar]") !== null;
+      mode = onBar || el.scrollTop <= 0 ? "undecided" : "scroll";
+    };
+    const onMove = (e: TouchEvent) => {
+      if (mode === "scroll") return;
+      const dy = e.touches[0].clientY - startY;
+      const dx = e.touches[0].clientX - startX;
+      if (mode === "undecided") {
+        if (dy === 0 && dx === 0) return;
+        if (dy <= 0 || Math.abs(dx) > dy) {
+          if (!onBar) mode = "scroll";
+          return;
+        }
+        mode = "pull";
+        el.style.transition = "none";
+      }
+      if (e.cancelable) e.preventDefault();
+      pulled = Math.max(0, dy);
+      el.style.transform = `translateY(${pulled}px)`;
+    };
+    const onEnd = (e: TouchEvent) => {
+      if (mode !== "pull") return;
+      mode = "scroll";
+      const speed = pulled / Math.max(1, e.timeStamp - startAt);
+      if (e.type === "touchend" && (pulled > 110 || (pulled > 30 && speed > 0.5))) {
+        // Carry on downwards while it fades, then hand back to the classes.
+        el.style.transition = "";
+        el.style.transform = `translateY(${pulled + 120}px)`;
+        window.setTimeout(settle, 320);
+        closeRef.current();
+      } else settle();
+    };
+    el.addEventListener("touchstart", onStart, { passive: true });
+    el.addEventListener("touchmove", onMove, { passive: false });
+    el.addEventListener("touchend", onEnd);
+    el.addEventListener("touchcancel", onEnd);
+    return () => {
+      el.removeEventListener("touchstart", onStart);
+      el.removeEventListener("touchmove", onMove);
+      el.removeEventListener("touchend", onEnd);
+      el.removeEventListener("touchcancel", onEnd);
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -261,13 +336,16 @@ function MoreSheet({ open, onClose, pathname }: { open: boolean; onClose: () => 
         className={`absolute inset-0 bg-black/60 transition-opacity duration-200 ${open ? "opacity-100" : "opacity-0"}`}
       />
       <div
+        ref={sheetRef}
         role="dialog"
         aria-label="More pages"
-        className={`absolute inset-x-3 bottom-[var(--tab-space)] mx-auto max-h-[76vh] max-w-md overflow-y-auto rounded-[28px] bg-surface-alt border border-white/10 px-4 pt-3 pb-5 transition-[transform,opacity] duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
+        className={`absolute inset-x-3 bottom-[var(--tab-space)] mx-auto max-h-[76vh] max-w-md overflow-y-auto overscroll-contain rounded-[28px] bg-surface-alt border border-white/10 px-4 pt-3 pb-5 transition-[transform,opacity] duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
           open ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0"
         }`}
       >
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" aria-hidden="true" />
+        <div data-sheet-bar onClick={onClose} className="sticky -top-3 z-10 -mx-4 -mt-3 bg-surface-alt pb-3 pt-3" aria-hidden="true">
+          <div className="mx-auto h-1 w-10 rounded-full bg-white/25" />
+        </div>
         <div className="space-y-5">
           {MORE_GROUPS.map((group) => (
             <div key={group}>
@@ -279,7 +357,10 @@ function MoreSheet({ open, onClose, pathname }: { open: boolean; onClose: () => 
                     <Link
                       key={link.to}
                       to={link.to}
-                      onClick={tapHaptic}
+                      onClick={() => {
+                        tapHaptic();
+                        onClose();
+                      }}
                       aria-current={active ? "page" : undefined}
                       className={`flex min-h-[48px] items-center justify-between gap-3 px-4 py-2.5 text-base font-semibold active:bg-white/[.06] ${
                         active ? "bg-brand-violet/10 text-brand-violet" : "text-white"
