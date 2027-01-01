@@ -22,6 +22,8 @@ interface AutoEpisodeSource {
   // specific show/segment alongside unrelated content it also publishes.
   // Omit to auto-add every upload from the channel.
   titleFilter?: RegExp;
+  // Shortest video to add; default MIN_DURATION_SECONDS.
+  minSeconds?: number;
   // A fuller check than a title pattern, run after it.
   accept?: (v: YouTubeVideo) => Promise<boolean>;
 }
@@ -73,12 +75,12 @@ const AUTO_SOURCES: AutoEpisodeSource[] = [
   // highlights bucket (the Highlights page). Women's games and 7Sport's
   // other sport are left out (isMensWorldCupHighlight).
   { podcastId: "cmtm5ahtt0000m5uhkwn3dsh2", youtubeChannelId: "UCxjyNmdeMBoExeefLOuQaqg", titleFilter: /Rugby League World Cup/i, accept: isMensWorldCupHighlight }, // 7Sport — men's World Cup highlights
-  // Added 1 Jan 2027 (owner).
-  { podcastId: "cmyce78hz0000pp0cidntw9uw", youtubeChannelId: "UCBVrn_SGKAOv3yKPi4Oc3-A", titleFilter: /six tackles with gus/i }, // Six Tackles with Gus
-  { podcastId: "cmyce78tk0001pp0cepbcgwuj", youtubeChannelId: "UCkIz98yPxXzswwfB1nQsfVQ", titleFilter: FOOTY }, // Unscripted with Josh Mansour
+  // Added 1 Jan 2027 (owner). Full episodes only: their channels post many 1-2 minute clips.
+  { podcastId: "cmyce78hz0000pp0cidntw9uw", youtubeChannelId: "UCBVrn_SGKAOv3yKPi4Oc3-A", minSeconds: 300, titleFilter: /six tackles with gus/i }, // Six Tackles with Gus
+  { podcastId: "cmyce78tk0001pp0cepbcgwuj", youtubeChannelId: "UCkIz98yPxXzswwfB1nQsfVQ", minSeconds: 300, titleFilter: FOOTY }, // Unscripted with Josh Mansour
   // Numbered titles ("#102 | Mat Croker") are the full interviews.
-  { podcastId: "cmyce795i0002pp0cmp12w5m6", youtubeChannelId: "UCXgvEkXdaHTVzXZZV1TdThg", titleFilter: new RegExp(`^#\\d+ \\||${FOOTY.source}`, "i") }, // Backstage with Cooper and Matty Johns
-  { podcastId: "cmyce79fq0003pp0cvzz0qmc1", youtubeChannelId: "UCS6YrNAEG15RuPQHh79xdSQ", titleFilter: FOOTY }, // SEN League
+  { podcastId: "cmyce795i0002pp0cmp12w5m6", youtubeChannelId: "UCXgvEkXdaHTVzXZZV1TdThg", minSeconds: 300, titleFilter: new RegExp(`^#\\d+ \\||${FOOTY.source}`, "i") }, // Backstage with Cooper and Matty Johns
+  { podcastId: "cmyce79fq0003pp0cvzz0qmc1", youtubeChannelId: "UCS6YrNAEG15RuPQHh79xdSQ", minSeconds: 300, titleFilter: FOOTY }, // SEN League
 ];
 
 interface YouTubeVideo {
@@ -94,7 +96,7 @@ interface YouTubeVideo {
 // as a data problem (junk episode with no real audio content), not
 // something a frontend filter should be papering over.
 const MIN_DURATION_SECONDS = 61;
-const FIRST_RUN_PAGES = 5;
+const FIRST_RUN_PAGES = 12;
 const FIRST_RUN_EPISODES = 10;
 
 // A scheduled premiere or live stream has no duration yet: treat it as 0
@@ -190,7 +192,7 @@ export async function pollAutoEpisodeSources(): Promise<void> {
       // A new show starts with its latest episodes rather than an empty page.
       const firstRun = existing.length === 0;
       const videos = await fetchChannelVideos(source.youtubeChannelId, existingIds, firstRun ? FIRST_RUN_PAGES : 1);
-      const notAShort = videos.filter((v) => v.durationSeconds >= MIN_DURATION_SECONDS);
+      const notAShort = videos.filter((v) => v.durationSeconds >= (source.minSeconds ?? MIN_DURATION_SECONDS));
       const byTitle = source.titleFilter ? notAShort.filter((v) => source.titleFilter!.test(v.title)) : notAShort;
       const matching: YouTubeVideo[] = [];
       for (const v of byTitle) if (!source.accept || (await source.accept(v))) matching.push(v);
