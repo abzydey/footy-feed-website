@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 
 import { ALERT_KINDS } from "../lib/alerts";
 import { api, Team } from "../lib/api";
+import { GENERAL_NEWS_TARGET_ID } from "../lib/constants";
 import { useFollow } from "../lib/follows";
 import { markWelcomed, MyTeam, setMyTeam, useMyTeam } from "../lib/myTeam";
 import { clubIconName, currentAppIcon, setAppIcon } from "../lib/nativeExtras";
@@ -103,6 +104,9 @@ export default function Welcome({ start, onDone }: { start?: MyTeam; onDone: () 
 function ClubReveal({ team, from, onDone: close }: { team: MyTeam; from: Spot; onDone: () => void }) {
   const alerts = useFollow("TEAM", team.id);
   const [had] = useState(alerts.following); // on before they got here
+  // Every club's news too. Off unless they choose it: it's several a day.
+  const league = useFollow("LEAGUE", GENERAL_NEWS_TARGET_ID);
+  const [allNews, setAllNews] = useState(league.following);
   const [muted, setMuted] = useState<string[]>([]);
   const [finishing, setFinishing] = useState(false);
   const needsApp = needsIosHomeScreenInstall();
@@ -121,7 +125,11 @@ function ClubReveal({ team, from, onDone: close }: { team: MyTeam; from: Spot; o
     if (had || !alerts.following || finishing) return;
     setFinishing(true);
     const token = getStoredFcmToken();
-    (token && muted.length ? api.alertChoices(token, { muted }) : Promise.resolve()).catch(() => {}).finally(onDone);
+    Promise.all([
+      token && muted.length ? api.alertChoices(token, { muted }).catch(() => {}) : null,
+      // A second go if the connection drops: they can't see this one fail.
+      allNews !== league.following ? league.toggle().then((ok) => ok || league.toggle()) : null,
+    ]).finally(onDone);
   }, [alerts.following]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const busy = alerts.busy || finishing;
@@ -163,18 +171,36 @@ function ClubReveal({ team, from, onDone: close }: { team: MyTeam; from: Spot; o
                 <div className="mt-2 divide-y divide-white/15">
                   {ALERT_KINDS.map((k) => (
                     <div key={k.id} className="flex min-h-[52px] items-center justify-between gap-3">
-                      <span className="text-base font-semibold">{k.label}</span>
+                      <span className="text-base font-semibold">{k.id === "NEWS" ? `Other ${team.shortName} news` : k.label}</span>
                       <Switch
                         on={!muted.includes(k.id)}
                         disabled={busy}
-                        label={k.label}
+                        label={k.id === "NEWS" ? `Other ${team.shortName} news` : k.label}
                         onChange={() => {
                           tapHaptic();
+                          if (k.id === "NEWS" && !muted.includes("NEWS")) setAllNews(false);
                           setMuted((m) => (m.includes(k.id) ? m.filter((x) => x !== k.id) : [...m, k.id]));
                         }}
                       />
                     </div>
                   ))}
+                  <div className="flex min-h-[60px] items-center justify-between gap-3 py-1.5">
+                    <span>
+                      <span className="block text-base font-semibold">All NRL news</span>
+                      <span className="block text-meta text-white/80">Every club's stories, around 5 a day</span>
+                    </span>
+                    <Switch
+                      on={allNews}
+                      disabled={busy}
+                      label="All NRL news"
+                      onChange={() => {
+                        tapHaptic();
+                        // Needs the News kind on, or none of it would arrive.
+                        if (!allNews) setMuted((m) => m.filter((x) => x !== "NEWS"));
+                        setAllNews(!allNews);
+                      }}
+                    />
+                  </div>
                 </div>
                 {alerts.error && <p role="alert" className="mt-3 text-sm leading-snug">{alerts.error}</p>}
                 <button type="button" onClick={alerts.toggle} disabled={busy || muted.length === ALERT_KINDS.length} className={`${WHITE_BUTTON} mt-5`}>
