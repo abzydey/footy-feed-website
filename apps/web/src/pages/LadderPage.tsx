@@ -38,7 +38,7 @@ export default function LadderPage() {
   return (
     <div>
       <div className="bg-gradient-to-b from-surface-hover to-app px-5 pt-4 pb-3.5">
-        <div className="max-w-3xl mx-auto flex items-center justify-between">
+        <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
           <h1 className="font-display italic font-black text-3xl leading-tight tracking-tight whitespace-nowrap text-white">
             {IN_SEASON ? "Ladder" : "Final Ladder"}
           </h1>
