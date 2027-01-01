@@ -333,7 +333,7 @@ export async function drawTeamSheet(
     ctx.font = display(30);
     ctx.fillText(String(p.number), x, y);
     ctx.fillStyle = WHITE;
-    ctx.fillText(fitText(ctx, p.name, colW - 64, body(700), 29, 18), x + 48, y);
+    ctx.fillText(fitText(ctx, p.name, colW - 76, body(700), 29, 18), x + 48, y);
   });
   await footer(ctx, null);
 }
