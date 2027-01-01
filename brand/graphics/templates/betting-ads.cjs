@@ -14,7 +14,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
 body{width:1080px;height:1350px;background:#0B1533;font-family:Archivo,sans-serif;color:#fff;position:relative;overflow:hidden}
 .top{background:#A855F7;padding:64px 64px 50px}
 .k{font-weight:700;font-size:30px}
-h1{font-family:Saira,sans-serif;font-style:italic;font-weight:900;font-size:112px;line-height:.9;margin-top:16px;letter-spacing:-2px}
+h1{font-family:Saira,sans-serif;font-style:italic;font-weight:900;font-size:98px;line-height:.9;margin-top:16px;letter-spacing:-2px}
 .list{padding:18px 64px 0}
 .r{display:grid;grid-template-columns:292px 1fr;align-items:center;min-height:136px;border-bottom:2px solid rgba(255,255,255,.12)}
 .a{font-family:Saira,sans-serif;font-style:italic;font-weight:900;font-size:46px}
@@ -25,7 +25,7 @@ h1{font-family:Saira,sans-serif;font-style:italic;font-weight:900;font-size:112p
 .foot{position:absolute;left:64px;right:64px;bottom:0;height:118px;border-top:2px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between}
 .foot img{height:52px}.foot span{font-weight:600;font-size:24px;color:rgba(255,255,255,.7)}
 </style></head><body>
-<div class="top"><div class="k">New laws from today, 1 January 2027</div><h1>BETTING LOGOS<br>BANNED IN THE NRL</h1></div>
+<div class="top"><div class="k">New laws from today, 1 January 2027</div><h1>NRL BETTING LOGOS<br>ARE NOW BANNED</h1></div>
 <div class="list">${rows.map(([a, b]) => `<div class="r"><div class="a">${a}</div><div class="b">${b}</div></div>`).join("")}</div>
 <div class="but"><b>But you could still see some until 2031</b><span>Deals signed before 2 July 2026 can run until they expire, or the end of 2031 at the latest.</span></div>
 <div class="foot"><img src="../../fullset-header-lockup.svg"><span>Source: Australian Government</span></div></body></html>`;
