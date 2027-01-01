@@ -74,5 +74,8 @@
 	<false/>
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleLightContent</string>
+	<!-- Without this iPhones leave "Save Image" off the share sheet. -->
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Full Set saves the pictures you make, such as your best 19, to your photos.</string>
 </dict>
 </plist>
