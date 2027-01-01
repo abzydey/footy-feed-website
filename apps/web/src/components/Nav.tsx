@@ -44,7 +44,7 @@ const DESKTOP_LINKS: NavItem[] = IN_SEASON
       { to: "/news", label: "News" },
       { to: "/teams", label: "Teams" },
       { to: "/games", label: "Games" },
-      { to: "/team-lists", label: "Team lists" },
+      { to: "/team-lists", label: "Team Lists" },
       { to: "/injuries", label: "Injuries" },
     ]
   : [
@@ -59,30 +59,30 @@ const DESKTOP_LINKS: NavItem[] = IN_SEASON
 // Everything else. The phone More sheet lists all of these; the computer
 // dropdown skips the ones already in its menu bar. My Teams / Signing News /
 // Top Stories used to be the pills on Home — this is their home now.
-type MoreGroup = "Clubs and players" | "Match day" | "News and shows";
+type MoreGroup = "Clubs and Players" | "Match Day" | "News and Shows";
 const MORE_LINKS: (NavItem & { group: MoreGroup })[] = [
-  { to: "/players", label: "Players", group: "Clubs and players" },
-  { to: "/best-19", label: "Pick your best 19", group: "Clubs and players" },
-  { to: "/compare", label: "Compare players", group: "Clubs and players" },
-  { to: "/signings", label: "Signings tracker", group: "Clubs and players" },
-  { to: "/free-agents", label: "Free agents", group: "Clubs and players" },
-  { to: "/feed/signings", label: "Signing news", group: "Clubs and players" },
-  { to: "/ladder", label: "Ladder", group: "Match day" },
-  { to: "/games", label: "Games", group: "Match day" },
-  { to: "/team-lists", label: "Team lists", group: "Match day" },
-  { to: "/injuries", label: "Injuries", group: "Match day" },
-  { to: "/judiciary", label: "Judiciary", group: "Match day" },
-  { to: "/world-cup", label: "World Cup 2026", group: "Match day" },
-  { to: "/alerts", label: "Your alerts", group: "News and shows" },
-  { to: "/feed/my-teams", label: "My teams", group: "News and shows" },
-  { to: "/feed/top", label: "Top stories", group: "News and shows" },
-  { to: "/social", label: "Social", group: "News and shows" },
-  { to: "/podcasts", label: "Podcasts", group: "News and shows" },
-  { to: "/highlights", label: "Highlights", group: "News and shows" },
-  { to: "/graphs", label: "Graphs and videos", group: "News and shows" },
-  { to: "/search", label: "What's been said", group: "News and shows" },
+  { to: "/players", label: "Players", group: "Clubs and Players" },
+  { to: "/best-19", label: "Pick Your Best 19", group: "Clubs and Players" },
+  { to: "/compare", label: "Compare Players", group: "Clubs and Players" },
+  { to: "/signings", label: "Signings Tracker", group: "Clubs and Players" },
+  { to: "/free-agents", label: "Free Agents", group: "Clubs and Players" },
+  { to: "/feed/signings", label: "Signing News", group: "Clubs and Players" },
+  { to: "/ladder", label: "Ladder", group: "Match Day" },
+  { to: "/games", label: "Games", group: "Match Day" },
+  { to: "/team-lists", label: "Team Lists", group: "Match Day" },
+  { to: "/injuries", label: "Injuries", group: "Match Day" },
+  { to: "/judiciary", label: "Judiciary", group: "Match Day" },
+  { to: "/world-cup", label: "World Cup 2026", group: "Match Day" },
+  { to: "/alerts", label: "Your Alerts", group: "News and Shows" },
+  { to: "/feed/my-teams", label: "My Teams", group: "News and Shows" },
+  { to: "/feed/top", label: "Top Stories", group: "News and Shows" },
+  { to: "/social", label: "Social", group: "News and Shows" },
+  { to: "/podcasts", label: "Podcasts", group: "News and Shows" },
+  { to: "/highlights", label: "Highlights", group: "News and Shows" },
+  { to: "/graphs", label: "Graphs and Videos", group: "News and Shows" },
+  { to: "/search", label: "What's Been Said", group: "News and Shows" },
 ];
-const MORE_GROUPS: MoreGroup[] = ["Clubs and players", "Match day", "News and shows"];
+const MORE_GROUPS: MoreGroup[] = ["Clubs and Players", "Match Day", "News and Shows"];
 const DESKTOP_MORE = MORE_LINKS.filter((m) => !DESKTOP_LINKS.some((d) => d.to === m.to));
 
 function matches(pathname: string, item: NavItem) {
@@ -240,8 +240,9 @@ export default function Nav() {
   );
 }
 
-// Slides up from above the tab bar. Every other page as a two-column grid
-// of big tap targets; in the app, About/partners/© sit at the bottom too,
+// Slides up from above the tab bar. Every other page in grouped lists with
+// arrows, names in title capitals (owner, 1 Jan 2027: the two-column buttons
+// didn't look professional); in the app, About/partners/© sit at the bottom too,
 // since the app hides the site footer (see App.tsx).
 function MoreSheet({ open, onClose, pathname }: { open: boolean; onClose: () => void; pathname: string }) {
   useEffect(() => {
@@ -262,16 +263,16 @@ function MoreSheet({ open, onClose, pathname }: { open: boolean; onClose: () => 
       <div
         role="dialog"
         aria-label="More pages"
-        className={`absolute inset-x-3 bottom-[var(--tab-space)] mx-auto max-h-[70vh] max-w-md overflow-y-auto rounded-[28px] bg-surface-alt border border-white/10 px-4 pt-3 pb-5 transition-[transform,opacity] duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
+        className={`absolute inset-x-3 bottom-[var(--tab-space)] mx-auto max-h-[76vh] max-w-md overflow-y-auto rounded-[28px] bg-surface-alt border border-white/10 px-4 pt-3 pb-5 transition-[transform,opacity] duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
           open ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0"
         }`}
       >
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" aria-hidden="true" />
-        <div className="space-y-4">
+        <div className="space-y-5">
           {MORE_GROUPS.map((group) => (
             <div key={group}>
-              <h2 className="mb-1.5 px-1 text-meta font-semibold text-slate-400">{group}</h2>
-              <div className="grid grid-cols-2 gap-1.5">
+              <h2 className="mb-2 px-1 text-lg font-bold text-white">{group}</h2>
+              <div className="divide-y divide-white/[.07] overflow-hidden rounded-2xl border border-white/[.07] bg-surface">
                 {MORE_LINKS.filter((l) => l.group === group && !TABS.some((t) => t.to === l.to)).map((link) => {
                   const active = matches(pathname, link);
                   return (
@@ -279,11 +280,15 @@ function MoreSheet({ open, onClose, pathname }: { open: boolean; onClose: () => 
                       key={link.to}
                       to={link.to}
                       onClick={tapHaptic}
-                      className={`rounded-[14px] border px-3.5 py-3 text-base font-semibold ${
-                        active ? "border-brand-violet/60 bg-brand-violet/15 text-white" : "border-white/[.07] bg-surface text-white"
+                      aria-current={active ? "page" : undefined}
+                      className={`flex min-h-[48px] items-center justify-between gap-3 px-4 py-2.5 text-base font-semibold active:bg-white/[.06] ${
+                        active ? "bg-brand-violet/10 text-brand-violet" : "text-white"
                       }`}
                     >
                       {link.label}
+                      <svg width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true" className={`shrink-0 ${active ? "" : "text-slate-500"}`}>
+                        <path d="M1 1l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
                     </Link>
                   );
                 })}
