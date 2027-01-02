@@ -159,7 +159,7 @@
       <span><b>Repo</b> abzydey/footy-feed-website</span>
       <span><b>Domain</b> www.fullset.au (fullset.au redirects)</span>
       <span><b>Brand purple</b> #A855F7</span>
-      <span><b>Last entry</b> 2026-12-31</span>
+      <span><b>Last entry</b> 2027-01-01</span>
     </div>
   </div>
 
@@ -416,6 +416,7 @@
       <div class="log-entry"><div class="log-date">2026-12-29</div><div class="log-body"><h3>Donoghoe re-signs with the Dolphins</h3><p><b>Signings:</b> Kurt Donoghoe re-signs with the Dolphins until the end of 2030 (confirmed by the club). We had him to 2028, so the deal adds 2029 and 2030. In the tracker and squads.</p></div></div>
       <div class="log-entry"><div class="log-date">2026-12-30</div><div class="log-body"><h3>Fox transfer talk, money plan</h3><p><b>News:</b> three from Isaac Issa (Fox Sports): Nawaqanitawase could return to the Roosters midway through 2028, the Roosters interested in bringing Joey Manu back during 2027 (both Roosters), and the Bulldogs wanting Mitchell Woods and Lachlan Galvin as their 2027 halves (Bulldogs). General News only.</p><p><b>Numbers:</b> December so far 27,550 page views from 13,909 visitors (November: 2,947 and 2,036, with fewer pages counted); 58 people with alerts on.</p><p><b>Money plan, in order:</b> sponsors on regular posts, affiliate links in February, small website ads later, a Full Set Plus subscription, then bigger deals.</p></div></div>
       <div class="log-entry"><div class="log-date">2026-12-31</div><div class="log-body"><h3>Google can read our pages properly again</h3><p><b>Search Console email</b> ("Duplicate, Google chose different canonical than user"): 6 pages, all Pick your best 19 (Warriors, Titans, Cowboys, Raiders, Roosters, Storm), because every club's page was the same empty field. Each club's Best 19 page now lists its players by position, with links to their pages. The owner started Google's validation the same day.</p><p><b>Also fixed:</b> the 18 December rule keeping bots off our data had blocked Google too. Search engines are now let in; other bots are still told to stay out. All 558 player pages were added to the sitemap. Google had 740 of our pages on 28 December, but only about 16 player pages.</p></div></div>
+      <div class="log-entry"><div class="log-date">2027-01-01</div><div class="log-body"><h3>App 1.1 ready, cleaner More menu, four more podcasts</h3><p><b>App 1.1:</b> eight new App Store screenshots, and fixes from the owner's testing on TestFlight: Save Image in the share list, an "All NRL news" switch when choosing alerts, a "new version is out" note on Home (shows from 1.1 onwards), and a request for a rating after sharing a picture. The owner tested the final build; submitting it to Apple is next.</p><p><b>More menu (owner):</b> plain lists with arrows and title capitals, and page titles to match. Tapping the page you're already on now closes the menu, and it can be pulled down.</p><p><b>Podcasts:</b> Six Tackles with Gus, Unscripted with Josh Mansour, Backstage with Cooper and Matty Johns, and SEN League. Full episodes only, footy titles only.</p><p><b>Social:</b> Perth Bears added; the Chiefs have no X account. Posts stay up 24 hours (owner). Ran quiet over New Year.</p><p><b>News:</b> new gambling ad laws (Australian Government), with an Instagram graphic. The Tom Gilbert video came off the Graphs page (owner).</p></div></div>
   </section>
 
   <section id="open">
@@ -428,7 +429,7 @@
       <li><b>Move Vercel to Pro before Round 1 (28 Feb), sooner if House Money is paying:</b> the free plan is meant for non-commercial sites. vercel.com → footy-feed team → Settings → Billing. Check the price first.</li>
       <li><b>When the season starts (Round 1, 28 Feb):</b> the My club card on Home shows ladder position, wins and losses, and points differential (+/−) in place of the squad and signing numbers (owner, 23 Dec). Build and test before Round 1.</li>
       <li><b>After the January app update is live:</b> take the "Not in app 1.0.1" lines out of <code>apps/web/public/.well-known/apple-app-site-association</code>, so Best 19, compare, graphs and signing poster links open the app again. Until then they open on the website (1 Jan).</li>
-      <li><b>App update 1.1, without the widget (1 Jan):</b> version number set and eight new App Store screenshots sent to the owner. Owner: (1) Codemagic "iOS release" on main; (2) test on TestFlight; (3) new version 1.1 in App Store Connect, screenshots, What's New text, submit.</li>
+      <li><b>App update 1.1, without the widget:</b> final build tested by the owner on 1 Jan. Owner: in App Store Connect, version 1.1, upload the eight new screenshots, paste the What's New text, pick the highest build number, submit. Then post "Pick your best 19, now in the app".</li>
       <li><b>Second app update, early February: the Home Screen widget and Lock Screen score.</b> Owner runs the Codemagic "iOS widget check", registers the App ID <code>au.fullset.app.widget</code> and its App Store profile, and checks Firebase has an APNs key; then test on the phone and release before Round 1.</li>
       <li><b>First trial game:</b> watch it together. Score alerts (opt-in), 30-second scores, the full-time poster and "since you were last here" have never run in a live game.</li>
       <li><b>Idea: fans' best 19.</b> Show each club's most-picked side once enough fans have picked, plus an Instagram post per club. Needs picks saved on our side (they're only on the device now).</li>
@@ -450,7 +451,6 @@
       <li><b>API outage, 15 Dec:</b> the database stopped answering at 2:40am AEDT, an error crashed the API and Railway stopped restarting it, so the site and app were down about 7 hours until a redeploy. Fixed so errors are logged instead of crashing. Still to do: the owner to set up a free UptimeRobot monitor on /api/feed that emails them when the API is down.</li>
       
       <li><b>Launch push (1.0.1 is live, 12 Dec):</b> (1) the set-of-six video as the launch post once the planned changes are made (<code>brand/graphics/hyperframes/set-of-six-plan.md</code>); (2) the gold "App · Download now" post (<code>app-gold.cjs</code>) a day or two later; (3) fullset.au/app in the bio; (4) a story with a link sticker to fullset.au/app; (5) boost the video post.</li>
-      <li><b>App Store screenshots (22 Dec):</b> 7 made (copies in <code>brand/graphics/out/appstore/</code>, not committed); upload them with the next app version in early January, recapturing any that are out of date.</li>
       <li><b>Turn on admin alerts on your phone:</b> Home Screen Full Set app → tap "© Full Set" in the footer → log in → Turn on admin alerts.</li>
       
       
